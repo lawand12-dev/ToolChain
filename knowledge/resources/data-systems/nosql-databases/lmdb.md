@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:lmdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "LMDB"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "1.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "An application needs an embeddable key-value store with ACID transactions and memory-mapped read performance.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:rocksdb, relation: alternative_to, status: conditional, conditions: "Both embed key-value storage in-process; LMDB uses copy-on-write B-tree pages while RocksDB uses LSM-tree writes.", evidence_ids: ["ev-002"]}
   - {target_id: tech:leveldb, relation: alternative_to, status: conditional, conditions: "Both embed key-value storage in-process; LMDB provides full ACID transactions while LevelDB provides atomic batches only.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sqlite", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "LMDB and SQLite are both embedded databases; LMDB is a key-value store while SQLite is a relational SQL database.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -68,12 +69,12 @@ evidence:
   - {id: ev-002, claim: "Official LMDB documentation covers transactions, named databases, cursors, and memory-mapped operation.", source_url: "https://lmdb.tech/doc/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.0.1 confirmed via Official LMDB GitHub tags page: newest tag LMDB_1.0.1 listed first, above LMDB_1.0.0 and the 0.9.x maintenance line (0.9.36). (accessed 2026-12-12).", "source_url": "https://github.com/LMDB/lmdb/tags", "source_tier": "tier1_official_primary", "version_scope": "1.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LMDB LICENSE file is the OpenLDAP Foundation licence document with redistribution conditions; no price is charged for the library under those terms (exact SPDX identifier still pending in record). (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/LMDB/lmdb/mdb.master3/libraries/liblmdb/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lmdb: license.spdx (source: https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE).'
-    source_url: https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official LMDB/lmdb liblmdb LICENSE file is the OpenLDAP Public License version 2.8 text."
+    source_url: "https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SPDX identifier for the OpenLDAP Public License was not verified; license.spdx is intentionally null."

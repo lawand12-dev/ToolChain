@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pymssql"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pymssql"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.4.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: null}, {major: "1", status: "unknown", released_at: "2009-01-30"}, {major: "2", status: "current", released_at: "2013-10-25"}]}
 fit:
   use_when:
@@ -48,31 +48,45 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-008"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pymssql is a DB-API interface for Python to Microsoft SQL Server."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:sqlalchemy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "As a DB-API driver, pymssql can serve as the database driver beneath SQLAlchemy Core and ORM connections to SQL Server."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pymssql version 2.4.7 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pymssql/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.7", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 37,385,603 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/pymssql", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-2.1-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official pymssql/pymssql release v2.4.7 confirms latest stable version 2.4.7.", source_url: "https://github.com/pymssql/pymssql/releases/tag/v2.4.7", source_tier: "tier1_official_primary", version_scope: "2.4.7", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pymssql/pymssql LICENSE states GNU Lesser General Public License Version 2.1 terms.", source_url: "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD lists project name pymssql described as a DB-API interface to Microsoft SQL Server for Python.", source_url: "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states LGPL-2.1 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pymssql/pymssql", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms pymssql module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pymssql/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.7","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:pymssql: versions.tracked_majors (source: https://pypi.org/pypi/pymssql/json).'
-    source_url: https://pypi.org/pypi/pymssql/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official pymssql/pymssql repository contains the pymssql source code.", source_url: "https://github.com/pymssql/pymssql", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pymssql/pymssql releases page publishes the 2.x release history."
+    source_url: "https://github.com/pymssql/pymssql/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for pymssql is published at https://pymssql.readthedocs.io/en/latest/."
+    source_url: "https://pymssql.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:pymssql: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pymssql/pymssql).'
-    source_url: https://github.com/pymssql/pymssql
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official README.rst titles pymssql as a DB-API interface to Microsoft SQL Server."
+    source_url: "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:mssql for tech:pymssql: README title: "pymssql - DB-API interface to Microsoft SQL Server". (source: https://raw.githubusercontent.com/pymssql/pymssql/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/pymssql/pymssql/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

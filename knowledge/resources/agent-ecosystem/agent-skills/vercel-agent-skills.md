@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:vercel-agent-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Vercel Agent Skills
 aliases:
@@ -50,13 +50,13 @@ software_status:
   note: Official Vercel skill pack (vercel-optimize, react-best-practices, web-design-guidelines, etc.) distributed via skills.sh.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want Vercel-engineering guidance (React/Next.js performance, Vercel cost optimisation, UI-guideline reviews) inside your coding agent.
@@ -116,12 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-002
-  claim: skills.sh vercel-labs page lists the agent-skills pack (13 skills) with millions of installs across vercel-labs skill sources.
-  source_url: https://www.skills.sh/vercel-labs
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-002"
+  claim: "Official vercel-labs/agent-skills README lists its Agent Skills packs following the Agent Skills format."
+  source_url: "https://github.com/vercel-labs/agent-skills/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: "unversioned"
+  observed_at: "2026-12-15"
 - id: ev-003
   claim: GitHub releases publish commit-hash snapshot tags (e.g. agent-skills-5a37a63..., 2026-11-20), not semantic versions.
   source_url: https://github.com/vercel-labs/agent-skills/releases

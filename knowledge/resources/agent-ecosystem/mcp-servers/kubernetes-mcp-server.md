@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:kubernetes-mcp-server
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Kubernetes MCP Server
 aliases:
@@ -50,14 +50,14 @@ software_status:
   note: Actively developed community server (containers org); talks to the Kubernetes API directly, not via kubectl.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "0.2.0"
   recommended_version: "0.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your agent must inspect or manage Kubernetes/OpenShift resources through MCP tools.
@@ -88,6 +88,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:openshift"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The server manages OpenShift resources alongside Kubernetes through the cluster API, per its README."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -109,12 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: npm package kubernetes-mcp-server exists in the npm registry (badge/docs at check time).
-  source_url: https://registry.npmjs.org/kubernetes-mcp-server
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official containers/kubernetes-mcp-server release v0.2.0 confirms kubernetes-mcp-server version 0.2.0."
+  source_url: "https://github.com/containers/kubernetes-mcp-server/releases/tag/v0.2.0"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.2.0"
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://www.npmjs.com/package/kubernetes-mcp-server

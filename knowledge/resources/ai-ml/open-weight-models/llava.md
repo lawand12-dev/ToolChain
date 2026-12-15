@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llava"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "LLaVA"
 aliases: ["LLaVA-1.5"]
@@ -37,13 +37,13 @@ software_status:
   note: "LLaVA-1.5 reference checkpoints (7B/13B); later LLaVA-NeXT/OneVision lines track separately, pin exact checkpoint."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.2.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need downloadable vision-language weights for local image+text chat with a 4096-token context budget.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {"target_id": "tech:clip", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LLaVA couples a CLIP vision encoder to its language backbone.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:blip", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Vision-language alternative covering captioning/VQA tasks beyond LLaVA chat.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {target_id: "tech:transformers", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Hugging Face Transformers provides model code for loading and running LLaVA checkpoints.", status: "verified", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -65,12 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "llava-hf publishes LLaVA-1.5 checkpoints on Hugging Face, and the LLaVA project publishes its code on GitHub.", "source_url": "https://huggingface.co/llava-hf/llava-1.5-7b-hf", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The vLLM multimodal example serves llava-1.5-7b-hf with max_model_len=4096.", "source_url": "https://docs.vllm.ai/en/stable/examples/generate/multimodal/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:llava: versions.latest_stable (source: https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0).'
-    source_url: https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official haotian-liu/LLaVA release v1.2.0 publishes LLaVA 1.2.0."
+    source_url: "https://github.com/haotian-liu/LLaVA/releases/tag/v1.2.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Context window 4096 is the conservative LLaVA-1.5 length (Vicuna-v1.5 backbone); confirm per checkpoint before relying on it."
   - "max_output_tokens is recorded as 1024, a conservative generation budget after image tokens, not a reported architecture cap; verify per checkpoint."

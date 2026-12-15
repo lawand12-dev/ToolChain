@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:geode
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Geode"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 2.0.4
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Applications needing a distributed in-memory data grid with replicated or partitioned regions and WAN synchronization.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:redis, relation: alternative_to, status: conditional, conditions: "Both serve low-latency key-value data; Geode is a JVM partitioned in-memory grid while Redis is a networked cache and data-structure server.", evidence_ids: ["ev-002"]}
   - {target_id: tech:hazelcast, relation: alternative_to, status: conditional, conditions: "Both are distributed in-memory data grids; Geode centers on regions and WAN replication while Hazelcast centers on IMDG maps and streams.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ignite", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Geode and Ignite are both distributed in-memory data grids for JVM applications.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -66,12 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Geode GitHub repository publishes Geode under the Apache License 2.0.", source_url: https://github.com/apache/geode, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache Geode documentation covers regions, locators, WAN replication, OQL queries, and security.", source_url: https://geode.apache.org/docs/guide/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:geode: versions.latest_stable (source: https://release-catalog.apache.org/geode/index.html).'
-    source_url: https://release-catalog.apache.org/geode/index.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Apache archive directory for Geode 2.0.4 lists the apache-geode-2.0.4 source distribution."
+    source_url: "https://archive.apache.org/dist/geode/2.0.4/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Geode release support windows and commercial support terms were not verified in this record."

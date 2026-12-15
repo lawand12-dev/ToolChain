@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bloom"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "BLOOM"
 aliases: ["BigScience BLOOM", "bloom-176b"]
@@ -37,13 +37,13 @@ software_status:
   note: "Research release from the BigScience collaboration; use smaller bloom checkpoints for local experimentation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want a large multilingual base model for research, evaluation, or fine-tuning experiments you self-host.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hugging Face Transformers loads BLOOM checkpoints for generation and fine-tuning.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:vllm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "vLLM can serve BLOOM-family checkpoints where the serving version supports the architecture.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {target_id: "tech:huggingface", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "BLOOM checkpoints and their model card are published on Hugging Face Hub.", status: "verified", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -65,12 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "BigScience BLOOM model card describes a 176B multilingual multitask model trained on ROOTS with a 2048-token context.", "source_url": "https://huggingface.co/bigscience/bloom", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face Transformers documentation describes the BLOOM model architecture and loading for generation.", "source_url": "https://huggingface.co/docs/transformers/model_doc/bloom", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:bloom: license.spdx (source: https://huggingface.co/bigscience/bloom/raw/main/README.md).'
-    source_url: https://huggingface.co/bigscience/bloom/raw/main/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official BigScience BLOOM model-card README metadata declares the bigscience-bloom-rail-1.0 license."
+    source_url: "https://huggingface.co/bigscience/bloom/raw/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "BLOOM is released under the BigScience RAIL licence, which is not an SPDX licence; spdx is left null rather than inventing a code (see model card)."
   - "max_output_tokens is set conservatively equal to the 2048-token context window; BLOOM base checkpoints have no separate documented API output cap."

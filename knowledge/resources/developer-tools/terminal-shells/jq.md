@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jq"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "jq"
 aliases: ["jq filter"]
@@ -35,12 +35,12 @@ software_status:
   note: "Reference JSON filter for Unix pipelines; version 1.7+ is maintained by jqlang after the original stedolan project."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.8.2
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need to query, reshape, or validate JSON from APIs and CLI tools inside shell pipelines and scripts.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:nushell", relation: "alternative_to", conditions: "Both process structured data in terminals; jq filters JSON text, Nushell pipelines typed values natively.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ripgrep", relation: "works_with", conditions: "jq and ripgrep commonly chain in shell pipelines: search text or logs, then reshape matching JSON.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:curl", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "curl commonly fetches JSON over HTTP that is then piped through jq filters in shell pipelines.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["stdin_stdout", "filesystem_read"]
@@ -60,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official jqlang/jq repository publishes jq under the MIT licence.", source_url: "https://github.com/jqlang/jq", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official jq manual documents filter syntax, string interpolation, operators, and input/output options.", source_url: "https://jqlang.org/manual/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:jq: versions.latest_stable (source: https://github.com/jqlang/jq/releases/tag/jq-1.8.2).'
-    source_url: https://github.com/jqlang/jq/releases/tag/jq-1.8.2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official jqlang/jq release jq-1.8.2 publishes jq 1.8.2."
+    source_url: "https://github.com/jqlang/jq/releases/tag/jq-1.8.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.8.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

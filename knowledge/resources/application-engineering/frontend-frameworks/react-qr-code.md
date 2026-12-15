@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-qr-code"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React Qr Code"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-11-16"},{"major":"1","status":"unknown","released_at":"2020-04-16"},{"major":"2","status":"current","released_at":"2021-07-15"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:react-native"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-qr-code works with React Native when paired with React Native SVG, per its README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:react-native-svg"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Using react-qr-code with React Native requires react-native-svg to be installed, per its README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-qr-code version 2.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-qr-code", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,144,897 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-qr-code", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-qr-code module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-qr-code","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-qr-code: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-qr-code).'
-    source_url: https://registry.npmjs.org/react-qr-code
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official rosskhanas/react-qr-code release 2.2.0 confirms latest stable version 2.2.0.", source_url: "https://github.com/rosskhanas/react-qr-code/releases/tag/2.2.0", source_tier: "tier1_official_primary", version_scope: "2.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official rosskhanas/react-qr-code LICENSE states MIT License terms.", source_url: "https://raw.githubusercontent.com/rosskhanas/react-qr-code/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD lists react-qr-code version 2.2.0 described as a QR code generator for React and React Native.", source_url: "https://raw.githubusercontent.com/rosskhanas/react-qr-code/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rosskhanas/react-qr-code repository contains the react-qr-code source code."
+    source_url: "https://github.com/rosskhanas/react-qr-code"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:react-qr-code: links.documentation (source: https://github.com/rosskhanas/react-qr-code).'
-    source_url: https://github.com/rosskhanas/react-qr-code
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rosskhanas/react-qr-code releases page publishes the 2.x release history."
+    source_url: "https://github.com/rosskhanas/react-qr-code/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README describes a QRCode component for React that works with React and React Native using React Native SVG."
+    source_url: "https://raw.githubusercontent.com/rosskhanas/react-qr-code/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-qr-code: npm registry peerDependencies of react-qr-code@2.2.0: react@* (source: https://registry.npmjs.org/react-qr-code).'
-    source_url: https://registry.npmjs.org/react-qr-code
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for react-qr-code is published at https://rosskhanas.github.io/react-qr-code/."
+    source_url: "https://rosskhanas.github.io/react-qr-code/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-qr-code). npm time: major 0 last published 2019-01-21; major 1 first published 2020-04-16; zero publishes since'
-    source_url: https://registry.npmjs.org/react-qr-code
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/rosskhanas/react-qr-code). README: ''A component for React. This library works with React and React Native (using React Native SVG).'''
     source_url: https://github.com/rosskhanas/react-qr-code

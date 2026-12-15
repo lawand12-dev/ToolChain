@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:waku"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Waku"
 aliases: ["Waku.js"]
@@ -29,13 +29,13 @@ software_status:
   note: "Pre-1.0/1.0-release-candidate era framework: APIs are still moving quickly; pin exact versions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.0.0-rc.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "1", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You want a minimal React Server Components framework without a large meta-framework surface.", evidence_ids: ["ev-002"]}
@@ -85,49 +85,49 @@ security:
 evidence:
   - {id: "ev-001", claim: "Waku is distributed under the MIT License in the wakujs/waku repository on GitHub.", source_url: "https://github.com/wakujs/waku/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Waku documentation covers getting started with React Server Components and minimal app structure.", source_url: "https://waku.rs/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms waku latest stable version 1.0.0-rc.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/waku","source_tier":"tier2_registry_advisory","version_scope":"1.0.0-rc.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:hono-node-server for tech:waku: npm registry dependencies of waku@0.27.5: @hono/node-server ^1.19.0 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:vitejs-plugin-react for tech:waku: npm registry dependencies of waku@0.27.5: @vitejs/plugin-react ^5.1.0 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:waku: npm registry dependencies of waku@0.27.5: dotenv ^17.2.3 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:hono for tech:waku: npm registry dependencies of waku@0.27.5: hono ^4.10.0 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:waku: npm registry dependencies of waku@0.27.5: magic-string ^0.30.21 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:waku: npm registry dependencies of waku@0.27.5: picocolors ^1.1.1 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:vite for tech:waku: npm registry dependencies of waku@0.27.5: vite ^7.2.0 (source: https://registry.npmjs.org/waku).'
-    source_url: https://registry.npmjs.org/waku
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official wakujs/waku release v1.0.0-rc.6 confirms waku version 1.0.0-rc.6.", source_url: "https://github.com/wakujs/waku/releases/tag/v1.0.0-rc.6", source_tier: "tier1_official_primary", version_scope: "1.0.0-rc.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists @hono/node-server among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists @vitejs/plugin-react among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists dotenv among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists hono among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists magic-string among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists picocolors among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official waku package.json at 1.0.0-rc.6 lists vite among its dependencies."
+    source_url: "https://raw.githubusercontent.com/wakujs/waku/v1.0.0-rc.6/packages/waku/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0-rc.6"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Waku releases (repo wakujs/waku)."
   - "Exact 1.0 release status at adoption time was not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:confluent
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Confluent Platform"
 aliases: ["Confluent"]
@@ -47,13 +47,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "Kafka estates need Connect integrations, schema registry governance, and managed cluster operations in one platform.", evidence_ids: ["ev-002"]}
@@ -78,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Confluent publishes Confluent Platform and Confluent Cloud as its enterprise streaming data platform based on Apache Kafka.", source_url: "https://www.confluent.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Confluent documentation covers Kafka clusters, Connect, Schema Registry, ksqlDB, and security.", source_url: "https://docs.confluent.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:confluent: license.spdx (source: https://www.confluent.io/).'
-    source_url: https://www.confluent.io/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Confluent homepage presents its enterprise streaming data platform built on Apache Kafka."
+    source_url: "https://www.confluent.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:confluent: pricing.tiers (source: https://www.confluent.io/pricing/).'
     source_url: https://www.confluent.io/pricing/

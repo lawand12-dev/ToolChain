@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:screenpipe"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "screenpipe"
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "Local app; repository LICENSE.md is the Screenpipe Commercial License (source-available), not an OSI license — recorded as unknown SPDX per record policy."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "Your agent should answer from what you actually saw and heard on this computer (meetings, documents, app work), not only from what you paste into chat."
@@ -121,36 +121,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official screenpipe homepage describes local screen and audio capture with a local database and MCP server for agents."
+    source_url: "https://screenpipe.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official screenpipe onboarding page lists its Free, Personal, Business, and Enterprise plans."
+    source_url: "https://screenpipe.com/onboarding"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:screenpipe: collection yc-agent-runtime-startups co-listing (catalog index) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official screenpipe LICENSE.md file is the Screenpipe Commercial License text for the repository."
+    source_url: "https://raw.githubusercontent.com/screenpipe/screenpipe/main/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:screenpipe: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official screenpipe/screenpipe repository contains the screenpipe local capture application."
+    source_url: "https://github.com/screenpipe/screenpipe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:screenpipe: license.spdx (source: https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/screenpipe/screenpipe/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official screenpipe homepage states raw screen history stays local by default with a REST API and MCP server."
+    source_url: "https://screenpipe.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Whether the homepage SOC 2 Type 2 / HIPAA / GDPR / CCPA trust links map to audited reports was not inspected for this record."
   - "Exact CPU/battery/storage footprint and per-OS permission requirements were not pinned here; see docs before fleet rollout."

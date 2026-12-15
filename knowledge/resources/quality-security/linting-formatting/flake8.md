@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flake8"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "flake8"
 aliases: ["flake-8"]
@@ -39,13 +39,13 @@ software_status:
   note: "Bundles Pyflakes + pycodestyle + McCabe; extensions add rules (bugbear, bandit, import order) via plugins."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 7.5.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A Python project wants a configurable legacy lint gate (errors, style, complexity) with a mature plugin ecosystem in CI."
@@ -71,6 +71,13 @@ relationships:
     conditions: "Compare flake8 plus plugins with Ruff's fast compatible lint rules."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:mypy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "flake8 and mypy are complementary Python checks commonly run together in continuous integration pipelines."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -90,12 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:flake8: versions.latest_stable (source: https://flake8.pycqa.org/en/latest/).'
-    source_url: https://flake8.pycqa.org/en/latest/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official PyCQA/flake8 release 7.5.0 publishes flake8 7.5.0."
+    source_url: "https://github.com/PyCQA/flake8/releases/tag/7.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable flake8 version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Plugin compatibility varies by flake8 major; pin plugins with the core version."

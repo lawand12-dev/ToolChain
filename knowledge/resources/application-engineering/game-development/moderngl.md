@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moderngl"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "moderngl"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.13.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-05-27"},{"major":"2","status":"eol","released_at":"2016-06-21","snapshot_path":"knowledge/versions/tech-moderngl/2.md","migration_url":"https://pypi.org/pypi/moderngl/json"},{"major":"3","status":"eol","released_at":"2017-03-26","snapshot_path":"knowledge/versions/tech-moderngl/3.md","migration_url":"https://pypi.org/pypi/moderngl/json"},{"major":"4","status":"eol","released_at":"2017-05-20","snapshot_path":"knowledge/versions/tech-moderngl/4.md","migration_url":"https://pypi.org/pypi/moderngl/json"},{"major":"5","status":"current","released_at":"2018-02-18"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ModernGL is a modern OpenGL binding for Python, per its README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:pyopengl"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ModernGL and PyOpenGL are both Python OpenGL bindings; ModernGL removes boilerplate and checks calls up front while PyOpenGL wraps OpenGL via ctypes."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists moderngl version 5.13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.13.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,261,553 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/moderngl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms moderngl module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moderngl/json","source_tier":"tier2_registry_advisory","version_scope":"5.13.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:moderngl: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/moderngl/json).'
-    source_url: https://pypi.org/pypi/moderngl/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official moderngl/moderngl release 5.13.0 confirms latest stable version 5.13.0.", source_url: "https://github.com/moderngl/moderngl/releases/tag/5.13.0", source_tier: "tier1_official_primary", version_scope: "5.13.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official moderngl/moderngl LICENSE states MIT License terms.", source_url: "https://raw.githubusercontent.com/moderngl/moderngl/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official setup.py at HEAD lists package moderngl with description Modern OpenGL binding for Python and license MIT.", source_url: "https://raw.githubusercontent.com/moderngl/moderngl/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official moderngl/moderngl repository contains the moderngl source code."
+    source_url: "https://github.com/moderngl/moderngl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:moderngl: links.documentation (source: https://github.com/moderngl/moderngl).'
-    source_url: https://github.com/moderngl/moderngl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official moderngl/moderngl releases page publishes the 5.x release history."
+    source_url: "https://github.com/moderngl/moderngl/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official moderngl README describes ModernGL as a modern OpenGL binding for Python and includes an Easy to use with NumPy section."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:moderngl: README has a section "Easy to use with NumPy" showing moderngl buffers from NumPy arrays. (source: https://raw.githubusercontent.com/moderngl/moderngl/main/README.md).'
-    source_url: https://raw.githubusercontent.com/moderngl/moderngl/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for moderngl is published at https://moderngl.readthedocs.io/."
+    source_url: "https://moderngl.readthedocs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/moderngl/json). pypi releases: major 0 last published 2016-06-13; major 5 first published 2018-02-18; zero publishes since || pypi releases: major 2 l…'
-    source_url: https://pypi.org/pypi/moderngl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

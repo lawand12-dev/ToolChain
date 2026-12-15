@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:luajit"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "LuaJIT"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "LuaJIT 2.1 is maintained and widely deployed, but upstream development pace is slow."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "2.1.ROLLING", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "2.1.ROLLING", "lts": null, "tracked_majors": [{"major": "2", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You embed Lua scripting in a C application and need much faster execution than the reference Lua interpreter."
@@ -41,16 +41,17 @@ fit:
 relationships:
   - {"target_id": "tech:lua", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LuaJIT executes Lua programs and stays largely compatible with Lua 5.1 semantics.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:v8", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are JIT engines, but LuaJIT targets embedded Lua while V8 targets JavaScript in browsers and servers.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:duktape", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "LuaJIT and Duktape are both embeddable lightweight scripting engines for host applications.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Embedded Lua plus the FFI can call C and read memory; sandbox untrusted scripts and expose no FFI handles accidentally."}
 evidence:
   - {"id": "ev-001", "claim": "The LuaJIT/LuaJIT repository LICENSE states LuaJIT is distributed under the MIT license.", "source_url": "https://github.com/LuaJIT/LuaJIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LuaJIT documentation describes LuaJIT as a just-in-time compiler for Lua combining a high-speed interpreter with a JIT compiler and FFI.", "source_url": "https://luajit.org/luajit.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:luajit: versions.latest_stable (source: https://releasealert.dev/github/LuaJIT/LuaJIT).'
-    source_url: https://releasealert.dev/github/LuaJIT/LuaJIT
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official LuaJIT download page states LuaJIT uses rolling releases and is available only as source from its git repository."
+    source_url: "https://luajit.org/download.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.1.ROLLING"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable LuaJIT 2.1 minor was not recorded; check luajit.org before pinning."
   - "Which Lua 5.3/5.4 features your scripts need beyond LuaJIT's 5.1-compatible core was not recorded."

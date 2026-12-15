@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:acyclic-labs"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Acyclic Labs"
 aliases: []
@@ -43,13 +43,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You research or build multi-agent swarms and need coordination infrastructure, long-horizon RL environments, or evaluation (SwarmBench: 16 models, 15 tasks, 1,738 paired runs)."
@@ -112,36 +112,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agnost for tech:acyclic-labs: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Acyclic Labs site describes infrastructure for single-agent swarms from laptop to datacenter scale, traces, RL environments, and evals."
+    source_url: "https://acyclic.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:autosana for tech:acyclic-labs: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SwarmBench page describes long-horizon agentic tasks and paired swarm-versus-alone runs across models."
+    source_url: "https://acyclic.dev/swarmbench"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cekura for tech:acyclic-labs: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official acyclic-labs/sdk LICENSE file states Apache License Version 2.0 terms."
+    source_url: "https://raw.githubusercontent.com/acyclic-labs/sdk/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:confident-ai for tech:acyclic-labs: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Acyclic Models guide describes per-million-token pricing for hosted model usage."
+    source_url: "https://acyclic.dev/guides/models"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:coval for tech:acyclic-labs: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official acyclic-labs/sdk repository is the GitHub repository linked from acyclic.dev for Acyclic tooling."
+    source_url: "https://github.com/acyclic-labs/sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: pricing model set to usage_based from official pricing page (source: https://acyclic.dev/guides/models). Acyclic''s official Models guide states prices are per million input/cached/output tokens billed at the provider rate with no mar…'
     source_url: https://acyclic.dev/guides/models

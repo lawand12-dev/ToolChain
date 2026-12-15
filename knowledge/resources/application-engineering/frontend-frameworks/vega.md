@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vega"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Vega"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.4.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-04-02"},{"major":"2","status":"eol","released_at":"2015-07-13","snapshot_path":"knowledge/versions/tech-vega/2.md","migration_url":"https://registry.npmjs.org/vega"},{"major":"3","status":"eol","released_at":"2017-08-10","snapshot_path":"knowledge/versions/tech-vega/3.md","migration_url":"https://registry.npmjs.org/vega"},{"major":"4","status":"eol","released_at":"2018-07-03","snapshot_path":"knowledge/versions/tech-vega/4.md","migration_url":"https://registry.npmjs.org/vega"},{"major":"5","status":"unknown","released_at":"2019-03-05"},{"major":"6","status":"current","released_at":"2025-03-27"}]}
 fit:
   use_when:
@@ -46,41 +46,54 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-008"]
+  - target_id: "tech:echarts"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vega and ECharts both render interactive visualizations in the browser; Vega uses a declarative JSON grammar while ECharts uses option configurations."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists vega version 6.4.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vega", "source_tier": "tier2_registry_advisory", "version_scope": "6.4.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,626,023 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vega", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms vega module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vega","source_tier":"tier2_registry_advisory","version_scope":"6.4.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vega: maintainer.name, maintainer.type (source: https://registry.npmjs.org/vega).'
-    source_url: https://registry.npmjs.org/vega
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official vega/vega LICENSE file contains BSD redistribution terms under University of Washington Interactive Data Lab copyright.", source_url: "https://raw.githubusercontent.com/vega/vega/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official vega/vega release v6.4.2 is the vega 6.4.2 release recorded for this package.", source_url: "https://github.com/vega/vega/releases/tag/v6.4.2", source_tier: "tier1_official_primary", version_scope: "6.4.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official packages/vega/package.json at tag v6.4.2 sets name vega, version 6.4.2, license BSD-3-Clause, type module and description The Vega visualization grammar.", source_url: "https://raw.githubusercontent.com/vega/vega/v6.4.2/packages/vega/package.json", source_tier: "tier1_official_primary", version_scope: "6.4.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Vega README describes Vega as a visualization grammar, a declarative format for creating interactive visualizations."
+    source_url: "https://raw.githubusercontent.com/vega/vega/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:vega: links.documentation (source: https://github.com/vega/vega).'
-    source_url: https://github.com/vega/vega
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Vega documentation and examples are published at vega.github.io/vega."
+    source_url: "https://vega.github.io/vega/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vega). npm time: major 1 last published 2015-07-01; major 3 first published 2016-11-03; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/vega
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vega/vega releases page lists the 6.x release history for this package."
+    source_url: "https://github.com/vega/vega/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Vega documentation states Vega uses D3 heavily within its implementation."
+    source_url: "https://vega.github.io/vega/about/vega-and-d3/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:d3 for tech:vega: Official docs: ''Vega is one such tool, and Vega uses D3 heavily within its implementation.'' + ''Vega provides a higher-level visualization specification language on top of D3.'' (source:…'
-    source_url: https://vega.github.io/vega/about/vega-and-d3/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Vega-Lite site states Vega-Lite provides a more concise way to author common visualizations compared to Vega."
+    source_url: "https://vega.github.io/vega-lite/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:vega-lite for tech:vega: Official Vega-Lite site (Context web-scrape highlights): ''Compared to Vega, Vega-Lite provides a more concise and convenient form to author common visualizations. As Vega-Lite can…'
-    source_url: https://vega.github.io/vega-lite/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Apache ECharts website is published at echarts.apache.org."
+    source_url: "https://echarts.apache.org/en/index.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

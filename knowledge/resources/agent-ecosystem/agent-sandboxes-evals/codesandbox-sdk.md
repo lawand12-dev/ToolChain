@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:codesandbox-sdk
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: CodeSandbox SDK
 aliases:
@@ -57,13 +57,13 @@ software_status:
   note: Cloud sandbox SDK/service from CodeSandbox; exact service licensing/pricing not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: 2.4.2
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents execute generated code in remote cloud sandboxes created programmatically from TypeScript.
@@ -100,6 +100,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:stackblitz"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "CodeSandbox SDK and StackBlitz both provide cloud development environments for running code remotely."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -121,12 +128,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @codesandbox/sdk license MIT (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@codesandbox%2fsdk
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+- id: "ev-003"
+  claim: "Official codesandbox-sdk package.json declares @codesandbox/sdk version 2.4.2 under the MIT license."
+  source_url: "https://github.com/codesandbox/codesandbox-sdk/blob/main/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.4.2"
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Official pricing page states: MIT SDK in record programs CodeSandbox sandboxes; underlying cloud sandboxes are billed via CodeSandbox paid workspace/VM unit pricing on official pricing page (SDK code vs sandbox usage ambiguity). (accessed 2026-12-12)."
   source_url: https://codesandbox.io/pricing

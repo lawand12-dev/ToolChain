@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:visx-responsive"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Visx Responsive"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-09-16"},{"major":"1","status":"eol","released_at":"2020-09-22","snapshot_path":"knowledge/versions/tech-visx-responsive/1.md","migration_url":"https://registry.npmjs.org/%40visx%2Fresponsive"},{"major":"2","status":"eol","released_at":"2021-08-17","snapshot_path":"knowledge/versions/tech-visx-responsive/2.md","migration_url":"https://registry.npmjs.org/%40visx%2Fresponsive"},{"major":"3","status":"unknown","released_at":"2023-01-06"},{"major":"4","status":"current","released_at":"2026-06-11"}]}
 fit:
   use_when:
@@ -46,41 +46,48 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:preact"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Visx works with Preact by aliasing react and react-dom to preact/compat, per the visx README."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @visx/responsive version 4.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@visx%2fresponsive", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 11,833,251 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@visx/responsive", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @visx/responsive module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40visx%2Fresponsive","source_tier":"tier2_registry_advisory","version_scope":"4.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:visx-responsive: links.repository (source: https://github.com/airbnb/visx).'
-    source_url: https://github.com/airbnb/visx
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official airbnb/visx release v4.0.0 confirms @visx/responsive version 4.0.0.", source_url: "https://github.com/airbnb/visx/releases/tag/v4.0.0", source_tier: "tier1_official_primary", version_scope: "4.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official visx README states visx works with Preact by aliasing react and react-dom to preact/compat.", source_url: "https://raw.githubusercontent.com/airbnb/visx/master/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @visx/responsive package.json at v4.0.0 identifies the package as @visx/responsive version 4.0.0.", source_url: "https://raw.githubusercontent.com/airbnb/visx/v4.0.0/packages/visx-responsive/package.json", source_tier: "tier1_official_primary", version_scope: "4.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official airbnb/visx repository is the monorepo containing the @visx/responsive package."
+    source_url: "https://github.com/airbnb/visx"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:visx-responsive: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40visx%2Fresponsive).'
-    source_url: https://registry.npmjs.org/%40visx%2Fresponsive
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official airbnb/visx LICENSE file states MIT License terms for the visx packages."
+    source_url: "https://raw.githubusercontent.com/airbnb/visx/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:visx-responsive: npm registry marks optional peerDependency @types/react@^18.0.0 || ^19.0.0 for @visx/responsive@4.0.0 (explicitly supported framework integration) (source:…'
-    source_url: https://registry.npmjs.org/%40visx%2Fresponsive
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:visx-responsive: npm registry peerDependencies of @visx/responsive@4.0.0: react@^18.0.0 || ^19.0.0 (source: https://registry.npmjs.org/%40visx%2Fresponsive).'
-    source_url: https://registry.npmjs.org/%40visx%2Fresponsive
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40visx%2Fresponsive). npm time: major 0 last published 2020-09-16; major 4 first published 2025-11-10; zero publishes since || npm time: major 1…'
-    source_url: https://registry.npmjs.org/%40visx%2Fresponsive
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @visx/responsive package.json at v4.0.0 lists @types/react in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/airbnb/visx/v4.0.0/packages/visx-responsive/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @visx/responsive package.json at v4.0.0 lists react in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/airbnb/visx/v4.0.0/packages/visx-responsive/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official airbnb/visx releases page publishes the 4.x release history for visx packages."
+    source_url: "https://github.com/airbnb/visx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

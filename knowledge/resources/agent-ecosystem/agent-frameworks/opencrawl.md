@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opencrawl"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OpenCrawl"
 aliases: []
@@ -55,13 +55,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.6.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "Your team's coding agents repeat investigations because session knowledge is trapped per tool/machine, and you want shared searchable session history plus agent handoff."
@@ -120,36 +120,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:opencrawl: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official OpenCrawl documentation describes connecting a team coding agents to search work already done."
+    source_url: "https://docs.getopencrawl.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:opencrawl: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OpenCrawl site presents Cloud and self-hosted workspaces for searching prior agent work."
+    source_url: "https://getopencrawl.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:opencrawl: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official getopencrawl/opencrawl-core LICENSE file states Apache License Version 2.0 terms."
+    source_url: "https://raw.githubusercontent.com/getopencrawl/opencrawl-core/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:opencrawl: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official getopencrawl/opencrawl-core repository contains the open-source OpenCrawl core."
+    source_url: "https://github.com/getopencrawl/opencrawl-core"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:opencrawl: versions.latest_stable (source: https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0).'
-    source_url: https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official getopencrawl/opencrawl-core release v0.6.0 confirms OpenCrawl version 0.6.0."
+    source_url: "https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.0"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: context draft applied to tech:opencrawl: pricing.tiers (source: https://getopencrawl.com/).'
     source_url: https://getopencrawl.com/

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:awk"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Awk"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Awk programs are pattern-action rules applied to input records; implementations include BWK awk, gawk, and mawk."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You need to filter, aggregate, or reformat line-oriented text (logs, CSV-like data) inside a shell pipeline with a one-liner or short script."
@@ -41,17 +41,18 @@ fit:
 relationships:
   - {"target_id": "tech:bash", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Awk is routinely invoked from Bash pipelines, with shell fields and variables passed into awk programs.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:perl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Perl is a fuller general-purpose alternative where awk programs outgrow simple pattern-action processing.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:ruby", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Ruby is a fuller scripting alternative for text-processing pipelines that awk one-liners handle in shell scripts.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Awk scripts run with the invoking user's privileges and read whatever files the pipeline feeds them; review scripts from untrusted sources."}
 evidence:
   - {id: "ev-001", claim: "The onetrueawk/awk repository presents the BWK (One True Awk) implementation of the awk pattern-action language, whose licence terms differ from GNU awk.", source_url: "https://github.com/onetrueawk/awk", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU Awk manual describes awk as a pattern-scanning and processing language applied to lines of input text files.", source_url: "https://www.gnu.org/software/gawk/manual/gawk.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/onetrueawk/awk). onetrueawk/awk LICENSE grants permission to use, copy, modify and distribute the software for any purpose and without fee.","source_url":"https://github.com/onetrueawk/awk","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:awk: license.spdx (source: https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official onetrueawk/awk LICENSE grants permission to use, copy, modify, and distribute the software and documentation for any purpose without fee, with notice."
+    source_url: "https://raw.githubusercontent.com/onetrueawk/awk/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded: Awk implementations vary (BWK awk uses BSD-style terms; gawk is GPL-licensed), so no single licence covers the language."
   - "Which awk implementation (BWK awk, gawk, mawk) your target system ships was not recorded; check feature support before using extensions."

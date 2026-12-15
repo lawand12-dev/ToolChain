@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:caution"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Caution"
 aliases: ["Caution Hosting"]
@@ -47,13 +47,13 @@ software_status:
   note: "Runs on AWS Nitro Enclaves today (GCP/Azure/Intel TDX/AMD SEV-SNP listed as coming); platform code is published as open source on Caution's own Git."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You handle sensitive data or critical logic (custody/signing, payments, PHI, private AI inference) and must prove production matches reviewed source."
@@ -114,42 +114,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:caution: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Caution site describes verifiable hosting in trusted execution environments with hardware attestation."
+    source_url: "https://caution.co"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:caution: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Caution pricing page lists fully managed and bring-your-own-compute deployment options."
+    source_url: "https://caution.co/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:caution: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Caution site describes deploying from Git with reproducible builds and attestation of what runs."
+    source_url: "https://caution.co"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:caution: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Caution pricing page lists managed compute and enterprise deployment tiers."
+    source_url: "https://caution.co/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitnexus for tech:caution: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Caution site presents trusted-execution-environment hosting for verifiable deployments."
+    source_url: "https://caution.co"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:caution: license.spdx (source: https://caution.co/pricing.html).'
-    source_url: https://caution.co/pricing.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Caution pricing page describes fully managed enclave pricing and bring-your-own-compute options."
+    source_url: "https://caution.co/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Licence of the published platform code and non-AWS hardware timelines were not pinned here."
 spec:

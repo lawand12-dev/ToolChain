@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ignite
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Ignite"
 aliases: ["Ignite"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 3.1.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Applications need distributed caching with SQL tables and transactions colocated with data in one cluster.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:hazelcast, relation: alternative_to, status: conditional, conditions: "Both are distributed in-memory data grids; Ignite emphasizes SQL and persistence while Hazelcast centers on IMDG features.", evidence_ids: ["ev-002"]}
   - {target_id: tech:redis, relation: alternative_to, status: conditional, conditions: "Both serve cached data over a network; Ignite adds SQL tables and distributed transactions colocated with compute.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:geode", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Ignite and Geode are both distributed in-memory data grids; Ignite emphasizes SQL tables and persistence.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -66,12 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Ignite GitHub repository publishes Ignite under the Apache License 2.0.", source_url: "https://github.com/apache/ignite", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ignite documentation describes caches, SQL tables, persistence, transactions, and cluster deployment.", source_url: "https://ignite.apache.org/docs/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ignite: versions.latest_stable (source: https://ignite.apache.org/download.cgi).'
-    source_url: https://ignite.apache.org/download.cgi
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Apache archive directory for Ignite 3.1.0 lists the ignite-3.1.0 distribution artifacts."
+    source_url: "https://archive.apache.org/dist/ignite/3.1.0/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Ignite 2.x versus 3.x deployment and API differences should be confirmed against the pinned release."

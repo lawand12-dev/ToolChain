@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:22:15.000Z",
+  "generated_at": "2026-12-15T14:36:53.000Z",
   "recently_verified": [
     {
       "id": "mcp:atlassian-mcp",
@@ -51,6 +51,10 @@
     },
     {
       "id": "mcp:huggingface-mcp",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "mcp:kubernetes-mcp-server",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -150,6 +154,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "resource:electron-vite",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "resource:helm",
       "last_verified_at": "2026-12-15"
     },
@@ -166,6 +174,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "resource:owasp-top-10",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "resource:purl-specification",
       "last_verified_at": "2026-12-15"
     },
@@ -174,7 +186,15 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "resource:system-design-primer",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "resource:techempower-benchmarks",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "resource:the-odin-project",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -183,6 +203,10 @@
     },
     {
       "id": "resource:webarena",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "skill:anthropic-skills",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -195,6 +219,10 @@
     },
     {
       "id": "skill:toolchain-catalog-research",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "skill:vercel-agent-skills",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -218,6 +246,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:acyclic-labs",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:adonisjs",
       "last_verified_at": "2026-12-15"
     },
@@ -231,6 +263,10 @@
     },
     {
       "id": "tech:adyen",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:adyen-adyen-web",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -259,6 +295,10 @@
     },
     {
       "id": "tech:agenda",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:agent-relay",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -398,6 +438,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:apollo-client",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:apollo-server",
       "last_verified_at": "2026-12-15"
     },
@@ -415,6 +459,14 @@
     },
     {
       "id": "tech:appwrite",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:apt",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:arangodb",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -578,7 +630,15 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:awk",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:aws-amplify",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:aws-amplify-ui-react",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -726,7 +786,15 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:bleach",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:blender",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:bleve",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -735,6 +803,10 @@
     },
     {
       "id": "tech:bloodhound",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:bloom",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -910,6 +982,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:caution",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:ccxt",
       "last_verified_at": "2026-12-15"
     },
@@ -974,11 +1050,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:checkstyle",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:cheerio",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cherrypy",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:chibios",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1074,11 +1158,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:cockroachdb",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:cocoapods",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cocos",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:codeblocks",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1090,11 +1182,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:codellama",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:codenameone",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:codeql",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:codesandbox-sdk",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1155,6 +1255,10 @@
     },
     {
       "id": "tech:conda",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:confluent",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1279,6 +1383,10 @@
     },
     {
       "id": "tech:cue",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:culori",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1434,6 +1542,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:devcontainers",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:devise",
       "last_verified_at": "2026-12-15"
     },
@@ -1514,6 +1626,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:doit",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:dojo",
       "last_verified_at": "2026-12-15"
     },
@@ -1531,6 +1647,10 @@
     },
     {
       "id": "tech:dotnet-maui",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:dpkg",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1762,11 +1882,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:expo-vector-icons",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:express",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:face-recognition",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:factor",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1787,6 +1915,10 @@
     },
     {
       "id": "tech:faker",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:faker-js-faker",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1870,6 +2002,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:flake8",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:flame",
       "last_verified_at": "2026-12-15"
     },
@@ -1883,6 +2019,14 @@
     },
     {
       "id": "tech:flask",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:flask-sqlalchemy",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:flatbuffers",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1903,6 +2047,10 @@
     },
     {
       "id": "tech:flowbite",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:fltk",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2011,6 +2159,10 @@
     },
     {
       "id": "tech:gemma",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:geode",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2142,6 +2294,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:graphql",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:graphql-http",
       "last_verified_at": "2026-12-15"
     },
@@ -2155,6 +2311,14 @@
     },
     {
       "id": "tech:great-expectations",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:groovy",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:growthbook",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2175,6 +2339,10 @@
     },
     {
       "id": "tech:guardrails",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:guile",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2234,6 +2402,14 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:haxeflixel",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:hbase",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:headlamp",
       "last_verified_at": "2026-12-15"
     },
@@ -2270,6 +2446,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:herdr",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:hermes",
       "last_verified_at": "2026-12-15"
     },
@@ -2291,6 +2471,10 @@
     },
     {
       "id": "tech:highcharts",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:highlight",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2402,6 +2586,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:ignite",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:imagemagick",
       "last_verified_at": "2026-12-15"
     },
@@ -2450,6 +2638,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:j",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:jackson",
       "last_verified_at": "2026-12-15"
     },
@@ -2482,6 +2674,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:jetty",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:joi",
       "last_verified_at": "2026-12-15"
     },
@@ -2499,6 +2695,10 @@
     },
     {
       "id": "tech:jotai",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:jq",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2523,6 +2723,10 @@
     },
     {
       "id": "tech:jsonpointer",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:jspdf",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2663,6 +2867,10 @@
     },
     {
       "id": "tech:kserve",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:ksqldb",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2846,11 +3054,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:llava",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:llvm",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:llvmlite",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:lmdb",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -2911,6 +3127,10 @@
     },
     {
       "id": "tech:lua",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:luajit",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3174,6 +3394,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:moderngl",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:moderngl-window",
       "last_verified_at": "2026-12-15"
     },
@@ -3187,6 +3411,10 @@
     },
     {
       "id": "tech:mongodb-compass",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:mongodb-memory-server",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3207,6 +3435,10 @@
     },
     {
       "id": "tech:moodle",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:more-itertools",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3310,6 +3542,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:nextra",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:ngrx",
       "last_verified_at": "2026-12-15"
     },
@@ -3343,6 +3579,10 @@
     },
     {
       "id": "tech:nmap",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:node-forge",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3442,6 +3682,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:onecli",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:onlook",
       "last_verified_at": "2026-12-15"
     },
@@ -3475,6 +3719,10 @@
     },
     {
       "id": "tech:opencode",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:opencrawl",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3670,6 +3918,22 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:passport-facebook",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:passport-github",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:passport-google-oauth20",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:passport-local",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:passportjs",
       "last_verified_at": "2026-12-15"
     },
@@ -3682,11 +3946,23 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:paypal-react-paypal-js",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:pdfminer-six",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:pdfplumber",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:peewee",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:pendulum",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3699,6 +3975,10 @@
     },
     {
       "id": "tech:perl",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:pg-promise",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3822,6 +4102,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:posthog-node",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:powershell",
       "last_verified_at": "2026-12-15"
     },
@@ -3882,11 +4166,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:prismjs",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:processwire",
       "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:prometheus-client",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:prompt-toolkit",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -3994,6 +4286,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:pymssql",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:pymupdf",
       "last_verified_at": "2026-12-15"
     },
@@ -4011,6 +4307,10 @@
     },
     {
       "id": "tech:pyrefly",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:pysam",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4043,6 +4343,10 @@
     },
     {
       "id": "tech:qr-code-styling",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:qrcode",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4134,7 +4438,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:react-data-grid",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-dropzone",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:react-email-components",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-final-form",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4146,11 +4462,55 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:react-native-device-info",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-native-mmkv",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:react-native-paper",
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:react-native-safe-area-context",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-native-screens",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-navigation-bottom-tabs",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-navigation-drawer",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-navigation-native-stack",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-navigation-stack",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-pdf-renderer",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-qr-code",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:react-redux",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:react-three-fiber",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4186,6 +4546,14 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:rehype-raw",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:rehype-sanitize",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:remix",
       "last_verified_at": "2026-12-15"
     },
@@ -4199,6 +4567,10 @@
     },
     {
       "id": "tech:requests",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:requests-oauthlib",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4382,6 +4754,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:screenpipe",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:segment",
       "last_verified_at": "2026-12-15"
     },
@@ -4422,6 +4798,14 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:sentry-browser",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:sentry-react",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:sequelize",
       "last_verified_at": "2026-12-15"
     },
@@ -4439,6 +4823,10 @@
     },
     {
       "id": "tech:serverless-framework",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:set-cookie-parser",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4495,6 +4883,14 @@
     },
     {
       "id": "tech:simian-army",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:simplewebauthn-browser",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:simplewebauthn-server",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4575,6 +4971,10 @@
     },
     {
       "id": "tech:sonarqube",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:soupsieve",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4734,6 +5134,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:stripe-react-stripe-js",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:strongswan",
       "last_verified_at": "2026-12-15"
     },
@@ -4767,6 +5171,10 @@
     },
     {
       "id": "tech:supermemory",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:superstruct",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4811,6 +5219,10 @@
     },
     {
       "id": "tech:ta",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:ta-lib",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4902,6 +5314,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:termcolor",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:terminusdb",
       "last_verified_at": "2026-12-15"
     },
@@ -4938,7 +5354,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:testing-library-angular",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:testing-library-react",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:testing-library-svelte",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:testing-library-user-event",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -4947,6 +5375,10 @@
     },
     {
       "id": "tech:text-generation-inference",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:text-unidecode",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5018,6 +5450,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:tolmo",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:tomcat",
       "last_verified_at": "2026-12-15"
     },
@@ -5047,6 +5483,10 @@
     },
     {
       "id": "tech:toxiproxy",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:tracer",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5118,7 +5558,15 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:turndown",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:turso",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:tus-js-client",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5158,7 +5606,19 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:typescript-eslint-eslint-plugin",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:typescript-eslint-parser",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:typesense",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:typespec",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5167,6 +5627,10 @@
     },
     {
       "id": "tech:uikit",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:ujson",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5199,6 +5663,14 @@
     },
     {
       "id": "tech:uptrace",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:uritemplate",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:urql",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5250,6 +5722,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:vega",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:velox",
       "last_verified_at": "2026-12-15"
     },
@@ -5270,6 +5746,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:vespin",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:victoriametrics",
       "last_verified_at": "2026-12-15"
     },
@@ -5279,6 +5759,14 @@
     },
     {
       "id": "tech:virtua",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:visx-responsive",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:visx-scale",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5294,6 +5782,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:vue-i18n",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:vuepress",
       "last_verified_at": "2026-12-15"
     },
@@ -5303,6 +5795,10 @@
     },
     {
       "id": "tech:vuex",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:waku",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5335,6 +5831,14 @@
     },
     {
       "id": "tech:waveterm",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:wcmatch",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:web-vitals",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5390,6 +5894,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:wsproto",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:wxwidgets",
       "last_verified_at": "2026-12-15"
     },
@@ -5419,6 +5927,10 @@
     },
     {
       "id": "tech:xunit",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:xxhash",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -5535,10 +6047,6 @@
     },
     {
       "id": "mcp:intercom-mcp",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "mcp:kubernetes-mcp-server",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5734,10 +6242,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "resource:owasp-top-10",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "resource:roadmapsh",
       "last_verified_at": "2026-12-12"
     },
@@ -5766,10 +6270,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "resource:system-design-primer",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "resource:tau-bench",
       "last_verified_at": "2026-12-12"
     },
@@ -5779,10 +6279,6 @@
     },
     {
       "id": "resource:terminal-bench",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "resource:the-odin-project",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5822,19 +6318,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:acyclic-labs",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:adobe-commerce",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:adyen-adyen-web",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:agent-relay",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5946,10 +6430,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:apollo-client",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:archil",
       "last_verified_at": "2026-12-12"
     },
@@ -6011,10 +6491,6 @@
     },
     {
       "id": "tech:await-to-js",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:aws-amplify-ui-react",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6122,10 +6598,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:bleach",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:blinker",
       "last_verified_at": "2026-12-12"
     },
@@ -6226,10 +6698,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:caution",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:cbor2",
       "last_verified_at": "2026-12-12"
     },
@@ -6326,19 +6794,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:cockroachdb",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:codag",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:code-server",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:codeblocks",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6351,10 +6811,6 @@
     },
     {
       "id": "tech:codesandbox",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:codesandbox-sdk",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6518,10 +6974,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:culori",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:currency-js",
       "last_verified_at": "2026-12-12"
     },
@@ -6663,10 +7115,6 @@
     },
     {
       "id": "tech:deprecation",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:devcontainers",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6906,10 +7354,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:expo-vector-icons",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:express-rate-limit",
       "last_verified_at": "2026-12-12"
     },
@@ -6931,10 +7375,6 @@
     },
     {
       "id": "tech:fabric",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:faker-js-faker",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -7019,14 +7459,6 @@
     },
     {
       "id": "tech:flashdrive",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:flask-sqlalchemy",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:flatbuffers",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -7206,10 +7638,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:graphql",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:graphql-core",
       "last_verified_at": "2026-12-12"
     },
@@ -7314,19 +7742,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:herdr",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:heroku",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:hetzner",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:highlight",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -7602,10 +8022,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:jspdf",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:jules",
       "last_verified_at": "2026-12-12"
     },
@@ -7743,10 +8159,6 @@
     },
     {
       "id": "tech:llamafile",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:lmdb",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -7986,23 +8398,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:moderngl",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:momentic",
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:mongodb-memory-server",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:moonshine",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:more-itertools",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8134,10 +8534,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:nextra",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:nivo-core",
       "last_verified_at": "2026-12-12"
     },
@@ -8159,10 +8555,6 @@
     },
     {
       "id": "tech:node-fetch",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:node-forge",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8254,10 +8646,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:onecli",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:onefetch",
       "last_verified_at": "2026-12-12"
     },
@@ -8295,10 +8683,6 @@
     },
     {
       "id": "tech:openbmc",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:opencrawl",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8450,23 +8834,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:passport-facebook",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:passport-github",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:passport-google-oauth20",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:passport-jwt",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:passport-local",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8482,10 +8850,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:paypal-react-paypal-js",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:pdf-lib",
       "last_verified_at": "2026-12-12"
     },
@@ -8495,14 +8859,6 @@
     },
     {
       "id": "tech:pdfmake",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:pdfminer-six",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:pendulum",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8519,10 +8875,6 @@
     },
     {
       "id": "tech:pg-mem",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:pg-promise",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8642,10 +8994,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:posthog-node",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:postman",
       "last_verified_at": "2026-12-12"
     },
@@ -8662,19 +9010,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:prismjs",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:probe",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:procrastinate",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:prompt-toolkit",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8770,10 +9110,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:pymssql",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:pymysql",
       "last_verified_at": "2026-12-12"
     },
@@ -8811,10 +9147,6 @@
     },
     {
       "id": "tech:pyproject-hooks",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:pysam",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8886,10 +9218,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:qrcode",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:qs",
       "last_verified_at": "2026-12-12"
     },
@@ -8942,19 +9270,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:react-data-grid",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-dropzone",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:react-easy-crop",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-final-form",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8990,10 +9306,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:react-native-device-info",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:react-native-fs",
       "last_verified_at": "2026-12-12"
     },
@@ -9010,23 +9322,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:react-native-mmkv",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:react-native-permissions",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:react-native-reanimated",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-native-safe-area-context",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-native-screens",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9042,35 +9342,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:react-navigation-bottom-tabs",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-navigation-drawer",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:react-navigation-native",
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:react-navigation-native-stack",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-navigation-stack",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:react-pdf",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-pdf-renderer",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-qr-code",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9083,10 +9359,6 @@
     },
     {
       "id": "tech:react-three-drei",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:react-three-fiber",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9138,14 +9410,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:rehype-raw",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:rehype-sanitize",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:release-it",
       "last_verified_at": "2026-12-12"
     },
@@ -9179,10 +9443,6 @@
     },
     {
       "id": "tech:requests-file",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:requests-oauthlib",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9350,10 +9610,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:screenpipe",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:secretstorage",
       "last_verified_at": "2026-12-12"
     },
@@ -9366,15 +9622,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:sentry-browser",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:sentry-nextjs",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:sentry-react",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9395,10 +9643,6 @@
     },
     {
       "id": "tech:serialport-parser-readline",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:set-cookie-parser",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9435,14 +9679,6 @@
     },
     {
       "id": "tech:simple-git",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:simplewebauthn-browser",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:simplewebauthn-server",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9531,10 +9767,6 @@
     },
     {
       "id": "tech:sortedcontainers",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:soupsieve",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9642,10 +9874,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:stripe-react-stripe-js",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:stripe-stripe-js",
       "last_verified_at": "2026-12-12"
     },
@@ -9690,10 +9918,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:superstruct",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:supertest",
       "last_verified_at": "2026-12-12"
     },
@@ -9727,10 +9951,6 @@
     },
     {
       "id": "tech:sympy",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:ta-lib",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9778,10 +9998,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:termcolor",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:terminal-link",
       "last_verified_at": "2026-12-12"
     },
@@ -9794,10 +10010,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:testing-library-angular",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:testing-library-dom",
       "last_verified_at": "2026-12-12"
     },
@@ -9806,23 +10018,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:testing-library-svelte",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:testing-library-user-event",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:testing-library-vue",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:text-table",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:text-unidecode",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9886,10 +10086,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:tolmo",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:toml",
       "last_verified_at": "2026-12-12"
     },
@@ -9926,10 +10122,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:tracer",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:trae",
       "last_verified_at": "2026-12-12"
     },
@@ -9959,14 +10151,6 @@
     },
     {
       "id": "tech:turf-turf",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:turndown",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:tus-js-client",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10006,23 +10190,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:typescript-eslint-eslint-plugin",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:typescript-eslint-parser",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:typespec",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:tzlocal",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:ujson",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10086,15 +10254,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:uritemplate",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:urllib3",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:urql",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10134,19 +10294,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:vega",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:vega-embed",
       "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vega-lite",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:vespin",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10175,14 +10327,6 @@
     },
     {
       "id": "tech:visual-studio",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:visx-responsive",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:visx-scale",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10218,10 +10362,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:vue-i18n",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:w3lib",
       "last_verified_at": "2026-12-12"
     },
@@ -10250,10 +10390,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:waku",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:wapiti",
       "last_verified_at": "2026-12-12"
     },
@@ -10274,15 +10410,7 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:wcmatch",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:wcwidth",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:web-vitals",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10382,10 +10510,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:wsproto",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:xamarin",
       "last_verified_at": "2026-12-12"
     },
@@ -10415,10 +10539,6 @@
     },
     {
       "id": "tech:xmltodict",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:xxhash",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -10547,10 +10667,6 @@
     },
     {
       "id": "resource:ds1000",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "resource:electron-vite",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10710,10 +10826,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "skill:anthropic-skills",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "skill:antigravity-awesome-skills",
       "last_verified_at": "2026-12-11"
     },
@@ -10743,10 +10855,6 @@
     },
     {
       "id": "skill:obra-superpowers",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "skill:vercel-agent-skills",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10826,15 +10934,7 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:apt",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:aqua-security",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:arangodb",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10875,10 +10975,6 @@
     },
     {
       "id": "tech:autogen",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:awk",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10954,15 +11050,7 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:bleve",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:blip",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:bloom",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11038,14 +11126,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:checkstyle",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:chibios",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:chroma",
       "last_verified_at": "2026-12-11"
     },
@@ -11106,10 +11186,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:codellama",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:cohere-api",
       "last_verified_at": "2026-12-11"
     },
@@ -11119,10 +11195,6 @@
     },
     {
       "id": "tech:confluence",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:confluent",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11270,10 +11342,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:doit",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:dokuwiki",
       "last_verified_at": "2026-12-11"
     },
@@ -11283,10 +11351,6 @@
     },
     {
       "id": "tech:dotnet-runtime",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:dpkg",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11350,10 +11414,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:factor",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:falcon3",
       "last_verified_at": "2026-12-11"
     },
@@ -11374,15 +11434,7 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:flake8",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:flow",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:fltk",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11443,10 +11495,6 @@
     },
     {
       "id": "tech:gedit",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:geode",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11534,23 +11582,11 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:groovy",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:groq",
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:growthbook",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:grpc",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:guile",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11566,15 +11602,7 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:haxeflixel",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:haystack",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:hbase",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11630,10 +11658,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:ignite",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:infisical",
       "last_verified_at": "2026-12-11"
     },
@@ -11666,10 +11690,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:j",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:jan",
       "last_verified_at": "2026-12-11"
     },
@@ -11699,14 +11719,6 @@
     },
     {
       "id": "tech:jetpack-compose",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:jetty",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:jq",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11755,10 +11767,6 @@
     },
     {
       "id": "tech:kotlin-multiplatform",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:ksqldb",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11826,10 +11834,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:llava",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:lldb",
       "last_verified_at": "2026-12-11"
     },
@@ -11839,10 +11843,6 @@
     },
     {
       "id": "tech:ltrace",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:luajit",
       "last_verified_at": "2026-12-11"
     },
     {

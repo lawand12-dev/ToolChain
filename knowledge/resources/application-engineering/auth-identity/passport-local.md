@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:passport-local"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "passport-local"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-10-23"},{"major":"1","status":"current","released_at":"2014-03-08"}]}
 fit:
   use_when:
@@ -52,43 +52,50 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-009"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "passport-local is a Node.js Passport strategy distributed as an npm package."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists passport-local version 1.0.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://registry.npmjs.org/passport-local", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,964,689 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/passport-local", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/jaredhanson/passport-local/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official jaredhanson/passport-local release v1.0.0 confirms passport-local version 1.0.0.", source_url: "https://github.com/jaredhanson/passport-local/releases/tag/v1.0.0", source_tier: "tier1_official_primary", version_scope: "1.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Passport.js site lists passport-local as a Passport strategy for username and password authentication.", source_url: "https://www.passportjs.org/packages/passport-local/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jaredhanson/passport-local LICENSE file states MIT License terms for passport-local.", source_url: "https://raw.githubusercontent.com/jaredhanson/passport-local/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo License section states The MIT License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/jaredhanson/passport-local", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms passport-local module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/passport-local","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:passport-local: maintainer.name, maintainer.type (source: https://registry.npmjs.org/passport-local).'
-    source_url: https://registry.npmjs.org/passport-local
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official passport-local package.json at 1.0.0 identifies passport-local and its passport-strategy dependency.", source_url: "https://raw.githubusercontent.com/jaredhanson/passport-local/v1.0.0/package.json", source_tier: "tier1_official_primary", version_scope: "1.0.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official jaredhanson/passport-local repository is the canonical source repository for passport-local."
+    source_url: "https://github.com/jaredhanson/passport-local"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:passport-local: links.documentation (source: https://github.com/jaredhanson/passport-local).'
-    source_url: https://github.com/jaredhanson/passport-local
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jaredhanson/passport-local releases page publishes the 1.x release history for passport-local."
+    source_url: "https://github.com/jaredhanson/passport-local/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official passport-local README states the strategy integrates unobtrusively with Connect-style middleware including Express."
+    source_url: "https://raw.githubusercontent.com/jaredhanson/passport-local/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:express for tech:passport-local: README states the strategy "can be easily and unobtrusively integrated into any application or framework that supports Connect-style middleware, including Express".…'
-    source_url: https://raw.githubusercontent.com/jaredhanson/passport-local/master/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official passport-local README describes passport-local as a Passport strategy plugged into Passport."
+    source_url: "https://raw.githubusercontent.com/jaredhanson/passport-local/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:passportjs for tech:passport-local: README describes it as a Passport strategy ("By plugging into Passport...") for the named provider. (source:…'
-    source_url: https://raw.githubusercontent.com/jaredhanson/passport-local/master/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/passport-local). npm time: major 0 last published 2012-07-29; major 1 first published 2014-03-08; zero publishes since'
-    source_url: https://registry.npmjs.org/passport-local
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official jaredhanson/passport-local releases page lists versioned passport-local releases."
+    source_url: "https://github.com/jaredhanson/passport-local/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:arangodb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "ArangoDB"
 summary: "Multi-model database combining documents, key-value, and graph storage with the AQL query language in a single engine."
@@ -42,13 +42,13 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 3.12.5
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your data mixes JSON documents with graph traversals that one engine should serve together.", evidence_ids: ["ev-002"]}
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "ArangoDB stores graphs natively alongside documents, unlike Neo4j's dedicated property-graph model.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mongodb, relation: alternative_to, status: conditional, conditions: "Both store documents; ArangoDB adds native graph collections and AQL traversals.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:orientdb", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "ArangoDB and OrientDB are both multi-model databases combining document and graph storage.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -72,12 +73,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "ArangoDB GitHub repository publishes the community edition source under the Apache License 2.0.", source_url: "https://github.com/arangodb/arangodb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ArangoDB documentation describes multi-model collections, AQL queries, and graph traversals.", source_url: "https://www.arangodb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:arangodb: versions.latest_stable (source: https://arango.ai/downloads/).'
-    source_url: https://arango.ai/downloads/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official arangodb/arangodb release v3.12.5 publishes ArangoDB 3.12.5."
+    source_url: "https://github.com/arangodb/arangodb/releases/tag/v3.12.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.12.5"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:arangodb: pricing.tiers (source: https://arango.ai/pricing/).'
     source_url: https://arango.ai/pricing/

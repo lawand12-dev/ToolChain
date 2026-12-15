@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pendulum"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pendulum"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-04"},{"major":"1","status":"eol","released_at":"2017-01-17","snapshot_path":"knowledge/versions/tech-pendulum/1.md","migration_url":"https://pypi.org/pypi/pendulum/json"},{"major":"2","status":"eol","released_at":"2018-05-08","snapshot_path":"knowledge/versions/tech-pendulum/2.md","migration_url":"https://pypi.org/pypi/pendulum/json"},{"major":"3","status":"current","released_at":"2023-12-16"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pendulum supports Python 3.10 and newer, per its README."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:pytz"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pendulum and pytz both support timezone-aware datetimes in Python; Pendulum provides its own datetime API while pytz supplies tzinfo timezone definitions."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pendulum version 3.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pendulum/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 58,729,071 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/pendulum", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pendulum module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pendulum/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pendulum: versions.tracked_majors (source: https://pypi.org/pypi/pendulum/json).'
-    source_url: https://pypi.org/pypi/pendulum/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sdispater/pendulum release 3.3.0 confirms latest stable version 3.3.0.", source_url: "https://github.com/sdispater/pendulum/releases/tag/3.3.0", source_tier: "tier1_official_primary", version_scope: "3.3.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sdispater/pendulum LICENSE states MIT terms (permission granted free of charge).", source_url: "https://raw.githubusercontent.com/sdispater/pendulum/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official README.rst describes Pendulum as Python datetimes made easy, supporting Python 3.10 and newer.", source_url: "https://raw.githubusercontent.com/sdispater/pendulum/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sdispater/pendulum repository contains the pendulum source code."
+    source_url: "https://github.com/sdispater/pendulum"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pendulum: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-pendulum/pendulum).'
-    source_url: https://github.com/python-pendulum/pendulum
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sdispater/pendulum releases page publishes the 3.x release history."
+    source_url: "https://github.com/sdispater/pendulum/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at HEAD lists pendulum version 3.3.0 and dependency python-dateutil>=2.6."
+    source_url: "https://raw.githubusercontent.com/sdispater/pendulum/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for pendulum is published at https://pendulum.eustace.io/docs."
+    source_url: "https://pendulum.eustace.io/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:pendulum: PyPI requires_dist of pendulum@3.3.0: python-dateutil>=2.6 (source: https://pypi.org/pypi/pendulum/json).'
-    source_url: https://pypi.org/pypi/pendulum/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pendulum/json). pypi releases: major 0 last published 2016-12-23; major 2 first published 2018-04-16; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/pendulum/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

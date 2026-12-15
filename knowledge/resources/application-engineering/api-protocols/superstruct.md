@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:superstruct"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Superstruct"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-11-25"},{"major":"1","status":"unknown","released_at":"2022-11-17"},{"major":"2","status":"current","released_at":"2024-07-03"}]}
 fit:
   use_when:
@@ -42,45 +42,58 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:zod"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Superstruct and Zod both validate data in TypeScript; Superstruct uses composable struct schemas while Zod uses TypeScript-first schema validation."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
   - target_id: tech:typescript
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists superstruct version 2.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/superstruct", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,988,628 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/superstruct", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms superstruct module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/superstruct","source_tier":"tier2_registry_advisory","version_scope":"2.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:superstruct: maintainer.name, maintainer.type (source: https://registry.npmjs.org/superstruct).'
-    source_url: https://registry.npmjs.org/superstruct
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ianstormtaylor/superstruct License.md file contains The MIT License text.", source_url: "https://raw.githubusercontent.com/ianstormtaylor/superstruct/HEAD/License.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ianstormtaylor/superstruct release v2.0.2 is the superstruct 2.0.2 release recorded for this package.", source_url: "https://github.com/ianstormtaylor/superstruct/releases/tag/v2.0.2", source_tier: "tier1_official_primary", version_scope: "2.0.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at tag v2.0.2 sets license MIT, type module, main ./dist/index.cjs and module ./dist/index.mjs for superstruct.", source_url: "https://raw.githubusercontent.com/ianstormtaylor/superstruct/v2.0.2/package.json", source_tier: "tier1_official_primary", version_scope: "2.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Superstruct documentation is published at docs.superstructjs.org."
+    source_url: "https://docs.superstructjs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:superstruct: links.documentation (source: https://github.com/ianstormtaylor/superstruct).'
-    source_url: https://github.com/ianstormtaylor/superstruct
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Superstruct TypeScript guide describes using Superstruct with TypeScript guards and assertions."
+    source_url: "https://docs.superstructjs.org/guides/06-using-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/superstruct). npm time: major 0 last published 2022-11-01; major 2 first published 2024-06-20; zero publishes since'
-    source_url: https://registry.npmjs.org/superstruct
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ianstormtaylor/superstruct releases page lists the 2.x release history for this package."
+    source_url: "https://github.com/ianstormtaylor/superstruct/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Superstruct docs state that with TypeScript, Superstruct ensures validated data has proper typings."
+    source_url: "https://docs.superstructjs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:typescript for tech:superstruct: Docs: ''And if you use TypeScript, Superstruct automatically ensures that your data has proper typings whenever you validate it:'' (source: https://docs.superstructjs.org/).'
-    source_url: https://docs.superstructjs.org/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Superstruct TypeScript guide describes Superstruct as built with TypeScript and designed to integrate with its guards and assertions."
+    source_url: "https://docs.superstructjs.org/guides/06-using-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:typescript for tech:superstruct: Official docs (Context web-scrape): ''Superstruct is built with TypeScript, and is designed to integrate seamlessly with its guards and assertions.'' (source:…'
-    source_url: https://docs.superstructjs.org/guides/06-using-typescript
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official colinhacks/zod repository describes Zod as TypeScript-first schema validation with static type inference."
+    source_url: "https://github.com/colinhacks/zod"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

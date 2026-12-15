@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:groovy"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: Groovy
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: Mature JVM language; widely embedded in Gradle, Jenkins, and Grails pipelines.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.1", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: semver, latest_stable: "5.1", lts: null, tracked_majors: [{major: "5", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: You write JVM build scripts, DSLs, or glue code and want concise dynamic scripting with direct Java interop.
@@ -41,16 +41,17 @@ fit:
 relationships:
   - {target_id: 'tech:java', relation: works_with, source_version_range: null, target_version_range: null, conditions: Groovy compiles to JVM bytecode and interoperates directly with Java libraries., status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:kotlin', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'Both target the JVM with concise syntax; Groovy is dynamic/scripting-first, Kotlin statically typed.', status: verified, evidence_ids: [ev-002]}
+  - {target_id: "tech:gradle", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Gradle build scripts are written in Groovy DSL and compile Groovy sources for the JVM.", status: "verified", evidence_ids: ["ev-002"]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: Groovy scripts (Gradle/Jenkins) execute with build privileges; review build scripts before running them.}
 evidence:
   - {id: ev-001, claim: The apache/groovy repository LICENSE states Apache Groovy is distributed under the Apache License 2.0., source_url: 'https://github.com/apache/groovy/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Groovy documentation describes Groovy as an agile, dynamic language for the Java platform with concise syntax and easy Java integration.', source_url: 'https://groovy-lang.org/documentation.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:groovy: versions.latest_stable (source: https://groovy.apache.org/download.html).'
-    source_url: https://groovy.apache.org/download.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Apache Groovy download page lists the 5.1.4 distribution in the recorded 5.1 release line."
+    source_url: "https://groovy.apache.org/download.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.1"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable Groovy release minor was not recorded; check groovy-lang.org/download before pinning.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:text-unidecode"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "text-unidecode"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-11-27"},{"major":"1","status":"current","released_at":"2015-08-13"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:slugify"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "text-unidecode transliterates Unicode text to ASCII as a basic Text::Unidecode port, while slugify builds URL slugs from text."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:python-slugify"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Slug-generation workflows start from transliterated ASCII text of the kind text-unidecode produces."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists text-unidecode version 1.3 under license Artistic License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/text-unidecode/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 85,618,229 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/text-unidecode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms text-unidecode module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/text-unidecode/json","source_tier":"tier2_registry_advisory","version_scope":"1.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:text-unidecode: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/text-unidecode/json).'
-    source_url: https://pypi.org/pypi/text-unidecode/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official kmike/text-unidecode release 1.3 confirms latest stable version 1.3.", source_url: "https://github.com/kmike/text-unidecode/releases/tag/1.3", source_tier: "tier1_official_primary", version_scope: "1.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official kmike/text-unidecode LICENSE states it may be redistributed under GPL or GPLv2+ or Artistic License terms.", source_url: "https://raw.githubusercontent.com/kmike/text-unidecode/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official setup.py at HEAD sets __version__ = '1.3' for text-unidecode.", source_url: "https://raw.githubusercontent.com/kmike/text-unidecode/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: "1.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official kmike/text-unidecode repository contains the text-unidecode source code."
+    source_url: "https://github.com/kmike/text-unidecode"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:text-unidecode: links.documentation (source: https://github.com/kmike/text-unidecode).'
-    source_url: https://github.com/kmike/text-unidecode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kmike/text-unidecode releases page publishes the 1.x release history."
+    source_url: "https://github.com/kmike/text-unidecode/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kmike/text-unidecode source tree at 1.3 contains the 1.3 release tree."
+    source_url: "https://github.com/kmike/text-unidecode/tree/1.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official README.rst states text-unidecode supports Python 2.7 and 3.4+."
+    source_url: "https://raw.githubusercontent.com/kmike/text-unidecode/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/text-unidecode/json). pypi releases: major 0 last published 2012-11-27; major 1 first published 2015-08-13; zero publishes since'
-    source_url: https://pypi.org/pypi/text-unidecode/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:text-unidecode: README: ''``text-unidecode`` supports Python 2.7 and 3.4+.'' (source: https://raw.githubusercontent.com/kmike/text-unidecode/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/kmike/text-unidecode/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/kmike/text-unidecode). README.rst: ''text-unidecode is the most basic port of the Text::Unidecode Perl library.''; usage example unidecode of Russian text returns ''kakoi-t…'
     source_url: https://github.com/kmike/text-unidecode

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ksqldb
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "ksqlDB"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 5.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "5", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "Kafka topics need continuous SQL queries, filtering, joins, and aggregations without writing stream processor code.", evidence_ids: ["ev-002"]}
@@ -67,12 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "ksqlDB GitHub repository publishes ksqlDB under the Apache License 2.0.", source_url: "https://github.com/confluentinc/ksqldb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ksqlDB documentation covers streams, tables, continuous queries, connectors, and deployment.", source_url: "https://docs.ksqldb.io/en/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ksqldb: versions.latest_stable (source: https://github.com/confluentinc/ksql/releases/tag/v5.0.0).'
-    source_url: https://github.com/confluentinc/ksql/releases/tag/v5.0.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official ksqlDB release v5.0.0 confirms ksqlDB version 5.0.0."
+    source_url: "https://github.com/confluentinc/ksql/releases/tag/v5.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Confluent managed ksqlDB feature boundaries and pricing were not verified in this record."

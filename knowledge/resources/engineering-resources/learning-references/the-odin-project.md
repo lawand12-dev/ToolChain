@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:the-odin-project"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "The Odin Project"
 aliases: ["The Odin Project", "odin project"]
@@ -35,12 +35,12 @@ software_status:
   note: "Project-based full-stack curriculum (Foundations plus JavaScript and Ruby paths) maintained as an open-source community project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You learn full-stack web development through sequenced lessons and build-along projects at no cost.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", conditions: "The Odin Project JavaScript path includes Node.js among its full-stack topics/projects.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:freecodecamp", relation: "alternative_to", conditions: "Both are free structured web-development curricula; Odin is project/path based while freeCodeCamp is exercise/certification based.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ruby", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "The Odin Project offers a Ruby learning path for full-stack web development.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -60,7 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TheOdinProject/theodinproject repository publishes The Odin Project website code.", source_url: "https://github.com/TheOdinProject/theodinproject", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Odin Project paths page lists its learning paths (Foundations, JavaScript, Ruby) for full-stack web development.", source_url: "https://www.theodinproject.com/paths", source_tier: "tier1_official_primary", version_scope: "current curriculum", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TheOdinProject/theodinproject license MIT (accessed 2026-12-12).","source_url":"https://github.com/TheOdinProject/theodinproject/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official TheOdinProject/theodinproject license.txt is the MIT License text for the website/code repository.", source_url: "https://raw.githubusercontent.com/TheOdinProject/theodinproject/main/license.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo is MIT licensed and describes an open-source curriculum provided to learn web development for free, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/TheOdinProject/theodinproject", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for site/curriculum content was not pinned for this record on 2026-12-11; confirm in the repository before redistributing lessons."

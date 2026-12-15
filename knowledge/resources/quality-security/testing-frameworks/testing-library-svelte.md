@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testing-library-svelte"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "@testing-library/svelte"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.4.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-05-03"},{"major":"3","status":"eol","released_at":"2020-03-13","snapshot_path":"knowledge/versions/tech-testing-library-svelte/3.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fsvelte"},{"major":"4","status":"unknown","released_at":"2023-06-24"},{"major":"5","status":"current","released_at":"2024-04-18"}]}
 fit:
   use_when:
@@ -42,46 +42,60 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:svelte"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Svelte Testing Library provides utilities for testing Svelte components, per its README."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:vitest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The @testing-library/svelte package declares a ./vitest export for Vitest-based test setups."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @testing-library/svelte version 5.4.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2fsvelte", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,612,686 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testing-library%2Fsvelte", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-svelte: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/testing-library/svelte-testing-library).'
-    source_url: https://github.com/testing-library/svelte-testing-library
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official testing-library/svelte-testing-library release @testing-library/svelte@5.4.2 confirms latest stable version 5.4.2.", source_url: "https://github.com/testing-library/svelte-testing-library/releases/tag/%40testing-library%2Fsvelte%405.4.2", source_tier: "tier1_official_primary", version_scope: "5.4.2", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official testing-library/svelte-testing-library LICENSE states MIT License terms.", source_url: "https://raw.githubusercontent.com/testing-library/svelte-testing-library/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official README describes Svelte Testing Library as simple and complete Svelte testing utilities that encourage good testing practices."
+    source_url: "https://raw.githubusercontent.com/testing-library/svelte-testing-library/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:testing-library-dom for tech:testing-library-svelte: npm registry dependencies of @testing-library/svelte: @testing-library/dom9.x.x || 10.x.x (source: https://registry.npmjs.org/%40testing-library%2Fsvelte).'
-    source_url: https://registry.npmjs.org/%40testing-library%2Fsvelte
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official packages/svelte/package.json at HEAD lists @testing-library/svelte with dependency @testing-library/dom 9.x.x || 10.x.x and a ./vitest export."
+    source_url: "https://raw.githubusercontent.com/testing-library/svelte-testing-library/HEAD/packages/svelte/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-svelte: versions.tracked_majors (source: https://github.com/testing-library/svelte-testing-library/releases).'
-    source_url: https://github.com/testing-library/svelte-testing-library/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official testing-library/svelte-testing-library repository contains the @testing-library/svelte source code."
+    source_url: "https://github.com/testing-library/svelte-testing-library"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testing-library/svelte-testing-library). README for testing-library/svelte-testing-library describes “Simple and complete Svelte testing utilities that encourage g…'
     source_url: https://github.com/testing-library/svelte-testing-library
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Fsvelte). npm time: major 3 last published 2022-10-06; major 5 first published 2024-04-18; zero publishes since'
-    source_url: https://registry.npmjs.org/%40testing-library%2Fsvelte
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official testing-library/svelte-testing-library releases page publishes the 5.x release history."
+    source_url: "https://github.com/testing-library/svelte-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official documentation for @testing-library/svelte is published at https://testing-library.com/docs/svelte-testing-library/intro."
+    source_url: "https://testing-library.com/docs/svelte-testing-library/intro"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/svelte-testing-library/releases?per_page=100&page=1). github releases testing-library/svelte-testing-library: major 1 last tag…'
-    source_url: https://api.github.com/repos/testing-library/svelte-testing-library/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

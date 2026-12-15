@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rehype-raw"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Rehype Raw"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-10-20"},{"major":"2","status":"eol","released_at":"2017-06-19","snapshot_path":"knowledge/versions/tech-rehype-raw/2.md","migration_url":"https://registry.npmjs.org/rehype-raw"},{"major":"3","status":"eol","released_at":"2018-07-19","snapshot_path":"knowledge/versions/tech-rehype-raw/3.md","migration_url":"https://registry.npmjs.org/rehype-raw"},{"major":"4","status":"eol","released_at":"2018-11-17","snapshot_path":"knowledge/versions/tech-rehype-raw/4.md","migration_url":"https://registry.npmjs.org/rehype-raw"},{"major":"5","status":"eol","released_at":"2020-09-29","snapshot_path":"knowledge/versions/tech-rehype-raw/5.md","migration_url":"https://registry.npmjs.org/rehype-raw"},{"major":"6","status":"eol","released_at":"2021-08-02","snapshot_path":"knowledge/versions/tech-rehype-raw/6.md","migration_url":"https://registry.npmjs.org/rehype-raw"},{"major":"7","status":"current","released_at":"2023-08-26"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:rehype-sanitize"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rehype-raw and rehype-sanitize are both rehype plugins used via unified().use(); rehype-raw parses raw HTML nodes again while rehype-sanitize drops HTML not allowed by a schema."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:hast-util-to-html"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists rehype-raw version 7.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/rehype-raw", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 36,938,797 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/rehype-raw", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms rehype-raw module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/rehype-raw","source_tier":"tier2_registry_advisory","version_scope":"7.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rehype-raw: maintainer.name, maintainer.type (source: https://registry.npmjs.org/rehype-raw).'
-    source_url: https://registry.npmjs.org/rehype-raw
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official rehypejs/rehype-raw release 7.0.0 confirms latest stable version 7.0.0.", source_url: "https://github.com/rehypejs/rehype-raw/releases/tag/7.0.0", source_tier: "tier1_official_primary", version_scope: "7.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official rehypejs/rehype-raw license file states The MIT License terms.", source_url: "https://raw.githubusercontent.com/rehypejs/rehype-raw/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD lists rehype-raw version 7.0.0 described as a rehype plugin to parse the tree (and raw nodes) again, licensed MIT.", source_url: "https://raw.githubusercontent.com/rehypejs/rehype-raw/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "7.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rehypejs/rehype-raw repository contains the rehype-raw source code."
+    source_url: "https://github.com/rehypejs/rehype-raw"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rehype-raw: links.documentation (source: https://github.com/rehypejs/rehype-raw).'
-    source_url: https://github.com/rehypejs/rehype-raw
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rehypejs/rehype-raw releases page publishes the 7.x release history."
+    source_url: "https://github.com/rehypejs/rehype-raw/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official readme.md describes rehype-raw as a rehype plugin to parse the tree (and raw nodes) again, used via unified().use(rehypeRaw)."
+    source_url: "https://raw.githubusercontent.com/rehypejs/rehype-raw/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:unified for tech:rehype-raw: README usage shows `unified().use(rehypeRaw[, options])` - a unified/rehype plugin. (source: https://raw.githubusercontent.com/rehypejs/rehype-raw/main/readme.md).'
-    source_url: https://raw.githubusercontent.com/rehypejs/rehype-raw/main/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "The official unified site at unifiedjs.com documents the unified ecosystem that rehype plugins plug into."
+    source_url: "https://unifiedjs.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/rehype-raw). npm time: major 1 last published 2016-10-20; major 3 first published 2018-07-19; zero publishes since || npm time: major 2 last publ…'
-    source_url: https://registry.npmjs.org/rehype-raw
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

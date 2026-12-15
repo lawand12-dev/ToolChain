@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nextra"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "nextra"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.6.1", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "4.6.1", lts: null, tracked_majors: [{major: "4", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Next.js and MDX based site generator."
@@ -81,74 +81,74 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists nextra version 4.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/nextra", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 478,472 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/nextra", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:nextra: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/shuding/nextra).'
-    source_url: https://github.com/shuding/nextra
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official shuding/nextra release nextra@4.6.1 confirms nextra version 4.6.1.", source_url: "https://github.com/shuding/nextra/releases/tag/nextra%404.6.1", source_tier: "tier1_official_primary", version_scope: "4.6.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Nextra site presents Nextra as a Next.js and MDX based site generator.", source_url: "https://nextra.site", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official shuding/nextra repository is the monorepo containing the nextra package."
+    source_url: "https://github.com/shuding/nextra"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:headless-ui for tech:nextra: npm registry dependencies of nextra@4.6.1: @headlessui/react ^2.1.2 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official nextra package.json lists @headlessui/react among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:nextra: npm registry dependencies of nextra@4.6.1: clsx ^2.1.0 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official nextra package.json lists clsx among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:nextra: npm registry dependencies of nextra@4.6.1: fast-glob ^3.3.2 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nextra package.json lists fast-glob among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:katex for tech:nextra: npm registry dependencies of nextra@4.6.1: katex ^0.16.21 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official nextra package.json lists katex among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:mdast-util-from-markdown for tech:nextra: npm registry dependencies of nextra@4.6.1: mdast-util-from-markdown ^2.0.1 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nextra package.json lists mdast-util-from-markdown among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:rehype-raw for tech:nextra: npm registry dependencies of nextra@4.6.1: rehype-raw ^7.0.0 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nextra package.json lists rehype-raw among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:remark-gfm for tech:nextra: npm registry dependencies of nextra@4.6.1: remark-gfm ^4.0.0 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official nextra package.json lists remark-gfm among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:shiki for tech:nextra: npm registry dependencies of nextra@4.6.1: shiki ^3.2.1 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official nextra package.json lists shiki among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:nextra: npm registry dependencies of nextra@4.6.1: yaml ^2.3.2 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official nextra package.json lists yaml among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:nextra: npm registry dependencies of nextra@4.6.1: zod ^4.1.12 (source: https://registry.npmjs.org/nextra).'
-    source_url: https://registry.npmjs.org/nextra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official nextra package.json lists zod among its dependencies."
+    source_url: "https://raw.githubusercontent.com/shuding/nextra/HEAD/packages/nextra/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/shuding/nextra). README for shuding/nextra describes “Next.js and MDX based site generator.” (heading: Nextra); install tokens seen: npm, pnpm.'
     source_url: https://github.com/shuding/nextra

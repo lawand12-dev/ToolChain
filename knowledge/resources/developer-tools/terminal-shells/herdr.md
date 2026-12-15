@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:herdr"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Herdr"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.9.5
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You run several coding agents (Claude Code, Codex, Cursor, OpenCode) across local/SSH machines and need persistent terminals, blocked-state visibility, and agent-to-agent helper handoffs."
@@ -108,42 +108,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Herdr site describes an app for running coding agents on macOS, Windows, Linux, and phone over SSH."
+    source_url: "https://herdr.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Herdr guide describes detach and reattach, multi-machine sidebar over SSH, and plain-file configuration."
+    source_url: "https://herdr.dev/guide"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official herdrdev/herdr LICENSE file states Apache License Version 2.0 terms."
+    source_url: "https://raw.githubusercontent.com/herdrdev/herdr/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official herdrdev/herdr repository contains the Herdr coding-agent terminal application."
+    source_url: "https://github.com/herdrdev/herdr"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:herdr: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Herdr site states agents keep running in herdr-core while attached from a phone or desktop."
+    source_url: "https://herdr.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:herdr: versions.latest_stable (source: https://github.com/herdrdev/herdr/releases/tag/v0.9.5).'
-    source_url: https://github.com/herdrdev/herdr/releases/tag/v0.9.5
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official herdrdev/herdr release v0.9.5 confirms Herdr version 0.9.5."
+    source_url: "https://github.com/herdrdev/herdr/releases/tag/v0.9.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release version was not pinned here (releases roll; see GitHub releases)."
 spec:

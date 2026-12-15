@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:growthbook"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "GrowthBook"
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "MIT-licensed open-core repository plus commercial cloud tiers; this cloud_service entry covers the hosted/self-hosted platform product, not just the SDKs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 5.2.1
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want feature flags plus built-in A/B experimentation and analytics, either on GrowthBook Cloud or self-hosted from the MIT open core."
@@ -84,6 +84,13 @@ relationships:
     conditions: "Flags/experimentation-centred alternative to PostHog when product analytics are secondary to controlled experiments."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:flagsmith"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GrowthBook and Flagsmith are both open-source feature-flag platforms with self-hosting options."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -103,12 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:growthbook: versions.latest_stable (source: https://github.com/growthbook/growthbook/releases/tag/v5.2.1).'
-    source_url: https://github.com/growthbook/growthbook/releases/tag/v5.2.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official growthbook/growthbook release v5.2.1 publishes GrowthBook 5.2.1."
+    source_url: "https://github.com/growthbook/growthbook/releases/tag/v5.2.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.2.1"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:growthbook: pricing.tiers (source: https://www.growthbook.io/pricing).'
     source_url: https://www.growthbook.io/pricing

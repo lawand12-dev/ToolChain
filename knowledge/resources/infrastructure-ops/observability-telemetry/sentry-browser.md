@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sentry-browser"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Sentry Browser SDK"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.27.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-07"},{"major":"4","status":"eol","released_at":"2018-09-18","snapshot_path":"knowledge/versions/tech-sentry-browser/4.md","migration_url":"https://registry.npmjs.org/%40sentry%2Fbrowser"},{"major":"5","status":"eol","released_at":"2019-04-01","snapshot_path":"knowledge/versions/tech-sentry-browser/5.md","migration_url":"https://registry.npmjs.org/%40sentry%2Fbrowser"},{"major":"6","status":"eol","released_at":"2021-01-19","snapshot_path":"knowledge/versions/tech-sentry-browser/6.md","migration_url":"https://registry.npmjs.org/%40sentry%2Fbrowser"},{"major":"7","status":"unknown","released_at":"2022-05-30"},{"major":"8","status":"unknown","released_at":"2024-05-13"},{"major":"9","status":"unknown","released_at":"2025-02-10"},{"major":"10","status":"unknown","released_at":"2025-07-31"},{"major":"11","status":"current","released_at":"2026-09-23"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:sentry-react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@sentry/react depends on @sentry/browser, so React apps get browser instrumentation through the browser SDK."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:sentry-nextjs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The @sentry/nextjs SDK includes browser-side instrumentation built on the @sentry/browser package for Next.js applications."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @sentry/browser version 11.27.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sentry%2fbrowser", "source_tier": "tier2_registry_advisory", "version_scope": "11.27.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 58,135,740 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sentry%2Fbrowser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @sentry/browser module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sentry%2Fbrowser","source_tier":"tier2_registry_advisory","version_scope":"11.27.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sentry-browser: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40sentry%2Fbrowser).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fbrowser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official getsentry/sentry-javascript release 11.27.0 confirms latest stable version 11.27.0.", source_url: "https://github.com/getsentry/sentry-javascript/releases/tag/11.27.0", source_tier: "tier1_official_primary", version_scope: "11.27.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official getsentry/sentry-javascript LICENSE states MIT License terms.", source_url: "https://raw.githubusercontent.com/getsentry/sentry-javascript/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official packages/browser/package.json at HEAD lists @sentry/browser version 11.27.0 described as the official Sentry SDK for browsers.", source_url: "https://raw.githubusercontent.com/getsentry/sentry-javascript/HEAD/packages/browser/package.json", source_tier: "tier1_official_primary", version_scope: "11.27.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official getsentry/sentry-javascript repository contains the @sentry/browser source code."
+    source_url: "https://github.com/getsentry/sentry-javascript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sentry-browser: links.repository (source: https://github.com/getsentry/sentry-javascript).'
-    source_url: https://github.com/getsentry/sentry-javascript
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official getsentry/sentry-javascript releases page publishes the 11.x release history."
+    source_url: "https://github.com/getsentry/sentry-javascript/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official packages/browser README describes @sentry/browser as the official Sentry SDK for monitoring JavaScript applications in the browser."
+    source_url: "https://raw.githubusercontent.com/getsentry/sentry-javascript/HEAD/packages/browser/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:sentry for tech:sentry-browser: Package README (packages/browser) describes the official Sentry browser SDK. (source:…'
-    source_url: https://raw.githubusercontent.com/getsentry/sentry-javascript/master/packages/browser/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for @sentry/browser is published at https://github.com/getsentry/sentry-javascript/tree/master/packages/browser."
+    source_url: "https://github.com/getsentry/sentry-javascript/tree/master/packages/browser"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sentry%2Fbrowser). npm time: major 0 last published 2018-05-03; major 6 first published 2021-01-19; zero publishes since || npm time: major 4…'
-    source_url: https://registry.npmjs.org/%40sentry%2Fbrowser
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/getsentry/sentry-javascript). README at packages/browser/README.md: ''The official Sentry SDK for monitoring JavaScript applications in the browser.'''
     source_url: https://github.com/getsentry/sentry-javascript

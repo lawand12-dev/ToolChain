@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flatbuffers"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "flatbuffers"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.12.11 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"26.12.11","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-11"},{"major":"2","status":"eol","released_at":"2021-05-10","snapshot_path":"knowledge/versions/tech-flatbuffers/2.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"22","status":"eol","released_at":"2022-09-27","snapshot_path":"knowledge/versions/tech-flatbuffers/22.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"23","status":"eol","released_at":"2023-01-04","snapshot_path":"knowledge/versions/tech-flatbuffers/23.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"24","status":"unknown","released_at":"2024-03-07"},{"major":"25","status":"unknown","released_at":"2025-01-22"},{"major":"26","status":"current","released_at":"2026-12-12"}]}
 fit:
   use_when:
@@ -48,37 +48,51 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-009"]
+  - target_id: "tech:avro"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FlatBuffers and Avro are both schema-driven serialization formats; FlatBuffers focuses on zero-copy access while Avro is row-oriented."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:msgpack"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FlatBuffers and MessagePack are both serialization formats; FlatBuffers uses schemas with zero-copy access while MessagePack is schema-less."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists flatbuffers version 26.12.11 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/flatbuffers/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.12.11", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 171,445,037 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/flatbuffers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/google/flatbuffers/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official google/flatbuffers release v26.12.11 confirms FlatBuffers version 26.12.11.", source_url: "https://github.com/google/flatbuffers/releases/tag/v26.12.11", source_tier: "tier1_official_primary", version_scope: "26.12.11", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official FlatBuffers documentation describes schema-based serialization with generated code for multiple languages.", source_url: "https://flatbuffers.dev/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official google/flatbuffers LICENSE file states Apache License Version 2.0 terms for FlatBuffers.", source_url: "https://raw.githubusercontent.com/google/flatbuffers/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Licensing section: FlatBuffers is licensed under the Apache License, Version 2.0; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/google/flatbuffers", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms flatbuffers module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flatbuffers/json","source_tier":"tier2_registry_advisory","version_scope":"26.12.11","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:flatbuffers: maintainer.name, maintainer.type (source: https://pypi.org/pypi/flatbuffers/json).'
-    source_url: https://pypi.org/pypi/flatbuffers/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official google/flatbuffers releases page publishes the 26.x release history for FlatBuffers.", source_url: "https://github.com/google/flatbuffers/releases", source_tier: "tier1_official_primary", version_scope: "26.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official google/flatbuffers repository contains the FlatBuffers compiler, libraries, and documentation sources."
+    source_url: "https://github.com/google/flatbuffers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:flatbuffers: links.documentation (source: https://github.com/google/flatbuffers).'
-    source_url: https://github.com/google/flatbuffers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official FlatBuffers site presents FlatBuffers as an efficient cross-platform serialization library."
+    source_url: "https://google.github.io/flatbuffers/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flatbuffers/json). pypi releases: major 1 last published 2020-03-12; major 2 first published 2021-05-10; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/flatbuffers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official google/flatbuffers releases page lists versioned FlatBuffers releases by major series."
+    source_url: "https://github.com/google/flatbuffers/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official FlatBuffers documentation compares FlatBuffers with Protocol Buffers as a similar serialization approach."
+    source_url: "https://flatbuffers.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship alternative_to tech:protobuf for tech:flatbuffers: Target-side/ecosystem (FlatBuffers docs, Why not use...): ''Protocol Buffers is indeed relatively similar to FlatBuffers, with the primary difference being that…'
-    source_url: https://flatbuffers.dev/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

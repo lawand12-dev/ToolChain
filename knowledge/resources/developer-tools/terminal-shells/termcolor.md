@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:termcolor"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "termcolor"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2008-06-09"},{"major":"1","status":"eol","released_at":"2011-01-13","snapshot_path":"knowledge/versions/tech-termcolor/1.md","migration_url":"https://pypi.org/pypi/termcolor/json"},{"major":"2","status":"unknown","released_at":"2022-09-11"},{"major":"3","status":"current","released_at":"2025-03-31"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:colorama"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "termcolor formats ANSI color codes for terminal output in Python, while colorama makes ANSI escape sequences work under Windows."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:rich"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both add styled terminal output in Python; termcolor applies ANSI colors to strings while Rich renders rich text, tables, and Markdown for terminals."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists termcolor version 3.4.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/termcolor/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 79,554,942 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/termcolor", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms termcolor module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/termcolor/json","source_tier":"tier2_registry_advisory","version_scope":"3.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:termcolor: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/termcolor/json).'
-    source_url: https://pypi.org/pypi/termcolor/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official termcolor/termcolor release 3.4.0 confirms latest stable version 3.4.0.", source_url: "https://github.com/termcolor/termcolor/releases/tag/3.4.0", source_tier: "tier1_official_primary", version_scope: "3.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official termcolor/termcolor COPYING.txt states MIT terms granting permission to use, copy, and modify the software.", source_url: "https://raw.githubusercontent.com/termcolor/termcolor/HEAD/COPYING.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD lists termcolor described as ANSI color formatting for output in terminal, with license MIT.", source_url: "https://raw.githubusercontent.com/termcolor/termcolor/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official termcolor/termcolor repository contains the termcolor source code."
+    source_url: "https://github.com/termcolor/termcolor"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:termcolor: links.documentation (source: https://github.com/termcolor/termcolor).'
-    source_url: https://github.com/termcolor/termcolor
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official termcolor/termcolor releases page publishes the 3.x release history."
+    source_url: "https://github.com/termcolor/termcolor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official termcolor/termcolor source tree at 3.4.0 contains the 3.4.0 release tree."
+    source_url: "https://github.com/termcolor/termcolor/tree/3.4.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official README shows installation with python3 -m pip install --upgrade termcolor."
+    source_url: "https://raw.githubusercontent.com/termcolor/termcolor/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/termcolor/json). pypi releases: major 0 last published 2010-09-07; major 2 first published 2022-09-11; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/termcolor/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:termcolor: PyPI heading ''# termcolor'' + badge ''[Supported Python versions](https://pypi.org/project/termcolor)'' + ''python3 -m pip install --upgrade termcolor'' (source:…'
-    source_url: https://pypi.org/project/termcolor/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

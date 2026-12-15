@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onecli"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OneCLI"
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "Hosted vault rolls continuously; vault and proxy are Apache-2.0 open source on GitHub and free to run on your own servers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 3.4.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "3", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "Coding agents run in sandboxes (E2B, Daytona, Docker, any Linux) and need GitHub/Stripe/Anthropic-style keys without copying secrets into every sandbox."
@@ -125,42 +125,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official OneCLI site describes a vault and proxy that add keys to outbound requests so no key enters a sandbox."
+    source_url: "https://onecli.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OneCLI pricing page lists Free, Developer, Pro, and Enterprise plans with monthly credits."
+    source_url: "https://onecli.sh/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official onecli/onecli LICENSE file states Apache License Version 2.0 terms."
+    source_url: "https://raw.githubusercontent.com/onecli/onecli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official onecli/onecli repository contains the OneCLI agent secrets vault and proxy."
+    source_url: "https://github.com/onecli/onecli"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:onecli: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official OneCLI site describes one-command grants that let agents use credentials without seeing keys."
+    source_url: "https://onecli.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:onecli: versions.latest_stable (source: https://github.com/onecli/onecli/releases/tag/v3.4.0).'
-    source_url: https://github.com/onecli/onecli/releases/tag/v3.4.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official onecli/onecli release v3.4.0 confirms OneCLI version 3.4.0."
+    source_url: "https://github.com/onecli/onecli/releases/tag/v3.4.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact proxy protocol/policy-rule surface and vault integrations beyond the homepage list were not pinned here; check official docs before routing production credentials."
   - "SOC 2 Type II is stated on the homepage; the underlying report itself was not inspected for this record."

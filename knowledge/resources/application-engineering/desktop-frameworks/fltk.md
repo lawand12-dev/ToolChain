@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fltk"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "FLTK"
 aliases: ["Fast Light Toolkit"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.4.5
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Building small native C++ desktop utilities that need lightweight widgets without Qt's weight or licensing surface.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ fit:
 relationships:
   - {target_id: "tech:qt", relation: "alternative_to", status: "conditional", conditions: "Qt is a full C++ application framework with QML, tooling, and dual licensing; FLTK is a lightweight GUI toolkit under LGPL terms with exceptions.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wxwidgets", relation: "alternative_to", status: "conditional", conditions: "wxWidgets wraps native platform widgets with a broad C++ API; FLTK draws its own lightweight widgets consistently across platforms.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gtk", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "FLTK and GTK are both GUI toolkits for native applications; FLTK draws its own lightweight widgets while GTK provides a fuller widget set.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -57,12 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "FLTK is provided under the GNU Library/Lesser General Public License terms with FLTK exceptions in the fltk/fltk repository on GitHub.", source_url: "https://github.com/fltk/fltk/blob/master/COPYING", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FLTK documentation covers installation, widgets, window programming, drawing, OpenGL, and the FLUID UI builder.", source_url: "https://www.fltk.org/documentation.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:fltk: versions.latest_stable (source: https://www.fltk.org/software.php).'
-    source_url: https://www.fltk.org/software.php
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official fltk/fltk release release-1.4.5 publishes FLTK 1.4.5."
+    source_url: "https://github.com/fltk/fltk/releases/tag/release-1.4.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.4.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official FLTK releases."
   - "Current FLTK 1.4 platform and packaging specifics were not pinned here."

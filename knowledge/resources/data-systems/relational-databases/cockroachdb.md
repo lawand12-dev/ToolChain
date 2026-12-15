@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:cockroachdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "CockroachDB"
 aliases: ["Cockroach"]
@@ -43,13 +43,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "26.4.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "26", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need a globally distributed relational store that survives node and region failures while keeping SQL transactions.", evidence_ids: ["ev-002"]}
@@ -61,6 +61,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "PostgreSQL-style SQL for workloads needing multi-region resilience and horizontal scale.", evidence_ids: ["ev-002"]}
   - {target_id: tech:tidb, relation: alternative_to, status: conditional, conditions: "Both target distributed SQL; compare licensing and operational models before choosing.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:spanner", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "CockroachDB and Spanner are both globally distributed SQL databases designed for horizontal scale and strong consistency.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -74,12 +75,12 @@ evidence:
   - {id: ev-001, claim: "CockroachDB GitHub repository is the primary source for the distributed SQL database under source-available licensing.", source_url: "https://github.com/cockroachdb/cockroach", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official CockroachDB documentation describes distributed SQL, serializable transactions, and multi-region deployment.", source_url: "https://www.cockroachlabs.com/docs/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 26.4.2 confirmed via Official CockroachDB v26.4 release page: 'The latest release of CockroachDB v26.4 is v26.4.2, released December 3, 2026'; releases overview calls v26.4 the latest regular GA. (accessed 2026-12-12).", "source_url": "https://docs.cockroachlabs.com/docs/releases/v26.4", "source_tier": "tier1_official_primary", "version_scope": "26.4.2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cockroachdb: license.spdx (source: https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official cockroachdb/cockroach LICENSE file is the CockroachDB Software License text."
+    source_url: "https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:cockroachdb: pricing.tiers (source: https://www.cockroachlabs.com/pricing/).'
     source_url: https://www.cockroachlabs.com/pricing/

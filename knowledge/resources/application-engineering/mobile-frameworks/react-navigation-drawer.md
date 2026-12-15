@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-navigation-drawer"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "React Navigation Drawer"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.14.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.14.6", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "7.14.6", lts: null, tracked_majors: [{major: "7", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Drawer navigator for React Navigation."
@@ -68,56 +68,56 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-navigation/drawer version 7.14.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-navigation%2fdrawer", "source_tier": "tier2_registry_advisory", "version_scope": "7.14.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 680,304 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-navigation/drawer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:react-navigation-drawer: links.repository (source: https://github.com/react-navigation/react-navigation).'
-    source_url: https://github.com/react-navigation/react-navigation
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official react-navigation release @react-navigation/drawer@7.14.6 confirms @react-navigation/drawer version 7.14.6.", source_url: "https://github.com/react-navigation/react-navigation/releases/tag/%40react-navigation%2Fdrawer%407.14.6", source_tier: "tier1_official_primary", version_scope: "7.14.6", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official React Navigation documentation describes the drawer navigator for React Navigation side menus.", source_url: "https://reactnavigation.org/docs/drawer-navigator/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official react-navigation/react-navigation repository is the monorepo containing the @react-navigation/drawer package."
+    source_url: "https://github.com/react-navigation/react-navigation"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react@>= 18.2.0 (source: https://registry.npmjs.org/%40react-navigation%2Fdrawer).'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react-native for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react-native@* (source: https://registry.npmjs.org/%40react-navigation%2Fdrawer).'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react-native-screens for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react-native-screens@>= 4.0.0 (source:…'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:react-native-reanimated for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react-native-reanimated@>= 2.0.0 (source:…'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:react-navigation-native for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: @react-navigation/native@^7.5.3 (source:…'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:react-native-gesture-handler for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react-native-gesture-handler@>= 2.0.0 (source:…'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:react-native-safe-area-context for tech:react-navigation-drawer: npm registry peerDependencies of @react-navigation/drawer@7.14.6: react-native-safe-area-context@>= 4.0.0 (source:…'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fdrawer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react-native in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react-native-screens in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react-native-reanimated in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists @react-navigation/native in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react-native-gesture-handler in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official @react-navigation/drawer package.json at 7.14.6 lists react-native-safe-area-context in peerDependencies."
+    source_url: "https://raw.githubusercontent.com/react-navigation/react-navigation/%40react-navigation%2Fdrawer%407.14.6/packages/drawer/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.14.6"
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Drawer navigator for React Navigation.”; model/capabilities taken from…'
     source_url: https://github.com/react-navigation/react-navigation

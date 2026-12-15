@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:devcontainers
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Dev Containers
 aliases: [devcontainer, VS Code Dev Containers]
@@ -38,13 +38,13 @@ software_status:
   note: "Dev Containers specification stewarded with VS Code and other implementors; exact latest specification version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: 0.245.2
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your coding agents or developers need the same reproducible toolchain and editor setup as the host project, defined in-repo.
@@ -74,6 +74,13 @@ relationships:
   conditions: VS Code is a reference Dev Containers implementor that attaches the editor to the container workspace.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:codespaces"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "GitHub Codespaces is a cloud environment that can run Dev Containers development environments."
+  status: "verified"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -93,12 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms microsoft/vscode-dev-containers license MIT (accessed 2026-12-12)."
-  source_url: https://github.com/microsoft/vscode-dev-containers/releases/latest
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official microsoft/vscode-dev-containers LICENSE file is the MIT License text."
+  source_url: "https://raw.githubusercontent.com/microsoft/vscode-dev-containers/HEAD/LICENSE"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official specification or repository releases.
 - Exact behaviour differs by implementor (for example VS Code versus CLI tooling) and was not pinned per implementor.

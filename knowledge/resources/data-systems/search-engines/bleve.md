@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bleve
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Bleve"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 2.6.3
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "A Go application needs embedded full-text search without operating Elasticsearch or a Solr cluster.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Both provide full-text search; Bleve is an embedded Go library while Elasticsearch is a distributed search server.", evidence_ids: ["ev-002"]}
   - {target_id: tech:lunr, relation: alternative_to, status: conditional, conditions: "Both embed search in-process; Bleve targets Go applications and server indexes while Lunr targets JavaScript client-side search.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:solr", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Bleve and Solr both provide full-text search; Bleve is an embedded Go library while Solr is a standalone server.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -66,12 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Bleve GitHub repository publishes the Go search library under the MIT License.", source_url: "https://github.com/bleve/bleve", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Bleve documentation covers index mappings, analyzers, documents, and search requests.", source_url: "https://blevesearch.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:bleve: versions.latest_stable (source: https://github.com/blevesearch/bleve/releases/tag/v2.6.3).'
-    source_url: https://github.com/blevesearch/bleve/releases/tag/v2.6.3
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official blevesearch/bleve release v2.6.3 publishes Bleve 2.6.3."
+    source_url: "https://github.com/blevesearch/bleve/releases/tag/v2.6.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Bleve distribution and clustering options beyond single-node embedding were not verified in this record."

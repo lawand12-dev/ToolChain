@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flask-sqlalchemy"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Flask-SQLAlchemy"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-06-02"},{"major":"1","status":"eol","released_at":"2013-07-20","snapshot_path":"knowledge/versions/tech-flask-sqlalchemy/1.md","migration_url":"https://pypi.org/pypi/Flask-SQLAlchemy/json"},{"major":"2","status":"eol","released_at":"2014-08-29","snapshot_path":"knowledge/versions/tech-flask-sqlalchemy/2.md","migration_url":"https://pypi.org/pypi/Flask-SQLAlchemy/json"},{"major":"3","status":"current","released_at":"2022-10-04"}]}
 fit:
   use_when:
@@ -46,41 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Flask-SQLAlchemy pyproject.toml at tag 3.1.1 declares requires-python >=3.8."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists Flask-SQLAlchemy version 3.1.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/Flask-SQLAlchemy/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 13,154,692 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/flask-sqlalchemy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms Flask-SQLAlchemy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Flask-SQLAlchemy/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flask-sqlalchemy: versions.tracked_majors (source: https://pypi.org/pypi/Flask-SQLAlchemy/json).'
-    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Flask-SQLAlchemy LICENSE.txt file contains BSD redistribution terms under Copyright 2010 Pallets.", source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pallets-eco/flask-sqlalchemy release 3.1.1 is the Flask-SQLAlchemy 3.1.1 release recorded for this package.", source_url: "https://github.com/pallets-eco/flask-sqlalchemy/releases/tag/3.1.1", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at tag 3.1.1 declares name Flask-SQLAlchemy, version 3.1.1, license file LICENSE.rst and requires-python >=3.8.", source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/3.1.1/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pyproject.toml at tag 3.1.1 lists Pallets as the Flask-SQLAlchemy maintainer."
+    source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Flask-SQLAlchemy README describes an extension for Flask that adds support for SQLAlchemy to applications."
+    source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:flask-sqlalchemy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets-eco/flask-sqlalchemy).'
-    source_url: https://github.com/pallets-eco/flask-sqlalchemy
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:flask-sqlalchemy: PyPI requires_dist of Flask-SQLAlchemy@3.1.1: flask>=2.2.5 (source: https://pypi.org/pypi/Flask-SQLAlchemy/json).'
-    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:flask-sqlalchemy: PyPI requires_dist of Flask-SQLAlchemy@3.1.1: sqlalchemy>=2.0.16 (source: https://pypi.org/pypi/Flask-SQLAlchemy/json).'
-    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/Flask-SQLAlchemy/json). pypi releases: major 0 last published 2012-04-09; major 1 first published 2013-07-20; zero publishes since || pypi releases: m…'
-    source_url: https://pypi.org/pypi/Flask-SQLAlchemy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at tag 3.1.1 lists flask>=2.2.5 as a Flask-SQLAlchemy dependency."
+    source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml at tag 3.1.1 lists sqlalchemy>=2.0.16 as a Flask-SQLAlchemy dependency."
+    source_url: "https://raw.githubusercontent.com/pallets-eco/flask-sqlalchemy/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pallets-eco/flask-sqlalchemy releases page lists the 3.x release history for this package."
+    source_url: "https://github.com/pallets-eco/flask-sqlalchemy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wcmatch"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "wcmatch"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"13.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-06"},{"major":"2","status":"eol","released_at":"2018-08-25","snapshot_path":"knowledge/versions/tech-wcmatch/2.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"3","status":"eol","released_at":"2019-04-28","snapshot_path":"knowledge/versions/tech-wcmatch/3.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"4","status":"eol","released_at":"2019-05-04","snapshot_path":"knowledge/versions/tech-wcmatch/4.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"5","status":"eol","released_at":"2019-10-12","snapshot_path":"knowledge/versions/tech-wcmatch/5.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"6","status":"eol","released_at":"2020-03-15","snapshot_path":"knowledge/versions/tech-wcmatch/6.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"7","status":"eol","released_at":"2020-07-27","snapshot_path":"knowledge/versions/tech-wcmatch/7.md","migration_url":"https://pypi.org/pypi/wcmatch/json"},{"major":"8","status":"unknown","released_at":"2021-01-21"},{"major":"9","status":"unknown","released_at":"2024-08-03"},{"major":"10","status":"unknown","released_at":"2024-09-26"},{"major":"11","status":"unknown","released_at":"2026-07-10"},{"major":"12","status":"unknown","released_at":"2026-11-03"},{"major":"13","status":"current","released_at":"2026-12-01"}]}
 fit:
   use_when:
@@ -42,35 +42,55 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The wcmatch pyproject.toml at tag 13.0 declares requires-python >=3.11."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:glob"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "wcmatch and node-glob both match wildcard patterns; wcmatch is a Python library with path-centric glob translation while Glob is a JavaScript implementation."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists wcmatch version 13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/wcmatch/json", "source_tier": "tier2_registry_advisory", "version_scope": "13.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 64,116,536 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/wcmatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms wcmatch module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/wcmatch/json","source_tier":"tier2_registry_advisory","version_scope":"13.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wcmatch: versions.tracked_majors (source: https://pypi.org/pypi/wcmatch/json).'
-    source_url: https://pypi.org/pypi/wcmatch/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official facelessuser/wcmatch LICENSE.md file contains the MIT License text for wcmatch.", source_url: "https://raw.githubusercontent.com/facelessuser/wcmatch/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official facelessuser/wcmatch release 13.0 is the wcmatch 13.0 release recorded for this package.", source_url: "https://github.com/facelessuser/wcmatch/releases/tag/13.0", source_tier: "tier1_official_primary", version_scope: "13.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at tag 13.0 declares name wcmatch, license MIT and requires-python >=3.11.", source_url: "https://raw.githubusercontent.com/facelessuser/wcmatch/13.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "13.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pyproject.toml at tag 13.0 takes the wcmatch version dynamically from wcmatch/__meta__.py via the hatch version source."
+    source_url: "https://raw.githubusercontent.com/facelessuser/wcmatch/13.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml at tag 13.0 lists Isaac Muse as the wcmatch author."
+    source_url: "https://raw.githubusercontent.com/facelessuser/wcmatch/13.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at tag 13.0 lists bracex>=3.2.3 as a wcmatch dependency."
+    source_url: "https://raw.githubusercontent.com/facelessuser/wcmatch/13.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official facelessuser/wcmatch releases page lists the 13.x release history for this package."
+    source_url: "https://github.com/facelessuser/wcmatch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official isaacs/node-glob repository describes Glob as a JavaScript glob implementation matching the patterns the shell uses."
+    source_url: "https://github.com/isaacs/node-glob"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:wcmatch: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/facelessuser/wcmatch).'
-    source_url: https://github.com/facelessuser/wcmatch
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:bracex for tech:wcmatch: PyPI requires_dist of wcmatch@13.0: bracex>=3.2.3 (source: https://pypi.org/pypi/wcmatch/json).'
-    source_url: https://pypi.org/pypi/wcmatch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/wcmatch/json). pypi releases: major 1 last published 2018-06-18; major 5 first published 2019-10-12; zero publishes since || pypi releases: major 2 la…'
-    source_url: https://pypi.org/pypi/wcmatch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/facelessuser/wcmatch). README Overview: ''Wildcard Match translates the more simple, path-centric syntax of glob patterns to regular expression for the purpose of iterati…'
     source_url: https://github.com/facelessuser/wcmatch

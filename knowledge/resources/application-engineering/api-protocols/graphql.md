@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphql"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "GraphQL"
 aliases: ["GraphQL specification"]
@@ -31,11 +31,12 @@ software_status:
   note: "GraphQL is maintained as an open specification by the GraphQL community/Foundation."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You expose an API consumed by multiple clients with different data needs and want one strongly typed schema with client-selected fields.", evidence_ids: ["ev-002"]}
@@ -48,6 +49,7 @@ fit:
 relationships:
   - {target_id: "tech:grpc", relation: "alternative_to", conditions: "GraphQL is a client query language over a schema; gRPC is a binary RPC framework over Protobuf.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:trpc", relation: "alternative_to", conditions: "GraphQL is language-agnostic and schema-first; tRPC shares TypeScript types inside one codebase.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:postman", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Postman can send GraphQL queries to an endpoint implemented from the GraphQL specification.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -65,12 +67,12 @@ evidence:
     source_url: "https://spec.graphql.org/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12)."
-    source_url: https://raw.githubusercontent.com/graphql/graphql-spec/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official graphql/graphql-spec LICENSE.md lists the specification source code under the MIT License."
+    source_url: "https://raw.githubusercontent.com/graphql/graphql-spec/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Exact ratified GraphQL specification edition was not verified in this revision; check spec.graphql.org for the current edition."]
 spec:
   resource_subtype: "open_standard"

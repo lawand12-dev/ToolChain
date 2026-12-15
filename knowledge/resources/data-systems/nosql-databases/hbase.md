@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:hbase
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache HBase"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 2.6.7
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Huge sparse wide-column tables needing strong per-row consistency and scans over HDFS-backed clusters.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:cassandra, relation: alternative_to, status: conditional, conditions: "Both are distributed wide-column databases; HBase builds on HDFS with strong per-row consistency while Cassandra uses peer-to-peer replication.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dynamodb, relation: alternative_to, status: conditional, conditions: "Both scale key-based data; HBase is self-hosted on Hadoop while DynamoDB is an AWS managed key-document service.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mongodb", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "HBase and MongoDB are both distributed NoSQL databases; HBase builds on HDFS while MongoDB stores JSON-like documents.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -66,12 +67,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache HBase GitHub repository publishes HBase under the Apache License 2.0.", source_url: https://github.com/apache/hbase, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache HBase documentation covers architecture, schema design, shell commands, and administration.", source_url: https://hbase.apache.org/book.html, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hbase: versions.latest_stable (source: https://github.com/apache/hbase/releases?after=rel%2F1.2.2).'
-    source_url: https://github.com/apache/hbase/releases?after=rel%2F1.2.2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Apache archive directory for HBase 2.6.7 lists the hbase-2.6.7 binary distribution."
+    source_url: "https://archive.apache.org/dist/hbase/2.6.7/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.7"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact HBase release support windows and Hadoop distribution compatibility were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vespin"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Vespin"
 aliases: ["ReviewStage/vespin"]
@@ -41,13 +41,13 @@ software_status:
   note: "Apache-2.0 app (macOS 14+) with web app, CLI, Slack, and MCP surfaces; agents run in cloud sandboxes or on your own machines."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.62.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You want one workspace/Inbox where coding agents work in parallel on cloud sandboxes and open pull requests for your review."
@@ -108,42 +108,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:vespin: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Vespin site describes a unified workspace for teams and agents with inbox, tasks, automations, and memory."
+    source_url: "https://vespin.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:vespin: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Vespin documentation describes agents working on branches in cloud sandboxes or local machines and opening PRs."
+    source_url: "https://vespin.dev/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:vespin: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ReviewStage/vespin LICENSE file states Apache License Version 2.0 terms."
+    source_url: "https://raw.githubusercontent.com/ReviewStage/vespin/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:vespin: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ReviewStage/vespin repository contains the Vespin Mac app and workspace tooling."
+    source_url: "https://github.com/ReviewStage/vespin"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:vespin: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Vespin documentation explains agents use your own plans and keys without Vespin model-usage billing."
+    source_url: "https://vespin.dev/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:vespin: versions.latest_stable (source: https://github.com/ReviewStage/vespin/releases/tag/v0.62.0).'
-    source_url: https://github.com/ReviewStage/vespin/releases/tag/v0.62.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official ReviewStage/vespin release v0.62.0 confirms Vespin version 0.62.0."
+    source_url: "https://github.com/ReviewStage/vespin/releases/tag/v0.62.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.62.0"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ReviewStage/vespin). ReviewStage/vespin LICENSE fetched via GitHub MCP is Apache-2.0 (repo found by GitHub search as the inbox-for-coding-ag…'
     source_url: https://github.com/ReviewStage/vespin

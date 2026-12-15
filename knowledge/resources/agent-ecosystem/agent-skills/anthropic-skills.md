@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:anthropic-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Anthropic Agent Skills
 aliases:
@@ -52,13 +52,13 @@ software_status:
   note: Reference skill packs plus the Agent Skills spec/template; no versioned GitHub releases are published.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want first-party reference skills (documents, frontend design, MCP builder, web testing) to install or copy as templates.
@@ -124,12 +124,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: GitHub API shows no releases/latest and no tags for anthropics/skills, so the repository is recorded as unversioned.
-  source_url: https://github.com/anthropics/skills/releases
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official anthropics/skills releases page lists no published releases for this unversioned repository."
+  source_url: "https://github.com/anthropics/skills/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "unversioned"
+  observed_at: "2026-12-15"
 unknowns:
 - Licences are per-skill LICENSE.txt files; audit the specific folder before redistribution beyond the README Apache-2.0 statement.
 - 'No release tags: pin a commit hash for reproducible installs.'

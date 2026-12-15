@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:doit"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "doit"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "doit continues to release maintenance versions for Python task automation."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "0.37.0", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "0.37.0", "lts": null, "tracked_majors": [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You automate build steps and workflows in Python, preferring task functions in a dodo file over shell Makefiles."
@@ -41,16 +41,17 @@ fit:
 relationships:
   - {"target_id": "tech:make", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GNU Make executes Makefile recipes by timestamps; doit defines tasks in Python with up-to-date checks.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "doit task files are Python modules and its actions commonly run Python callables or shell commands.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:just", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "doit and just are both task runners; doit defines tasks in Python while just uses a dedicated command-runner syntax.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Task actions execute shell and Python with your privileges; review dodo files from untrusted checkouts before running doit."}
 evidence:
   - {"id": "ev-001", "claim": "The pydoit/doit repository LICENSE states doit is distributed under the MIT license.", "source_url": "https://github.com/pydoit/doit", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "doit documents itself as a task automation tool using Python to define tasks, dependencies, and actions for build workflows.", "source_url": "https://pydoit.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:doit: versions.latest_stable (source: https://pydoit.org/changes.html).'
-    source_url: https://pydoit.org/changes.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official pydoit/doit release 0.37.0 publishes doit 0.37.0."
+    source_url: "https://github.com/pydoit/doit/releases/tag/0.37.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.37.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable doit release was not recorded; check pydoit.org before pinning."
   - "Which Python versions your project's dodo files target was not recorded."

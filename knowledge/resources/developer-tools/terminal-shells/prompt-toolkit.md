@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prompt-toolkit"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "prompt_toolkit"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.53 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.0.53","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-08-01"},{"major":"1","status":"unknown","released_at":"2016-05-05"},{"major":"2","status":"unknown","released_at":"2018-06-02"},{"major":"3","status":"current","released_at":"2019-11-24"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "prompt_toolkit is a library for building powerful interactive command line applications in Python."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:textual"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "prompt-toolkit and Textual both build terminal interfaces in Python; prompt-toolkit provides line-editing prompts while Textual is a full TUI framework."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists prompt-toolkit version 3.0.53 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/prompt-toolkit/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.53", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 232,303,566 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/prompt-toolkit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms prompt-toolkit module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prompt-toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.53","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prompt-toolkit: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/prompt-toolkit/json).'
-    source_url: https://pypi.org/pypi/prompt-toolkit/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official prompt-toolkit/python-prompt-toolkit release 3.0.53 confirms latest stable version 3.0.53.", source_url: "https://github.com/prompt-toolkit/python-prompt-toolkit/releases/tag/3.0.53", source_tier: "tier1_official_primary", version_scope: "3.0.53", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official prompt-toolkit/python-prompt-toolkit LICENSE states BSD-style redistribution terms.", source_url: "https://raw.githubusercontent.com/prompt-toolkit/python-prompt-toolkit/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official README.rst describes prompt_toolkit as a library for building powerful interactive command line applications in Python.", source_url: "https://raw.githubusercontent.com/prompt-toolkit/python-prompt-toolkit/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official prompt-toolkit/python-prompt-toolkit repository contains the prompt-toolkit source code."
+    source_url: "https://github.com/prompt-toolkit/python-prompt-toolkit"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:prompt-toolkit: links.documentation (source: https://github.com/prompt-toolkit/python-prompt-toolkit).'
-    source_url: https://github.com/prompt-toolkit/python-prompt-toolkit
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official prompt-toolkit/python-prompt-toolkit releases page publishes the 3.x release history."
+    source_url: "https://github.com/prompt-toolkit/python-prompt-toolkit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at HEAD lists prompt_toolkit version 3.0.53 with dependency wcwidth>=0.1.4."
+    source_url: "https://raw.githubusercontent.com/prompt-toolkit/python-prompt-toolkit/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.53"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for prompt-toolkit is published at https://python-prompt-toolkit.readthedocs.io/en/stable/."
+    source_url: "https://python-prompt-toolkit.readthedocs.io/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:wcwidth for tech:prompt-toolkit: PyPI requires_dist of prompt-toolkit@3.0.53: wcwidth>=0.1.4 (source: https://pypi.org/pypi/prompt-toolkit/json).'
-    source_url: https://pypi.org/pypi/prompt-toolkit/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/prompt-toolkit/json). pypi releases: major 0 last published 2016-03-14; major 2 first published 2018-06-02; zero publishes since'
-    source_url: https://pypi.org/pypi/prompt-toolkit/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

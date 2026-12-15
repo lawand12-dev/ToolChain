@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rehype-sanitize"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Rehype Sanitize"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-02-23"},{"major":"3","status":"eol","released_at":"2019-07-01","snapshot_path":"knowledge/versions/tech-rehype-sanitize/3.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"4","status":"eol","released_at":"2020-08-22","snapshot_path":"knowledge/versions/tech-rehype-sanitize/4.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"5","status":"eol","released_at":"2021-08-01","snapshot_path":"knowledge/versions/tech-rehype-sanitize/5.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"6","status":"current","released_at":"2023-08-26"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:rehype-raw"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rehype-sanitize and rehype-raw are both rehype plugins used via unified().use(); rehype-sanitize drops HTML not allowed by a schema while rehype-raw parses raw HTML nodes again."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:hast-util-to-html"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists rehype-sanitize version 6.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/rehype-sanitize", "source_tier": "tier2_registry_advisory", "version_scope": "6.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 26,965,429 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/rehype-sanitize", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms rehype-sanitize module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/rehype-sanitize","source_tier":"tier2_registry_advisory","version_scope":"6.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rehype-sanitize: maintainer.name, maintainer.type (source: https://registry.npmjs.org/rehype-sanitize).'
-    source_url: https://registry.npmjs.org/rehype-sanitize
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official rehypejs/rehype-sanitize release 6.0.0 confirms latest stable version 6.0.0.", source_url: "https://github.com/rehypejs/rehype-sanitize/releases/tag/6.0.0", source_tier: "tier1_official_primary", version_scope: "6.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official rehypejs/rehype-sanitize license file states The MIT License terms.", source_url: "https://raw.githubusercontent.com/rehypejs/rehype-sanitize/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD lists rehype-sanitize version 6.0.0 described as a rehype plugin to sanitize HTML, licensed MIT.", source_url: "https://raw.githubusercontent.com/rehypejs/rehype-sanitize/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "6.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rehypejs/rehype-sanitize repository contains the rehype-sanitize source code."
+    source_url: "https://github.com/rehypejs/rehype-sanitize"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rehype-sanitize: links.documentation (source: https://github.com/rehypejs/rehype-sanitize).'
-    source_url: https://github.com/rehypejs/rehype-sanitize
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rehypejs/rehype-sanitize releases page publishes the 6.x release history."
+    source_url: "https://github.com/rehypejs/rehype-sanitize/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official readme.md describes rehype-sanitize as a rehype plugin to sanitize HTML, used via unified().use(rehypeSanitize)."
+    source_url: "https://raw.githubusercontent.com/rehypejs/rehype-sanitize/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:unified for tech:rehype-sanitize: README usage shows unified().use(rehypeSanitize[, schema]) - a unified/rehype plugin. (source:…'
-    source_url: https://raw.githubusercontent.com/rehypejs/rehype-sanitize/main/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "The official unified site at unifiedjs.com documents the unified ecosystem that rehype plugins plug into."
+    source_url: "https://unifiedjs.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/rehype-sanitize). npm time: major 2 last published 2019-06-01; major 4 first published 2020-08-22; zero publishes since || npm time: major 3 last…'
-    source_url: https://registry.npmjs.org/rehype-sanitize
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

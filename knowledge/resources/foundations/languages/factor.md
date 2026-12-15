@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:factor"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Factor"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Factor continues to release new versions; the ecosystem remains a focused community project."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "unversioned", "latest_stable": "0.102", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "unversioned", "latest_stable": "0.102", "lts": null, "tracked_majors": [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build tools or prototypes in a concatenative, stack-based style and value an interactive listener with instant feedback."
@@ -41,16 +41,17 @@ fit:
 relationships:
   - {"target_id": "tech:lisp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Factor and Lisp dialects both favour homoiconic, interactive, extensible styles, with Factor using a stack instead of S-expressions.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Factor calls C libraries through its FFI and compiles programs to native code.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:forth", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Factor and Forth are both concatenative stack-based languages with interactive development environments.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Interactive listeners execute local code; review vocabularies before loading them into a long-lived image."}
 evidence:
   - {"id": "ev-001", "claim": "The factor/factor repository LICENSE states Factor is distributed under the BSD license.", "source_url": "https://github.com/factor/factor", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Factor website describes Factor as a concatenative, stack-based programming language with interactive development.", "source_url": "https://factorcode.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:factor: versions.latest_stable (source: https://github.com/factor/factor/releases/tag/0.102).'
-    source_url: https://github.com/factor/factor/releases/tag/0.102
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official factor/factor release 0.102 publishes Factor 0.102."
+    source_url: "https://github.com/factor/factor/releases/tag/0.102"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.102"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Factor release number was not recorded; check factorcode.org before pinning a download."
   - "Which C libraries your program needs through the FFI was not recorded."

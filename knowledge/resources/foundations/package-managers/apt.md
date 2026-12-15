@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apt"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: apt (Debian)
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: Core of Debian/Ubuntu system provisioning; front-ends like `apt` wrap apt-get/dpkg.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "3.2", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "3.2", lts: null, tracked_majors: [{major: "3", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: You provision Debian/Ubuntu hosts and containers, installing system .deb packages from signed repositories.
@@ -40,16 +40,17 @@ fit:
 relationships:
   - {target_id: 'tech:homebrew', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'apt and Homebrew are both system package managers, for Debian-family Linux and macOS respectively.', status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:nix', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'apt mutates shared system paths from signed repos; Nix instead builds isolated, reproducible environments.', status: verified, evidence_ids: [ev-002]}
+  - {target_id: "tech:dnf", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "apt and DNF are both system package manager front-ends for their respective Linux distributions.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: apt installs run as root from signed repos; add third-party repositories only with verified keys.}
 evidence:
   - {id: ev-001, claim: The apt-team/apt sources on Salsa are distributed under the GNU General Public License version 2 or later (COPYING)., source_url: 'https://salsa.debian.org/apt-team/apt/-/blob/main/COPYING', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Debian manpages document apt-get as the APT tool front-end for installing and upgrading packages from Debian repositories., source_url: 'https://manpages.debian.org/stable/apt/apt-get.8.en.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:apt: versions.latest_stable (source: https://9to5linux.com/debians-apt-3-2-released-with-history-undo-redo-and-rollback-support).'
-    source_url: https://9to5linux.com/debians-apt-3-2-released-with-history-undo-redo-and-rollback-support
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official apt-team/apt Salsa tag 3.2.0 publishes the apt 3.2.0 release in the recorded 3.2 line."
+    source_url: "https://salsa.debian.org/apt-team/apt/-/tags/3.2.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable APT 2.x minor was not recorded; check salsa.debian.org/apt-team/apt releases before pinning.
 spec:

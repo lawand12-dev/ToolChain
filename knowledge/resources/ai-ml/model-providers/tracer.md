@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tracer"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Tracer"
 aliases: ["Tracer ML", "TRACER Research Lab"]
@@ -43,13 +43,13 @@ software_status:
   note: "Research lab: hosted experiments at app.tracerml.ai plus open-weight releases; TRACER OSS repository is MIT-licensed (LICENSE fetched)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.3.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You need to find and mask personal data and secrets in documents (25 kinds, sensitivity 0-8) with an open-weight model you can fine-tune on your own labelled documents."
@@ -116,48 +116,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Tracer homepage describes PIIX-560m, an open-weight model that finds and masks personal data and secrets."
+    source_url: "https://tracerml.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official adrida/tracer LICENSE file states MIT License terms for Tracer."
+    source_url: "https://raw.githubusercontent.com/adrida/tracer/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official adrida/tracer repository presents TRACER as an open PyPI package for PII and secret detection."
+    source_url: "https://github.com/adrida/tracer"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Tracer documentation describes the TRACER toolkit for detecting personal data and secrets."
+    source_url: "https://app.tracerml.ai/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:tracer: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Tracer homepage lists TRACER OSS and Echo alongside its open-weight masking model."
+    source_url: "https://tracerml.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:tracer: links.documentation (source: https://app.tracerml.ai/docs).'
-    source_url: https://app.tracerml.ai/docs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Tracer documentation site covers the Tracer app and OSS toolkit documentation."
+    source_url: "https://app.tracerml.ai/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: registry draft applied to tech:tracer: versions.latest_stable (source: https://github.com/adrida/tracer/releases/tag/v0.3.0).'
-    source_url: https://github.com/adrida/tracer/releases/tag/v0.3.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official adrida/tracer release v0.3.0 confirms Tracer version 0.3.0."
+    source_url: "https://github.com/adrida/tracer/releases/tag/v0.3.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.3.0"
+    observed_at: "2026-12-15"
   - id: ev-012
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/adrida/tracer). adrida/tracer LICENSE fetched via GitHub MCP is the MIT License, the repo README presents TRACER as an open PyPI package, an…'
     source_url: https://github.com/adrida/tracer

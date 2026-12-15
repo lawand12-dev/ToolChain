@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ta-lib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "TA-Lib"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.8.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.8.4", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2015-06-01"}]}
 fit:
   use_when:
@@ -48,31 +48,45 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-008"]
+  - target_id: "tech:pandas"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TA-Lib technical-analysis indicators are applied to price series that Python workflows often hold in pandas DataFrames."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:polars"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TA-Lib indicators operate on numeric series, which Polars DataFrames also hold for expression-based processing."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists TA-Lib version 0.8.4 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/TA-Lib/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 746,337 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ta-lib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/TA-Lib/ta-lib/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official TA-Lib/ta-lib release v0.8.4 confirms latest stable version 0.8.4.", source_url: "https://github.com/TA-Lib/ta-lib/releases/tag/v0.8.4", source_tier: "tier1_official_primary", version_scope: "0.8.4", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official TA-Lib/ta-lib LICENSE states BSD 3-Clause terms with three redistribution conditions.", source_url: "https://raw.githubusercontent.com/TA-Lib/ta-lib/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official VERSION file in the v0.8.4 release tree contains version 0.8.4.", source_url: "https://raw.githubusercontent.com/TA-Lib/ta-lib/v0.8.4/VERSION", source_tier: "tier1_official_primary", version_scope: "0.8.4", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: BSD 3-Clause, free for open-source and commercial use; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/TA-Lib/ta-lib", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms TA-Lib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/TA-Lib/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.4","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:ta-lib: versions.tracked_majors (source: https://pypi.org/pypi/TA-Lib/json).'
-    source_url: https://pypi.org/pypi/TA-Lib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official TA-Lib/ta-lib repository contains the TA-Lib source code.", source_url: "https://github.com/TA-Lib/ta-lib", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official TA-Lib/ta-lib releases page publishes the 0.x release history."
+    source_url: "https://github.com/TA-Lib/ta-lib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official documentation for ta-lib is published at https://ta-lib.org/."
+    source_url: "https://ta-lib.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:ta-lib: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/TA-Lib/ta-lib).'
-    source_url: https://github.com/TA-Lib/ta-lib
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official README describes TA-Lib as implementing standard technical analysis algorithms used across the industry since 2001."
+    source_url: "https://raw.githubusercontent.com/TA-Lib/ta-lib/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ta-lib: PyPI requires_dist of TA-Lib@0.8.4: numpy (source: https://pypi.org/pypi/TA-Lib/json).'
-    source_url: https://pypi.org/pypi/TA-Lib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

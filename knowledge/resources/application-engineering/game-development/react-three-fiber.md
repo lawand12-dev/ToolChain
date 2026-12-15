@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-three-fiber"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "React Three Fiber"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 9.8.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"9.8.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2019-04-02"},{"major":"4","status":"eol","released_at":"2020-04-21","snapshot_path":"knowledge/versions/tech-react-three-fiber/4.md","migration_url":"https://api.github.com/repos/pmndrs/react-three-fiber/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2020-09-24","snapshot_path":"knowledge/versions/tech-react-three-fiber/5.md","migration_url":"https://registry.npmjs.org/%40react-three%2Ffiber"},{"major":"6","status":"eol","released_at":"2021-03-29","snapshot_path":"knowledge/versions/tech-react-three-fiber/6.md","migration_url":"https://registry.npmjs.org/%40react-three%2Ffiber"},{"major":"8","status":"unknown","released_at":"2022-03-30"},{"major":"9","status":"current","released_at":"2025-02-19"}]}
 fit:
   use_when:
@@ -42,46 +42,60 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:threejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-three-fiber is a React renderer for Threejs, per its README."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:react-three-drei"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-three-drei provides helper components and tools for React Three Fiber scenes."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-three/fiber version 9.8.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-three%2ffiber", "source_tier": "tier2_registry_advisory", "version_scope": "9.8.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,366,990 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-three/fiber", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:react-three-fiber: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pmndrs/react-three-fiber).'
-    source_url: https://github.com/pmndrs/react-three-fiber
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pmndrs/react-three-fiber release v9.8.2 confirms latest stable version 9.8.2.", source_url: "https://github.com/pmndrs/react-three-fiber/releases/tag/v9.8.2", source_tier: "tier1_official_primary", version_scope: "9.8.2", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pmndrs/react-three-fiber LICENSE states MIT License terms.", source_url: "https://raw.githubusercontent.com/pmndrs/react-three-fiber/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official packages/fiber readme describes react-three-fiber as a React renderer for Threejs."
+    source_url: "https://raw.githubusercontent.com/pmndrs/react-three-fiber/HEAD/packages/fiber/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:zustand for tech:react-three-fiber: npm registry dependencies of @react-three/fiber@9.8.2: zustand ^5.0.3 (source: https://registry.npmjs.org/%40react-three%2Ffiber).'
-    source_url: https://registry.npmjs.org/%40react-three%2Ffiber
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official packages/fiber/package.json at HEAD lists @react-three/fiber described as a React renderer for Threejs, with dependency zustand ^5.0.3."
+    source_url: "https://raw.githubusercontent.com/pmndrs/react-three-fiber/HEAD/packages/fiber/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:react-three-fiber: versions.tracked_majors (source: https://github.com/pmndrs/react-three-fiber/releases).'
-    source_url: https://github.com/pmndrs/react-three-fiber/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pmndrs/react-three-fiber repository contains the @react-three/fiber source code."
+    source_url: "https://github.com/pmndrs/react-three-fiber"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pmndrs/react-three-fiber). README for pmndrs/react-three-fiber describes “React renderer for Three.js enabling declarative 3D scenes in React.”; model/capabilities…'
     source_url: https://github.com/pmndrs/react-three-fiber
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40react-three%2Ffiber). npm time: major 5 last published 2021-01-23; major 9 first published 2022-08-02; zero publishes since || npm time: major…'
-    source_url: https://registry.npmjs.org/%40react-three%2Ffiber
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official pmndrs/react-three-fiber releases page publishes the 9.x release history."
+    source_url: "https://github.com/pmndrs/react-three-fiber/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official documentation for @react-three/fiber is published at https://docs.pmnd.rs/react-three-fiber."
+    source_url: "https://docs.pmnd.rs/react-three-fiber"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pmndrs/react-three-fiber/releases?per_page=100&page=1). github releases pmndrs/react-three-fiber: major 2 last tag v2.0.0 published 2019-04-02;…'
-    source_url: https://api.github.com/repos/pmndrs/react-three-fiber/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

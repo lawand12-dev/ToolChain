@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:owasp-top-10"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "OWASP Top 10"
 aliases: ["owasp top 10 web application security risks"]
@@ -34,12 +34,12 @@ software_status:
   note: "OWASP's periodic Top 10 list (2021 edition is the widely deployed baseline) framing web risk awareness and training."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You teach or audit web security and need the canonical Top 10 risk list as a shared starting vocabulary.", evidence_ids: ["ev-002"]}
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "resource:owasp-asvs", relation: "works_with", conditions: "ASVS turns Top 10 risk categories into verifiable security requirements for testing and review.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:owasp-zap", relation: "works_with", conditions: "ZAP supports hands-on testing against web targets while the Top 10 frames which risk classes to look for.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:semgrep", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Security teams map OWASP Top 10 risk categories to Semgrep SAST rules when scanning web applications.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -60,12 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The official OWASP Top 10 site publishes the Top 10 web application security risks awareness document.", source_url: "https://owasp.org/Top10/", source_tier: "tier1_official_primary", version_scope: "2021 edition baseline", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The OWASP Top 10 2021 pages enumerate risk categories such as broken access control, cryptographic failures, and injection with mitigations.", source_url: "https://owasp.org/Top10/2021/", source_tier: "tier1_official_primary", version_scope: "2021 edition", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repository LICENSE is the Creative Commons Attribution-ShareAlike 4.0 International Public License, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/OWASP/Top10/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:owasp-top-10: license.spdx (source: https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official OWASP/Top10 LICENSE file is the Creative Commons Attribution-ShareAlike 4.0 International Public License."
+    source_url: "https://raw.githubusercontent.com/OWASP/Top10/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX licence expression was verified for this document for this record on 2026-12-11; follow OWASP terms for reproduction."
   - "Edition status (2021 baseline versus newer editions in preparation) should be confirmed on owasp.org before citing a current list."

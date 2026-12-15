@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guile"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Guile"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Guile 3.x is the current line; it is the official extension language of the GNU project."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": [{"major": "3", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You embed a Scheme extension language in a C application or write GNU system tools in Scheme."
@@ -40,16 +40,17 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Guile embeds in C programs and C code can call into Guile facilities through its API.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both serve as embeddable extension languages; Guile embeds Scheme into C, Python embeds into many hosts.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:racket", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Guile and Racket are both Lisp/Scheme-family implementations used as embeddable extension languages.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Interpreters execute local code; review third-party libraries before loading them into an interpreter or embedded host."}
 evidence:
   - {"id": "ev-001", "claim": "The GNU Guile site presents Guile as GNU free software distributed under the GNU General Public License version 3 or later.", "source_url": "https://www.gnu.org/software/guile/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GNU describes Guile as an implementation of Scheme supporting R5RS and most of R6RS, with an efficient compiler and virtual machine and C/C++ integration.", "source_url": "https://www.gnu.org/software/guile/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:guile: versions.latest_stable (source: https://www.gnu.org/software/guile/).'
-    source_url: https://www.gnu.org/software/guile/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official GNU ftp directory for Guile lists the guile-3.0.12 release tarball."
+    source_url: "https://ftp.gnu.org/gnu/guile/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.12"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Guile 3.x minor was not recorded; check gnu.org/software/guile before pinning."
   - "Which parts of R6RS and R7RS your workload needs beyond R5RS was not recorded."

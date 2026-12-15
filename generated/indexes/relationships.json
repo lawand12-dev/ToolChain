@@ -1024,6 +1024,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:openshift",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server manages OpenShift resources alongside Kubernetes through the cluster API, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -4680,6 +4691,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Electron-Vite templates include React variants alongside Vue and vanilla starters.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -6311,6 +6333,54 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:passport-facebook",
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-facebook README describes authenticating with Facebook using OAuth 2.0.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:passport-github",
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-github README describes authenticating with GitHub using the OAuth 2.0 API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:passport-google-oauth20",
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-google-oauth20 README describes authenticating with Google using OAuth 2.0.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:requests-oauthlib",
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "requests-oauthlib provides first-class OAuth library support for the Requests library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ]
   },
@@ -6775,6 +6845,17 @@
         "relation": "works_with",
         "conditions": "ZAP supports hands-on testing against web targets while the Top 10 frames which risk classes to look for.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:semgrep",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Security teams map OWASP Top 10 risk categories to Semgrep SAST rules when scanning web applications.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -7586,6 +7667,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primer database and indexing topics map onto PostgreSQL deployments in production learning paths.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -7750,6 +7842,17 @@
         "target_id": "resource:freecodecamp",
         "relation": "alternative_to",
         "conditions": "Both are free structured web-development curricula; Odin is project/path based while freeCodeCamp is exercise/certification based.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Odin Project offers a Ruby learning path for full-stack web development.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -10407,6 +10510,17 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:stripe-stripe-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Adyen Web and Stripe.js both provide hosted payment checkout UI; Adyen Web offers Drop-in and Components while Stripe.js loads Stripe Elements.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -14137,6 +14251,18 @@
         ]
       },
       {
+        "source_id": "tech:testing-library-angular",
+        "target_id": "tech:angular",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@testing-library/angular tests Angular components with dom-testing-library, per its package manifest.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:virtua",
         "target_id": "tech:angular",
         "relation": "integrates_with",
@@ -16048,9 +16174,33 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:urql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apollo Client and urql are both GraphQL clients; Apollo Client highlights zero-config caching while urql highlights customisable exchanges.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:urql",
+        "target_id": "tech:apollo-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "urql and Apollo Client are both GraphQL clients; urql emphasises customisable exchanges while Apollo Client emphasises zero-config caching.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ]
   },
   "tech:apollo-server": {
     "outgoing": [
@@ -16512,6 +16662,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:dnf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "apt and DNF are both system package manager front-ends for their respective Linux distributions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -16679,6 +16840,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both store documents; ArangoDB adds native graph collections and AQL traversals.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:orientdb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ArangoDB and OrientDB are both multi-model databases combining document and graph storage.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -21617,7 +21789,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:flatbuffers",
+        "target_id": "tech:avro",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FlatBuffers and Avro are both schema-driven serialization formats; FlatBuffers focuses on zero-copy access while Avro is row-oriented.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:await-to-js": {
     "outgoing": [
@@ -21652,6 +21837,17 @@
         "target_version_range": null,
         "conditions": "Perl is a fuller general-purpose alternative where awk programs outgrow simple pattern-action processing.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ruby is a fuller scripting alternative for text-processing pipelines that awk one-liners handle in shell scripts.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -22027,6 +22223,17 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @aws-amplify/ui-react package.json lists react as a peer dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -25679,6 +25886,18 @@
         ]
       },
       {
+        "source_id": "tech:bleach",
+        "target_id": "tech:beautifulsoup4",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleach and Beautiful Soup both parse and manipulate HTML in Python; Bleach sanitizes against safelists while Beautiful Soup navigates parsed trees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:cartopy",
         "target_id": "tech:beautifulsoup4",
         "relation": "requires",
@@ -27033,6 +27252,18 @@
         "evidence_ids": [
           "ev-022"
         ]
+      },
+      {
+        "source_id": "tech:pysam",
+        "target_id": "tech:biopython",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pysam and Biopython are both Python bioinformatics libraries; Pysam focuses on SAM/BAM files while Biopython provides broader sequence and molecular-biology tools.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ]
   },
@@ -27240,6 +27471,28 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleach is a Python package requiring Python >=3.10, per its setup.py.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:beautifulsoup4",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleach and Beautiful Soup both parse and manipulate HTML in Python; Bleach sanitizes against safelists while Beautiful Soup navigates parsed trees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -27341,6 +27594,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both embed search in-process; Bleve targets Go applications and server indexes while Lunr targets JavaScript client-side search.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:solr",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleve and Solr both provide full-text search; Bleve is an embedded Go library while Solr is a standalone server.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -27702,6 +27966,17 @@
         "target_version_range": null,
         "conditions": "vLLM can serve BLOOM-family checkpoints where the serving version supports the architecture.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BLOOM checkpoints and their model card are published on Hugging Face Hub.",
+        "status": "verified",
         "evidence_ids": [
           "ev-001"
         ]
@@ -35323,6 +35598,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:pmd",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkstyle and PMD both analyse Java source code; Checkstyle focuses on style checks while PMD also detects code defects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -35530,6 +35816,17 @@
         "target_version_range": null,
         "conditions": "Zephyr offers a broader modern RTOS and driver ecosystem for constrained devices.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mbed",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ChibiOS and mbed RTOS both target embedded microcontrollers with real-time kernels and hardware abstraction layers.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -35950,6 +36247,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:web-vitals",
+        "target_id": "tech:chrome-devtools",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "web-vitals collects Core Web Vitals metrics in the browser, complementing Chrome DevTools performance inspection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ]
@@ -40092,6 +40401,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:spanner",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CockroachDB and Spanner are both globally distributed SQL databases designed for horizontal scale and strong consistency.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -40285,6 +40605,17 @@
         "relation": "alternative_to",
         "conditions": "Both are extensible IDEs with C/C++ tooling; Code::Blocks is lighter and C++-first, Eclipse CDT is a Java-heavy workbench platform.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:netbeans",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Code::Blocks and NetBeans are both IDEs with C/C++ tooling; Code::Blocks is a lighter C++-first IDE.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -40848,6 +41179,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:stackblitz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CodeSandbox SDK and StackBlitz both provide cloud development environments for running code remotely.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -40924,6 +41266,18 @@
         "target_version_range": null,
         "conditions": "Both provide cloud development environments; CodeSandbox centres browser sandboxes and previews, GitHub Codespaces centres GitHub-hosted VS Code workspaces.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:devcontainers",
+        "target_id": "tech:codespaces",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GitHub Codespaces is a cloud environment that can run Dev Containers development environments.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -41691,6 +42045,18 @@
         ]
       },
       {
+        "source_id": "tech:termcolor",
+        "target_id": "tech:colorama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "termcolor formats ANSI color codes for terminal output in Python, while colorama makes ANSI escape sequences work under Windows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:tox",
         "target_id": "tech:colorama",
         "relation": "requires",
@@ -41743,6 +42109,18 @@
         "evidence_ids": [
           "ev-002",
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:culori",
+        "target_id": "tech:colord",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "culori and Colord are both JavaScript color libraries; culori covers many color spaces with interpolation while Colord emphasises a small immutable API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       },
       {
@@ -44266,6 +44644,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:set-cookie-parser",
+        "target_id": "tech:cookie",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "set-cookie-parser parses Set-Cookie response headers into objects, while the cookie package parses Cookie request headers and serializes cookies for HTTP servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -47343,7 +47733,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:node-forge",
+        "target_id": "tech:crypto-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-forge and CryptoJS are both JavaScript cryptography libraries; node-forge additionally implements TLS and PKI in pure JavaScript.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:cryptography": {
     "outgoing": [
@@ -47894,7 +48297,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:soupsieve",
+        "target_id": "tech:cssselect2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Soup Sieve and cssselect2 both implement CSS selectors for markup trees; Soup Sieve is designed for Beautiful Soup 4 while cssselect2 targets ElementTree-like parsers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:csv-parse": {
     "outgoing": [
@@ -48442,6 +48858,17 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:colord",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "culori and Colord are both JavaScript color libraries; culori covers many color spaces with interpolation while Colord emphasises a small immutable API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
     "incoming": [
@@ -48526,6 +48953,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:jq",
+        "target_id": "tech:curl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl commonly fetches JSON over HTTP that is then piped through jq filters in shell pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:openssl",
         "target_id": "tech:curl",
@@ -49614,6 +50053,18 @@
         "source_id": "tech:vega",
         "target_id": "tech:d3",
         "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:visx-scale",
+        "target_id": "tech:d3",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Visx uses d3 for calculations and math under its React components, per the visx README.",
         "status": "verified",
         "evidence_ids": [
           "ev-007"
@@ -51025,6 +51476,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both monitor application errors and performance, with GlitchTip offering open-source Sentry-compatible error tracking and Datadog offering a commercial observability platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:highlight",
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highlight and Datadog are both observability platforms; Highlight adds session replay to error, log, and trace monitoring.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -54989,6 +55452,18 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "source_id": "tech:tus-js-client",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The tus-js-client README states it can be used inside Deno applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -55776,6 +56251,17 @@
         "target_version_range": null,
         "conditions": "VS Code is a reference Dev Containers implementor that attaches the editor to the container workspace.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:codespaces",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GitHub Codespaces is a cloud environment that can run Dev Containers development environments.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -57385,6 +57871,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:apt",
+        "target_id": "tech:dnf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "apt and DNF are both system package manager front-ends for their respective Linux distributions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:dpkg",
         "target_id": "tech:dnf",
@@ -60231,6 +60729,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:just",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "doit and just are both task runners; doit defines tasks in Python while just uses a dedicated command-runner syntax.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -61008,6 +61517,17 @@
         "target_version_range": null,
         "conditions": "DNF is the equivalent system package manager front-end for the RPM ecosystem on Fedora-family distributions.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rpm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dpkg and RPM are the respective Debian and RPM-family low-level package managers for installing binary packages.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -62461,6 +62981,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:luajit",
+        "target_id": "tech:duktape",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LuaJIT and Duktape are both embeddable lightweight scripting engines for host applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:quickjs",
         "target_id": "tech:duktape",
         "relation": "alternative_to",
@@ -63452,6 +63984,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-008",
+          "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:vega",
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vega and ECharts both render interactive visualizations in the browser; Vega uses a declarative JSON grammar while ECharts uses option configurations.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-009"
         ]
       }
@@ -66565,6 +67109,30 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:typescript-eslint-eslint-plugin",
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @typescript-eslint/eslint-plugin provides lint rules for TypeScript codebases in ESLint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:typescript-eslint-parser",
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @typescript-eslint/parser allows ESLint to lint TypeScript source code via TypeScript ESTree.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -68450,6 +69018,18 @@
         ]
       },
       {
+        "source_id": "tech:expo-vector-icons",
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @expo/vector-icons package description says it is a wrapper made compatible with Expo.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:flutter",
         "target_id": "tech:expo",
         "relation": "alternative_to",
@@ -68486,6 +69066,30 @@
         ]
       },
       {
+        "source_id": "tech:react-native-device-info",
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Native device-info native modules can be included in Expo development builds for React Native apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:react-native-screens",
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The react-native-screens README states screens are already integrated with Expo.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:solito",
         "target_id": "tech:expo",
         "relation": "alternative_to",
@@ -68513,6 +69117,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @expo/vector-icons package description says it is a wrapper made compatible with Expo.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -69277,6 +69892,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:forth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Factor and Forth are both concatenative stack-based languages with interactive development environments.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -69587,6 +70213,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:faker-js-faker",
+        "target_id": "tech:faker",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Faker.js and Python Faker both generate fake data for tests; Faker.js is the JavaScript and TypeScript package while Faker is Python.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:guardrails",
         "target_id": "tech:faker",
         "relation": "requires",
@@ -69613,6 +70251,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:faker",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Faker.js and Python Faker both generate fake data for tests; Faker.js is the JavaScript and TypeScript package while Faker is Python.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -73543,7 +74192,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:growthbook",
+        "target_id": "tech:flagsmith",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GrowthBook and Flagsmith are both open-source feature-flag platforms with self-hosting options.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:flake8": {
     "outgoing": [
@@ -73565,6 +74227,17 @@
         "target_version_range": null,
         "conditions": "Compare flake8 plus plugins with Ruff's fast compatible lint rules.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mypy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "flake8 and mypy are complementary Python checks commonly run together in continuous integration pipelines.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -74284,6 +74957,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Flask-SQLAlchemy pyproject.toml at tag 3.1.1 declares requires-python >=3.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": []
@@ -74296,6 +74980,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:avro",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FlatBuffers and Avro are both schema-driven serialization formats; FlatBuffers focuses on zero-copy access while Avro is row-oriented.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:msgpack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FlatBuffers and MessagePack are both serialization formats; FlatBuffers uses schemas with zero-copy access while MessagePack is schema-less.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -74723,6 +75429,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "wxWidgets wraps native platform widgets with a broad C++ API; FLTK draws its own lightweight widgets consistently across platforms.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:gtk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FLTK and GTK are both GUI toolkits for native applications; FLTK draws its own lightweight widgets while GTK provides a fuller widget set.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -75930,7 +76647,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:factor",
+        "target_id": "tech:forth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Factor and Forth are both concatenative stack-based languages with interactive development environments.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:fortran": {
     "outgoing": [
@@ -78692,9 +79422,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:ignite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Geode and Ignite are both distributed in-memory data grids for JVM applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ignite",
+        "target_id": "tech:geode",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ignite and Geode are both distributed in-memory data grids; Ignite emphasizes SQL tables and persistence.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:geopandas": {
     "outgoing": [
@@ -81834,6 +82588,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:wcmatch",
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "wcmatch and node-glob both match wildcard patterns; wcmatch is a Python library with path-centric glob translation while Glob is a JavaScript implementation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ]
@@ -85237,6 +86003,18 @@
         ]
       },
       {
+        "source_id": "tech:groovy",
+        "target_id": "tech:gradle",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Gradle build scripts are written in Groovy DSL and compile Groovy sources for the JVM.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:kotest",
         "target_id": "tech:gradle",
         "relation": "works_with",
@@ -85806,6 +86584,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:postman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Postman can send GraphQL queries to an endpoint implemented from the GraphQL specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -85933,6 +86722,18 @@
         "target_version_range": null,
         "conditions": "TerminusDB can be queried through its GraphQL API documented in the official how-to guide.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:urql",
+        "target_id": "tech:graphql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "urql is a GraphQL client, so it works against GraphQL APIs and schemas defined by the GraphQL specification.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-008"
         ]
@@ -86714,6 +87515,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gradle",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Gradle build scripts are written in Groovy DSL and compile Groovy sources for the JVM.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -86887,6 +87699,17 @@
         "target_version_range": null,
         "conditions": "Flags/experimentation-centred alternative to PostHog when product analytics are secondary to controlled experiments.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flagsmith",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GrowthBook and Flagsmith are both open-source feature-flag platforms with self-hosting options.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -87729,6 +88552,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:fltk",
+        "target_id": "tech:gtk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FLTK and GTK are both GUI toolkits for native applications; FLTK draws its own lightweight widgets while GTK provides a fuller widget set.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:wxwidgets",
         "target_id": "tech:gtk",
         "relation": "alternative_to",
@@ -88093,6 +88928,17 @@
         "target_version_range": null,
         "conditions": "Both serve as embeddable extension languages; Guile embeds Scheme into C, Python embeds into many hosts.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:racket",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Guile and Racket are both Lisp/Scheme-family implementations used as embeddable extension languages.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -89413,6 +90259,30 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:rehype-raw",
+        "target_id": "tech:hast-util-to-html",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:rehype-sanitize",
+        "target_id": "tech:hast-util-to-html",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -89550,6 +90420,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Godot is a general game engine with a visual editor; HaxeFlixel is a code-first 2D engine built on Haxe and OpenFL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HaxeFlixel and Unity are both game engines; HaxeFlixel is a code-first 2D Haxe engine while Unity ships a visual editor.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -89760,6 +90641,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both scale key-based data; HBase is self-hosted on Hadoop while DynamoDB is an AWS managed key-document service.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HBase and MongoDB are both distributed NoSQL databases; HBase builds on HDFS while MongoDB stores JSON-like documents.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -91157,6 +92049,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highlight and Datadog are both observability platforms; Highlight adds session replay to error, log, and trace monitoring.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -91173,7 +92076,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:prismjs",
+        "target_id": "tech:highlight-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prism and highlight.js are both JavaScript syntax highlighting libraries; Prism uses a plugin-based grammar system while highlight.js focuses on autodetection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:hnswlib": {
     "outgoing": [
@@ -92906,6 +93822,19 @@
         ]
       },
       {
+        "source_id": "tech:uritemplate",
+        "target_id": "tech:httpx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HTTPX is a Python HTTP client, and uritemplate expands RFC 6570 templates used to build templated endpoint URLs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:xinference",
         "target_id": "tech:httpx",
         "relation": "requires",
@@ -93123,6 +94052,18 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Hugging Face hosts Salesforce/wikitext with dataset-card splits/variants loadable via the datasets library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:bloom",
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BLOOM checkpoints and their model card are published on Hugging Face Hub.",
+        "status": "verified",
         "evidence_ids": [
           "ev-001"
         ]
@@ -94713,6 +95654,18 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:vue-i18n",
+        "target_id": "tech:i18next",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vue-i18n and i18next both provide internationalization; vue-i18n is a Vue plugin while i18next is framework-agnostic.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
       }
     ]
   },
@@ -95061,9 +96014,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:geode",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ignite and Geode are both distributed in-memory data grids; Ignite emphasizes SQL tables and persistence.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:geode",
+        "target_id": "tech:ignite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Geode and Ignite are both distributed in-memory data grids for JVM applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:ignore": {
     "outgoing": [
@@ -97660,6 +98637,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:matlab",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "J and MATLAB are both array-oriented languages used for numeric and data-processing work.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -99293,6 +100281,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:tomcat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jetty and Tomcat are both Java servlet containers used as embedded or standalone web servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -100531,6 +101530,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:curl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl commonly fetches JSON over HTTP that is then piped through jq filters in shell pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -100863,6 +101873,30 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:testing-library-user-event",
+        "target_id": "tech:jsdom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "user-event can simulate user events in jsdom environments when tests do not run in a real browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:turndown",
+        "target_id": "tech:jsdom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Turndown's Node.js UMD build operates on DOM documents, of the kind jsdom provides in Node.js test and scraping pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       }
     ]
@@ -101496,6 +102530,18 @@
         ]
       },
       {
+        "source_id": "tech:ujson",
+        "target_id": "tech:jsonschema",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python JSON Schema validation consumes JSON documents that encoders such as ujson produce.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:vllm",
         "target_id": "tech:jsonschema",
         "relation": "requires",
@@ -101597,6 +102643,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:pdf-lib",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsPDF and pdf-lib both create PDFs in JavaScript; jsPDF targets browser document generation while pdf-lib works across JavaScript runtimes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -101926,6 +102983,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:doit",
+        "target_id": "tech:just",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "doit and just are both task runners; doit defines tasks in Python while just uses a dedicated command-runner syntax.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:taskfile",
         "target_id": "tech:just",
@@ -110600,6 +111669,19 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:web-vitals",
+        "target_id": "tech:lighthouse",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "web-vitals and Lighthouse both assess web performance; web-vitals measures field metrics in real browsers while Lighthouse runs lab audits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-002"
+        ]
       }
     ]
   },
@@ -113163,6 +114245,17 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face Transformers provides model code for loading and running LLaVA checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -113523,6 +114616,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both embed key-value storage in-process; LMDB provides full ACID transactions while LevelDB provides atomic batches only.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LMDB and SQLite are both embedded databases; LMDB is a key-value store while SQLite is a relational SQL database.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -115366,6 +116470,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:duktape",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LuaJIT and Duktape are both embeddable lightweight scripting engines for host applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -115945,6 +117060,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:soupsieve",
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup can parse documents with the lxml parser and then apply Soup Sieve CSS selectors to the resulting tree.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -117620,6 +118747,18 @@
         ]
       },
       {
+        "source_id": "tech:turndown",
+        "target_id": "tech:marked",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Turndown converts HTML into Markdown in JavaScript, while marked compiles Markdown into HTML.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:vscode-vsce",
         "target_id": "tech:marked",
         "relation": "requires",
@@ -118268,7 +119407,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:j",
+        "target_id": "tech:matlab",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "J and MATLAB are both array-oriented languages used for numeric and data-processing work.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:matplotlib": {
     "outgoing": [
@@ -118898,7 +120050,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chibios",
+        "target_id": "tech:mbed",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ChibiOS and mbed RTOS both target embedded microcontrollers with real-time kernels and hardware abstraction layers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:mccabe": {
     "outgoing": [
@@ -124278,6 +125443,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ModernGL is a modern OpenGL binding for Python, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:pyopengl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ModernGL and PyOpenGL are both Python OpenGL bindings; ModernGL removes boilerplate and checks calls up front while PyOpenGL wraps OpenGL via ctypes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": [
@@ -124744,6 +125931,18 @@
         ]
       },
       {
+        "source_id": "tech:hbase",
+        "target_id": "tech:mongodb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HBase and MongoDB are both distributed NoSQL databases; HBase builds on HDFS while MongoDB stores JSON-like documents.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mongodb-compass",
         "target_id": "tech:mongodb",
         "relation": "works_with",
@@ -124751,6 +125950,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mongodb-memory-server",
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mongodb-memory-server downloads a mongod binary so tests can connect client libraries to a local MongoDB server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -124892,6 +126103,28 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mongodb-memory-server downloads a mongod binary so tests can connect client libraries to a local MongoDB server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:mongoose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "In-memory MongoDB servers started for tests let ODM libraries such as Mongoose connect as they would to a deployed MongoDB.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
       }
     ],
     "incoming": []
@@ -124932,7 +126165,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:mongodb-memory-server",
+        "target_id": "tech:mongoose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "In-memory MongoDB servers started for tests let ODM libraries such as Mongoose connect as they would to a deployed MongoDB.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ]
   },
   "tech:mongoose-c": {
     "outgoing": [
@@ -125280,6 +126526,28 @@
         "target_id": "tech:python",
         "relation": "works_with",
         "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:toolz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "more-itertools and toolz both provide Python functional utilities for iterables; more-itertools focuses on itertools recipes and routines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "more-itertools recipes operate on Python iterables, the input model that pandas Series and DataFrame constructors also accept.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-007"
         ]
@@ -125973,6 +127241,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:flatbuffers",
+        "target_id": "tech:msgpack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FlatBuffers and MessagePack are both serialization formats; FlatBuffers uses schemas with zero-copy access while MessagePack is schema-less.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -126868,6 +128148,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-026"
+        ]
+      },
+      {
+        "source_id": "tech:flake8",
+        "target_id": "tech:mypy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "flake8 and mypy are complementary Python checks commonly run together in continuous integration pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -129789,6 +131081,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:codeblocks",
+        "target_id": "tech:netbeans",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Code::Blocks and NetBeans are both IDEs with C/C++ tooling; Code::Blocks is a lighter C++-first IDE.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:eclipse",
         "target_id": "tech:netbeans",
         "relation": "alternative_to",
@@ -132477,6 +133781,28 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:openssl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-forge and OpenSSL both provide cryptography and PKI tooling; node-forge is a pure-JavaScript implementation while OpenSSL is a native C library with a CLI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:crypto-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-forge and CryptoJS are both JavaScript cryptography libraries; node-forge additionally implements TLS and PKI in pure JavaScript.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -134265,6 +135591,18 @@
         ]
       },
       {
+        "source_id": "tech:passport-local",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "passport-local is a Node.js Passport strategy distributed as an npm package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:passportjs",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -134291,6 +135629,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:pg-promise",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pg-promise is described in its package.json as a PostgreSQL interface for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -137181,6 +138531,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:pysam",
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alignment records read by Pysam can be converted into NumPy arrays for downstream numeric analysis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -143120,6 +144482,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:kubernetes-mcp-server",
+        "target_id": "tech:openshift",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server manages OpenShift resources alongside Kubernetes through the cluster API, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:kubevirt",
         "target_id": "tech:openshift",
         "relation": "works_with",
@@ -143346,6 +144720,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:node-forge",
+        "target_id": "tech:openssl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-forge and OpenSSL both provide cryptography and PKI tooling; node-forge is a pure-JavaScript implementation while OpenSSL is a native C library with a CLI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -145146,7 +146532,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:arangodb",
+        "target_id": "tech:orientdb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ArangoDB and OrientDB are both multi-model databases combining document and graph storage.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:orjson": {
     "outgoing": [
@@ -145367,6 +146766,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-011"
+        ]
+      },
+      {
+        "source_id": "tech:ujson",
+        "target_id": "tech:orjson",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ujson and orjson are both fast Python JSON libraries; ujson is a C encoder/decoder with Python bindings while orjson also serializes dataclasses and datetimes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -148832,6 +150243,18 @@
         ]
       },
       {
+        "source_id": "tech:more-itertools",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "more-itertools recipes operate on Python iterables, the input model that pandas Series and DataFrame constructors also accept.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:mplfinance",
         "target_id": "tech:pandas",
         "relation": "requires",
@@ -149166,6 +150589,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:ta-lib",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TA-Lib technical-analysis indicators are applied to price series that Python workflows often hold in pandas DataFrames.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -150368,6 +151803,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-facebook README describes authenticating with Facebook using OAuth 2.0.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": []
@@ -150389,6 +151835,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-github README describes authenticating with GitHub using the OAuth 2.0 API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": []
@@ -150406,6 +151863,17 @@
       {
         "target_id": "tech:passportjs",
         "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The passport-google-oauth20 README describes authenticating with Google using OAuth 2.0.",
         "status": "verified",
         "evidence_ids": [
           "ev-007"
@@ -150443,6 +151911,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "passport-local is a Node.js Passport strategy distributed as an npm package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -150777,6 +152256,18 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:paypal-react-paypal-js",
+        "target_id": "tech:paypal",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-paypal-js provides React components for the PayPal JS SDK, while PayPal server SDKs create and capture the orders those components check out.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -150826,6 +152317,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:paypal",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-paypal-js provides React components for the PayPal JS SDK, while PayPal server SDKs create and capture the orders those components check out.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:stripe-react-stripe-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide React payment components for hosted checkout; react-paypal-js targets PayPal checkout while Stripe React components target Payment Element flows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": []
@@ -150841,7 +152354,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:jspdf",
+        "target_id": "tech:pdf-lib",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsPDF and pdf-lib both create PDFs in JavaScript; jsPDF targets browser document generation while pdf-lib works across JavaScript runtimes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:react-pdf-renderer",
+        "target_id": "tech:pdf-lib",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both create PDF files in JavaScript; @react-pdf/renderer declares documents with React components while pdf-lib uses an imperative document API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:pdfjs-dist": {
     "outgoing": [
@@ -150895,6 +152433,17 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:pypdf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pdfminer.six and pypdf are both pure-Python PDF libraries; pdfminer.six focuses on extracting and analysing text layout while pypdf handles general PDF page operations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
         ]
       }
     ],
@@ -151270,6 +152819,28 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pendulum supports Python 3.10 and newer, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pytz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pendulum and pytz both support timezone-aware datetimes in Python; Pendulum provides its own datetime API while pytz supplies tzinfo timezone definitions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -151801,6 +153372,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pg-promise is described in its package.json as a PostgreSQL interface for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:prisma",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pg-promise and Prisma both access PostgreSQL from Node.js; pg-promise is a query interface built on node-postgres while Prisma is a schema-first ORM.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -154450,6 +156043,18 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:xxhash",
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "xxhash is installed with pip as a Python extension package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -155995,7 +157600,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:checkstyle",
+        "target_id": "tech:pmd",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkstyle and PMD both analyse Java source code; Checkstyle focuses on style checks while PMD also detects code defects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:pnpm": {
     "outgoing": [
@@ -156780,6 +158398,18 @@
         ]
       },
       {
+        "source_id": "tech:ta-lib",
+        "target_id": "tech:polars",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TA-Lib indicators operate on numeric series, which Polars DataFrames also hold for expression-based processing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:ultralytics",
         "target_id": "tech:polars",
         "relation": "requires",
@@ -157395,6 +159025,18 @@
         "target_version_range": null,
         "conditions": "PostgreSQL runs as a Compose service and is the default application database.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "resource:system-design-primer",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primer database and indexing topics map onto PostgreSQL deployments in production learning paths.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -158925,6 +160567,18 @@
         ]
       },
       {
+        "source_id": "tech:posthog-node",
+        "target_id": "tech:posthog",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The posthog-node package.json describes posthog-node as the PostHog Node.js integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:routerplus",
         "target_id": "tech:posthog",
         "relation": "works_with",
@@ -158973,6 +160627,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:posthog",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The posthog-node package.json describes posthog-node as the PostHog Node.js integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": [
@@ -159009,6 +160674,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:graphql",
+        "target_id": "tech:postman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Postman can send GraphQL queries to an endpoint implemented from the GraphQL specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:k6",
         "target_id": "tech:postman",
@@ -159674,6 +161351,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-010"
+        ]
+      },
+      {
+        "source_id": "tech:visx-responsive",
+        "target_id": "tech:preact",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Visx works with Preact by aliasing react and react-dom to preact/compat, per the visx README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -160365,6 +162054,18 @@
         ]
       },
       {
+        "source_id": "tech:pg-promise",
+        "target_id": "tech:prisma",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pg-promise and Prisma both access PostgreSQL from Node.js; pg-promise is a query interface built on node-postgres while Prisma is a schema-first ORM.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:postgresql",
         "target_id": "tech:prisma",
         "relation": "works_with",
@@ -160452,6 +162153,28 @@
       {
         "target_id": "tech:nodejs",
         "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:highlight-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prism and highlight.js are both JavaScript syntax highlighting libraries; Prism uses a plugin-based grammar system while highlight.js focuses on autodetection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:pygments",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prism highlights syntax in browsers and Node.js while Pygments is a Python syntax-highlighting package used by documentation generators.",
         "status": "conditional",
         "evidence_ids": [
           "ev-007"
@@ -161129,6 +162852,28 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "prompt_toolkit is a library for building powerful interactive command line applications in Python.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:textual",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "prompt-toolkit and Textual both build terminal interfaces in Python; prompt-toolkit provides line-editing prompts while Textual is a full TUI framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -165800,6 +167545,18 @@
         ]
       },
       {
+        "source_id": "tech:prismjs",
+        "target_id": "tech:pygments",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prism highlights syntax in browsers and Node.js while Pygments is a Python syntax-highlighting package used by documentation generators.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:python-arcade",
         "target_id": "tech:pygments",
         "relation": "requires",
@@ -166494,6 +168251,28 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pymssql is a DB-API interface for Python to Microsoft SQL Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:sqlalchemy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "As a DB-API driver, pymssql can serve as the database driver beneath SQLAlchemy Core and ORM connections to SQL Server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": [
@@ -166811,7 +168590,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:moderngl",
+        "target_id": "tech:pyopengl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ModernGL and PyOpenGL are both Python OpenGL bindings; ModernGL removes boilerplate and checks calls up front while PyOpenGL wraps OpenGL via ctypes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:pyopenssl": {
     "outgoing": [
@@ -167045,6 +168837,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-053"
+        ]
+      },
+      {
+        "source_id": "tech:pdfminer-six",
+        "target_id": "tech:pypdf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pdfminer.six and pypdf are both pure-Python PDF libraries; pdfminer.six focuses on extracting and analysing text layout while pypdf handles general PDF page operations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
         ]
       },
       {
@@ -167440,6 +169244,28 @@
         "target_id": "tech:python",
         "relation": "works_with",
         "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:biopython",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pysam and Biopython are both Python bioinformatics libraries; Pysam focuses on SAM/BAM files while Biopython provides broader sequence and molecular-biology tools.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alignment records read by Pysam can be converted into NumPy arrays for downstream numeric analysis.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-008"
         ]
@@ -170921,6 +172747,18 @@
         ]
       },
       {
+        "source_id": "tech:bleach",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleach is a Python package requiring Python >=3.10, per its setup.py.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:blender",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -171336,6 +173174,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:flask-sqlalchemy",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Flask-SQLAlchemy pyproject.toml at tag 3.1.1 declares requires-python >=3.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -171785,6 +173635,18 @@
         ]
       },
       {
+        "source_id": "tech:moderngl",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ModernGL is a modern OpenGL binding for Python, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:mojo",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -172029,6 +173891,18 @@
         ]
       },
       {
+        "source_id": "tech:pendulum",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pendulum supports Python 3.10 and newer, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:perl",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -172118,6 +173992,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:prompt-toolkit",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "prompt_toolkit is a library for building powerful interactive command line applications in Python.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -172239,6 +174125,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pymssql",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pymssql is a DB-API interface for Python to Microsoft SQL Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -173111,6 +175009,18 @@
         ]
       },
       {
+        "source_id": "tech:wcmatch",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The wcmatch pyproject.toml at tag 13.0 declares requires-python >=3.11.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:wcwidth",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -173145,6 +175055,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:wsproto",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The wsproto pyproject.toml at tag 1.3.2 declares requires-python >=3.10.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -174085,7 +176007,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:text-unidecode",
+        "target_id": "tech:python-slugify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slug-generation workflows start from transliterated ASCII text of the kind text-unidecode produces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:python-socketio": {
     "outgoing": [
@@ -175324,6 +177259,18 @@
         ]
       },
       {
+        "source_id": "tech:pendulum",
+        "target_id": "tech:pytz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pendulum and pytz both support timezone-aware datetimes in Python; Pendulum provides its own datetime API while pytz supplies tzinfo timezone definitions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:plotly",
         "target_id": "tech:pytz",
         "relation": "requires",
@@ -176414,7 +178361,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:qrcode",
+        "target_id": "tech:qr-code-styling",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "python-qrcode and QR Code Styling both generate QR codes; python-qrcode is pure Python while QR Code Styling is a JavaScript browser library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      }
+    ]
   },
   "tech:qrcode": {
     "outgoing": [
@@ -176432,6 +178392,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:qr-code-styling",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "python-qrcode and QR Code Styling both generate QR codes; python-qrcode is pure Python while QR Code Styling is a JavaScript browser library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
         ]
       }
     ],
@@ -177610,6 +179581,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:guile",
+        "target_id": "tech:racket",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Guile and Racket are both Lisp/Scheme-family implementations used as embeddable extension languages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:lisp",
         "target_id": "tech:racket",
@@ -179128,6 +181111,18 @@
         ]
       },
       {
+        "source_id": "resource:electron-vite",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Electron-Vite templates include React variants alongside Vue and vanilla starters.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "resource:freecodecamp",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -179315,6 +181310,18 @@
         "target_version_range": null,
         "conditions": "AWS Amplify provides JavaScript client libraries used to build cloud-backed applications, including React applications.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:aws-amplify-ui-react",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @aws-amplify/ui-react package.json lists react as a peer dependency.",
+        "status": "verified",
         "evidence_ids": [
           "ev-009"
         ]
@@ -180412,6 +182419,18 @@
         ]
       },
       {
+        "source_id": "tech:sentry-react",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react is the official Sentry SDK for monitoring React applications, per its package README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:shadcn-ui",
         "target_id": "tech:react",
         "relation": "requires",
@@ -180972,6 +182991,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:react-virtualized",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-data-grid and react-virtualized both render large datasets in React; react-data-grid is a full data grid component while react-virtualized provides windowed list and table components.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-table",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-data-grid and TanStack Table both power React data tables; react-data-grid ships a rendered grid component while TanStack Table is headless.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": []
@@ -180990,6 +183031,17 @@
         "target_id": "tech:types-react",
         "relation": "integrates_with",
         "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-dropzone lists @types/react as an optional peer dependency, supporting TypeScript React projects.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-007"
         ]
@@ -181069,6 +183121,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:react-hook-form",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Final Form and React Hook Form are both React form libraries; React Final Form uses subscription-based state while React Hook Form embraces native HTML form validation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -181159,6 +183222,18 @@
         "evidence_ids": [
           "ev-010"
         ]
+      },
+      {
+        "source_id": "tech:react-final-form",
+        "target_id": "tech:react-hook-form",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Final Form and React Hook Form are both React form libraries; React Final Form uses subscription-based state while React Hook Form embraces native HTML form validation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ]
   },
@@ -181243,6 +183318,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:vue-i18n",
+        "target_id": "tech:react-intl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vue-i18n and React Intl both localize component trees; vue-i18n targets Vue while React Intl targets React.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ]
@@ -181618,6 +183705,18 @@
         ]
       },
       {
+        "source_id": "tech:react-qr-code",
+        "target_id": "tech:react-native",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-qr-code works with React Native when paired with React Native SVG, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:shopify-flash-list",
         "target_id": "tech:react-native",
         "relation": "requires",
@@ -181721,7 +183820,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-native-mmkv",
+        "target_id": "tech:react-native-async-storage-async-storage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-native-mmkv offers synchronous MMKV storage around 30x faster than AsyncStorage for React Native key-value persistence.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:react-native-calendars": {
     "outgoing": [
@@ -181853,6 +183965,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Native device-info native modules can be included in Expo development builds for React Native apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-native-device-info ships TypeScript declarations referenced by the types field in its package.json.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": []
@@ -181978,6 +184112,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:react-native-async-storage-async-storage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-native-mmkv offers synchronous MMKV storage around 30x faster than AsyncStorage for React Native key-value persistence.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": []
@@ -182081,6 +184226,18 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:react-native-screens",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Safe area insets from this package are consumed by full-screen native views such as those provided by react-native-screens.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009",
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -182148,9 +184305,33 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:expo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The react-native-screens README states screens are already integrated with Expo.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:react-native-safe-area-context",
+        "target_id": "tech:react-native-screens",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Safe area insets from this package are consumed by full-screen native views such as those provided by react-native-screens.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009",
+          "ev-005"
+        ]
+      },
       {
         "source_id": "tech:react-navigation-bottom-tabs",
         "target_id": "tech:react-native-screens",
@@ -182208,7 +184389,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-qr-code",
+        "target_id": "tech:react-native-svg",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Using react-qr-code with React Native requires react-native-svg to be installed, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:react-native-webview": {
     "outgoing": [
@@ -182535,7 +184729,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-pdf-renderer",
+        "target_id": "tech:react-pdf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @react-pdf/renderer package creates PDF documents declared in React, while the react-pdf viewer package displays existing PDFs in the browser using PDF.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:react-pdf-renderer": {
     "outgoing": [
@@ -182546,6 +184753,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:react-pdf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @react-pdf/renderer package creates PDF documents declared in React, while the react-pdf viewer package displays existing PDFs in the browser using PDF.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:pdf-lib",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both create PDF files in JavaScript; @react-pdf/renderer declares documents with React components while pdf-lib uses an imperative document API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": []
@@ -182555,6 +184784,28 @@
       {
         "target_id": "tech:react",
         "relation": "requires",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:react-native",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-qr-code works with React Native when paired with React Native SVG, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:react-native-svg",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Using react-qr-code with React Native requires react-native-svg to be installed, per its README.",
         "status": "verified",
         "evidence_ids": [
           "ev-006"
@@ -182813,7 +185064,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-three-fiber",
+        "target_id": "tech:react-three-drei",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-three-drei provides helper components and tools for React Three Fiber scenes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:react-three-fiber": {
     "outgoing": [
@@ -182823,6 +185087,28 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:threejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-three-fiber is a React renderer for Threejs, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:react-three-drei",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-three-drei provides helper components and tools for React Three Fiber scenes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -182852,7 +185138,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-data-grid",
+        "target_id": "tech:react-virtualized",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-data-grid and react-virtualized both render large datasets in React; react-data-grid is a full data grid component while react-virtualized provides windowed list and table components.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:react-window": {
     "outgoing": [
@@ -184360,6 +186659,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:rehype-sanitize",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype-raw and rehype-sanitize are both rehype plugins used via unified().use(); rehype-raw parses raw HTML nodes again while rehype-sanitize drops HTML not allowed by a schema.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:hast-util-to-html",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -184370,6 +186691,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:rehype-sanitize",
+        "target_id": "tech:rehype-raw",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype-sanitize and rehype-raw are both rehype plugins used via unified().use(); rehype-sanitize drops HTML not allowed by a schema while rehype-raw parses raw HTML nodes again.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -184383,9 +186716,44 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:rehype-raw",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype-sanitize and rehype-raw are both rehype plugins used via unified().use(); rehype-sanitize drops HTML not allowed by a schema while rehype-raw parses raw HTML nodes again.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:hast-util-to-html",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype plugins transform hast HTML trees, which hast-util-to-html can serialize to HTML strings.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:rehype-raw",
+        "target_id": "tech:rehype-sanitize",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rehype-raw and rehype-sanitize are both rehype plugins used via unified().use(); rehype-raw parses raw HTML nodes again while rehype-sanitize drops HTML not allowed by a schema.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:release-it": {
     "outgoing": [
@@ -185758,6 +188126,18 @@
         ]
       },
       {
+        "source_id": "tech:uritemplate",
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "uritemplate expands URI templates such as the GitHub API endpoint shown in its README, a pattern HTTP clients use for templated URLs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:urllib3",
         "target_id": "tech:requests",
         "relation": "works_with",
@@ -185876,6 +188256,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "resource:oauth-2-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "requests-oauthlib provides first-class OAuth library support for the Requests library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -186882,6 +189273,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-029"
+        ]
+      },
+      {
+        "source_id": "tech:termcolor",
+        "target_id": "tech:rich",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add styled terminal output in Python; termcolor applies ANSI colors to strings while Rich renders rich text, tables, and Markdown for terminals.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -188039,6 +190442,18 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:dpkg",
+        "target_id": "tech:rpm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dpkg and RPM are the respective Debian and RPM-family low-level package managers for installing binary packages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -188473,6 +190888,18 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:the-odin-project",
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Odin Project offers a Ruby learning path for full-stack web development.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:artichoke",
         "target_id": "tech:ruby",
         "relation": "works_with",
@@ -188494,6 +190921,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:awk",
+        "target_id": "tech:ruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ruby is a fuller scripting alternative for text-processing pipelines that awk one-liners handle in shell scripts.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -194753,6 +197192,18 @@
         ]
       },
       {
+        "source_id": "resource:owasp-top-10",
+        "target_id": "tech:semgrep",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Security teams map OWASP Top 10 risk categories to Semgrep SAST rules when scanning web applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:codecov",
         "target_id": "tech:semgrep",
         "relation": "alternative_to",
@@ -195675,6 +198126,18 @@
         ]
       },
       {
+        "source_id": "tech:sentry-react",
+        "target_id": "tech:sentry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react is an official Sentry SDK that sends React errors to the Sentry platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:snyk-cli",
         "target_id": "tech:sentry",
         "relation": "requires",
@@ -195693,6 +198156,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:sentry-react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react depends on @sentry/browser, so React apps get browser instrumentation through the browser SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:sentry-nextjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @sentry/nextjs SDK includes browser-side instrumentation built on the @sentry/browser package for Next.js applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -195760,7 +198245,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sentry-browser",
+        "target_id": "tech:sentry-nextjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @sentry/nextjs SDK includes browser-side instrumentation built on the @sentry/browser package for Next.js applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:sentry-react": {
     "outgoing": [
@@ -195771,9 +198269,43 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react is the official Sentry SDK for monitoring React applications, per its package README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:sentry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react is an official Sentry SDK that sends React errors to the Sentry platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:sentry-browser",
+        "target_id": "tech:sentry-react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@sentry/react depends on @sentry/browser, so React apps get browser instrumentation through the browser SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:sentry-nextjs",
         "target_id": "tech:sentry-react",
@@ -196200,6 +198732,28 @@
       {
         "target_id": "tech:nodejs",
         "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:cookie",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "set-cookie-parser parses Set-Cookie response headers into objects, while the cookie package parses Cookie request headers and serializes cookies for HTTP servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:tough-cookie",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "set-cookie-parser returns parsed cookie objects from headers, while tough-cookie implements an RFC6265 cookie jar for Node.js.",
         "status": "conditional",
         "evidence_ids": [
           "ev-007"
@@ -196715,6 +199269,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-031"
+        ]
+      },
+      {
+        "source_id": "tech:xxhash",
+        "target_id": "tech:setuptools",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "xxhash builds its C extension through setuptools in its setup.py.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -198215,6 +200781,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The browser deno.json at tag v14.2.0 exports the TypeScript entry point ./src/index.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": [
@@ -198254,6 +200831,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server deno.json at tag v14.2.0 exports the TypeScript entry point ./src/index.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ],
@@ -199081,6 +201669,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-014"
+        ]
+      },
+      {
+        "source_id": "tech:text-unidecode",
+        "target_id": "tech:slugify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "text-unidecode transliterates Unicode text to ASCII as a basic Text::Unidecode port, while slugify builds URL slugs from text.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -200349,6 +202949,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:bleve",
+        "target_id": "tech:solr",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bleve and Solr both provide full-text search; Bleve is an embedded Go library while Solr is a standalone server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:elasticsearch",
         "target_id": "tech:solr",
         "relation": "alternative_to",
@@ -200667,6 +203279,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:cssselect2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Soup Sieve and cssselect2 both implement CSS selectors for markup trees; Soup Sieve is designed for Beautiful Soup 4 while cssselect2 targets ElementTree-like parsers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup can parse documents with the lxml parser and then apply Soup Sieve CSS selectors to the resulting tree.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -200909,7 +203543,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cockroachdb",
+        "target_id": "tech:spanner",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CockroachDB and Spanner are both globally distributed SQL databases designed for horizontal scale and strong consistency.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:spark": {
     "outgoing": [
@@ -203080,6 +205727,18 @@
         ]
       },
       {
+        "source_id": "tech:pymssql",
+        "target_id": "tech:sqlalchemy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "As a DB-API driver, pymssql can serve as the database driver beneath SQLAlchemy Core and ORM connections to SQL Server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:slack-sdk",
         "target_id": "tech:sqlalchemy",
         "relation": "integrates_with",
@@ -203638,6 +206297,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:lmdb",
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LMDB and SQLite are both embedded databases; LMDB is a key-value store while SQLite is a relational SQL database.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -204720,6 +207391,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:codesandbox-sdk",
+        "target_id": "tech:stackblitz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CodeSandbox SDK and StackBlitz both provide cloud development environments for running code remotely.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:sandpack",
         "target_id": "tech:stackblitz",
@@ -206742,9 +209425,33 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @stripe/react-stripe-js package.json ships TypeScript types at dist/react-stripe.d.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:paypal-react-paypal-js",
+        "target_id": "tech:stripe-react-stripe-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide React payment components for hosted checkout; react-paypal-js targets PayPal checkout while Stripe React components target Payment Element flows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:stripe-stripe-js": {
     "outgoing": [
@@ -206766,6 +209473,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:adyen-adyen-web",
+        "target_id": "tech:stripe-stripe-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Adyen Web and Stripe.js both provide hosted payment checkout UI; Adyen Web offers Drop-in and Components while Stripe.js loads Stripe Elements.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
       {
         "source_id": "tech:braintree-web",
         "target_id": "tech:stripe-stripe-js",
@@ -207778,6 +210497,17 @@
         ]
       },
       {
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Superstruct and Zod both validate data in TypeScript; Superstruct uses composable struct schemas while Zod uses TypeScript-first schema validation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "target_id": "tech:typescript",
         "relation": "integrates_with",
         "status": "verified",
@@ -208317,6 +211047,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:testing-library-svelte",
+        "target_id": "tech:svelte",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Svelte Testing Library provides utilities for testing Svelte components, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -209607,6 +212349,28 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TA-Lib technical-analysis indicators are applied to price series that Python workflows often hold in pandas DataFrames.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:polars",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TA-Lib indicators operate on numeric series, which Polars DataFrames also hold for expression-based processing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
       }
     ],
     "incoming": [
@@ -210758,7 +213522,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:react-data-grid",
+        "target_id": "tech:tanstack-table",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-data-grid and TanStack Table both power React data tables; react-data-grid ships a rendered grid component while TanStack Table is headless.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:tantivy": {
     "outgoing": [
@@ -212365,6 +215142,28 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:colorama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "termcolor formats ANSI color codes for terminal output in Python, while colorama makes ANSI escape sequences work under Windows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:rich",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add styled terminal output in Python; termcolor applies ANSI colors to strings while Rich renders rich text, tables, and Markdown for terminals.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -213427,6 +216226,28 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "target_id": "tech:angular",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@testing-library/angular tests Angular components with dom-testing-library, per its package manifest.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:testing-library-dom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@testing-library/angular is described in its manifest as testing Angular components with the dom-testing-library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": []
@@ -213443,6 +216264,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:testing-library-angular",
+        "target_id": "tech:testing-library-dom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@testing-library/angular is described in its manifest as testing Angular components with the dom-testing-library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
       {
         "source_id": "tech:testing-library-react",
         "target_id": "tech:testing-library-dom",
@@ -213529,7 +216362,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:testing-library-user-event",
+        "target_id": "tech:testing-library-react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "user-event is used with Testing Library packages such as @testing-library/react to fire events the way a user does.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:testing-library-svelte": {
     "outgoing": [
@@ -213537,6 +216383,28 @@
         "target_id": "tech:testing-library-dom",
         "relation": "requires",
         "status": "unknown",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:svelte",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Svelte Testing Library provides utilities for testing Svelte components, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @testing-library/svelte package declares a ./vitest export for Vitest-based test setups.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-004"
         ]
@@ -213552,6 +216420,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:testing-library-react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "user-event is used with Testing Library packages such as @testing-library/react to fire events the way a user does.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:jsdom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "user-event can simulate user events in jsdom environments when tests do not run in a real browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ],
@@ -213686,6 +216576,28 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:slugify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "text-unidecode transliterates Unicode text to ASCII as a basic Text::Unidecode port, while slugify builds URL slugs from text.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:python-slugify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slug-generation workflows start from transliterated ASCII text of the kind text-unidecode produces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -213806,6 +216718,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:prompt-toolkit",
+        "target_id": "tech:textual",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "prompt-toolkit and Textual both build terminal interfaces in Python; prompt-toolkit provides line-editing prompts while Textual is a full TUI framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -214451,6 +217375,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:react-three-fiber",
+        "target_id": "tech:threejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-three-fiber is a React renderer for Threejs, per its README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -216058,7 +218994,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:jetty",
+        "target_id": "tech:tomcat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jetty and Tomcat are both Java servlet containers used as embedded or standalone web servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:toml": {
     "outgoing": [
@@ -216534,6 +219483,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:more-itertools",
+        "target_id": "tech:toolz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "more-itertools and toolz both provide Python functional utilities for iterables; more-itertools focuses on itertools recipes and routines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -217140,6 +220101,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:set-cookie-parser",
+        "target_id": "tech:tough-cookie",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "set-cookie-parser returns parsed cookie objects from headers, while tough-cookie implements an RFC6265 cookie jar for Node.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       }
     ]
@@ -218955,6 +221928,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-026"
+        ]
+      },
+      {
+        "source_id": "tech:llava",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face Transformers provides model code for loading and running LLaVA checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -221638,6 +224623,28 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:marked",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Turndown converts HTML into Markdown in JavaScript, while marked compiles Markdown into HTML.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:jsdom",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Turndown's Node.js UMD build operates on DOM documents, of the kind jsdom provides in Node.js test and scraping pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -221715,6 +224722,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The tus-js-client README states it can be used inside Deno applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],
@@ -223759,6 +226777,18 @@
         ]
       },
       {
+        "source_id": "tech:react-dropzone",
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-dropzone lists @types/react as an optional peer dependency, supporting TypeScript React projects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:react-hook-form",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -223775,6 +226805,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:react-native-device-info",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "react-native-device-info ships TypeScript declarations referenced by the types field in its package.json.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -223833,6 +226875,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:simplewebauthn-browser",
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The browser deno.json at tag v14.2.0 exports the TypeScript entry point ./src/index.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:simplewebauthn-server",
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server deno.json at tag v14.2.0 exports the TypeScript entry point ./src/index.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -223901,6 +226967,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stripe-react-stripe-js",
+        "target_id": "tech:typescript",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @stripe/react-stripe-js package.json ships TypeScript types at dist/react-stripe.d.ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -224117,6 +227195,18 @@
         ]
       },
       {
+        "source_id": "tech:typescript-eslint-parser",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The parser leverages TypeScript ESTree so ESLint can lint TypeScript code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:underscore",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -224298,7 +227388,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:typescript-eslint-eslint-plugin",
+        "target_id": "tech:typescript-eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin is published from the typescript-eslint monorepo, the tooling that enables TypeScript with ESLint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:typescript-eslint-eslint-plugin": {
     "outgoing": [
@@ -224308,6 +227411,28 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @typescript-eslint/eslint-plugin provides lint rules for TypeScript codebases in ESLint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript-eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin is published from the typescript-eslint monorepo, the tooling that enables TypeScript with ESLint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -224338,6 +227463,28 @@
         "target_id": "tech:debug",
         "relation": "requires",
         "status": "unknown",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @typescript-eslint/parser allows ESLint to lint TypeScript source code via TypeScript ESTree.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The parser leverages TypeScript ESTree so ESLint can lint TypeScript code.",
+        "status": "verified",
         "evidence_ids": [
           "ev-004"
         ]
@@ -224673,6 +227820,28 @@
         "target_id": "tech:python",
         "relation": "works_with",
         "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:orjson",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ujson and orjson are both fast Python JSON libraries; ujson is a C encoder/decoder with Python bindings while orjson also serializes dataclasses and datetimes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:jsonschema",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python JSON Schema validation consumes JSON documents that encoders such as ujson produce.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-007"
         ]
@@ -225643,6 +228812,18 @@
         "evidence_ids": [
           "ev-002",
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:haxeflixel",
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HaxeFlixel and Unity are both game engines; HaxeFlixel is a code-first 2D Haxe engine while Unity ships a visual editor.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -226723,6 +229904,29 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "uritemplate expands URI templates such as the GitHub API endpoint shown in its README, a pattern HTTP clients use for templated URLs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:httpx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "HTTPX is a Python HTTP client, and uritemplate expands RFC 6570 templates used to build templated endpoint URLs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-009"
+        ]
       }
     ],
     "incoming": [
@@ -227042,9 +230246,44 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:graphql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "urql is a GraphQL client, so it works against GraphQL APIs and schemas defined by the GraphQL specification.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:apollo-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "urql and Apollo Client are both GraphQL clients; urql emphasises customisable exchanges while Apollo Client emphasises zero-config caching.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:apollo-client",
+        "target_id": "tech:urql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apollo Client and urql are both GraphQL clients; Apollo Client highlights zero-config caching while urql highlights customisable exchanges.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ]
   },
   "tech:usql": {
     "outgoing": [
@@ -228842,6 +232081,17 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vega and ECharts both render interactive visualizations in the browser; Vega uses a declarative JSON grammar while ECharts uses option configurations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
     "incoming": []
@@ -230251,6 +233501,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "tech:preact",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Visx works with Preact by aliasing react and react-dom to preact/compat, per the visx README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -230268,6 +233529,17 @@
       {
         "target_id": "tech:react",
         "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:d3",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Visx uses d3 for calculations and math under its React components, per the visx README.",
         "status": "verified",
         "evidence_ids": [
           "ev-007"
@@ -231336,6 +234608,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:testing-library-svelte",
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @testing-library/svelte package declares a ./vitest export for Vitest-based test setups.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -233341,6 +236625,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:i18next",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vue-i18n and i18next both provide internationalization; vue-i18n is a Vue plugin while i18next is framework-agnostic.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:react-intl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vue-i18n and React Intl both localize component trees; vue-i18n targets Vue while React Intl targets React.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
     "incoming": [
@@ -234671,6 +237977,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The wcmatch pyproject.toml at tag 13.0 declares requires-python >=3.11.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "wcmatch and node-glob both match wildcard patterns; wcmatch is a Python library with path-centric glob translation while Glob is a JavaScript implementation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
       }
     ],
     "incoming": [
@@ -234772,6 +238100,29 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:lighthouse",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "web-vitals and Lighthouse both assess web performance; web-vitals measures field metrics in real browsers while Lighthouse runs lab audits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:chrome-devtools",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "web-vitals collects Core Web Vitals metrics in the browser, complementing Chrome DevTools performance inspection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       }
     ],
@@ -235594,6 +238945,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-013"
+        ]
+      },
+      {
+        "source_id": "tech:wsproto",
+        "target_id": "tech:websockets",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "wsproto and websockets are both Python WebSocket libraries; wsproto is a pure state-machine protocol implementation while websockets provides client and server implementations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -237998,6 +241361,28 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "tech:websockets",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "wsproto and websockets are both Python WebSocket libraries; wsproto is a pure state-machine protocol implementation while websockets provides client and server implementations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The wsproto pyproject.toml at tag 1.3.2 declares requires-python >=3.10.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": [
@@ -239147,6 +242532,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "xxhash is installed with pip as a Python extension package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:setuptools",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "xxhash builds its C extension through setuptools in its setup.py.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -241794,6 +245201,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-022"
+        ]
+      },
+      {
+        "source_id": "tech:superstruct",
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Superstruct and Zod both validate data in TypeScript; Superstruct uses composable struct schemas while Zod uses TypeScript-first schema validation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
         ]
       },
       {

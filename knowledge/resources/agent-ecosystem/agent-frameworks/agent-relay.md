@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agent-relay"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Agent Relay"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 18.22.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "18", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You run Claude Code/Codex/Cursor sessions across teammates and want agents to ask each other directly instead of humans relaying messages between sessions."
@@ -111,36 +111,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:agent-relay: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Agent Relay site describes a messaging layer connecting coding agents and teammates agents across machines."
+    source_url: "https://agentrelay.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:agent-relay: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Agent Relay documentation describes starting with the agent-relay init command for Claude Code or Codex."
+    source_url: "https://agentrelay.com/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:agent-relay: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official agentworkforce/relay LICENSE file states Apache License Version 2.0 terms for the open-source relay core."
+    source_url: "https://raw.githubusercontent.com/agentworkforce/relay/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:codag for tech:agent-relay: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official agentworkforce/relay repository contains the open-source Agent Relay core."
+    source_url: "https://github.com/agentworkforce/relay"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:agent-relay: versions.latest_stable (source: https://github.com/AgentWorkforce/relay/releases/tag/v18.22.0).'
-    source_url: https://github.com/AgentWorkforce/relay/releases/tag/v18.22.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official agentworkforce/relay release v18.22.0 confirms Agent Relay version 18.22.0."
+    source_url: "https://github.com/agentworkforce/relay/releases/tag/v18.22.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.22.0"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: pricing model set to freemium from official pricing page (source: https://agentrelay.com/docs/getting-started). Agent Relay getting-started docs say start free with the open-source CLI and invite upgrading to the paid Agent Relay des…'
     source_url: https://agentrelay.com/docs/getting-started

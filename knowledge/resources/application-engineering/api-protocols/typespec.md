@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typespec"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "TypeSpec"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.19.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "1", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "Designing APIs model-first in TypeSpec and generating OpenAPI/JSON Schema and client/server bindings for multiple languages.", evidence_ids: ["ev-002"]}
@@ -85,49 +85,49 @@ security:
 evidence:
   - {id: "ev-001", claim: "TypeSpec is distributed under the MIT License in the microsoft/typespec repository on GitHub.", source_url: "https://github.com/microsoft/typespec/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TypeSpec documentation covers the language, compiler, libraries, emitters for OpenAPI/JSON Schema, versioning, and tooling.", source_url: "https://typespec.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @typespec/compiler latest stable version 1.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@typespec%2fcompiler","source_tier":"tier2_registry_advisory","version_scope":"1.19.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: ajv ^8.20.0 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official @typespec/compiler package.json identifies version 1.19.0 of the TypeSpec compiler package.", source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json", source_tier: "tier1_official_primary", version_scope: "1.19.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official @typespec/compiler package.json lists ajv among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:env-paths for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: env-paths ^4.0.0 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @typespec/compiler package.json lists env-paths among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:picocolors for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: picocolors ^1.1.1 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @typespec/compiler package.json lists picocolors among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:prettier for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: prettier ^3.10.1 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @typespec/compiler package.json lists prettier among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: semver ^7.8.6 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @typespec/compiler package.json lists semver among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: yaml ^2.9.1 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official @typespec/compiler package.json lists yaml among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:typespec: npm registry dependencies of @typespec/compiler@1.19.0: yargs ^18.2.0 (source: https://registry.npmjs.org/%40typespec%2Fcompiler).'
-    source_url: https://registry.npmjs.org/%40typespec%2Fcompiler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official @typespec/compiler package.json lists yargs among its dependencies."
+    source_url: "https://raw.githubusercontent.com/microsoft/typespec/HEAD/packages/compiler/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official TypeSpec releases."
   - "TypeSpec library/emitter major alignment specifics were not pinned here."

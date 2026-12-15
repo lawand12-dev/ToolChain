@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tolmo"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Tolmo"
 aliases: ["Tolmo security agents"]
@@ -41,13 +41,13 @@ software_status:
   note: "Hosted multi-agent security platform (pentesting, internal discovery, remediation) over a live production knowledge graph; CLI is open on GitHub without a licence file seen."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.58.9
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "You want continuous adversarial testing of production after each change, with findings proven exploitable rather than theoretical."
@@ -108,48 +108,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:tolmo: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Tolmo site describes pentesting, internal discovery, and remediation agents working from a production knowledge graph."
+    source_url: "https://tolmo.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:tolmo: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Tolmo documentation describes continuous pentesting of authorized production domains after changes."
+    source_url: "https://docs.tolmo.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:tolmo: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tolmohq/tolmo repository contains the Tolmo release artifacts for its security agents."
+    source_url: "https://github.com/tolmohq/tolmo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:tolmo: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Tolmo request-access documentation states Tolmo is invite-only for authorized production testing."
+    source_url: "https://docs.tolmo.com/request-access"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:tolmo: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Tolmo site describes proven findings with exploiting requests and retests of fixes."
+    source_url: "https://tolmo.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:tolmo: versions.latest_stable (source: https://github.com/tolmohq/tolmo/releases/tag/v0.58.9).'
-    source_url: https://github.com/tolmohq/tolmo/releases/tag/v0.58.9
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tolmohq/tolmo release v0.58.9 confirms Tolmo version 0.58.9."
+    source_url: "https://github.com/tolmohq/tolmo/releases/tag/v0.58.9"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.58.9"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Tolmo documentation describes its CLI and REST API for continuous pentesting workflows."
+    source_url: "https://docs.tolmo.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:tolmo: license.spdx (source: https://tolmo.com).'
-    source_url: https://tolmo.com
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: pricing model set to enterprise from official pricing page (source: https://docs.tolmo.com/request-access). Official Tolmo docs request-access page fetched this session states ''Tolmo is invite-only. You must have an invitation to sig…'
     source_url: https://docs.tolmo.com/request-access

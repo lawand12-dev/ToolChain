@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codeblocks"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Code::Blocks"
 aliases: ["CodeBlocks IDE"]
@@ -32,12 +32,12 @@ software_status:
   note: "Long-running open-source C/C++ IDE whose plugin system and compiler targeting (GCC/Clang/MSVC) remain its distinguishing trait."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "25.03"
-  tracked_majors: []
+  tracked_majors: [{"major": "25", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You learn or teach C/C++ and want a free, full IDE — editor, project manager, build, and debugger — without a commercial licence.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,7 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both edit code across platforms; Code::Blocks is a C/C++-centric IDE with built-in build/debug, VS Code is a general editor with extensions and LSP.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:eclipse", relation: "alternative_to", conditions: "Both are extensible IDEs with C/C++ tooling; Code::Blocks is lighter and C++-first, Eclipse CDT is a Java-heavy workbench platform.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:netbeans", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Code::Blocks and NetBeans are both IDEs with C/C++ tooling; Code::Blocks is a lighter C++-first IDE.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -59,12 +60,12 @@ evidence:
   - {id: "ev-002", claim: "Official Code::Blocks documentation documents Code::Blocks's official product/documentation surface.", source_url: "https://www.codeblocks.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 25.03 confirmed via Official Code::Blocks binary releases page: 'We have a Changelog for 25.03' and all setup downloads are codeblocks-25.03-* files. (accessed 2026-12-12).", "source_url": "https://www.codeblocks.org/downloads/binaries/", "source_tier": "tier1_official_primary", "version_scope": "25.03", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site calls Code::Blocks 'The free C/C++ and Fortran IDE'; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://www.codeblocks.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:codeblocks: license.spdx (source: https://www.codeblocks.org/license/).'
-    source_url: https://www.codeblocks.org/license/
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Code::Blocks license page states Code::Blocks is distributed under the GNU General Public License version 3."
+    source_url: "https://www.codeblocks.org/license/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check codeblocks.org before citing one."
   - "No single SPDX identifier is recorded here; check the Code::Blocks licence terms before redistributing modified builds."

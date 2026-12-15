@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:checkstyle"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Checkstyle"
 aliases: ["checkstyle"]
@@ -39,13 +39,13 @@ software_status:
   note: "XML config selects checks; ships google_checks.xml / sun_checks.xml, runs as CLI jar or Maven/Gradle plugin."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 14.5.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "14", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A Java codebase wants enforcement of a named coding standard (Google Java Style / Sun conventions) in build and CI."
@@ -71,6 +71,13 @@ relationships:
     conditions: "Checkstyle analyses Java source files against XML-configured rules."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pmd"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Checkstyle and PMD both analyse Java source code; Checkstyle focuses on style checks while PMD also detects code defects."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
@@ -90,12 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:checkstyle: versions.latest_stable (source: https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0).'
-    source_url: https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official checkstyle/checkstyle release checkstyle-14.5.0 publishes Checkstyle 14.5.0."
+    source_url: "https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Checkstyle version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Whether google_checks or a custom config fits a codebase needs a per-project decision."
