@@ -1,5 +1,5 @@
 /** Local project choices + change alerts. Stored on disk; never uploaded. */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolveEntity } from "@toolchain-run/catalog-core";
 import type { CatalogRecord, RedirectsRegistry } from "@toolchain-run/catalog-schema";
 
@@ -20,8 +20,21 @@ const DEFAULT_FILE = ".catalog-choices.json";
 export function loadChoices(file = DEFAULT_FILE): CatalogChoice[] {
   if (!existsSync(file)) return [];
   try {
-    return JSON.parse(readFileSync(file, "utf8")) as CatalogChoice[];
+    const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
+    if (
+      !Array.isArray(parsed) ||
+      !parsed.every((c) => c !== null && typeof c === "object" && !Array.isArray(c))
+    ) {
+      throw new Error("invalid choices shape");
+    }
+    return parsed as CatalogChoice[];
   } catch {
+    // Quarantine corrupt data instead of letting the next save overwrite it.
+    try {
+      renameSync(file, `${file}.corrupt`);
+    } catch {
+      // best effort only
+    }
     return [];
   }
 }

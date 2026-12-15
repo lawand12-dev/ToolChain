@@ -205,11 +205,21 @@ program
   .command("search")
   .description("Search verified catalog resources with hard pre-filters")
   .argument("[query...]")
-  .option("-k, --kind <kind...>", "Filter by canonical resource kind(s)")
+  .option(
+    "-k, --kind <kind>",
+    "Filter by canonical resource kind(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
   .option("--category <slug>", "Filter by primary category slug")
   .option("--subcategory <slug>", "Filter by subcategory slug")
-  .option("-c, --categories <categories...>", "Filter by categories")
-  .option("-t, --tag <tags...>", "Filter by controlled tag(s)")
+  .option(
+    "-c, --categories <categories>",
+    "Filter by categories (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("-t, --tag <tags>", "Filter by controlled tag(s) (repeatable)", collectRepeatable, [])
   .option("--license <spdx>", "Filter by SPDX license identifier")
   .option("--compatible-with <id>", "Filter to resources with a compatibility edge to ID")
   .option("--language <lang>", "Filter by supported language")
@@ -217,35 +227,30 @@ program
   .option("--pricing <model>", "Filter by pricing model")
   .option("--open-source", "Only verified open-source licenses")
   .option("--self-hostable", "Only self-hostable resources")
-  .option("--lifecycle <status...>", "Filter by lifecycle status")
+  .option("--lifecycle <status>", "Filter by lifecycle status (repeatable)", collectRepeatable, [])
+  .option("--exclude-kind <kind>", "Exclude resource kind(s) (repeatable)", collectRepeatable, [])
+  .option("--exclude-tag <tag>", "Exclude tag(s) (repeatable)", collectRepeatable, [])
   .option(
-    "--exclude-kind <kind...>",
-    "Exclude resource kind(s) (repeatable)",
-    collectRepeatable,
-    [],
-  )
-  .option("--exclude-tag <tag...>", "Exclude tag(s) (repeatable)", collectRepeatable, [])
-  .option(
-    "--exclude-license <spdx...>",
+    "--exclude-license <spdx>",
     "Exclude SPDX license identifier(s) (repeatable)",
     collectRepeatable,
     [],
   )
   .option(
-    "--exclude-pricing-model <model...>",
+    "--exclude-pricing-model <model>",
     "Exclude pricing model(s) (repeatable)",
     collectRepeatable,
     [],
   )
-  .option("--exclude-id <id...>", "Exclude resource ID(s) (repeatable)", collectRepeatable, [])
+  .option("--exclude-id <id>", "Exclude resource ID(s) (repeatable)", collectRepeatable, [])
   .option(
-    "--version-status <status...>",
+    "--version-status <status>",
     "Filter by tracked-major status: current | supported | maintenance | eol | unknown (repeatable)",
     collectRepeatable,
     [],
   )
   .option(
-    "--spec-equals <key=value...>",
+    "--spec-equals <key=value>",
     "Dotted-path equality filter, e.g. spec.read_only=true (repeatable)",
     collectRepeatable,
     [],
@@ -295,6 +300,12 @@ program
         process.exitCode = 1;
         return;
       }
+      const rawLimit = Number(opts.limit ?? "8");
+      if (!Number.isInteger(rawLimit) || rawLimit < 1) {
+        process.stderr.write(`Invalid --limit: ${opts.limit} (expected a positive integer)\n`);
+        process.exitCode = 1;
+        return;
+      }
       const c = db();
       const results = searchCatalog(c, {
         query: query.join(" "),
@@ -319,7 +330,7 @@ program
         versionStatusIn: opts.versionStatus as never,
         specEquals,
         excludeAdvisorySeverity: opts.excludeAdvisorySeverity as never,
-        limit: Math.min(20, Math.max(1, Number(opts.limit) || 8)),
+        limit: Math.min(20, rawLimit),
       });
       if (opts.format === "human") {
         if (results.length === 0) {
@@ -446,10 +457,30 @@ program
   .description("Compare 2 to 5 resources side by side without declaring a winner")
   .argument("<ids...>")
   .action((ids: string[]) => {
+    if (ids.length < 2 || ids.length > 5) {
+      process.stderr.write(`compare expects 2 to 5 ids, got ${ids.length}\n`);
+      process.exitCode = 1;
+      return;
+    }
     const c = db();
     const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
-    out(json(compareResources(recordsForIds(c, resolved.slice(0, 5)), resolved.slice(0, 5))));
+    const knownRecords = recordsForIds(c, resolved);
+    const knownIds = new Set(knownRecords.map((r) => r.id));
+    const missing = resolved.filter((id) => !knownIds.has(id));
     c.db.close();
+    if (knownRecords.length < 2) {
+      process.stderr.write(
+        `compare needs at least 2 known ids; missing: ${missing.join(", ") || "none"}\n`,
+      );
+      process.exitCode = 1;
+      return;
+    }
+    out(
+      json({
+        ...compareResources(knownRecords, [...knownIds]),
+        ...(missing.length > 0 ? { missing_ids: missing } : {}),
+      }),
+    );
   });
 
 program
@@ -457,10 +488,7 @@ program
   .description("Inspect verified outgoing and incoming compatibility edges for a resource")
   .argument("<id>")
   .option("--target <id>", "Filter edges to a specific target resource ID")
-  .option(
-    "--relation <rel...>",
-    "Filter by relation type (works_with, alternative_to, requires, ...)",
-  )
+  .option("--relation <rel>", "Filter by relation type (works_with, alternative_to, requires, ...)")
   .option("--depth <n>", "Multi-hop BFS traversal depth (1-4)", "1")
   .action((id: string, opts: { target?: string; relation?: string[]; depth: string }) => {
     const c = db();
@@ -472,7 +500,14 @@ program
       process.exitCode = 1;
       return;
     }
-    const maxDepth = Math.min(4, Math.max(1, Number(opts.depth) || 1));
+    const rawDepth = Number(opts.depth ?? "1");
+    if (!Number.isInteger(rawDepth) || rawDepth < 1) {
+      process.stderr.write(`Invalid --depth: ${opts.depth} (expected a positive integer)\n`);
+      process.exitCode = 1;
+      c.db.close();
+      return;
+    }
+    const maxDepth = Math.min(4, rawDepth);
     if (maxDepth > 1 && !opts.target) {
       const traversal = traverseCompatibilityGraph(allRecords(c), canonicalId, {
         maxDepth,
@@ -497,15 +532,16 @@ program
   .argument("<to>")
   .option("--max-depth <n>", "Max hop depth (1-6)", "4")
   .action((from: string, to: string, opts: { maxDepth: string }) => {
+    const rawMaxDepth = Number(opts.maxDepth ?? "4");
+    if (!Number.isInteger(rawMaxDepth) || rawMaxDepth < 1) {
+      process.stderr.write(`Invalid --max-depth: ${opts.maxDepth} (expected a positive integer)\n`);
+      process.exitCode = 1;
+      return;
+    }
     const c = db();
     const fromId = resolveRedirectId(c, from).canonicalId;
     const toId = resolveRedirectId(c, to).canonicalId;
-    const path = findDependencyPath(
-      allRecords(c),
-      fromId,
-      toId,
-      Math.min(6, Math.max(1, Number(opts.maxDepth) || 4)),
-    );
+    const path = findDependencyPath(allRecords(c), fromId, toId, Math.min(6, rawMaxDepth));
     c.db.close();
     out(
       JSON.stringify(
@@ -904,7 +940,12 @@ program
       return;
     }
     const col = storeGetCollection(c, slug);
-    out(col ? json(col) : `collection not found: ${slug}`);
+    if (col) {
+      out(json(col));
+    } else {
+      process.stderr.write(`collection not found: ${slug}\n`);
+      process.exitCode = 1;
+    }
     c.db.close();
   });
 
@@ -936,14 +977,31 @@ program
   .alias("blueprint")
   .description("Generate a deterministic, zero-LLM engineering preparation blueprint")
   .argument("<description...>")
-  .option("-l, --lang <languages...>", "Preferred programming languages (e.g. TypeScript Python)")
-  .option("-d, --deploy <target>", "Deployment target (self-hosted, cloud, edge, kubernetes)")
-  .option("-r, --req <requirements...>", "Explicit project requirements")
   .option(
-    "--constraint <constraints...>",
-    "Hard constraints (open-source-only, permissive-license, self-hosted)",
+    "-l, --lang <language>",
+    "Preferred programming languages (repeatable, e.g. --lang TypeScript --lang Python)",
+    collectRepeatable,
+    [],
   )
-  .option("--existing <ids...>", "Existing stack resource IDs or names")
+  .option("-d, --deploy <target>", "Deployment target (self-hosted, cloud, edge, kubernetes)")
+  .option(
+    "-r, --req <requirement>",
+    "Explicit project requirements (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--constraint <constraint>",
+    "Hard constraints (repeatable: open-source-only, permissive-license, self-hosted)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--existing <id>",
+    "Existing stack resource IDs or names (repeatable)",
+    collectRepeatable,
+    [],
+  )
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
@@ -979,17 +1037,28 @@ program
       });
       if (opts.emitStarter) {
         const kit = buildOnboardingStarterKit(bp);
-        mkdirSync(join(opts.emitStarter, "docs/adr"), { recursive: true });
-        writeFileSync(join(opts.emitStarter, "AGENTS.md"), kit.agents_md, "utf8");
-        writeFileSync(join(opts.emitStarter, ".mcp.json"), kit.mcp_json, "utf8");
-        writeFileSync(join(opts.emitStarter, "docs/adr/001-initial-stack.md"), kit.adr_md, "utf8");
-        writeFileSync(
-          join(opts.emitStarter, "toolchain.lock.json"),
-          kit.toolchain_lock_json,
-          "utf8",
-        );
+        const targets = [
+          ["AGENTS.md", kit.agents_md],
+          [".mcp.json", kit.mcp_json],
+          ["docs/adr/001-initial-stack.md", kit.adr_md],
+          ["toolchain.lock.json", kit.toolchain_lock_json],
+        ] as const;
+        const written: string[] = [];
+        const skipped: string[] = [];
+        for (const [rel, content] of targets) {
+          const target = join(opts.emitStarter, rel);
+          if (existsSync(target)) {
+            skipped.push(rel);
+            continue;
+          }
+          mkdirSync(dirname(target), { recursive: true });
+          writeFileSync(target, content, "utf8");
+          written.push(rel);
+        }
         out(
-          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md, toolchain.lock.json`,
+          `Wrote starter kit to ${opts.emitStarter}: ${written.join(", ") || "(nothing new)"}${
+            skipped.length > 0 ? `; skipped existing: ${skipped.join(", ")}` : ""
+          }`,
         );
         return;
       }
@@ -1007,7 +1076,12 @@ program
     const { canonicalId } = resolveRedirectId(c, id);
     const r = storeGet(c, canonicalId);
     const s = (r?._sections ?? []).find((x) => x.name.toLowerCase() === name.toLowerCase());
-    out(s?.body ?? `no section "${name}"`);
+    if (!s) {
+      process.stderr.write(`no section "${name}" for ${canonicalId}\n`);
+      process.exitCode = 1;
+    } else {
+      out(s.body);
+    }
     c.db.close();
   });
 
@@ -1019,7 +1093,13 @@ program
     const c = db();
     const { canonicalId } = resolveRedirectId(c, id);
     const r = storeGet(c, canonicalId);
-    for (const s of r?._sections ?? []) out(s.name);
+    if (!r) {
+      process.stderr.write(`not found: ${id}\n`);
+      process.exitCode = 1;
+      c.db.close();
+      return;
+    }
+    for (const s of r._sections ?? []) out(s.name);
     c.db.close();
   });
 
@@ -1027,6 +1107,13 @@ program
   .command("build")
   .description("Build catalog JSON + SQLite + indexes")
   .action(() => {
+    if (!existsSync("scripts/build-catalog.ts")) {
+      process.stderr.write(
+        "`build` requires a ToolChain repo checkout (scripts/ not found in cwd)\n",
+      );
+      process.exitCode = 1;
+      return;
+    }
     execFileSync("npx", ["tsx", "scripts/build-catalog.ts"], { stdio: "inherit" });
     execFileSync("npx", ["tsx", "scripts/build-sqlite.mjs"], { stdio: "inherit" });
   });
@@ -1035,6 +1122,13 @@ program
   .command("validate")
   .description("Validate entries + taxonomy + reference integrity + prompt-injection checks")
   .action(() => {
+    if (!existsSync("scripts/build-catalog.ts")) {
+      process.stderr.write(
+        "`validate` requires a ToolChain repo checkout (scripts/ not found in cwd)\n",
+      );
+      process.exitCode = 1;
+      return;
+    }
     execFileSync("npx", ["tsx", "scripts/build-catalog.ts"], { stdio: "inherit" });
     execFileSync("npx", ["tsx", "scripts/validate-references.ts"], { stdio: "inherit" });
   });
@@ -1214,8 +1308,8 @@ program
   .requiredOption("--resource <id>")
   .requiredOption("--project <name>")
   .option("--rationale <text>", "", "")
-  .option("--constraint <c...>", "", [])
-  .option("--alternative <a...>", "", [])
+  .option("--constraint <c>", "", collectRepeatable, [])
+  .option("--alternative <a>", "", collectRepeatable, [])
   .option("--id <id>")
   .action(
     (opts: {
@@ -1286,9 +1380,7 @@ program
   .action((query: string[]) => {
     const c = db();
     const records = lightResolveRecords(c);
-    const redirectRows = c.db
-      .prepare("SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects")
-      .all() as {
+    let redirectRows: {
       from_id?: string;
       from_path?: string;
       to_id: string;
@@ -1296,7 +1388,14 @@ program
       type: "path_move" | "id_alias" | "merge";
       moved_at: string;
       reason: string;
-    }[];
+    }[] = [];
+    try {
+      redirectRows = c.db
+        .prepare("SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects")
+        .all() as typeof redirectRows;
+    } catch {
+      redirectRows = [];
+    }
     c.db.close();
     const res = resolveEntity(
       records,
@@ -1445,11 +1544,17 @@ program
   .description("Check whether a newer @toolchain-run/catalog-cli is published on npm")
   .option("--format <fmt>", "Output format: human | json", "human")
   .action(async (opts: { format: string }) => {
+    if (opts.format !== "human" && opts.format !== "json") {
+      process.stderr.write(`Invalid --format: ${opts.format} (expected human | json)\n`);
+      process.exitCode = 1;
+      return;
+    }
     const result = await fetchLatestVersion(PACKAGE_NAME, undefined, {
       currentVersion: CLI_VERSION,
     });
     if (opts.format === "json") {
       out(json({ ...result, package: PACKAGE_NAME, current: CLI_VERSION }));
+      if (result.error) process.exitCode = 1;
       return;
     }
     if (result.error) {
