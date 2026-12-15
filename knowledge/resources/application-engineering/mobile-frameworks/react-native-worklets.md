@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-native-worklets"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React Native Worklets"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-worklets", github_repo: "software-mansion/react-native-reanimated"}
 links:
   official_site: "https://docs.swmansion.com/react-native-worklets"
-  documentation: null
+  documentation: "https://github.com/software-mansion/react-native-reanimated/blob/HEAD/packages/react-native-worklets/README.md"
   repository: https://github.com/software-mansion/react-native-reanimated
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.14.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.14.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2025-03-10"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:react-native"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-native-worklets declares react-native as a peer dependency."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-native-worklets declares react as a peer dependency."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-native-worklets version 0.14.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-native-worklets", "source_tier": "tier2_registry_advisory", "version_scope": "0.14.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 15,392,843 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-native-worklets", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-native-worklets module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-native-worklets","source_tier":"tier2_registry_advisory","version_scope":"0.14.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-native-worklets: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-worklets).'
-    source_url: https://registry.npmjs.org/react-native-worklets
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official software-mansion/react-native-reanimated LICENSE file is the license text for React Native Worklets (MIT).", source_url: "https://github.com/software-mansion/react-native-reanimated/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official software-mansion/react-native-reanimated release worklets-0.14.1 confirms version 0.14.1 of React Native Worklets.", source_url: "https://github.com/software-mansion/react-native-reanimated/releases/tag/worklets-0.14.1", source_tier: "tier1_official_primary", version_scope: "0.14.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares React Native Worklets: The React Native multithreading library.", source_url: "https://github.com/software-mansion/react-native-reanimated/blob/HEAD/packages/react-native-worklets/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository software-mansion/react-native-reanimated is the upstream source repository for React Native Worklets."
+    source_url: "https://github.com/software-mansion/react-native-reanimated"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:react-native-worklets: links.repository (source: https://github.com/software-mansion/react-native-reanimated).'
-    source_url: https://github.com/software-mansion/react-native-reanimated
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD declares React Native Worklets: The React Native multithreading library."
+    source_url: "https://github.com/software-mansion/react-native-reanimated/blob/HEAD/packages/react-native-worklets/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:react-native-worklets: npm registry dependencies of react-native-worklets@0.14.1: ^7.7.4 (source: https://registry.npmjs.org/react-native-worklets).'
-    source_url: https://registry.npmjs.org/react-native-worklets
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json at HEAD lists semver among React Native Worklets's dependency fields."
+    source_url: "https://github.com/software-mansion/react-native-reanimated/blob/HEAD/packages/react-native-worklets/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

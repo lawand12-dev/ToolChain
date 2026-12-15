@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:style-loader"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "style-loader"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "style-loader", github_repo: "webpack-contrib/style-loader"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/webpack-contrib/style-loader/blob/HEAD/README.md"
   repository: "https://github.com/webpack-contrib/style-loader"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-02-24"},{"major":"1","status":"eol","released_at":"2019-08-06"},{"major":"2","status":"eol","released_at":"2020-10-09"},{"major":"3","status":"eol","released_at":"2021-06-24"},{"major":"4","status":"current","released_at":"2024-04-08"}]}
 fit:
   use_when:
@@ -42,40 +42,54 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:css-loader"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "style-loader injects CSS into the DOM and commonly chains with css-loader in webpack pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:mini-css-extract-plugin"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "style-loader and mini-css-extract-plugin both integrate CSS with webpack; style-loader injects styles at runtime while mini-css-extract-plugin emits separate CSS files."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists style-loader version 4.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/style-loader", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 28,428,924 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/style-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:style-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/style-loader).'
-    source_url: https://github.com/webpack/style-loader
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack-contrib/style-loader LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/webpack-contrib/style-loader/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack-contrib/style-loader release v4.0.0 confirms version 4.0.0.", source_url: "https://github.com/webpack-contrib/style-loader/releases/tag/v4.0.0", source_tier: "tier1_official_primary", version_scope: "4.0.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack-contrib/style-loader repository hosts the source code for style-loader."
+    source_url: "https://github.com/webpack-contrib/style-loader"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:style-loader: versions.tracked_majors (source: https://github.com/webpack-contrib/style-loader/releases).'
-    source_url: https://github.com/webpack-contrib/style-loader/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webpack-contrib/style-loader releases page publishes the 4.x release history."
+    source_url: "https://github.com/webpack-contrib/style-loader/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official style-loader package.json manifest at HEAD lists webpack ^5.27.0 as a peer dependency."
+    source_url: "https://raw.githubusercontent.com/webpack-contrib/style-loader/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:webpack for tech:style-loader: npm registry peerDependencies of style-loader@4.0.0: webpack@^5.27.0 (source: https://registry.npmjs.org/style-loader).'
-    source_url: https://registry.npmjs.org/style-loader
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack-contrib/style-loader). README for webpack-contrib/style-loader describes “style loader module for webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack-contrib/style-loader
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack-contrib/style-loader). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/webpack-contrib/style-loader
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official webpack-contrib/style-loader README documents style-loader for webpack style injection."
+    source_url: "https://raw.githubusercontent.com/webpack-contrib/style-loader/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack-contrib/style-loader). README: ''Inject CSS into the DOM.'' and warning ''style-loader is deprecated - webpack injects CSS into the DOM itself and no longer needs it.'''
     source_url: https://github.com/webpack-contrib/style-loader

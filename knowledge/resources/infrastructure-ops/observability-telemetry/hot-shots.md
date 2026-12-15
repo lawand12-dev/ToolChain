@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hot-shots"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "hot-shots"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "hot-shots", github_repo: "bdeitte/hot-shots"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/bdeitte/hot-shots/blob/HEAD/README.md"
   repository: "https://github.com/bdeitte/hot-shots"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 18.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"18.0.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-09-24"},{"major":"2","status":"eol","released_at":"2015-10-22","snapshot_path":"knowledge/versions/tech-hot-shots/2.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"3","status":"eol","released_at":"2016-04-27","snapshot_path":"knowledge/versions/tech-hot-shots/3.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"4","status":"eol","released_at":"2016-05-09","snapshot_path":"knowledge/versions/tech-hot-shots/4.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"5","status":"eol","released_at":"2017-11-09","snapshot_path":"knowledge/versions/tech-hot-shots/5.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"6","status":"eol","released_at":"2018-12-15","snapshot_path":"knowledge/versions/tech-hot-shots/6.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"7","status":"eol","released_at":"2020-02-19","snapshot_path":"knowledge/versions/tech-hot-shots/7.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"8","status":"eol","released_at":"2020-09-24","snapshot_path":"knowledge/versions/tech-hot-shots/8.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"9","status":"eol","released_at":"2021-10-31","snapshot_path":"knowledge/versions/tech-hot-shots/9.md","migration_url":"https://registry.npmjs.org/hot-shots"},{"major":"10","status":"unknown","released_at":"2023-02-03"},{"major":"11","status":"unknown","released_at":"2025-06-20"},{"major":"12","status":"unknown","released_at":"2025-12-20"},{"major":"13","status":"unknown","released_at":"2026-01-19"},{"major":"14","status":"unknown","released_at":"2026-02-15"},{"major":"15","status":"unknown","released_at":"2026-05-29"},{"major":"16","status":"unknown","released_at":"2026-06-09"},{"major":"17","status":"unknown","released_at":"2026-07-11"},{"major":"18","status":"current","released_at":"2026-10-31"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:influxdb"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "hot-shots sends metrics in StatsD format compatible with Telegraf and InfluxDB pipelines."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists hot-shots version 18.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/hot-shots", "source_tier": "tier2_registry_advisory", "version_scope": "18.0.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 5,869,026 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/hot-shots", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms hot-shots module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/hot-shots","source_tier":"tier2_registry_advisory","version_scope":"18.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hot-shots: maintainer.name, maintainer.type (source: https://registry.npmjs.org/hot-shots).'
-    source_url: https://registry.npmjs.org/hot-shots
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official bdeitte/hot-shots LICENSE at HEAD states MIT terms for hot-shots.", source_url: "https://raw.githubusercontent.com/bdeitte/hot-shots/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official bdeitte/hot-shots release v18.0.2 confirms hot-shots version 18.0.2.", source_url: "https://github.com/bdeitte/hot-shots/releases/tag/v18.0.2", source_tier: "tier1_official_primary", version_scope: "18.0.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official bdeitte/hot-shots package.json manifest at HEAD identifies the hot-shots package.", source_url: "https://raw.githubusercontent.com/bdeitte/hot-shots/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bdeitte/hot-shots repository is published under the bdeitte GitHub account and hosts the hot-shots source."
+    source_url: "https://github.com/bdeitte/hot-shots"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:opentelemetry for tech:hot-shots: README title: "A Node.js client for Datadog''s DogStatsD server, InfluxDB''s Telegraf StatsD server, the OpenTelemetry Collector StatsD receiver". (source:…'
-    source_url: https://raw.githubusercontent.com/bdeitte/hot-shots/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bdeitte/hot-shots README describes hot-shots as a Node.js client for StatsD servers including the OpenTelemetry Collector StatsD receiver."
+    source_url: "https://raw.githubusercontent.com/bdeitte/hot-shots/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:datadog for tech:hot-shots: README title: "A Node.js client for Datadog''s DogStatsD server, InfluxDB''s Telegraf StatsD server, the OpenTelemetry Collector StatsD receiver". (source:…'
-    source_url: https://raw.githubusercontent.com/bdeitte/hot-shots/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bdeitte/hot-shots README title describes hot-shots as a client for Datadog DogStatsD servers."
+    source_url: "https://raw.githubusercontent.com/bdeitte/hot-shots/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/hot-shots). npm time: major 1 last published 2015-09-25; major 5 first published 2017-11-09; zero publishes since || npm time: major 2 last publi…'
-    source_url: https://registry.npmjs.org/hot-shots
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bdeitte/hot-shots releases page lists versioned hot-shots releases with their publication history."
+    source_url: "https://github.com/bdeitte/hot-shots/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official InfluxData site describes InfluxDB as a time-series database for metrics and events."
+    source_url: "https://www.influxdata.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

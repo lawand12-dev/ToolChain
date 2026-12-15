@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-three-postprocessing"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Postprocessing"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-three/postprocessing", github_repo: "pmndrs/react-postprocessing"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pmndrs/react-postprocessing/blob/HEAD/README.md"
   repository: "https://github.com/pmndrs/react-postprocessing"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.2.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2020-09-26"},{"major":"2","status":"unknown","released_at":"2021-04-01"},{"major":"3","status":"current","released_at":"2025-02-19"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:threejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@react-three/postprocessing declares three as a peer dependency."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:postprocessing"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@react-three/postprocessing declares postprocessing as a peer dependency and wraps it for React."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-three/postprocessing version 3.2.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-three%2fpostprocessing", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,415,035 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-three/postprocessing", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @react-three/postprocessing module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40react-three%2Fpostprocessing","source_tier":"tier2_registry_advisory","version_scope":"3.2.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-three-postprocessing: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40react-three%2Fpostprocessing).'
-    source_url: https://registry.npmjs.org/%40react-three%2Fpostprocessing
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pmndrs/react-postprocessing LICENSE file is the license text for Postprocessing (MIT).", source_url: "https://github.com/pmndrs/react-postprocessing/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pmndrs/react-postprocessing release v3.2.2 confirms version 3.2.2 of Postprocessing.", source_url: "https://github.com/pmndrs/react-postprocessing/releases/tag/v3.2.2", source_tier: "tier1_official_primary", version_scope: "3.2.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares Postprocessing: postprocessing wrapper for React and @react-three/fiber.", source_url: "https://github.com/pmndrs/react-postprocessing/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository pmndrs/react-postprocessing is the upstream source repository for Postprocessing."
+    source_url: "https://github.com/pmndrs/react-postprocessing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:maath for tech:react-three-postprocessing: npm registry dependencies of @react-three/postprocessing@3.2.2: ^0.10.8 (source: https://registry.npmjs.org/%40react-three%2Fpostprocessing).'
-    source_url: https://registry.npmjs.org/%40react-three%2Fpostprocessing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD lists maath among Postprocessing's dependency fields."
+    source_url: "https://github.com/pmndrs/react-postprocessing/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40react-three%2Fpostprocessing). npm time: major 1 last published 2021-02-26; major 3 first published 2025-01-20; zero publishes since'
-    source_url: https://registry.npmjs.org/%40react-three%2Fpostprocessing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for Postprocessing in the pmndrs/react-postprocessing repository."
+    source_url: "https://github.com/pmndrs/react-postprocessing/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

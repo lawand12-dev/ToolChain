@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyjwt"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "PyJWT"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "pyjwt", github_repo: "jpadilla/pyjwt"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://pyjwt.readthedocs.io/en/stable/"
   repository: "https://github.com/jpadilla/pyjwt"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.15.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.15.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-24"},{"major":"1","status":"eol","released_at":"2015-03-18","snapshot_path":"knowledge/versions/tech-pyjwt/1.md","migration_url":"https://pypi.org/pypi/pyjwt/json"},{"major":"2","status":"current","released_at":"2020-12-22"}]}
 fit:
   use_when:
@@ -43,35 +43,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:flask"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyJWT is commonly used to issue and verify tokens in Flask APIs."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyjwt version 2.15.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyjwt/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~752M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyjwt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyjwt/json","source_tier":"tier2_registry_advisory","version_scope":"2.15.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyjwt: versions.tracked_majors (source: https://pypi.org/pypi/pyjwt/json).'
-    source_url: https://pypi.org/pypi/pyjwt/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jpadilla/pyjwt LICENSE at HEAD states MIT terms for PyJWT.", source_url: "https://raw.githubusercontent.com/jpadilla/pyjwt/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jpadilla/pyjwt release 2.15.1 confirms PyJWT version 2.15.1.", source_url: "https://github.com/jpadilla/pyjwt/releases/tag/2.15.1", source_tier: "tier1_official_primary", version_scope: "2.15.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jpadilla/pyjwt pyproject.toml manifest at HEAD identifies the pyjwt package.", source_url: "https://raw.githubusercontent.com/jpadilla/pyjwt/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jpadilla/pyjwt releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/jpadilla/pyjwt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jpadilla/pyjwt repository is published under the jpadilla GitHub account and hosts the PyJWT source."
+    source_url: "https://github.com/jpadilla/pyjwt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pyjwt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jpadilla/pyjwt).'
-    source_url: https://github.com/jpadilla/pyjwt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jpadilla/pyjwt pyproject.toml manifest at HEAD lists cryptography for the pyjwt package."
+    source_url: "https://raw.githubusercontent.com/jpadilla/pyjwt/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:pyjwt: PyPI requires_dist of pyjwt@2.15.1: cryptography>=3.4.0; extra == "crypto" (source: https://pypi.org/pypi/pyjwt/json).'
-    source_url: https://pypi.org/pypi/pyjwt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jpadilla/pyjwt releases page lists versioned PyJWT releases with their publication history."
+    source_url: "https://github.com/jpadilla/pyjwt/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyjwt/json). pypi releases: major 0 last published 2015-02-18; major 2 first published 2020-11-02; zero publishes since || pypi releases: major 1 last…'
-    source_url: https://pypi.org/pypi/pyjwt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Flask documentation describes Flask as a lightweight Python web framework."
+    source_url: "https://flask.palletsprojects.com/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

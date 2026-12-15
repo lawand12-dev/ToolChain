@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:next-intl"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Next Intl"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "next-intl", github_repo: "amannn/next-intl"}
 links:
   official_site: "https://next-intl.dev"
-  documentation: null
+  documentation: "https://next-intl.dev/docs/getting-started"
   repository: "https://github.com/amannn/next-intl"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.17.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.17.2","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2020-11-19"},{"major":"1","status":"eol","released_at":"2021-01-13","snapshot_path":"knowledge/versions/tech-next-intl/1.md","migration_url":"https://registry.npmjs.org/next-intl"},{"major":"2","status":"eol","released_at":"2021-08-26","snapshot_path":"knowledge/versions/tech-next-intl/2.md","migration_url":"https://registry.npmjs.org/next-intl"},{"major":"3","status":"unknown","released_at":"2023-11-14"},{"major":"4","status":"current","released_at":"2025-03-12"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "next-intl provides React hooks and components for translations."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:nextjs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "next-intl integrates with Next.js routing and server components."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists next-intl version 4.17.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/next-intl", "source_tier": "tier2_registry_advisory", "version_scope": "4.17.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,309,393 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/next-intl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms next-intl module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/next-intl","source_tier":"tier2_registry_advisory","version_scope":"4.17.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:next-intl: maintainer.name, maintainer.type (source: https://registry.npmjs.org/next-intl).'
-    source_url: https://registry.npmjs.org/next-intl
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the next-intl repository states MIT terms.", source_url: "https://github.com/amannn/next-intl/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official next-intl repository README describes next-intl and its usage.", source_url: "https://github.com/amannn/next-intl/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the next-intl repository declares the next-intl package.", source_url: "https://github.com/amannn/next-intl/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official amannn/next-intl releases page lists published next-intl releases."
+    source_url: "https://github.com/amannn/next-intl/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:swc for tech:next-intl: npm registry dependencies of next-intl@4.17.2: ~1.16.0 (source: https://registry.npmjs.org/next-intl).'
-    source_url: https://registry.npmjs.org/next-intl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official next-intl documentation describes using next-intl."
+    source_url: "https://next-intl.dev/docs/getting-started/app-router"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/next-intl). npm time: major 1 last published 2021-08-13; major 3 first published 2022-12-08; zero publishes since || npm time: major 2 last publi…'
-    source_url: https://registry.npmjs.org/next-intl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official next-intl documentation describes using next-intl."
+    source_url: "https://next-intl.dev/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

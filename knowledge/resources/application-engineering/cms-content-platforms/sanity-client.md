@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sanity-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Client"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@sanity/client", github_repo: "sanity-io/client"}
 links:
   official_site: "https://www.sanity.io/"
-  documentation: null
+  documentation: "https://github.com/sanity-io/client/blob/HEAD/README.md"
   repository: "https://github.com/sanity-io/client"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.18.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-09-21"},{"major":"1","status":"eol","released_at":"2020-02-12","snapshot_path":"knowledge/versions/tech-sanity-client/1.md","migration_url":"https://registry.npmjs.org/%40sanity%2Fclient"},{"major":"2","status":"eol","released_at":"2020-10-07","snapshot_path":"knowledge/versions/tech-sanity-client/2.md","migration_url":"https://registry.npmjs.org/%40sanity%2Fclient"},{"major":"3","status":"eol","released_at":"2022-01-27","snapshot_path":"knowledge/versions/tech-sanity-client/3.md","migration_url":"https://registry.npmjs.org/%40sanity%2Fclient"},{"major":"4","status":"eol","released_at":"2023-01-02","snapshot_path":"knowledge/versions/tech-sanity-client/4.md","migration_url":"https://registry.npmjs.org/%40sanity%2Fclient"},{"major":"5","status":"eol","released_at":"2023-02-02","snapshot_path":"knowledge/versions/tech-sanity-client/5.md","migration_url":"https://registry.npmjs.org/%40sanity%2Fclient"},{"major":"6","status":"unknown","released_at":"2023-05-03"},{"major":"7","status":"unknown","released_at":"2025-04-30"},{"major":"8","status":"current","released_at":"2026-08-12"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:sanity"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@sanity/client is a client for retrieving, creating and patching data from Sanity.io."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@sanity/client package.json exports a Node.js build condition alongside the default build."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @sanity/client version 8.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sanity%2fclient", "source_tier": "tier2_registry_advisory", "version_scope": "8.18.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,198,636 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sanity/client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @sanity/client module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sanity%2Fclient","source_tier":"tier2_registry_advisory","version_scope":"8.18.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sanity-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sanity%2Fclient).'
-    source_url: https://registry.npmjs.org/%40sanity%2Fclient
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sanity-io/client LICENSE file is the license text for Client (MIT).", source_url: "https://github.com/sanity-io/client/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sanity-io/client release v8.18.0 confirms version 8.18.0 of Client.", source_url: "https://github.com/sanity-io/client/releases/tag/v8.18.0", source_tier: "tier1_official_primary", version_scope: "8.18.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares Client: Client for retrieving, creating and patching data from Sanity.io.", source_url: "https://github.com/sanity-io/client/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository sanity-io/client is the upstream source repository for Client."
+    source_url: "https://github.com/sanity-io/client"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:rxjs for tech:sanity-client: npm registry dependencies of @sanity/client@8.18.0: ^7.8.2 (source: https://registry.npmjs.org/%40sanity%2Fclient).'
-    source_url: https://registry.npmjs.org/%40sanity%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD lists rxjs among Client's dependency fields."
+    source_url: "https://github.com/sanity-io/client/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sanity%2Fclient). npm time: major 0 last published 2023-04-25; major 7 first published 2025-04-30; zero publishes since || npm time: major 1 l…'
-    source_url: https://registry.npmjs.org/%40sanity%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for Client in the sanity-io/client repository."
+    source_url: "https://github.com/sanity-io/client/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

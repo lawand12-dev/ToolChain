@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyasn1"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pyasn1"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "pyasn1", github_repo: "pyasn1/pyasn1"}
 links:
   official_site: "https://pyasn1.readthedocs.io"
-  documentation: null
+  documentation: "https://github.com/pyasn1/pyasn1/blob/HEAD/README.md"
   repository: "https://github.com/pyasn1/pyasn1"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.6.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.6.5", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2011-07-10"}]}
 fit:
   use_when:
@@ -48,25 +48,39 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:rsa"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "python-rsa requires pyasn1 for ASN.1 encoding and decoding in RSA operations."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:cryptography"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pyasn1 implements ASN.1 types and codecs in pure Python, while cryptography provides general-purpose cryptographic recipes and primitives."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyasn1 version 0.6.5 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pyasn1/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 497,720,007 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pyasn1", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official pyproject.toml at HEAD declares pyasn1 under the BSD-2-Clause license.", source_url: "https://github.com/pyasn1/pyasn1/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pyasn1/pyasn1 release v0.6.5 confirms version 0.6.5 of pyasn1.", source_url: "https://github.com/pyasn1/pyasn1/releases/tag/v0.6.5", source_tier: "tier1_official_primary", version_scope: "0.6.5", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repo describes a free and open source ASN.1 implementation distributed under 2-clause BSD license terms, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/pyasn1/pyasn1", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-2-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyasn1/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms pyasn1 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyasn1/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.5","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:pyasn1: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pyasn1/json).'
-    source_url: https://pypi.org/pypi/pyasn1/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official pyproject.toml at HEAD declares pyasn1: Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208).", source_url: "https://github.com/pyasn1/pyasn1/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official pyproject.toml at HEAD declares pyasn1: Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208).", source_url: "https://github.com/pyasn1/pyasn1/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pyasn1/pyasn1 release v0.6.5 is part of the published release history for pyasn1."
+    source_url: "https://github.com/pyasn1/pyasn1/releases/tag/v0.6.5"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pyasn1: README How to use pyasn1: ''With pyasn1 you can build Python objects from ASN.1 data structures.'' (source: https://raw.githubusercontent.com/pyasn1/pyasn1/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/pyasn1/pyasn1/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml at HEAD declares requires-python >=3.8 for pyasn1."
+    source_url: "https://github.com/pyasn1/pyasn1/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

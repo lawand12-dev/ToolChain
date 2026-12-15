@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pino-pretty"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pino-pretty"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "pino-pretty", github_repo: "pinojs/pino-pretty"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pinojs/pino-pretty/blob/HEAD/docs/help.md"
   repository: "https://github.com/pinojs/pino-pretty"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 13.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"13.2.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-04-04"},{"major":"2","status":"eol","released_at":"2018-08-07","snapshot_path":"knowledge/versions/tech-pino-pretty/2.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"3","status":"eol","released_at":"2019-04-28","snapshot_path":"knowledge/versions/tech-pino-pretty/3.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"4","status":"eol","released_at":"2020-04-01","snapshot_path":"knowledge/versions/tech-pino-pretty/4.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"5","status":"eol","released_at":"2021-05-26","snapshot_path":"knowledge/versions/tech-pino-pretty/5.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"6","status":"eol","released_at":"2021-08-20","snapshot_path":"knowledge/versions/tech-pino-pretty/6.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"7","status":"eol","released_at":"2021-09-08","snapshot_path":"knowledge/versions/tech-pino-pretty/7.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"8","status":"eol","released_at":"2022-06-01","snapshot_path":"knowledge/versions/tech-pino-pretty/8.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"9","status":"eol","released_at":"2022-08-10","snapshot_path":"knowledge/versions/tech-pino-pretty/9.md","migration_url":"https://registry.npmjs.org/pino-pretty"},{"major":"10","status":"unknown","released_at":"2023-03-13"},{"major":"11","status":"unknown","released_at":"2024-03-20"},{"major":"12","status":"unknown","released_at":"2024-11-07"},{"major":"13","status":"current","released_at":"2024-11-10"}]}
 fit:
   use_when:
@@ -46,41 +46,54 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:pino"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pino-pretty pretty-prints log lines produced by the Pino logger."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists pino-pretty version 13.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pino-pretty", "source_tier": "tier2_registry_advisory", "version_scope": "13.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,396,930 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/pino-pretty", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms pino-pretty module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pino-pretty","source_tier":"tier2_registry_advisory","version_scope":"13.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pino-pretty: maintainer.name, maintainer.type (source: https://registry.npmjs.org/pino-pretty).'
-    source_url: https://registry.npmjs.org/pino-pretty
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pinojs/pino-pretty LICENSE at HEAD states MIT terms for pino-pretty.", source_url: "https://raw.githubusercontent.com/pinojs/pino-pretty/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pinojs/pino-pretty release v13.2.0 confirms pino-pretty version 13.2.0.", source_url: "https://github.com/pinojs/pino-pretty/releases/tag/v13.2.0", source_tier: "tier1_official_primary", version_scope: "13.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pinojs/pino-pretty package.json manifest at HEAD identifies the pino-pretty package.", source_url: "https://raw.githubusercontent.com/pinojs/pino-pretty/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pinojs/pino-pretty repository is published under the pinojs GitHub account and hosts the pino-pretty source."
+    source_url: "https://github.com/pinojs/pino-pretty"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:colorette for tech:pino-pretty: npm registry dependencies of pino-pretty@13.2.0: ^2.0.7 (source: https://registry.npmjs.org/pino-pretty).'
-    source_url: https://registry.npmjs.org/pino-pretty
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pinojs/pino-pretty package.json manifest at HEAD lists colorette for the pino-pretty package."
+    source_url: "https://raw.githubusercontent.com/pinojs/pino-pretty/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:pino-pretty: npm registry dependencies of pino-pretty@13.2.0: ^1.2.6 (source: https://registry.npmjs.org/pino-pretty).'
-    source_url: https://registry.npmjs.org/pino-pretty
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pinojs/pino-pretty package.json manifest at HEAD lists minimist for the pino-pretty package."
+    source_url: "https://raw.githubusercontent.com/pinojs/pino-pretty/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pino-pretty). npm time: major 1 last published 2018-04-07; major 4 first published 2020-04-01; zero publishes since || npm time: major 2 last pub…'
-    source_url: https://registry.npmjs.org/pino-pretty
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pinojs/pino-pretty releases page lists versioned pino-pretty releases with their publication history."
+    source_url: "https://github.com/pinojs/pino-pretty/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pinojs/pino-pretty). README (repository page excerpt): ''Basic prettifier for Pino log lines.'' and ''This module provides a basic ndjson formatter to be used in developmen…'
     source_url: https://github.com/pinojs/pino-pretty
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-009"
+    claim: "Official Pino site describes Pino as a very fast JSON logger for Node.js."
+    source_url: "https://getpino.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

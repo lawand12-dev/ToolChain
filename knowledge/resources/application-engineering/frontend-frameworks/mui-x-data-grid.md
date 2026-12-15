@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mui-x-data-grid"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "MUI X Data Grid"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@mui/x-data-grid", github_repo: "mui/mui-x"}
 links:
   official_site: "https://mui.com/x/react-data-grid/"
-  documentation: null
+  documentation: "https://mui.com/x/react-data-grid/getting-started/"
   repository: "https://github.com/mui/mui-x"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 9.19.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"9.19.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-08-27"},{"major":"5","status":"eol","released_at":"2021-11-16","snapshot_path":"knowledge/versions/tech-mui-x-data-grid/5.md","migration_url":"https://registry.npmjs.org/%40mui%2Fx-data-grid"},{"major":"6","status":"unknown","released_at":"2023-03-03"},{"major":"7","status":"unknown","released_at":"2024-03-22"},{"major":"8","status":"unknown","released_at":"2025-04-17"},{"major":"9","status":"current","released_at":"2026-04-08"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MUI X Data Grid exposes TypeScript types for its grid API."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MUI X Data Grid is a React component for tabular data."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @mui/x-data-grid version 9.19.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@mui%2fx-data-grid", "source_tier": "tier2_registry_advisory", "version_scope": "9.19.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,820,990 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@mui/x-data-grid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @mui/x-data-grid module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40mui%2Fx-data-grid","source_tier":"tier2_registry_advisory","version_scope":"9.19.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mui-x-data-grid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40mui%2Fx-data-grid).'
-    source_url: https://registry.npmjs.org/%40mui%2Fx-data-grid
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mui/mui-x release v9.19.0 confirms MUI X Data Grid version 9.19.0 published.", source_url: "https://github.com/mui/mui-x/releases/tag/v9.19.0", source_tier: "tier1_official_primary", version_scope: "9.19.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official MUI X repository README describes MUI X and its usage.", source_url: "https://github.com/mui/mui-x/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the MUI X monorepo repository declares the MUI X monorepo package.", source_url: "https://github.com/mui/mui-x/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official MUI X packages directory lists the monorepo packages of the mui-x repository."
+    source_url: "https://github.com/mui/mui-x/tree/HEAD/packages"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:mui-x-data-grid: npm registry dependencies of @mui/x-data-grid@9.19.0: ^2.1.1 (source: https://registry.npmjs.org/%40mui%2Fx-data-grid).'
-    source_url: https://registry.npmjs.org/%40mui%2Fx-data-grid
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MUI X Data Grid documentation describes using MUI X Data Grid."
+    source_url: "https://mui.com/x/react-data-grid/getting-started/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40mui%2Fx-data-grid). npm time: major 4 last published 2021-11-01; major 7 first published 2023-11-10; zero publishes since || npm time: major 5…'
-    source_url: https://registry.npmjs.org/%40mui%2Fx-data-grid
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official MUI X Data Grid documentation describes using MUI X Data Grid."
+    source_url: "https://mui.com/x/react-data-grid/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

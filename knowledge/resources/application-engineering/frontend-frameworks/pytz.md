@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytz"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pytz"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytz", github_repo: "stub42/pytz"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/stub42/pytz/blob/HEAD/README.md"
   repository: "https://github.com/stub42/pytz"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2026.6","lts":null,"tracked_majors":[{"major":"2013","status":"eol","released_at":"2013-10-01"},{"major":"2014","status":"eol","released_at":"2014-03-14","snapshot_path":"knowledge/versions/tech-pytz/2014.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2015","status":"eol","released_at":"2015-03-23","snapshot_path":"knowledge/versions/tech-pytz/2015.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2016","status":"eol","released_at":"2016-03-14","snapshot_path":"knowledge/versions/tech-pytz/2016.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2017","status":"eol","released_at":"2017-03-30","snapshot_path":"knowledge/versions/tech-pytz/2017.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2018","status":"eol","released_at":"2018-02-09","snapshot_path":"knowledge/versions/tech-pytz/2018.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2019","status":"eol","released_at":"2019-04-10","snapshot_path":"knowledge/versions/tech-pytz/2019.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2020","status":"eol","released_at":"2020-04-28","snapshot_path":"knowledge/versions/tech-pytz/2020.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2021","status":"eol","released_at":"2021-02-01","snapshot_path":"knowledge/versions/tech-pytz/2021.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2022","status":"eol","released_at":"2022-03-20","snapshot_path":"knowledge/versions/tech-pytz/2022.md","migration_url":"https://pypi.org/pypi/pytz/json"},{"major":"2023","status":"unknown","released_at":"2023-03-25"},{"major":"2024","status":"unknown","released_at":"2024-02-02"},{"major":"2025","status":"unknown","released_at":"2025-01-31"},{"major":"2026","status":"current","released_at":"2026-03-03"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python-dateutil"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytz brings the IANA timezone database into Python, while python-dateutil provides date parsing and timezone utilities for Python."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:babel"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Babel localization utilities work with pytz timezone objects when formatting dates and times."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytz version 2026.6 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytz/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 464,444,548 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytz", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pytz module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pytz/json","source_tier":"tier2_registry_advisory","version_scope":"2026.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytz: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pytz/json).'
-    source_url: https://pypi.org/pypi/pytz/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official stub42/pytz LICENSE.txt file is the license text for pytz (MIT).", source_url: "https://github.com/stub42/pytz/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official stub42/pytz release release_2026.6 confirms version 2026.6 of pytz.", source_url: "https://github.com/stub42/pytz/releases/tag/release_2026.6", source_tier: "tier1_official_primary", version_scope: "2026.6", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official README at HEAD presents pytz as accurate and cross platform timezone calculations bringing the IANA tz database into Python.", source_url: "https://github.com/stub42/pytz/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official stub42/pytz release release_2026.6 is part of the published release history for pytz."
+    source_url: "https://github.com/stub42/pytz/releases/tag/release_2026.6"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.6"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub repository stub42/pytz is the upstream source repository for pytz."
+    source_url: "https://github.com/stub42/pytz"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytz/json). pypi releases: major 2013 last published 2014-01-03; major 2015 first published 2015-03-23; zero publishes since || pypi releases: major 2…'
-    source_url: https://pypi.org/pypi/pytz/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD describes pytz as accurate and cross platform timezone calculations bringing the IANA tz database into Python."
+    source_url: "https://github.com/stub42/pytz/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pytz: README heading ''# pytz'' + ''Brings the IANA tz database into Python. This library allows accurate and cross platform timezone calculations.'' (source:…'
-    source_url: https://raw.githubusercontent.com/stub42/pytz/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

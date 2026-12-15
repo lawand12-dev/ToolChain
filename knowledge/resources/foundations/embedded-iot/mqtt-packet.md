@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mqtt-packet"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "MQTT Packet"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "mqtt-packet", github_repo: "mqttjs/mqtt-packet"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/mqttjs/mqtt-packet/blob/HEAD/README.md"
   repository: "https://github.com/mqttjs/mqtt-packet"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-10-31"},{"major":"2","status":"eol","released_at":"2014-12-17","snapshot_path":"knowledge/versions/tech-mqtt-packet/2.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"3","status":"eol","released_at":"2015-01-09","snapshot_path":"knowledge/versions/tech-mqtt-packet/3.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"4","status":"eol","released_at":"2015-10-21","snapshot_path":"knowledge/versions/tech-mqtt-packet/4.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"5","status":"eol","released_at":"2016-09-07","snapshot_path":"knowledge/versions/tech-mqtt-packet/5.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"6","status":"eol","released_at":"2018-06-03","snapshot_path":"knowledge/versions/tech-mqtt-packet/6.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"7","status":"eol","released_at":"2021-06-07","snapshot_path":"knowledge/versions/tech-mqtt-packet/7.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"8","status":"eol","released_at":"2022-02-21","snapshot_path":"knowledge/versions/tech-mqtt-packet/8.md","migration_url":"https://registry.npmjs.org/mqtt-packet"},{"major":"9","status":"unknown","released_at":"2023-11-08"},{"major":"10","status":"current","released_at":"2026-11-29"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:mqtt"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "mqtt-packet provides the packet encoding layer used by MQTT clients and brokers."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "mqtt-packet parses MQTT packets in Node.js broker and client code."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists mqtt-packet version 10.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mqtt-packet", "source_tier": "tier2_registry_advisory", "version_scope": "10.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,611,742 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/mqtt-packet", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms mqtt-packet module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mqtt-packet","source_tier":"tier2_registry_advisory","version_scope":"10.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mqtt-packet: maintainer.name, maintainer.type (source: https://registry.npmjs.org/mqtt-packet).'
-    source_url: https://registry.npmjs.org/mqtt-packet
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the mqtt-packet repository states MIT terms.", source_url: "https://github.com/mqttjs/mqtt-packet/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mqtt-packet repository README describes mqtt-packet and its usage.", source_url: "https://github.com/mqttjs/mqtt-packet/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the mqtt-packet repository declares the mqtt-packet package.", source_url: "https://github.com/mqttjs/mqtt-packet/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mqttjs/mqtt-packet release v10.0.0 confirms mqtt-packet version 10.0.0 published."
+    source_url: "https://github.com/mqttjs/mqtt-packet/releases/tag/v10.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mqtt-packet documentation describes using mqtt-packet."
+    source_url: "https://github.com/mqttjs/mqtt-packet/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:mqtt-packet: npm registry dependencies of mqtt-packet@10.0.0: ^4.3.4 (source: https://registry.npmjs.org/mqtt-packet).'
-    source_url: https://registry.npmjs.org/mqtt-packet
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mqttjs/mqtt-packet releases page lists published mqtt-packet releases."
+    source_url: "https://github.com/mqttjs/mqtt-packet/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mqtt-packet). npm time: major 1 last published 2014-11-11; major 5 first published 2016-09-07; zero publishes since || npm time: major 2 last pub…'
-    source_url: https://registry.npmjs.org/mqtt-packet
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

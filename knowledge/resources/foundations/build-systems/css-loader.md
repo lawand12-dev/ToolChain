@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:css-loader"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "css-loader"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "css-loader", github_repo: "webpack/css-loader"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://webpack.js.org/loaders/css-loader/"
   repository: "https://github.com/webpack/css-loader"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.1.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-11-17"},{"major":"1","status":"eol","released_at":"2018-07-06"},{"major":"2","status":"eol","released_at":"2018-12-07"},{"major":"3","status":"eol","released_at":"2019-06-11"},{"major":"4","status":"eol","released_at":"2020-07-25"},{"major":"5","status":"eol","released_at":"2020-10-13"},{"major":"6","status":"eol","released_at":"2021-07-15"},{"major":"7","status":"current","released_at":"2024-04-04"}]}
 fit:
   use_when:
@@ -46,52 +46,65 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "css-loader runs as a loader inside webpack module builds."
+    status: "verified"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists css-loader version 7.1.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/css-loader", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 37,141,960 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/css-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:css-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/css-loader).'
-    source_url: https://github.com/webpack/css-loader
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack/css-loader LICENSE at HEAD states MIT terms for css-loader.", source_url: "https://raw.githubusercontent.com/webpack/css-loader/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack/css-loader release v7.1.5 confirms css-loader version 7.1.5.", source_url: "https://github.com/webpack/css-loader/releases/tag/v7.1.5", source_tier: "tier1_official_primary", version_scope: "7.1.5", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack/css-loader repository is published under the webpack GitHub account and hosts the css-loader source."
+    source_url: "https://github.com/webpack/css-loader"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:css-loader: npm registry dependencies of css-loader@7.1.5: postcss ^8.4.40 (source: https://registry.npmjs.org/css-loader).'
-    source_url: https://registry.npmjs.org/css-loader
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webpack/css-loader package.json manifest at HEAD lists postcss for the css-loader package."
+    source_url: "https://raw.githubusercontent.com/webpack/css-loader/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:css-loader: npm registry dependencies of css-loader@7.1.5: semver ^7.6.3 (source: https://registry.npmjs.org/css-loader).'
-    source_url: https://registry.npmjs.org/css-loader
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official webpack/css-loader package.json manifest at HEAD lists semver for the css-loader package."
+    source_url: "https://raw.githubusercontent.com/webpack/css-loader/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:css-loader: versions.tracked_majors (source: https://github.com/webpack/css-loader/releases).'
-    source_url: https://github.com/webpack/css-loader/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack/css-loader releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/webpack/css-loader/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/css-loader). README for webpack/css-loader describes “css loader module for webpack.” (heading: css-loader); install tokens seen: npm, yarn, pnpm; config f…'
     source_url: https://github.com/webpack/css-loader
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/css-loader). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/webpack/css-loader
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official webpack/css-loader releases page lists versioned css-loader releases with their publication history."
+    source_url: "https://github.com/webpack/css-loader/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/css-loader). README: ''The css-loader interprets @import and url() like import/require() and resolves them.'' and ''add the loader to your webpack configuration.'''
     source_url: https://github.com/webpack/css-loader
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-010"
+    claim: "Official webpack site describes webpack as a static module bundler for JavaScript applications."
+    source_url: "https://webpack.js.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

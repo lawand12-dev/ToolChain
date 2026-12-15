@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lottie-react-native"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Lottie React Native"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "lottie-react-native", github_repo: "lottie-react-native/lottie-react-native"}
 links:
   official_site: "https://airbnb.io/lottie/#/react-native"
-  documentation: null
+  documentation: "https://github.com/lottie-react-native/lottie-react-native/blob/HEAD/README.md"
   repository: "https://github.com/lottie-react-native/lottie-react-native"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.5.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-02-01"},{"major":"2","status":"eol","released_at":"2017-08-16","snapshot_path":"knowledge/versions/tech-lottie-react-native/2.md","migration_url":"https://registry.npmjs.org/lottie-react-native"},{"major":"3","status":"eol","released_at":"2019-07-09","snapshot_path":"knowledge/versions/tech-lottie-react-native/3.md","migration_url":"https://registry.npmjs.org/lottie-react-native"},{"major":"4","status":"eol","released_at":"2021-04-27","snapshot_path":"knowledge/versions/tech-lottie-react-native/4.md","migration_url":"https://registry.npmjs.org/lottie-react-native"},{"major":"5","status":"eol","released_at":"2021-11-17","snapshot_path":"knowledge/versions/tech-lottie-react-native/5.md","migration_url":"https://registry.npmjs.org/lottie-react-native"},{"major":"6","status":"unknown","released_at":"2023-07-24"},{"major":"7","status":"current","released_at":"2024-09-15"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:lottie-web"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "lottie-react-native and Lottie Web both render Lottie animations; one targets React Native apps while the other targets the web."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists lottie-react-native version 7.5.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lottie-react-native", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,398,006 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lottie-react-native", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms lottie-react-native module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lottie-react-native","source_tier":"tier2_registry_advisory","version_scope":"7.5.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lottie-react-native: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lottie-react-native).'
-    source_url: https://registry.npmjs.org/lottie-react-native
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official lottie-react-native/lottie-react-native LICENSE at HEAD states Apache-2.0 terms for Lottie React Native.", source_url: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official lottie-react-native/lottie-react-native release v7.5.2 confirms Lottie React Native version 7.5.2.", source_url: "https://github.com/lottie-react-native/lottie-react-native/releases/tag/v7.5.2", source_tier: "tier1_official_primary", version_scope: "7.5.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official lottie-react-native/lottie-react-native package.json manifest at HEAD identifies the lottie-react-native package.", source_url: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lottie-react-native/lottie-react-native repository is published under the lottie-react-native GitHub account and hosts the Lottie React Native source."
+    source_url: "https://github.com/lottie-react-native/lottie-react-native"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:lottie-react-native: npm registry peerDependencies of lottie-react-native@7.5.2: react@>=19.2 (source: https://registry.npmjs.org/lottie-react-native).'
-    source_url: https://registry.npmjs.org/lottie-react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lottie-react-native/lottie-react-native package.json manifest at HEAD lists react for the lottie-react-native package."
+    source_url: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react-native for tech:lottie-react-native: npm registry peerDependencies of lottie-react-native@7.5.2: react-native@>=0.84 (source: https://registry.npmjs.org/lottie-react-native).'
-    source_url: https://registry.npmjs.org/lottie-react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official lottie-react-native/lottie-react-native package.json manifest at HEAD lists react-native for the lottie-react-native package."
+    source_url: "https://raw.githubusercontent.com/lottie-react-native/lottie-react-native/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/lottie-react-native). npm time: major 1 last published 2017-07-13; major 3 first published 2019-07-09; zero publishes since || npm time: major 2…'
-    source_url: https://registry.npmjs.org/lottie-react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official lottie-react-native/lottie-react-native releases page lists versioned Lottie React Native releases with their publication history."
+    source_url: "https://github.com/lottie-react-native/lottie-react-native/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official airbnb/lottie-web repository describes a Lottie animation parser and renderer for web apps."
+    source_url: "https://github.com/airbnb/lottie-web"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

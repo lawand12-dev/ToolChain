@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:copy-webpack-plugin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "copy-webpack-plugin"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "copy-webpack-plugin", github_repo: "webpack/copy-webpack-plugin"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/webpack/copy-webpack-plugin/blob/HEAD/README.md"
   repository: "https://github.com/webpack/copy-webpack-plugin"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"14.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-10-23"},{"major":"2","status":"eol","released_at":"2016-10-23"},{"major":"3","status":"eol","released_at":"2016-10-23"},{"major":"4","status":"eol","released_at":"2016-10-23"},{"major":"5","status":"eol","released_at":"2019-02-20"},{"major":"6","status":"eol","released_at":"2020-05-15"},{"major":"7","status":"eol","released_at":"2020-12-10"},{"major":"8","status":"eol","released_at":"2021-03-04"},{"major":"9","status":"eol","released_at":"2021-05-21"},{"major":"10","status":"eol","released_at":"2021-11-17"},{"major":"11","status":"eol","released_at":"2022-05-17"},{"major":"12","status":"eol","released_at":"2024-01-10"},{"major":"13","status":"eol","released_at":"2025-02-27"},{"major":"14","status":"current","released_at":"2026-03-02"}]}
 fit:
   use_when:
@@ -46,46 +46,53 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:webpack"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "copy-webpack-plugin is a webpack plugin and declares webpack ^5.1.0 as a peer dependency."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists copy-webpack-plugin version 14.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/copy-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "14.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 16,137,257 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/copy-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:copy-webpack-plugin: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/copy-webpack-plugin).'
-    source_url: https://github.com/webpack/copy-webpack-plugin
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack/copy-webpack-plugin LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/webpack/copy-webpack-plugin/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack/copy-webpack-plugin release v14.0.0 confirms version 14.0.0.", source_url: "https://github.com/webpack/copy-webpack-plugin/releases/tag/v14.0.0", source_tier: "tier1_official_primary", version_scope: "14.0.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack/copy-webpack-plugin repository hosts the source code for copy-webpack-plugin."
+    source_url: "https://github.com/webpack/copy-webpack-plugin"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:schema-utils for tech:copy-webpack-plugin: npm registry dependencies of copy-webpack-plugin@14.0.0: schema-utils ^4.2.0 (source: https://registry.npmjs.org/copy-webpack-plugin).'
-    source_url: https://registry.npmjs.org/copy-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official copy-webpack-plugin package.json manifest at HEAD lists schema-utils ^4.2.0 among its runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/webpack/copy-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:serialize-javascript for tech:copy-webpack-plugin: npm registry dependencies of copy-webpack-plugin@14.0.0: serialize-javascript ^7.0.3 (source: https://registry.npmjs.org/copy-webpack-plugin).'
-    source_url: https://registry.npmjs.org/copy-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official copy-webpack-plugin package.json manifest at HEAD lists serialize-javascript among its runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/webpack/copy-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:copy-webpack-plugin: versions.tracked_majors (source: https://github.com/webpack/copy-webpack-plugin/releases).'
-    source_url: https://github.com/webpack/copy-webpack-plugin/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack/copy-webpack-plugin releases page publishes the 14.x release history."
+    source_url: "https://github.com/webpack/copy-webpack-plugin/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/copy-webpack-plugin). README for webpack/copy-webpack-plugin describes “Copy files && directories with webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/copy-webpack-plugin
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/copy-webpack-plugin). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/webpack/copy-webpack-plugin
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official copy-webpack-plugin package.json manifest at HEAD lists webpack ^5.1.0 as a peer dependency."
+    source_url: "https://raw.githubusercontent.com/webpack/copy-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/copy-webpack-plugin). README: ''Copies existing individual files or entire directories to the build directory.'''
     source_url: https://github.com/webpack/copy-webpack-plugin

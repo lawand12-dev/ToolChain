@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyopengl"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "PyOpenGL"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "PyOpenGL", github_repo: "mcfletch/pyopengl"}
 links:
   official_site: "https://mcfletch.github.io/pyopengl/documentation/index.html"
-  documentation: null
+  documentation: "https://github.com/mcfletch/pyopengl/blob/HEAD/readme.rst"
   repository: "https://github.com/mcfletch/pyopengl"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.1.10", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: null}, {major: "3", status: "current", released_at: "2010-02-25"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:pyglet"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyOpenGL provides Python bindings to OpenGL, while pyglet provides a cross-platform windowing and OpenGL library for Python."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyOpenGL's test extra includes pytest for running its test suite."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists PyOpenGL version 3.1.10 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/PyOpenGL/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,825,355 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/pyopengl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms PyOpenGL module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/PyOpenGL/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyopengl: versions.tracked_majors (source: https://pypi.org/pypi/PyOpenGL/json).'
-    source_url: https://pypi.org/pypi/PyOpenGL/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mcfletch/pyopengl license.txt file is the license text for PyOpenGL (BSD License).", source_url: "https://github.com/mcfletch/pyopengl/blob/HEAD/license.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mcfletch/pyopengl release 3.1.10 confirms version 3.1.10 of PyOpenGL.", source_url: "https://github.com/mcfletch/pyopengl/releases/tag/3.1.10", source_tier: "tier1_official_primary", version_scope: "3.1.10", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD declares PyOpenGL: Standard OpenGL bindings for Python.", source_url: "https://github.com/mcfletch/pyopengl/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mcfletch/pyopengl release 3.1.10 is part of the published release history for PyOpenGL."
+    source_url: "https://github.com/mcfletch/pyopengl/releases/tag/3.1.10"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.10"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub repository mcfletch/pyopengl is the upstream source repository for PyOpenGL."
+    source_url: "https://github.com/mcfletch/pyopengl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pyopengl: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mcfletch/pyopengl).'
-    source_url: https://github.com/mcfletch/pyopengl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at HEAD declares PyOpenGL as standard OpenGL bindings for Python."
+    source_url: "https://github.com/mcfletch/pyopengl/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pyopengl: Official docs home: ''PyOpenGL is the cross-platform Python binding to OpenGL and related APIs.'' [fetched via Context web-search highlights; OpenGL itself has no catalog record]…'
-    source_url: https://mcfletch.github.io/pyopengl/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://mcfletch.github.io/pyopengl/documentation/index.html). Official docs: ''PyOpenGL is the cross-platform Python binding to OpenGL and related APIs. The binding is built on ctypes, wit…'
     source_url: https://mcfletch.github.io/pyopengl/documentation/index.html

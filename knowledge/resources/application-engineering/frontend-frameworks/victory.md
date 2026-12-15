@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:victory"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Victory"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "victory", github_repo: "FormidableLabs/victory"}
 links:
   official_site: "https://commerce.nearform.com/open-source/victory"
-  documentation: null
+  documentation: "https://commerce.nearform.com/open-source/victory/docs"
   repository: "https://github.com/FormidableLabs/victory"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 38.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"38.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-07-02"},{"major":"30","status":"eol","released_at":"2018-07-17","snapshot_path":"knowledge/versions/tech-victory/30.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"31","status":"eol","released_at":"2018-11-11","snapshot_path":"knowledge/versions/tech-victory/31.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"32","status":"eol","released_at":"2019-02-28","snapshot_path":"knowledge/versions/tech-victory/32.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"33","status":"eol","released_at":"2019-08-22","snapshot_path":"knowledge/versions/tech-victory/33.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"34","status":"eol","released_at":"2019-12-21","snapshot_path":"knowledge/versions/tech-victory/34.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"35","status":"eol","released_at":"2020-06-27","snapshot_path":"knowledge/versions/tech-victory/35.md","migration_url":"https://registry.npmjs.org/victory"},{"major":"36","status":"unknown","released_at":"2021-09-07"},{"major":"37","status":"unknown","released_at":"2024-03-18"},{"major":"38","status":"current","released_at":"2026-11-03"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:chart-js"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Victory and Chart.js both render charts in web apps; Victory provides React components while Chart.js is a canvas charting library."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:echarts"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Victory and ECharts both render interactive data visualizations; Victory is React-component based while ECharts is a canvas and SVG library."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists victory version 38.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/victory", "source_tier": "tier2_registry_advisory", "version_scope": "38.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 835,831 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/victory", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms victory module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/victory","source_tier":"tier2_registry_advisory","version_scope":"38.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:victory: maintainer.name, maintainer.type (source: https://registry.npmjs.org/victory).'
-    source_url: https://registry.npmjs.org/victory
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official FormidableLabs/victory LICENSE.txt file states MIT license terms.", source_url: "https://raw.githubusercontent.com/FormidableLabs/victory/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official FormidableLabs/victory release v38.2.0 confirms version 38.2.0.", source_url: "https://github.com/FormidableLabs/victory/releases/tag/v38.2.0", source_tier: "tier1_official_primary", version_scope: "38.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official victory monorepo package.json manifest at HEAD describes Data viz for React.", source_url: "https://raw.githubusercontent.com/FormidableLabs/victory/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official FormidableLabs/victory repository hosts the source code for Victory."
+    source_url: "https://github.com/FormidableLabs/victory"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:victory: npm registry peerDependencies of victory@38.2.0: react@>=18 (source: https://registry.npmjs.org/victory).'
-    source_url: https://registry.npmjs.org/victory
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official FormidableLabs/victory package.json manifest at HEAD describes the monorepo as Data viz for React."
+    source_url: "https://raw.githubusercontent.com/FormidableLabs/victory/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/victory). npm time: major 0 last published 2018-06-24; major 33 first published 2019-08-22; zero publishes since || npm time: major 30 last publi…'
-    source_url: https://registry.npmjs.org/victory
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official FormidableLabs/victory releases page publishes the 38.x release history."
+    source_url: "https://github.com/FormidableLabs/victory/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "38.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:p-timeout"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "p-timeout"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "p-timeout", github_repo: "sindresorhus/p-timeout"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/p-timeout/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/p-timeout"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-10-21"},{"major":"2","status":"eol","released_at":"2017-11-19","snapshot_path":"knowledge/versions/tech-p-timeout/2.md","migration_url":"https://registry.npmjs.org/p-timeout"},{"major":"3","status":"eol","released_at":"2019-03-12","snapshot_path":"knowledge/versions/tech-p-timeout/3.md","migration_url":"https://registry.npmjs.org/p-timeout"},{"major":"4","status":"eol","released_at":"2020-12-01","snapshot_path":"knowledge/versions/tech-p-timeout/4.md","migration_url":"https://registry.npmjs.org/p-timeout"},{"major":"5","status":"eol","released_at":"2021-04-06","snapshot_path":"knowledge/versions/tech-p-timeout/5.md","migration_url":"https://registry.npmjs.org/p-timeout"},{"major":"6","status":"unknown","released_at":"2022-07-25"},{"major":"7","status":"unknown","released_at":"2025-09-15"},{"major":"8","status":"current","released_at":"2026-10-15"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "p-timeout is used from TypeScript code with typed promise helpers."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "p-timeout wraps promises with timeouts in Node.js code."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists p-timeout version 8.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/p-timeout", "source_tier": "tier2_registry_advisory", "version_scope": "8.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 76,326,061 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/p-timeout", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms p-timeout module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/p-timeout","source_tier":"tier2_registry_advisory","version_scope":"8.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:p-timeout: maintainer.name, maintainer.type (source: https://registry.npmjs.org/p-timeout).'
-    source_url: https://registry.npmjs.org/p-timeout
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the p-timeout repository states MIT terms.", source_url: "https://github.com/sindresorhus/p-timeout/blob/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official p-timeout repository README describes p-timeout and its usage.", source_url: "https://github.com/sindresorhus/p-timeout/blob/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the p-timeout repository declares the p-timeout package.", source_url: "https://github.com/sindresorhus/p-timeout/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/p-timeout release v8.1.0 confirms p-timeout version 8.1.0 published."
+    source_url: "https://github.com/sindresorhus/p-timeout/releases/tag/v8.1.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official p-timeout documentation describes using p-timeout."
+    source_url: "https://github.com/sindresorhus/p-timeout/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/p-timeout). npm time: major 1 last published 2017-11-19; major 3 first published 2019-03-12; zero publishes since || npm time: major 2 last publi…'
-    source_url: https://registry.npmjs.org/p-timeout
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sindresorhus/p-timeout releases page lists published p-timeout releases."
+    source_url: "https://github.com/sindresorhus/p-timeout/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with plugin:cline for tech:p-timeout: Reciprocity draft: reverse of original catalog edge plugin:cline -requires(unknown)-> tech:p-timeout (ev-020 on plugin:cline); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

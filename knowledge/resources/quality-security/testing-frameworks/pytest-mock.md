@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytest-mock"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pytest-mock"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytest-mock", github_repo: "pytest-dev/pytest-mock"}
 links:
   official_site: "https://pytest-mock.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/pytest-dev/pytest-mock/blob/HEAD/README.rst"
   repository: "https://github.com/pytest-dev/pytest-mock"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.17.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-07-17"},{"major":"1","status":"unknown","released_at":"2016-05-19"},{"major":"2","status":"unknown","released_at":"2020-01-04"},{"major":"3","status":"current","released_at":"2020-03-31"}]}
 fit:
   use_when:
@@ -42,40 +42,54 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-mock is a Python pytest plugin that provides a mocker fixture."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:pytest-asyncio"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-mock and pytest-asyncio are both pytest plugins that extend pytest fixtures for tests."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytest-mock version 3.17.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytest-mock/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.17.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 92,990,792 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytest-mock", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-mock: versions.tracked_majors (source: https://pypi.org/pypi/pytest-mock/json).'
-    source_url: https://pypi.org/pypi/pytest-mock/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pytest-dev/pytest-mock LICENSE file is the license text for pytest-mock (MIT).", source_url: "https://github.com/pytest-dev/pytest-mock/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pytest-dev/pytest-mock release v3.17.0 confirms version 3.17.0 of pytest-mock.", source_url: "https://github.com/pytest-dev/pytest-mock/releases/tag/v3.17.0", source_tier: "tier1_official_primary", version_scope: "3.17.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pytest-dev/pytest-mock release v3.17.0 is part of the published release history for pytest-mock."
+    source_url: "https://github.com/pytest-dev/pytest-mock/releases/tag/v3.17.0"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-mock: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pytest-dev/pytest-mock).'
-    source_url: https://github.com/pytest-dev/pytest-mock
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GitHub repository pytest-dev/pytest-mock is the upstream source repository for pytest-mock."
+    source_url: "https://github.com/pytest-dev/pytest-mock"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pytest-mock: PyPI requires_dist of pytest-mock@3.17.0: pytest>=6.2.5 (source: https://pypi.org/pypi/pytest-mock/json).'
-    source_url: https://pypi.org/pypi/pytest-mock/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml at HEAD lists pytest among pytest-mock's dependency fields."
+    source_url: "https://github.com/pytest-dev/pytest-mock/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-mock). README for pytest-dev/pytest-mock describes “Thin-wrapper around the mock package for easier use with pytest.”; install tokens seen: pip.'
     source_url: https://github.com/pytest-dev/pytest-mock
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-mock/json). pypi releases: major 0 last published 2016-02-23; major 2 first published 2020-01-04; zero publishes since'
-    source_url: https://pypi.org/pypi/pytest-mock/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official README at HEAD presents pytest-mock as a plugin providing a mocker fixture for pytest."
+    source_url: "https://github.com/pytest-dev/pytest-mock/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

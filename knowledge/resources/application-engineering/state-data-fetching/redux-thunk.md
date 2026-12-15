@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:redux-thunk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "redux-thunk"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "redux-thunk", github_repo: "reduxjs/redux-thunk"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/reduxjs/redux-thunk/blob/HEAD/README.md"
   repository: "https://github.com/reduxjs/redux-thunk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-07-13"},{"major":"1","status":"eol","released_at":"2015-09-17","snapshot_path":"knowledge/versions/tech-redux-thunk/1.md","migration_url":"https://registry.npmjs.org/redux-thunk"},{"major":"2","status":"unknown","released_at":"2016-03-06"},{"major":"3","status":"current","released_at":"2023-12-04"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:redux-toolkit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Redux Toolkit includes thunk support for Redux, complementing the standalone redux-thunk middleware."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:react-redux"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "redux-thunk is Redux middleware that works alongside react-redux when dispatching async actions in React."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists redux-thunk version 3.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/redux-thunk", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 55,950,444 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/redux-thunk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms redux-thunk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/redux-thunk","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:redux-thunk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/redux-thunk).'
-    source_url: https://registry.npmjs.org/redux-thunk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official reduxjs/redux-thunk LICENSE.md file is the license text for redux-thunk (MIT).", source_url: "https://github.com/reduxjs/redux-thunk/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official reduxjs/redux-thunk release v3.1.0 confirms version 3.1.0 of redux-thunk.", source_url: "https://github.com/reduxjs/redux-thunk/releases/tag/v3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares redux-thunk: Thunk middleware for Redux.", source_url: "https://github.com/reduxjs/redux-thunk/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository reduxjs/redux-thunk is the upstream source repository for redux-thunk."
+    source_url: "https://github.com/reduxjs/redux-thunk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:redux for tech:redux-thunk: npm registry peerDependencies of redux-thunk@3.1.0: redux@^5.0.0 (source: https://registry.npmjs.org/redux-thunk).'
-    source_url: https://registry.npmjs.org/redux-thunk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD lists redux among redux-thunk's dependency fields."
+    source_url: "https://github.com/reduxjs/redux-thunk/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/redux-thunk). npm time: major 0 last published 2015-07-13; major 3 first published 2023-01-17; zero publishes since || npm time: major 1 last pub…'
-    source_url: https://registry.npmjs.org/redux-thunk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for redux-thunk in the reduxjs/redux-thunk repository."
+    source_url: "https://github.com/reduxjs/redux-thunk/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/reduxjs/redux-thunk). README: ''Thunk middleware for Redux. It allows writing functions with logic inside that can interact with a Redux store''s dispatch and getState met…'
     source_url: https://github.com/reduxjs/redux-thunk

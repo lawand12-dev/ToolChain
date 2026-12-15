@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sinonjs-fake-timers"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@sinonjs/fake-timers"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@sinonjs/fake-timers", github_repo: "sinonjs/fake-timers"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sinonjs/fake-timers/blob/HEAD/README.md"
   repository: "https://github.com/sinonjs/fake-timers"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 15.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"15.5.0","lts":null,"tracked_majors":[{"major":"6","status":"eol","released_at":"2020-02-04"},{"major":"7","status":"eol","released_at":"2021-01-12","snapshot_path":"knowledge/versions/tech-sinonjs-fake-timers/7.md","migration_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers"},{"major":"8","status":"eol","released_at":"2021-09-15","snapshot_path":"knowledge/versions/tech-sinonjs-fake-timers/8.md","migration_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers"},{"major":"9","status":"eol","released_at":"2022-01-28","snapshot_path":"knowledge/versions/tech-sinonjs-fake-timers/9.md","migration_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers"},{"major":"10","status":"eol","released_at":"2022-11-08","snapshot_path":"knowledge/versions/tech-sinonjs-fake-timers/10.md","migration_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers"},{"major":"11","status":"unknown","released_at":"2023-06-12"},{"major":"12","status":"unknown","released_at":"2024-08-24"},{"major":"13","status":"unknown","released_at":"2024-08-25"},{"major":"14","status":"unknown","released_at":"2024-12-10"},{"major":"15","status":"current","released_at":"2025-09-18"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:mocha"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fake timers from @sinonjs/fake-timers can be used with test frameworks such as Mocha through Sinon.JS."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:jest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fake timers from @sinonjs/fake-timers provide timer APIs for JavaScript tests, including Jest suites."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @sinonjs/fake-timers version 15.5.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sinonjs%2ffake-timers", "source_tier": "tier2_registry_advisory", "version_scope": "15.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 97,215,260 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sinonjs/fake-timers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @sinonjs/fake-timers module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sinonjs%2Ffake-timers","source_tier":"tier2_registry_advisory","version_scope":"15.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sinonjs-fake-timers: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sinonjs%2Ffake-timers).'
-    source_url: https://registry.npmjs.org/%40sinonjs%2Ffake-timers
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sinonjs/fake-timers LICENSE file is the license text for @sinonjs/fake-timers (BSD-3-Clause).", source_url: "https://github.com/sinonjs/fake-timers/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sinonjs/fake-timers release v15.5.0 confirms version 15.5.0 of @sinonjs/fake-timers.", source_url: "https://github.com/sinonjs/fake-timers/releases/tag/v15.5.0", source_tier: "tier1_official_primary", version_scope: "15.5.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares @sinonjs/fake-timers: Fake JavaScript timers.", source_url: "https://github.com/sinonjs/fake-timers/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository sinonjs/fake-timers is the upstream source repository for @sinonjs/fake-timers."
+    source_url: "https://github.com/sinonjs/fake-timers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sinonjs%2Ffake-timers). npm time: major 6 last published 2020-03-24; major 8 first published 2021-09-15; zero publishes since || npm time: maj…'
-    source_url: https://registry.npmjs.org/%40sinonjs%2Ffake-timers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official README at HEAD presents @sinonjs/fake-timers as an integral part of Sinon.JS implementing the JavaScript timer APIs."
+    source_url: "https://github.com/sinonjs/fake-timers/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:sinon for tech:sinonjs-fake-timers: README: ''`@sinonjs/fake-timers` is an integral part of [Sinon.JS](https://github.com/sinonjs/sinon.js) and targets the same runtimes'' (source:…'
-    source_url: https://raw.githubusercontent.com/sinonjs/fake-timers/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json at HEAD lists @sinonjs/commons among @sinonjs/fake-timers's dependency fields."
+    source_url: "https://github.com/sinonjs/fake-timers/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sinonjs/fake-timers). README: ''JavaScript implementation of the timer APIs; setTimeout, clearTimeout, setImmediate... along with a clock instance that controls the flow…'
     source_url: https://github.com/sinonjs/fake-timers

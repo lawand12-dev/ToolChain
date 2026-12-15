@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openid-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "openid-client"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "openid-client", github_repo: "panva/openid-client"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/panva/openid-client/blob/HEAD/README.md"
   repository: "https://github.com/panva/openid-client"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.9.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-08"},{"major":"1","status":"eol","released_at":"2016-11-17","snapshot_path":"knowledge/versions/tech-openid-client/1.md","migration_url":"https://registry.npmjs.org/openid-client"},{"major":"2","status":"eol","released_at":"2018-04-12","snapshot_path":"knowledge/versions/tech-openid-client/2.md","migration_url":"https://registry.npmjs.org/openid-client"},{"major":"3","status":"eol","released_at":"2019-05-11","snapshot_path":"knowledge/versions/tech-openid-client/3.md","migration_url":"https://registry.npmjs.org/openid-client"},{"major":"4","status":"eol","released_at":"2020-09-09","snapshot_path":"knowledge/versions/tech-openid-client/4.md","migration_url":"https://registry.npmjs.org/openid-client"},{"major":"5","status":"unknown","released_at":"2021-10-27"},{"major":"6","status":"current","released_at":"2024-10-15"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:passportjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "openid-client is an OpenID Connect relying-party client library while Passport is Express authentication middleware with pluggable strategies."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists openid-client version 6.9.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/openid-client", "source_tier": "tier2_registry_advisory", "version_scope": "6.9.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 28,980,698 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/openid-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms openid-client module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/openid-client","source_tier":"tier2_registry_advisory","version_scope":"6.9.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openid-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/openid-client).'
-    source_url: https://registry.npmjs.org/openid-client
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official panva/openid-client LICENSE.md at HEAD states MIT terms for openid-client.", source_url: "https://raw.githubusercontent.com/panva/openid-client/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official panva/openid-client release v6.9.1 confirms openid-client version 6.9.1.", source_url: "https://github.com/panva/openid-client/releases/tag/v6.9.1", source_tier: "tier1_official_primary", version_scope: "6.9.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official panva/openid-client package.json manifest at HEAD identifies the openid-client package.", source_url: "https://raw.githubusercontent.com/panva/openid-client/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official panva/openid-client repository is published under the panva GitHub account and hosts the openid-client source."
+    source_url: "https://github.com/panva/openid-client"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:openid-client: npm registry dependencies of openid-client@6.9.1: ^6.2.18 (source: https://registry.npmjs.org/openid-client).'
-    source_url: https://registry.npmjs.org/openid-client
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official panva/openid-client package.json manifest at HEAD lists jose for the openid-client package."
+    source_url: "https://raw.githubusercontent.com/panva/openid-client/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:oauth4webapi for tech:openid-client: npm registry dependencies of openid-client@6.9.1: ^3.8.9 (source: https://registry.npmjs.org/openid-client).'
-    source_url: https://registry.npmjs.org/openid-client
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official panva/openid-client package.json manifest at HEAD lists oauth4webapi for the openid-client package."
+    source_url: "https://raw.githubusercontent.com/panva/openid-client/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/openid-client). npm time: major 0 last published 2016-11-02; major 2 first published 2018-04-12; zero publishes since || npm time: major 1 last p…'
-    source_url: https://registry.npmjs.org/openid-client
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official panva/openid-client releases page lists versioned openid-client releases with their publication history."
+    source_url: "https://github.com/panva/openid-client/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Passport.js documentation describes Passport as authentication middleware for Node.js and Express."
+    source_url: "https://www.passportjs.org/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

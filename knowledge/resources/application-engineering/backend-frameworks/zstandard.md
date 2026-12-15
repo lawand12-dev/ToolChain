@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zstandard"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "zstandard"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "zstandard", github_repo: "indygreg/python-zstandard"}
 links:
   official_site: "https://python-zstandard.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/indygreg/python-zstandard/blob/HEAD/README.rst"
   repository: "https://github.com/indygreg/python-zstandard"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.26.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.26.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2016-09-03"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:brotli"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "python-zstandard and Brotli Python bindings both provide compression in Python; zstandard exposes the Zstandard format while Brotli exposes its own algorithm."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:lz4"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "python-zstandard and python-lz4 both provide compressed frame formats in Python with different speed and ratio trade-offs."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists zstandard version 0.26.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/zstandard/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.26.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 202,795,407 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/zstandard", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms zstandard module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/zstandard/json","source_tier":"tier2_registry_advisory","version_scope":"0.26.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zstandard: versions.tracked_majors (source: https://pypi.org/pypi/zstandard/json).'
-    source_url: https://pypi.org/pypi/zstandard/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official indygreg/python-zstandard LICENSE file states BSD-3-Clause license terms.", source_url: "https://raw.githubusercontent.com/indygreg/python-zstandard/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official indygreg/python-zstandard release 0.26.0 confirms version 0.26.0.", source_url: "https://github.com/indygreg/python-zstandard/releases/tag/0.26.0", source_tier: "tier1_official_primary", version_scope: "0.26.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official zstandard pyproject.toml manifest at HEAD names the project zstandard and describes Zstandard bindings for Python.", source_url: "https://raw.githubusercontent.com/indygreg/python-zstandard/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official indygreg/python-zstandard releases page publishes the 0.x release history."
+    source_url: "https://github.com/indygreg/python-zstandard/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official indygreg/python-zstandard repository hosts the source code for python-zstandard."
+    source_url: "https://github.com/indygreg/python-zstandard"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:zstandard: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/indygreg/python-zstandard).'
-    source_url: https://github.com/indygreg/python-zstandard
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official zstandard pyproject.toml manifest at HEAD describes Zstandard bindings for Python."
+    source_url: "https://raw.githubusercontent.com/indygreg/python-zstandard/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:zstandard: README heading ''python-zstandard'' + ''This project provides Python bindings for interfacing with the `Zstandard <http://www.zstd.net>`_ compression library.'' (source:…'
-    source_url: https://raw.githubusercontent.com/indygreg/python-zstandard/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/indygreg/python-zstandard). README.rst: ''This project provides Python bindings for interfacing with the Zstandard compression library. A C extension and CFFI interface a…'
     source_url: https://github.com/indygreg/python-zstandard

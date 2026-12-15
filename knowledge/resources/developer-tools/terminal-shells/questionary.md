@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:questionary"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "questionary"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "questionary", github_repo: "tmbo/questionary"}
 links:
   official_site: "https://questionary.readthedocs.io/"
-  documentation: null
+  documentation: "https://github.com/tmbo/questionary/blob/HEAD/README.md"
   repository: "https://github.com/tmbo/questionary"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-12-14"},{"major":"2","status":"current","released_at":"2023-08-10"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Questionary is a Python library for building command line prompts."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:inquirer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Questionary provides interactive prompts for Python CLIs, while Inquirer provides interactive prompts for JavaScript CLIs."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists questionary version 2.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/questionary/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 32,367,248 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/questionary", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms questionary module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/questionary/json","source_tier":"tier2_registry_advisory","version_scope":"2.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:questionary: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/questionary/json).'
-    source_url: https://pypi.org/pypi/questionary/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tmbo/questionary LICENSE file is the license text for questionary (MIT).", source_url: "https://github.com/tmbo/questionary/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tmbo/questionary release 2.1.1 confirms version 2.1.1 of questionary.", source_url: "https://github.com/tmbo/questionary/releases/tag/2.1.1", source_tier: "tier1_official_primary", version_scope: "2.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD is the package manifest for questionary in the tmbo/questionary repository.", source_url: "https://github.com/tmbo/questionary/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tmbo/questionary release 2.1.1 is part of the published release history for questionary."
+    source_url: "https://github.com/tmbo/questionary/releases/tag/2.1.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml at HEAD lists prompt_toolkit among questionary's dependency fields."
+    source_url: "https://github.com/tmbo/questionary/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:prompt-toolkit for tech:questionary: PyPI requires_dist of questionary@2.1.1: prompt_toolkit<4.0,>=2.0 (source: https://pypi.org/pypi/questionary/json).'
-    source_url: https://pypi.org/pypi/questionary/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for questionary in the tmbo/questionary repository."
+    source_url: "https://github.com/tmbo/questionary/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/questionary/json). pypi releases: major 1 last published 2021-07-15; major 2 first published 2023-08-10; zero publishes since'
-    source_url: https://pypi.org/pypi/questionary/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

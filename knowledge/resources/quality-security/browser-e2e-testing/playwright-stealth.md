@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:playwright-stealth"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "playwright-stealth"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "playwright-stealth", github_repo: "Mattwmaster58/playwright_stealth"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Mattwmaster58/playwright_stealth/blob/HEAD/README.md"
   repository: "https://github.com/Mattwmaster58/playwright_stealth"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.0.3","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2020-12-22"},{"major":"2","status":"current","released_at":"2025-06-18"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "playwright-stealth patches Playwright Python page objects."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:puppeteer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "playwright-stealth adds stealth evasions to Playwright browser automation."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists playwright-stealth version 2.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/playwright-stealth/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,291,353 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/playwright-stealth", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms playwright-stealth module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/playwright-stealth/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:playwright-stealth: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/playwright-stealth/json).'
-    source_url: https://pypi.org/pypi/playwright-stealth/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the playwright-stealth repository states MIT terms.", source_url: "https://github.com/Mattwmaster58/playwright_stealth/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official playwright-stealth repository README describes playwright-stealth and its usage.", source_url: "https://github.com/Mattwmaster58/playwright_stealth/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml manifest in the playwright-stealth repository declares the playwright-stealth package.", source_url: "https://github.com/Mattwmaster58/playwright_stealth/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Mattwmaster58/playwright_stealth release 2.0.3 confirms playwright-stealth version 2.0.3 published."
+    source_url: "https://github.com/Mattwmaster58/playwright_stealth/releases/tag/2.0.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official playwright-stealth documentation describes using playwright-stealth."
+    source_url: "https://github.com/Mattwmaster58/playwright_stealth/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:playwright for tech:playwright-stealth: README example usage imports playwright and applies stealth_async inside a Playwright script. (source:…'
-    source_url: https://raw.githubusercontent.com/Mattwmaster58/playwright_stealth/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Mattwmaster58/playwright_stealth releases page lists published playwright-stealth releases."
+    source_url: "https://github.com/Mattwmaster58/playwright_stealth/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/playwright-stealth/json). pypi releases: major 1 last published 2023-09-08; major 2 first published 2025-06-18; zero publishes since'
-    source_url: https://pypi.org/pypi/playwright-stealth/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Mattwmaster58/playwright_stealth). README: ''Fork of AtuboDad''s port of puppeteer-extra-plugin-stealth, with some improvements.'' and ''Consider this a proof-of-concept sta…'
     source_url: https://github.com/Mattwmaster58/playwright_stealth

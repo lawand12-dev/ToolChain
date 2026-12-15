@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:node-cron"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Node Cron"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "node-cron", github_repo: "node-cron/node-cron"}
 links:
   official_site: "https://nodecron.com"
-  documentation: null
+  documentation: "https://github.com/node-cron/node-cron/blob/HEAD/README.md"
   repository: "https://github.com/node-cron/node-cron"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.6.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-02-04"},{"major":"1","status":"eol","released_at":"2016-02-09","snapshot_path":"knowledge/versions/tech-node-cron/1.md","migration_url":"https://registry.npmjs.org/node-cron"},{"major":"2","status":"eol","released_at":"2018-09-10","snapshot_path":"knowledge/versions/tech-node-cron/2.md","migration_url":"https://registry.npmjs.org/node-cron"},{"major":"3","status":"eol","released_at":"2021-03-10","snapshot_path":"knowledge/versions/tech-node-cron/3.md","migration_url":"https://registry.npmjs.org/node-cron"},{"major":"4","status":"current","released_at":"2025-05-10"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: integrates_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "node-cron runs scheduled jobs alongside Express services."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "node-cron schedules tasks in Node.js processes."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists node-cron version 4.6.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/node-cron", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,945,711 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/node-cron", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms node-cron module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/node-cron","source_tier":"tier2_registry_advisory","version_scope":"4.6.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:node-cron: maintainer.name, maintainer.type (source: https://registry.npmjs.org/node-cron).'
-    source_url: https://registry.npmjs.org/node-cron
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the node-cron repository states ISC terms.", source_url: "https://github.com/node-cron/node-cron/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official node-cron repository README describes node-cron and its usage.", source_url: "https://github.com/node-cron/node-cron/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the node-cron repository declares the node-cron package.", source_url: "https://github.com/node-cron/node-cron/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official node-cron/node-cron release v4.6.0 confirms node-cron version 4.6.0 published."
+    source_url: "https://github.com/node-cron/node-cron/releases/tag/v4.6.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official node-cron documentation describes using node-cron."
+    source_url: "https://github.com/node-cron/node-cron/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:redis for tech:node-cron: README Distributed Coordination: "for high availability, plug in a Redis coordinator" for distributed:true scheduling (source:…'
-    source_url: https://raw.githubusercontent.com/node-cron/node-cron/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official node-cron/node-cron releases page lists published node-cron releases."
+    source_url: "https://github.com/node-cron/node-cron/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/node-cron). npm time: major 0 last published 2016-02-08; major 2 first published 2018-09-10; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/node-cron
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

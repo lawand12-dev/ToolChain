@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pygments"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pygments"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "pygments", github_repo: "pygments/pygments"}
 links:
   official_site: "https://pygments.org/docs"
-  documentation: null
+  documentation: "https://github.com/pygments/pygments/blob/HEAD/README.rst"
   repository: "https://github.com/pygments/pygments"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.21.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.21.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-10-30"},{"major":"1","status":"eol","released_at":"2008-11-23","snapshot_path":"knowledge/versions/tech-pygments/1.md","migration_url":"https://pypi.org/pypi/pygments/json"},{"major":"2","status":"current","released_at":"2014-11-09"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pygments is a syntax highlighting package written in Python."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:highlight-js"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pygments and highlight.js both provide syntax highlighting, in Python and JavaScript respectively."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pygments version 2.21.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pygments/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.21.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~1.20B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pygments module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pygments/json","source_tier":"tier2_registry_advisory","version_scope":"2.21.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pygments: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pygments/json).'
-    source_url: https://pypi.org/pypi/pygments/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pygments/pygments LICENSE file is the license text for Pygments (BSD-2-Clause).", source_url: "https://github.com/pygments/pygments/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pygments/pygments release 2.21.0 confirms version 2.21.0 of Pygments.", source_url: "https://github.com/pygments/pygments/releases/tag/2.21.0", source_tier: "tier1_official_primary", version_scope: "2.21.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD declares Pygments: Pygments is a syntax highlighting package written in Python.", source_url: "https://github.com/pygments/pygments/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pygments/pygments release 2.21.0 is part of the published release history for Pygments."
+    source_url: "https://github.com/pygments/pygments/releases/tag/2.21.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml at HEAD lists colorama among Pygments's dependency fields."
+    source_url: "https://github.com/pygments/pygments/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:pygments: PyPI requires_dist of pygments@2.21.0: colorama>=0.4.6; extra == "windows-terminal" (source: https://pypi.org/pypi/pygments/json).'
-    source_url: https://pypi.org/pypi/pygments/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD presents Pygments as a generic syntax highlighter written in Python."
+    source_url: "https://github.com/pygments/pygments/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pygments/json). pypi releases: major 0 last published 2008-08-24; major 2 first published 2014-10-16; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/pygments/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

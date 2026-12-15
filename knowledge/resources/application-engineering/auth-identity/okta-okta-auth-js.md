@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:okta-okta-auth-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Okta Auth JS"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@okta/okta-auth-js", github_repo: "okta/okta-auth-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://developer.okta.com/docs/guides/auth-js/main/"
   repository: "https://github.com/okta/okta-auth-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-06-24"},{"major":"1","status":"eol","released_at":"2016-06-24","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/1.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"2","status":"eol","released_at":"2018-08-14","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/2.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"3","status":"eol","released_at":"2020-03-04","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/3.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"4","status":"eol","released_at":"2020-08-14","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/4.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"5","status":"eol","released_at":"2021-04-28","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/5.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"6","status":"eol","released_at":"2022-01-21","snapshot_path":"knowledge/versions/tech-okta-okta-auth-js/6.md","migration_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js"},{"major":"7","status":"unknown","released_at":"2022-09-22"},{"major":"8","status":"current","released_at":"2026-03-10"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:okta"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "okta-auth-js is the Okta Auth SDK for browser applications using Okta identity services."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @okta/okta-auth-js version 8.0.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@okta%2fokta-auth-js", "source_tier": "tier2_registry_advisory", "version_scope": "8.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,191,464 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@okta%2Fokta-auth-js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @okta/okta-auth-js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40okta%2Fokta-auth-js","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:okta-okta-auth-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40okta%2Fokta-auth-js).'
-    source_url: https://registry.npmjs.org/%40okta%2Fokta-auth-js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official okta/okta-auth-js LICENSE at HEAD states Apache-2.0 terms for Okta Auth JS.", source_url: "https://raw.githubusercontent.com/okta/okta-auth-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official okta/okta-auth-js README describes Okta Auth JS: The Okta Auth SDK (Okta Auth JS package).", source_url: "https://raw.githubusercontent.com/okta/okta-auth-js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official okta/okta-auth-js package.json manifest at HEAD identifies the @okta/okta-auth-js package.", source_url: "https://raw.githubusercontent.com/okta/okta-auth-js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official okta/okta-auth-js repository is published under the okta GitHub account and hosts the Okta Auth JS source."
+    source_url: "https://github.com/okta/okta-auth-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:js-cookie for tech:okta-okta-auth-js: npm registry dependencies of @okta/okta-auth-js@8.0.1: ^3.0.5 (source: https://registry.npmjs.org/%40okta%2Fokta-auth-js).'
-    source_url: https://registry.npmjs.org/%40okta%2Fokta-auth-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official okta/okta-auth-js package.json manifest at HEAD lists js-cookie for the @okta/okta-auth-js package."
+    source_url: "https://raw.githubusercontent.com/okta/okta-auth-js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:node-cache for tech:okta-okta-auth-js: npm registry dependencies of @okta/okta-auth-js@8.0.1: ^5.1.2 (source: https://registry.npmjs.org/%40okta%2Fokta-auth-js).'
-    source_url: https://registry.npmjs.org/%40okta%2Fokta-auth-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official okta/okta-auth-js package.json manifest at HEAD lists node-cache for the @okta/okta-auth-js package."
+    source_url: "https://raw.githubusercontent.com/okta/okta-auth-js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40okta%2Fokta-auth-js). npm time: major 0 last published 2016-06-24; major 2 first published 2018-08-14; zero publishes since || npm time: major…'
-    source_url: https://registry.npmjs.org/%40okta%2Fokta-auth-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official okta/okta-auth-js releases page lists versioned Okta Auth JS releases with their publication history."
+    source_url: "https://github.com/okta/okta-auth-js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Okta developer documentation covers Okta identity services including authentication and SSO."
+    source_url: "https://developer.okta.com/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

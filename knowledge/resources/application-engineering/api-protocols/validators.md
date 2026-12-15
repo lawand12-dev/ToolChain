@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:validators"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "validators"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "validators", github_repo: "python-validators/validators"}
 links:
   official_site: "https://nandgator.github.io/pyvalidators"
-  documentation: null
+  documentation: "https://github.com/python-validators/validators/blob/HEAD/README.md"
   repository: "https://github.com/python-validators/validators"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.36.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.36.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-10-17"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:pydantic"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Validators and Pydantic both validate Python data; Validators provides standalone validator functions while Pydantic validates typed models."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:fastapi"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Validators functions can check request and form data in FastAPI applications before handling."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists validators version 0.36.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/validators/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.36.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 26,775,388 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/validators", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms validators module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/validators/json","source_tier":"tier2_registry_advisory","version_scope":"0.36.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:validators: versions.tracked_majors (source: https://pypi.org/pypi/validators/json).'
-    source_url: https://pypi.org/pypi/validators/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python-validators/validators LICENSE.txt file states MIT license terms.", source_url: "https://raw.githubusercontent.com/python-validators/validators/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-validators/validators release 0.36.0 confirms version 0.36.0.", source_url: "https://github.com/python-validators/validators/releases/tag/0.36.0", source_tier: "tier1_official_primary", version_scope: "0.36.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official validators pyproject.toml manifest at HEAD names the project validators and describes Python Data Validation for Humans.", source_url: "https://raw.githubusercontent.com/python-validators/validators/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-validators/validators releases page publishes the 0.x release history."
+    source_url: "https://github.com/python-validators/validators/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-validators/validators repository hosts the source code for validators."
+    source_url: "https://github.com/python-validators/validators"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:validators: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-validators/validators).'
-    source_url: https://github.com/python-validators/validators
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official validators README documents Python data validation helpers."
+    source_url: "https://raw.githubusercontent.com/python-validators/validators/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:validators: README heading: ''# validators - Python Data Validation for Humans™'' (source: https://raw.githubusercontent.com/python-validators/validators/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/python-validators/validators/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python-validators/validators). README: ''# validators - Python Data Validation for Humans™''; ''I wanted to create a simple validation library where validating a simple val…'
     source_url: https://github.com/python-validators/validators

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pycryptodome"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pycryptodome"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pycryptodome", github_repo: "Legrandin/pycryptodome"}
 links:
   official_site: "https://www.pycryptodome.org"
-  documentation: null
+  documentation: "https://github.com/Legrandin/pycryptodome/blob/HEAD/README.rst"
   repository: "https://github.com/Legrandin/pycryptodome"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.7.0", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2014-06-24"}, {major: "4", status: "current", released_at: "2026-10-14"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyCryptodome is a self-contained cryptographic library for Python."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:cryptography"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyCryptodome and cryptography both provide Python cryptographic libraries, with different API designs."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pycryptodome version 4.7.0 under license BSD-2-Clause AND Unlicense AND MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pycryptodome/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 87,690,207 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pycryptodome", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pycryptodome module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pycryptodome/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pycryptodome: versions.tracked_majors (source: https://pypi.org/pypi/pycryptodome/json).'
-    source_url: https://pypi.org/pypi/pycryptodome/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Legrandin/pycryptodome LICENSE.rst file is the license text for pycryptodome (BSD-2-Clause AND Unlicense AND MIT).", source_url: "https://github.com/Legrandin/pycryptodome/blob/HEAD/LICENSE.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Legrandin/pycryptodome release v4.7.0 confirms version 4.7.0 of pycryptodome.", source_url: "https://github.com/Legrandin/pycryptodome/releases/tag/v4.7.0", source_tier: "tier1_official_primary", version_scope: "4.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD declares pycryptodome: Self-contained cryptographic library for Python, classical and post-quantum.", source_url: "https://github.com/Legrandin/pycryptodome/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Legrandin/pycryptodome release v4.7.0 is part of the published release history for pycryptodome."
+    source_url: "https://github.com/Legrandin/pycryptodome/releases/tag/v4.7.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub repository Legrandin/pycryptodome is the upstream source repository for pycryptodome."
+    source_url: "https://github.com/Legrandin/pycryptodome"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pycryptodome: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Legrandin/pycryptodome).'
-    source_url: https://github.com/Legrandin/pycryptodome
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml at HEAD lists pytest among pycryptodome's dependency fields."
+    source_url: "https://github.com/Legrandin/pycryptodome/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pycryptodome: PyPI requires_dist of pycryptodome@4.8.0: pytest; extra == "test" (source: https://pypi.org/pypi/pycryptodome/json).'
-    source_url: https://pypi.org/pypi/pycryptodome/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

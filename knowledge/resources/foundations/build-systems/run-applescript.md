@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:run-applescript"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "run-applescript"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "run-applescript", github_repo: "sindresorhus/run-applescript"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/run-applescript/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/run-applescript"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-08-18"},{"major":"2","status":"eol","released_at":"2015-10-05","snapshot_path":"knowledge/versions/tech-run-applescript/2.md","migration_url":"https://registry.npmjs.org/run-applescript"},{"major":"3","status":"eol","released_at":"2016-04-26","snapshot_path":"knowledge/versions/tech-run-applescript/3.md","migration_url":"https://registry.npmjs.org/run-applescript"},{"major":"4","status":"eol","released_at":"2019-10-28","snapshot_path":"knowledge/versions/tech-run-applescript/4.md","migration_url":"https://registry.npmjs.org/run-applescript"},{"major":"5","status":"eol","released_at":"2021-03-07","snapshot_path":"knowledge/versions/tech-run-applescript/5.md","migration_url":"https://registry.npmjs.org/run-applescript"},{"major":"6","status":"eol","released_at":"2021-08-12","snapshot_path":"knowledge/versions/tech-run-applescript/6.md","migration_url":"https://registry.npmjs.org/run-applescript"},{"major":"7","status":"current","released_at":"2023-12-18"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "run-applescript is an npm package that runs AppleScript from Node.js and returns the result."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "run-applescript package.json exports TypeScript declarations for its entry point."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists run-applescript version 7.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/run-applescript", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 105,330,974 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/run-applescript", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms run-applescript module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/run-applescript","source_tier":"tier2_registry_advisory","version_scope":"7.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:run-applescript: maintainer.name, maintainer.type (source: https://registry.npmjs.org/run-applescript).'
-    source_url: https://registry.npmjs.org/run-applescript
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official package.json at HEAD declares run-applescript under the MIT license.", source_url: "https://github.com/sindresorhus/run-applescript/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/run-applescript release v7.1.0 confirms version 7.1.0 of run-applescript.", source_url: "https://github.com/sindresorhus/run-applescript/releases/tag/v7.1.0", source_tier: "tier1_official_primary", version_scope: "7.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares run-applescript: Run AppleScript and get the result.", source_url: "https://github.com/sindresorhus/run-applescript/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository sindresorhus/run-applescript is the upstream source repository for run-applescript."
+    source_url: "https://github.com/sindresorhus/run-applescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/run-applescript). npm time: major 1 last published 2014-08-18; major 2 first published 2015-10-05; zero publishes since || npm time: major 2 last…'
-    source_url: https://registry.npmjs.org/run-applescript
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official README at HEAD presents run-applescript as running AppleScript and getting the result."
+    source_url: "https://github.com/sindresorhus/run-applescript/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/run-applescript). README (repository page excerpt): ''Run AppleScript and get the result'' and ''runAppleScript(script, options?) Returns a Promise with the sc…'
     source_url: https://github.com/sindresorhus/run-applescript
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:bundle-name for tech:run-applescript: Reciprocity draft: reverse of original catalog edge tech:bundle-name -requires(unknown)-> tech:run-applescript (ev-005 on tech:bundle-name); re-fetched evidence_url…'
-    source_url: https://registry.npmjs.org/bundle-name
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official readme.md at HEAD shows run-applescript usage importing runAppleScript to run AppleScript and get the result."
+    source_url: "https://github.com/sindresorhus/run-applescript/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

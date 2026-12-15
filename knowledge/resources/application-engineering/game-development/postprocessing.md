@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:postprocessing"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Postprocessing"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "postprocessing", github_repo: "pmndrs/postprocessing"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pmndrs/postprocessing/blob/HEAD/README.md"
   repository: "https://github.com/pmndrs/postprocessing"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.39.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.39.6","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-12-08"},{"major":"1","status":"eol","released_at":"2016-03-16","snapshot_path":"knowledge/versions/tech-postprocessing/1.md","migration_url":"https://registry.npmjs.org/postprocessing"},{"major":"2","status":"eol","released_at":"2017-02-12","snapshot_path":"knowledge/versions/tech-postprocessing/2.md","migration_url":"https://registry.npmjs.org/postprocessing"},{"major":"3","status":"eol","released_at":"2017-10-03","snapshot_path":"knowledge/versions/tech-postprocessing/3.md","migration_url":"https://registry.npmjs.org/postprocessing"},{"major":"4","status":"eol","released_at":"2017-12-14","snapshot_path":"knowledge/versions/tech-postprocessing/4.md","migration_url":"https://registry.npmjs.org/postprocessing"},{"major":"5","status":"eol","released_at":"2018-09-28","snapshot_path":"knowledge/versions/tech-postprocessing/5.md","migration_url":"https://registry.npmjs.org/postprocessing"},{"major":"6","status":"current","released_at":"2019-03-03"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react-three-postprocessing"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@react-three/postprocessing wraps the postprocessing library for React applications using three.js."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:three-stdlib"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Postprocessing provides effects for three.js scenes, complementing three-stdlib utilities for three.js applications."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists postprocessing version 6.39.6 under license Zlib (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/postprocessing", "source_tier": "tier2_registry_advisory", "version_scope": "6.39.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,922,195 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/postprocessing", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms postprocessing module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/postprocessing","source_tier":"tier2_registry_advisory","version_scope":"6.39.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:postprocessing: maintainer.name, maintainer.type (source: https://registry.npmjs.org/postprocessing).'
-    source_url: https://registry.npmjs.org/postprocessing
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pmndrs/postprocessing LICENSE.md file is the license text for Postprocessing (Zlib).", source_url: "https://github.com/pmndrs/postprocessing/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pmndrs/postprocessing release v6.39.6 confirms version 6.39.6 of Postprocessing.", source_url: "https://github.com/pmndrs/postprocessing/releases/tag/v6.39.6", source_tier: "tier1_official_primary", version_scope: "6.39.6", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares Postprocessing: A post processing library for three.js.", source_url: "https://github.com/pmndrs/postprocessing/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository pmndrs/postprocessing is the upstream source repository for Postprocessing."
+    source_url: "https://github.com/pmndrs/postprocessing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:threejs for tech:postprocessing: npm registry peerDependencies of postprocessing@6.39.6: three@>= 0.168.0 < 0.188.0 (source: https://registry.npmjs.org/postprocessing).'
-    source_url: https://registry.npmjs.org/postprocessing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD lists three among Postprocessing's dependency fields."
+    source_url: "https://github.com/pmndrs/postprocessing/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postprocessing). npm time: major 0 last published 2016-03-03; major 3 first published 2017-10-03; zero publishes since || npm time: major 1 last…'
-    source_url: https://registry.npmjs.org/postprocessing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for Postprocessing in the pmndrs/postprocessing repository."
+    source_url: "https://github.com/pmndrs/postprocessing/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:postcss-loader"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "postcss-loader"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "postcss-loader", github_repo: "webpack/postcss-loader"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://webpack.js.org/loaders/postcss-loader/"
   repository: "https://github.com/webpack/postcss-loader"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.2.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-05-08"},{"major":"3","status":"eol","released_at":"2018-08-08","snapshot_path":"knowledge/versions/tech-postcss-loader/3.md","migration_url":"https://registry.npmjs.org/postcss-loader"},{"major":"4","status":"eol","released_at":"2020-09-07","snapshot_path":"knowledge/versions/tech-postcss-loader/4.md","migration_url":"https://registry.npmjs.org/postcss-loader"},{"major":"5","status":"eol","released_at":"2021-02-02","snapshot_path":"knowledge/versions/tech-postcss-loader/5.md","migration_url":"https://registry.npmjs.org/postcss-loader"},{"major":"6","status":"eol","released_at":"2021-06-10","snapshot_path":"knowledge/versions/tech-postcss-loader/6.md","migration_url":"https://registry.npmjs.org/postcss-loader"},{"major":"7","status":"unknown","released_at":"2022-05-18"},{"major":"8","status":"current","released_at":"2024-01-16"}]}
 fit:
   use_when:
@@ -46,52 +46,65 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:postcss"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "postcss-loader processes CSS with PostCSS inside webpack builds."
+    status: "verified"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists postcss-loader version 8.2.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/postcss-loader", "source_tier": "tier2_registry_advisory", "version_scope": "8.2.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 23,580,916 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/postcss-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:postcss-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/postcss-loader).'
-    source_url: https://github.com/webpack/postcss-loader
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack/postcss-loader LICENSE at HEAD states MIT terms for postcss-loader.", source_url: "https://raw.githubusercontent.com/webpack/postcss-loader/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack/postcss-loader release v8.2.2 confirms postcss-loader version 8.2.2.", source_url: "https://github.com/webpack/postcss-loader/releases/tag/v8.2.2", source_tier: "tier1_official_primary", version_scope: "8.2.2", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack/postcss-loader repository is published under the webpack GitHub account and hosts the postcss-loader source."
+    source_url: "https://github.com/webpack/postcss-loader"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cosmiconfig for tech:postcss-loader: npm registry dependencies of postcss-loader@8.2.2: cosmiconfig ^9.0.0 (source: https://registry.npmjs.org/postcss-loader).'
-    source_url: https://registry.npmjs.org/postcss-loader
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webpack/postcss-loader package.json manifest at HEAD lists cosmiconfig for the postcss-loader package."
+    source_url: "https://raw.githubusercontent.com/webpack/postcss-loader/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:postcss-loader: npm registry dependencies of postcss-loader@8.2.2: semver ^7.6.2 (source: https://registry.npmjs.org/postcss-loader).'
-    source_url: https://registry.npmjs.org/postcss-loader
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official webpack/postcss-loader package.json manifest at HEAD lists semver for the postcss-loader package."
+    source_url: "https://raw.githubusercontent.com/webpack/postcss-loader/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:postcss-loader: versions.tracked_majors (source: https://github.com/webpack/postcss-loader/releases).'
-    source_url: https://github.com/webpack/postcss-loader/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack/postcss-loader releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/webpack/postcss-loader/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/postcss-loader). README for webpack/postcss-loader describes “PostCSS loader for webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/postcss-loader
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss-loader). npm time: major 2 last published 2018-07-10; major 4 first published 2020-09-07; zero publishes since || npm time: major 3 last…'
-    source_url: https://registry.npmjs.org/postcss-loader
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official webpack/postcss-loader releases page lists versioned postcss-loader releases with their publication history."
+    source_url: "https://github.com/webpack/postcss-loader/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/postcss-loader). README: ''A loader to process CSS using PostCSS.'' and ''You need webpack v5 to use the latest version.'''
     source_url: https://github.com/webpack/postcss-loader
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-010"
+    claim: "Official PostCSS site describes PostCSS as a CSS transformation tool and parser."
+    source_url: "https://postcss.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

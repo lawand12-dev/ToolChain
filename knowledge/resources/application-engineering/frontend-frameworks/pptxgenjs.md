@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pptxgenjs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "PptxGenJS"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "pptxgenjs", github_repo: "gitbrent/PptxGenJS"}
 links:
   official_site: "https://gitbrent.github.io/PptxGenJS/"
-  documentation: null
+  documentation: "https://github.com/gitbrent/PptxGenJS/blob/HEAD/README.md"
   repository: "https://github.com/gitbrent/PptxGenJS"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-09-03"},{"major":"2","status":"eol","released_at":"2018-01-24","snapshot_path":"knowledge/versions/tech-pptxgenjs/2.md","migration_url":"https://registry.npmjs.org/pptxgenjs"},{"major":"3","status":"unknown","released_at":"2020-01-03"},{"major":"4","status":"current","released_at":"2025-05-04"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PptxGenJS package.json exports TypeScript types alongside ESM and CJS builds."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PptxGenJS runs in Node.js and browsers to create PowerPoint presentations from JavaScript."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists pptxgenjs version 4.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pptxgenjs", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,115,412 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/pptxgenjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms pptxgenjs module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pptxgenjs","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pptxgenjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/pptxgenjs).'
-    source_url: https://registry.npmjs.org/pptxgenjs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official gitbrent/PptxGenJS LICENSE file is the license text for PptxGenJS (MIT).", source_url: "https://github.com/gitbrent/PptxGenJS/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official gitbrent/PptxGenJS release v4.0.1 confirms version 4.0.1 of PptxGenJS.", source_url: "https://github.com/gitbrent/PptxGenJS/releases/tag/v4.0.1", source_tier: "tier1_official_primary", version_scope: "4.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json at HEAD declares PptxGenJS: Create JavaScript PowerPoint Presentations.", source_url: "https://github.com/gitbrent/PptxGenJS/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GitHub repository gitbrent/PptxGenJS is the upstream source repository for PptxGenJS."
+    source_url: "https://github.com/gitbrent/PptxGenJS"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:pptxgenjs: npm registry dependencies of pptxgenjs@4.0.1: ^22.8.1 (source: https://registry.npmjs.org/pptxgenjs).'
-    source_url: https://registry.npmjs.org/pptxgenjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json at HEAD lists @types/node among PptxGenJS's dependency fields."
+    source_url: "https://github.com/gitbrent/PptxGenJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pptxgenjs). npm time: major 1 last published 2017-11-15; major 3 first published 2020-01-03; zero publishes since || npm time: major 2 last publi…'
-    source_url: https://registry.npmjs.org/pptxgenjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD is the project README for PptxGenJS in the gitbrent/PptxGenJS repository."
+    source_url: "https://github.com/gitbrent/PptxGenJS/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

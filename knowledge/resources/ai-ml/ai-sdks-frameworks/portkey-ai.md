@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:portkey-ai"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "portkey-ai"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "portkey-ai", github_repo: "Portkey-AI/portkey-node-sdk"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://portkey.ai/docs"
   repository: "https://github.com/Portkey-AI/portkey-node-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2023-09-19"},{"major":"1","status":"unknown","released_at":"2023-12-08"},{"major":"2","status":"unknown","released_at":"2025-09-16"},{"major":"3","status":"current","released_at":"2025-10-13"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:litellm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "portkey-ai and LiteLLM both provide unified access to multiple LLM providers; portkey-ai is the TypeScript client for the Portkey API while LiteLLM is a Python library."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists portkey-ai version 3.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/portkey-ai", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 285,070 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/portkey-ai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms portkey-ai module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/portkey-ai","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:portkey-ai: maintainer.name, maintainer.type (source: https://registry.npmjs.org/portkey-ai).'
-    source_url: https://registry.npmjs.org/portkey-ai
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Portkey-AI/portkey-node-sdk package.json manifest at HEAD lists MIT as the license for portkey-ai.", source_url: "https://raw.githubusercontent.com/Portkey-AI/portkey-node-sdk/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Portkey-AI/portkey-node-sdk release v3.1.0 confirms portkey-ai version 3.1.0.", source_url: "https://github.com/Portkey-AI/portkey-node-sdk/releases/tag/v3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Portkey-AI/portkey-node-sdk package.json manifest at HEAD identifies the portkey-ai package.", source_url: "https://raw.githubusercontent.com/Portkey-AI/portkey-node-sdk/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Portkey-AI/portkey-node-sdk repository is published under the Portkey-AI GitHub account and hosts the portkey-ai source."
+    source_url: "https://github.com/Portkey-AI/portkey-node-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:portkey-ai: npm registry dependencies of portkey-ai@3.1.0: ^16.5.0 (source: https://registry.npmjs.org/portkey-ai).'
-    source_url: https://registry.npmjs.org/portkey-ai
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Portkey-AI/portkey-node-sdk package.json manifest at HEAD lists dotenv for the portkey-ai package."
+    source_url: "https://raw.githubusercontent.com/Portkey-AI/portkey-node-sdk/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:portkey-ai: npm registry dependencies of portkey-ai@3.1.0: ^8.18.2 (source: https://registry.npmjs.org/portkey-ai).'
-    source_url: https://registry.npmjs.org/portkey-ai
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Portkey-AI/portkey-node-sdk package.json manifest at HEAD lists ws for the portkey-ai package."
+    source_url: "https://raw.githubusercontent.com/Portkey-AI/portkey-node-sdk/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/portkey-ai). npm time: major 0 last published 2023-10-31; major 2 first published 2025-09-16; zero publishes since'
-    source_url: https://registry.npmjs.org/portkey-ai
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Portkey-AI/portkey-node-sdk releases page lists versioned portkey-ai releases with their publication history."
+    source_url: "https://github.com/Portkey-AI/portkey-node-sdk/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official LiteLLM documentation describes LiteLLM as a library to interface with LLM API providers."
+    source_url: "https://docs.litellm.ai/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

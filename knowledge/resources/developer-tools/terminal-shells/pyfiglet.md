@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyfiglet"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pyfiglet"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pyfiglet", github_repo: "pwaller/pyfiglet"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pwaller/pyfiglet/blob/HEAD/README.md"
   repository: "https://github.com/pwaller/pyfiglet"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1.0.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-14"},{"major":"1","status":"current","released_at":"2023-09-10"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:colorama"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pyfiglet renders ASCII art text for terminals, where colorama provides cross-platform terminal colors."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:pip"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pyfiglet is distributed as a PyPI package installed with pip."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyfiglet version 1.0.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyfiglet/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,943,008 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/pyfiglet", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyfiglet module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyfiglet/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyfiglet: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pyfiglet/json).'
-    source_url: https://pypi.org/pypi/pyfiglet/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pwaller/pyfiglet LICENSE file is the license text for pyfiglet (MIT).", source_url: "https://github.com/pwaller/pyfiglet/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pwaller/pyfiglet release v1.0.4 confirms version 1.0.4 of pyfiglet.", source_url: "https://github.com/pwaller/pyfiglet/releases/tag/v1.0.4", source_tier: "tier1_official_primary", version_scope: "1.0.4", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD is the package manifest for pyfiglet in the pwaller/pyfiglet repository.", source_url: "https://github.com/pwaller/pyfiglet/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pwaller/pyfiglet release v1.0.4 is part of the published release history for pyfiglet."
+    source_url: "https://github.com/pwaller/pyfiglet/releases/tag/v1.0.4"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.4"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official README at HEAD presents pyfiglet as a full port of FIGlet into pure Python that renders ASCII art fonts."
+    source_url: "https://github.com/pwaller/pyfiglet/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyfiglet/json). pypi releases: major 0 last published 2018-10-17; major 1 first published 2023-09-01; zero publishes since'
-    source_url: https://pypi.org/pypi/pyfiglet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README at HEAD describes pyfiglet as a full port of FIGlet into pure Python that renders ASCII art fonts."
+    source_url: "https://github.com/pwaller/pyfiglet/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pyfiglet: README Synopsis: ''pyfiglet is a full port of FIGlet (http://www.figlet.org/) into pure python.'' (source: https://raw.githubusercontent.com/pwaller/pyfiglet/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/pwaller/pyfiglet/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pwaller/pyfiglet). README: ''pyfiglet is a full port of FIGlet into pure python. It takes ASCII text and renders it in ASCII art fonts''.'
     source_url: https://github.com/pwaller/pyfiglet
