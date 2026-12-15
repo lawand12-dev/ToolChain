@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:saleor"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Saleor"
 aliases: ["Saleor commerce"]
@@ -42,7 +42,7 @@ software_status:
   note: "Saleor core is BSD-3-Clause open source; dashboard, storefront examples, and cloud services version separately."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,13 @@ fit:
     - {statement: "Saleor is GraphQL-first and composable, traded against bringing your own storefronts and operating the Django backend.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:postgresql", relation: "requires", status: "verified", conditions: "Saleor stores commerce data in PostgreSQL.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:medusa"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Saleor and Medusa are both open-source headless commerce platforms; Saleor is Python/Django while Medusa is TypeScript-first."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
   - {target_id: "tech:django", relation: "works_with", status: "conditional", conditions: "Saleor is built on Django; teams extending core behaviour work within the Django project.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
@@ -73,13 +80,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Saleor is distributed under the BSD 3-Clause License in the saleor/saleor repository on GitHub.", source_url: "https://github.com/saleor/saleor", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Saleor material presents Saleor as an open-source headless commerce platform built on Python, Django, and PostgreSQL with a GraphQL API and app extensions.", source_url: "https://saleor.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms saleor/saleor latest stable version 3.23.54 (accessed 2026-12-12).","source_url":"https://github.com/saleor/saleor/releases/tag/3.23.54","source_tier":"tier2_registry_advisory","version_scope":"3.23.54","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:saleor: versions.tracked_majors (source: https://github.com/saleor/saleor/releases).'
-    source_url: https://github.com/saleor/saleor/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official saleor/saleor release 3.23.54 confirms latest stable version 3.23.54 published 2026-12-11.", source_url: "https://github.com/saleor/saleor/releases/tag/3.23.54", source_tier: "tier1_official_primary", version_scope: "3.23.54", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official saleor/saleor releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/saleor/saleor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Medusa documentation describes Medusa as an open-source headless commerce platform."
+    source_url: "https://docs.medusajs.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:saleor: pricing.tiers (source: https://saleor.io/pricing).'
     source_url: https://saleor.io/pricing

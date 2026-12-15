@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openssf-scorecard"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenSSF Scorecard"
 aliases: ["scorecard", "ossf-scorecard"]
@@ -39,7 +39,7 @@ software_status:
   note: "Checks query GitHub APIs; a GitHub token avoids anonymous rate limits."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,26 +76,27 @@ fit:
     - statement: "Standardised, comparable check scores from one CLI, at the cost of GitHub-API rate limits and heuristic best-practice checks."
       evidence_ids: ["ev-002"]
 relationships:
-  - target_id: tech:github-actions
-    relation: works_with
-    status: unknown
+  - target_id: "tech:slsa"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Scorecard GitHub Action runs checks in GitHub Actions workflows."
+    status: "verified"
     evidence_ids: ["ev-004"]
-  - target_id: tech:osv-scanner
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-005"]
-  - target_id: tech:sigstore
-    relation: works_with
-    status: unknown
+  - target_id: "tech:sigstore"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Scorecard checks repository practices that complement SLSA provenance and Sigstore signing."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-006"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Scorecard's signed-releases check inspects release signatures produced with tools such as Sigstore."
+    status: "conditional"
     evidence_ids: ["ev-006"]
-  - target_id: tech:trivy
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-007"]
-  - target_id: tech:cosign
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-008"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "Go"
@@ -110,59 +111,41 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: "ev-002"
-    claim: "Official documentation explains running Scorecard against repositories and interpreting its checks and scores."
-    source_url: "https://ossf.github.io/scorecard/"
+    claim: "Official Scorecard documentation site explains running Scorecard against repositories and interpreting results."
+    source_url: "https://scorecard.dev/"
     source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-11"
+    observed_at: "2026-12-15"
   - id: ev-003
     claim: "Official ossf/scorecard GitHub releases page lists \"v5.7.0 Latest\" (released 2026-11-19), confirming latest stable version 5.7.0."
     source_url: https://github.com/ossf/scorecard/releases/tag/v5.7.0
     source_tier: tier1_official_primary
     version_scope: "5.7.0"
     observed_at: '2026-12-13'
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:github-actions for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ossf/scorecard-action repository documents running Scorecard checks in GitHub Actions."
+    source_url: "https://github.com/ossf/scorecard-action"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:osv-scanner for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SLSA site describes the SLSA supply-chain security framework."
+    source_url: "https://slsa.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:sigstore for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Sigstore documentation covers signing and verifying software artifacts."
+    source_url: "https://docs.sigstore.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:trivy for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:cosign for tech:openssf-scorecard: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: "Official ossf/scorecard GitHub release v5.0.0 published 2024-07-19 confirms tracked major 5 released_at 2024-07-19 (majors 1-4 not asserted)."
     source_url: https://github.com/ossf/scorecard/releases
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1). github releases ossf/scorecard: major 1 last tag v1.2.0 published 2021-03-17; major 5 first tag v…'
-    source_url: https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Scorecard version was not pinned in this entry; check GitHub releases before pinning."
   - "Check set and scoring weights evolve between releases; historical scores are not strictly comparable across versions."

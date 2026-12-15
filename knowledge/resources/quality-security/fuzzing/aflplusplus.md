@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aflplusplus"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "AFL++"
 aliases: ["aflplusplus", "american-fuzzy-lop-plusplus"]
@@ -39,13 +39,13 @@ software_status:
   note: "Fork of Google's AFL (American Fuzzy Lop) with faster mutations/instrumentation and custom mutators; build from source or distro packages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.03c"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need fast coverage-guided fuzzing of a binary or library on Linux, including binary-only targets via QEMU mode."
@@ -97,20 +97,19 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms AFLplusplus/AFLplusplus latest stable version 5.03c (accessed 2026-12-12)."
-    source_url: https://github.com/AFLplusplus/AFLplusplus/releases/tag/v5.03c
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AFLplusplus/AFLplusplus release v5.03c confirms latest stable version 5.03c published 2026-09-02."
+    source_url: "https://github.com/AFLplusplus/AFLplusplus/releases/tag/v5.03c"
+    source_tier: "tier1_official_primary"
     version_scope: "5.03c"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:aflplusplus: links.documentation (source: https://aflplus.plus/docs/).'
-    source_url: https://aflplus.plus/docs/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official AFL++ documentation covers fuzzing modes, instrumentation, and usage."
+    source_url: "https://aflplus.plus/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable AFL++ version was not pinned in this entry; check GitHub releases before pinning."
   - "Which files fall under Apache-2.0 versus AGPL-3.0-or-later varies inside the tree; check per-file headers before redistributing parts."
 spec:
   interface: "cli"
@@ -157,11 +156,10 @@ Crashes land under `out`; reproduce them against the instrumented test build.
 - Treat crash artifacts and corpora as sensitive; they may contain file contents from your test data.
 ## Version notes
 - AFL++ releases frequently; pin a version for reproducible campaigns and check release notes for mode changes.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official repository before pinning in CI.
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | The AFL++ GitHub repository states AFL++ is licensed under AGPL-3.0-or-later and includes files under Apache-2.0. | https://github.com/AFLplusplus/AFLplusplus | 2026-12-11 |
 | `ev-002` | The AFL++ repository describes AFL++ as a superior fork of AFL with more speed, mutations, and instrumentation. | https://github.com/AFLplusplus/AFLplusplus | 2026-12-11 |
 
-**Unknowns:** Exact latest stable AFL++ version was not pinned in this entry; check GitHub releases before pinning. Which files fall under Apache-2.0 versus AGPL-3.0-or-later varies inside the tree; check per-file headers before redistributing parts.
+**Unknowns:** Which files fall under Apache-2.0 versus AGPL-3.0-or-later varies inside the tree; check per-file headers before redistributing parts.

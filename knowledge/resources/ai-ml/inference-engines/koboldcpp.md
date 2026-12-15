@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:koboldcpp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "KoboldCpp"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "Single-binary local app (release builds) wrapping llama.cpp-class engines with a Kobold web UI and API."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.126.2
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want a double-click local app for chat/story generation with GGUF-class models and sampler controls.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {"target_id": "tech:lm-studio", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Desktop local-LLM app alternative with a Kobold-generation-oriented workflow.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:llama-cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "KoboldCpp builds its inference on llama.cpp-derived engines and GGUF models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:ollama"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both run local language models; KoboldCpp ships a bundled UI while Ollama exposes a model runtime and API."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,19 +74,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The LostRuins/KoboldCpp repository provides KoboldCpp as a self-contained local text-generation application.", "source_url": "https://github.com/LostRuins/KoboldCpp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The KoboldCpp README documents running local models with its UI and generation settings.", "source_url": "https://github.com/LostRuins/KoboldCpp#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms LostRuins/KoboldCpp license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/LostRuins/KoboldCpp/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:koboldcpp: links.documentation (source: https://github.com/LostRuins/koboldcpp).'
-    source_url: https://github.com/LostRuins/koboldcpp
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official LostRuins/KoboldCpp release v1.126.2 confirms latest stable version 1.126.2 published 2026-12-04.", source_url: "https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2", source_tier: "tier1_official_primary", version_scope: "1.126.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official LostRuins/KoboldCpp repository documents local text-generation with its bundled UI."
+    source_url: "https://github.com/LostRuins/koboldcpp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:koboldcpp: versions.latest_stable (source: https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2).'
-    source_url: https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LostRuins/KoboldCpp releases page publishes the 1.x release history."
+    source_url: "https://github.com/LostRuins/koboldcpp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Ollama site describes Ollama as a local runtime for large language models."
+    source_url: "https://ollama.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence terms for the combined application were not pinned to an SPDX identifier in this record."
   - "Supported model formats and GPU backends vary by release build; pin the release you tested."

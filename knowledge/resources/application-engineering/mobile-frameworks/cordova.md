@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cordova"
-record_revision: 1
+record_revision: 3
 kind: "framework"
 name: "Apache Cordova"
 aliases: ["Cordova", "PhoneGap (historical)"]
@@ -29,13 +29,13 @@ software_status:
   note: "Cordova parts are deprecated/archived per Apache policy; Capacitor (tech:capacitor) is the successor for new web-to-native apps."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "13.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "13", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You maintain an existing Cordova app/plugin and must keep its WebView shell and plugin APIs working.", evidence_ids: ["ev-002"]}
@@ -47,14 +47,20 @@ fit:
     - {statement: "Cordova pioneered WebView hybrid apps, but Apache deprecation/archiving makes it a maintenance path for new work, not a greenfield choice.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:capacitor", relation: "alternative_to", status: "conditional", conditions: "Capacitor is the verified catalog successor (tech:capacitor) recommended for new Cordova-style web-to-native apps.", evidence_ids: ["ev-002"]}
-  - target_id: tech:execa
-    relation: requires
-    status: unknown
-    evidence_ids: ["ev-004"]
-  - target_id: tech:semver
-    relation: requires
-    status: unknown
+  - target_id: "tech:ionic-framework"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ionic Framework apps can run on Cordova or Capacitor native runtimes."
+    status: "verified"
     evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Cordova CLI is installed through npm and runs on Node.js."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -64,22 +70,17 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Cordova (cordova-cli) is distributed under the Apache-2.0 License in the apache/cordova-cli repository.", source_url: "https://github.com/apache/cordova-cli/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Apache Cordova documentation and deprecation policy describe Cordova projects, plugins, platforms, and archived/deprecated parts.", source_url: "https://cordova.apache.org/deprecation_policy.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms cordova latest stable version 13.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cordova","source_tier":"tier2_registry_advisory","version_scope":"13.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:execa for tech:cordova: npm registry dependencies of cordova@13.0.0: execa ^5.1.1 (source: https://registry.npmjs.org/cordova).'
-    source_url: https://registry.npmjs.org/cordova
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/cordova-cli release 13.0.0 confirms latest stable version 13.0.0.", source_url: "https://github.com/apache/cordova-cli/releases/tag/13.0.0", source_tier: "tier1_official_primary", version_scope: "13.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Capacitor documentation describes Capacitor as a cross-platform native runtime for web apps.", source_url: "https://capacitorjs.com/docs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Ionic documentation describes building cross-platform apps with web technology.", source_url: "https://ionicframework.com/docs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official Cordova CLI guide documents installing the cordova command-line tool through npm on Node.js."
+    source_url: "https://cordova.apache.org/docs/en/latest/guide/cli/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:cordova: npm registry dependencies of cordova@13.0.0: semver ^7.7.3 (source: https://registry.npmjs.org/cordova).'
-    source_url: https://registry.npmjs.org/cordova
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Which individual Cordova repositories/plugins remain maintained was not pinned in this revision; check apache/cordova deprecated.md."
-  - "Exact latest stable patch version was not verified in this revision; check official Cordova releases."
 spec:
   domain: "cross_platform_mobile"
   primary_languages: ["JavaScript"]
@@ -133,7 +134,6 @@ cordova build
 
 ## Version notes
 - Cordova is recorded as archived per Apache deprecation/archiving policy; do not pin new work to Cordova releases without checking apache/cordova deprecated.md.
-- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -141,4 +141,4 @@ cordova build
 | `ev-001` | Apache Cordova (cordova-cli) is distributed under the Apache-2.0 License in the apache/cordova-cli repository. | https://github.com/apache/cordova-cli/blob/master/LICENSE | 2026-12-11 |
 | `ev-002` | Apache Cordova documentation and deprecation policy describe Cordova projects, plugins, platforms, and archived/deprecated parts. | https://cordova.apache.org/deprecation_policy.html | 2026-12-11 |
 
-**Unknowns:** Which individual Cordova repositories/plugins remain maintained was not pinned in this revision; check apache/cordova deprecated.md. Exact latest stable patch version was not verified in this revision; check official Cordova releases.
+**Unknowns:** Which individual Cordova repositories/plugins remain maintained was not pinned in this revision; check apache/cordova deprecated.md.

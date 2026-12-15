@@ -4234,43 +4234,36 @@
   "resource:cyclonedx-specification": {
     "outgoing": [
       {
-        "target_id": "tech:github-actions",
+        "target_id": "tech:syft",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Syft generates CycloneDX SBOMs that can be attached to builds and releases.",
+        "status": "verified",
         "evidence_ids": [
           "ev-003"
         ]
       },
       {
-        "target_id": "tech:osv-scanner",
-        "relation": "works_with",
-        "status": "unknown",
+        "target_id": "resource:spdx-specification",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CycloneDX and SPDX are both SBOM standards; CycloneDX also models services and vulnerabilities.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-004"
         ]
       },
       {
-        "target_id": "tech:sigstore",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
-        ]
-      },
-      {
         "target_id": "tech:trivy",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Trivy can emit CycloneDX SBOM reports for container images and filesystems.",
+        "status": "verified",
         "evidence_ids": [
-          "ev-006"
-        ]
-      },
-      {
-        "target_id": "tech:cosign",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-007"
+          "ev-005"
         ]
       }
     ],
@@ -6584,6 +6577,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:cyclonedx-specification",
+        "target_id": "resource:spdx-specification",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CycloneDX and SPDX are both SBOM standards; CycloneDX also models services and vulnerabilities.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
       {
         "source_id": "resource:purl-specification",
         "target_id": "resource:spdx-specification",
@@ -13291,6 +13296,19 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:dojo",
+        "target_id": "tech:angularjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dojo and AngularJS are both legacy browser frameworks; Dojo uses AMD modules and Dijit widgets while AngularJS uses declarative templates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
       {
         "source_id": "tech:knockout",
         "target_id": "tech:angularjs",
@@ -21928,6 +21946,28 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Azure/cli action runs Azure CLI commands inside GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure CLI and Terraform both provision and manage Azure resources.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -25212,7 +25252,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ffmpeg",
+        "target_id": "tech:blender",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Blender renders video output through FFmpeg encoding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:godot",
+        "target_id": "tech:blender",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Godot imports 3D scenes authored in Blender.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:bleve": {
     "outgoing": [
@@ -27053,6 +27118,19 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:steel-browser",
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Steel and Browserbase both provide hosted browser sessions for agents; Steel is open source while Browserbase is a managed cloud.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
         ]
       }
     ]
@@ -29785,9 +29863,43 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:rust-analyzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rust-analyzer reads Cargo project metadata to provide IDE features.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cargo commands run as CI steps in GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:clippy",
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clippy runs through the cargo clippy subcommand in Cargo projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:fpm",
         "target_id": "tech:cargo",
@@ -32216,6 +32328,19 @@
         "conditions": "D3 binds data to DOM elements for building custom visualizations, while Chart.js renders animated charts on HTML5 canvas through a small API with built-in chart types.",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:highcharts",
+        "target_id": "tech:chart-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highcharts and Chart.js are both JavaScript charting libraries; Highcharts requires a commercial license for many uses while Chart.js is MIT-licensed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005",
+          "ev-008"
         ]
       },
       {
@@ -35324,6 +35449,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clippy runs through the cargo clippy subcommand in Cargo projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clippy can run as a cargo clippy step in continuous integration pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -40854,19 +41001,25 @@
         ]
       },
       {
-        "target_id": "tech:execa",
-        "relation": "requires",
-        "status": "unknown",
+        "target_id": "tech:ionic-framework",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ionic Framework apps can run on Cordova or Capacitor native runtimes.",
+        "status": "verified",
         "evidence_ids": [
-          "ev-004"
+          "ev-005"
         ]
       },
       {
-        "target_id": "tech:semver",
+        "target_id": "tech:nodejs",
         "relation": "requires",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Cordova CLI is installed through npm and runs on Node.js.",
+        "status": "verified",
         "evidence_ids": [
-          "ev-005"
+          "ev-006"
         ]
       }
     ],
@@ -41067,15 +41220,6 @@
     ],
     "incoming": [
       {
-        "source_id": "resource:cyclonedx-specification",
-        "target_id": "tech:cosign",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-007"
-        ]
-      },
-      {
         "source_id": "resource:spdx-specification",
         "target_id": "tech:cosign",
         "relation": "works_with",
@@ -41097,15 +41241,6 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
-        ]
-      },
-      {
-        "source_id": "tech:openssf-scorecard",
-        "target_id": "tech:cosign",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-008"
         ]
       },
       {
@@ -44316,16 +44451,54 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:openssl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl can use OpenSSL as its TLS backend for HTTPS transfers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:wget",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl and Wget both download over HTTP and FTP; curl is a library and CLI while Wget focuses on recursive retrieval.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
       {
+        "source_id": "tech:openssl",
+        "target_id": "tech:curl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl can use OpenSSL as its TLS backend for HTTPS transfers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:rsync",
         "target_id": "tech:curl",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl and Wget are both command-line transfer tools used alongside rsync in scripts.",
+        "status": "conditional",
         "evidence_ids": [
-          "ev-004"
+          "ev-006"
         ]
       },
       {
@@ -54082,15 +54255,6 @@
         "evidence_ids": [
           "ev-004"
         ]
-      },
-      {
-        "source_id": "tech:rsync",
-        "target_id": "tech:docker-compose",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
-        ]
       }
     ]
   },
@@ -54907,6 +55071,18 @@
         ]
       },
       {
+        "target_id": "tech:angularjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dojo and AngularJS are both legacy browser frameworks; Dojo uses AMD modules and Dijit widgets while AngularJS uses declarative templates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
         "target_id": "tech:knockout",
         "relation": "alternative_to",
         "status": "conditional",
@@ -55082,6 +55258,17 @@
         "conditions": "Both are columnar analytical engines; Doris targets MySQL-protocol SQL serving while ClickHouse uses its own client protocol and SQL dialect.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Doris tables through the Spark Doris Connector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -57785,6 +57972,19 @@
         "evidence_ids": [
           "ev-001",
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:highcharts",
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highcharts, Chart.js, and ECharts all render interactive charts in the browser with different licensing and feature depth.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-009"
         ]
       }
     ]
@@ -61976,15 +62176,6 @@
         ]
       },
       {
-        "source_id": "tech:cordova",
-        "target_id": "tech:execa",
-        "relation": "requires",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-004"
-        ]
-      },
-      {
         "source_id": "tech:cypress",
         "target_id": "tech:execa",
         "relation": "requires",
@@ -65467,6 +65658,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:imagemagick",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FFmpeg and ImageMagick both process media files in command-line pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:blender",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Blender renders video output through FFmpeg encoding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -65480,12 +65693,15 @@
         ]
       },
       {
-        "source_id": "tech:rsync",
+        "source_id": "tech:imagemagick",
         "target_id": "tech:ffmpeg",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ImageMagick and FFmpeg both process image and video files in command-line media pipelines.",
+        "status": "conditional",
         "evidence_ids": [
-          "ev-006"
+          "ev-002"
         ]
       }
     ]
@@ -73280,15 +73496,6 @@
         ]
       },
       {
-        "source_id": "resource:cyclonedx-specification",
-        "target_id": "tech:github-actions",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-003"
-        ]
-      },
-      {
         "source_id": "resource:twelve-factor",
         "target_id": "tech:github-actions",
         "relation": "works_with",
@@ -73322,6 +73529,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:azure-cli",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Azure/cli action runs Azure CLI commands inside GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -73382,6 +73601,18 @@
         ]
       },
       {
+        "source_id": "tech:cargo",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cargo commands run as CI steps in GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:changesets",
         "target_id": "tech:github-actions",
         "relation": "works_with",
@@ -73403,6 +73634,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:clippy",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clippy can run as a cargo clippy step in continuous integration pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -73577,9 +73820,12 @@
         "source_id": "tech:openssf-scorecard",
         "target_id": "tech:github-actions",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard's signed-releases check inspects release signatures produced with tools such as Sigstore.",
+        "status": "conditional",
         "evidence_ids": [
-          "ev-004"
+          "ev-006"
         ]
       },
       {
@@ -75546,6 +75792,29 @@
         "conditions": "Godot engine core is C++; games can extend it via C++ modules/GDExtension.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:blender",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Godot imports 3D scenes authored in Blender.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are game engines; Godot is open source with GDScript while Unity ships a commercial editor and C# runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       }
     ],
@@ -82071,6 +82340,18 @@
         ]
       },
       {
+        "source_id": "tech:k3s",
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helm charts install workloads on K3s clusters through the documented Helm integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:skaffold",
         "target_id": "tech:helm",
         "relation": "works_with",
@@ -82589,6 +82870,30 @@
         "conditions": "Highcharts runs in React apps imperatively (or via wrappers) as it targets the browser DOM directly.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:chart-js",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highcharts and Chart.js are both JavaScript charting libraries; Highcharts requires a commercial license for many uses while Chart.js is MIT-licensed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005",
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Highcharts, Chart.js, and ECharts all render interactive charts in the browser with different licensing and feature depth.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008",
+          "ev-009"
         ]
       }
     ],
@@ -84502,6 +84807,30 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:llama-cpp",
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "llama.cpp loads GGUF model files published on Hugging Face Hub.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:stable-diffusion",
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Stable Diffusion model weights and model cards are distributed through Hugging Face Hub.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -86392,16 +86721,42 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:ffmpeg",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ImageMagick and FFmpeg both process image and video files in command-line media pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sharp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both convert and transform images; ImageMagick is a CLI toolkit while sharp is a Node.js library built on libvips.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
       }
     ],
     "incoming": [
       {
-        "source_id": "tech:rsync",
+        "source_id": "tech:ffmpeg",
         "target_id": "tech:imagemagick",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "FFmpeg and ImageMagick both process media files in command-line pipelines.",
+        "status": "conditional",
         "evidence_ids": [
-          "ev-007"
+          "ev-002"
         ]
       }
     ]
@@ -87880,6 +88235,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cordova",
+        "target_id": "tech:ionic-framework",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ionic Framework apps can run on Cordova or Capacitor native runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
       {
         "source_id": "tech:framework7",
         "target_id": "tech:ionic-framework",
@@ -92522,6 +92889,17 @@
         ]
       },
       {
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helm charts install workloads on K3s clusters through the documented Helm integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "target_id": "tech:docker",
         "relation": "works_with",
         "source_version_range": null,
@@ -94778,6 +95156,18 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run local language models; KoboldCpp ships a bundled UI while Ollama exposes a model runtime and API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
     "incoming": []
@@ -95544,17 +95934,7 @@
         ]
       }
     ],
-    "incoming": [
-      {
-        "source_id": "tech:rsync",
-        "target_id": "tech:kubectl",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-008"
-        ]
-      }
-    ]
+    "incoming": []
   },
   "tech:kubeflow": {
     "outgoing": [
@@ -101572,6 +101952,30 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:webrtc",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LiveKit is a WebRTC SFU that uses WebRTC transports for real-time audio and video.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:mediasoup",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LiveKit and mediasoup are both WebRTC SFUs; LiveKit ships a server with rooms and SDKs while mediasoup is a Node.js SFU library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -101864,6 +102268,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "llama.cpp loads GGUF model files published on Hugging Face Hub.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -108048,7 +108463,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:livekit",
+        "target_id": "tech:mediasoup",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LiveKit and mediasoup are both WebRTC SFUs; LiveKit ships a server with rooms and SDKs while mediasoup is a Node.js SFU library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:mediatr": {
     "outgoing": [
@@ -108124,9 +108553,35 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:saleor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Medusa and Saleor are both open-source headless commerce platforms; Medusa is TypeScript-first while Saleor is Python/Django.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:saleor",
+        "target_id": "tech:medusa",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Saleor and Medusa are both open-source headless commerce platforms; Saleor is Python/Django while Medusa is TypeScript-first.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:meilisearch": {
     "outgoing": [
@@ -109129,6 +109584,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Metasploit Framework runs on Ruby.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -120163,6 +120629,18 @@
         ]
       },
       {
+        "source_id": "tech:cordova",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Cordova CLI is installed through npm and runs on Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:cross-spawn",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -125714,6 +126192,19 @@
         ]
       },
       {
+        "source_id": "tech:koboldcpp",
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run local language models; KoboldCpp ships a bundled UI while Ollama exposes a model runtime and API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:llama-cpp",
         "target_id": "tech:ollama",
         "relation": "alternative_to",
@@ -129043,47 +129534,54 @@
   "tech:openssf-scorecard": {
     "outgoing": [
       {
-        "target_id": "tech:github-actions",
+        "target_id": "tech:slsa",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Scorecard GitHub Action runs checks in GitHub Actions workflows.",
+        "status": "verified",
         "evidence_ids": [
           "ev-004"
         ]
       },
       {
-        "target_id": "tech:osv-scanner",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
-        ]
-      },
-      {
         "target_id": "tech:sigstore",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard checks repository practices that complement SLSA provenance and Sigstore signing.",
+        "status": "conditional",
         "evidence_ids": [
+          "ev-005",
           "ev-006"
         ]
       },
       {
-        "target_id": "tech:trivy",
+        "target_id": "tech:github-actions",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard's signed-releases check inspects release signatures produced with tools such as Sigstore.",
+        "status": "conditional",
         "evidence_ids": [
-          "ev-007"
-        ]
-      },
-      {
-        "target_id": "tech:cosign",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-008"
+          "ev-006"
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:slsa",
+        "target_id": "tech:openssf-scorecard",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard checks repository security practices that complement SLSA build provenance.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:openssh": {
     "outgoing": [
@@ -129099,7 +129597,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:rsync",
+        "target_id": "tech:openssh",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rsync commonly runs over SSH for encrypted remote transfers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:openssl": {
     "outgoing": [
@@ -129112,6 +129624,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:curl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl can use OpenSSL as its TLS backend for HTTPS transfers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python's ssl module builds on OpenSSL for TLS support.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ],
@@ -129126,6 +129660,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:curl",
+        "target_id": "tech:openssl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl can use OpenSSL as its TLS backend for HTTPS transfers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -131243,15 +131789,6 @@
     ],
     "incoming": [
       {
-        "source_id": "resource:cyclonedx-specification",
-        "target_id": "tech:osv-scanner",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-004"
-        ]
-      },
-      {
         "source_id": "resource:spdx-specification",
         "target_id": "tech:osv-scanner",
         "relation": "works_with",
@@ -131297,15 +131834,6 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
-        ]
-      },
-      {
-        "source_id": "tech:openssf-scorecard",
-        "target_id": "tech:osv-scanner",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
         ]
       },
       {
@@ -147735,6 +148263,19 @@
         ]
       },
       {
+        "source_id": "tech:steel-browser",
+        "target_id": "tech:puppeteer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Steel sessions can be driven by Puppeteer over CDP.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:taiko",
         "target_id": "tech:puppeteer",
         "relation": "alternative_to",
@@ -155176,6 +155717,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:openssl",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python's ssl module builds on OpenSSL for TLS support.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -170377,43 +170930,38 @@
   "tech:rsync": {
     "outgoing": [
       {
-        "target_id": "tech:curl",
+        "target_id": "tech:openssh",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rsync commonly runs over SSH for encrypted remote transfers.",
+        "status": "verified",
         "evidence_ids": [
+          "ev-002",
           "ev-004"
         ]
       },
       {
-        "target_id": "tech:docker-compose",
-        "relation": "works_with",
-        "status": "unknown",
+        "target_id": "tech:wget",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rsync, curl, and Wget all transfer files over the network; rsync adds delta synchronization and archive mode.",
+        "status": "conditional",
         "evidence_ids": [
+          "ev-002",
           "ev-005"
         ]
       },
       {
-        "target_id": "tech:ffmpeg",
+        "target_id": "tech:curl",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl and Wget are both command-line transfer tools used alongside rsync in scripts.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-006"
-        ]
-      },
-      {
-        "target_id": "tech:imagemagick",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-007"
-        ]
-      },
-      {
-        "target_id": "tech:kubectl",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-008"
         ]
       }
     ],
@@ -170621,6 +171169,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:metasploit",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Metasploit Framework runs on Ruby.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -172171,7 +172731,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cargo",
+        "target_id": "tech:rust-analyzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rust-analyzer reads Cargo project metadata to provide IDE features.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:rwkv": {
     "outgoing": [
@@ -172928,6 +173501,18 @@
         ]
       },
       {
+        "target_id": "tech:medusa",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Saleor and Medusa are both open-source headless commerce platforms; Saleor is Python/Django while Medusa is TypeScript-first.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
         "target_id": "tech:django",
         "relation": "works_with",
         "status": "conditional",
@@ -172937,7 +173522,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:medusa",
+        "target_id": "tech:saleor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Medusa and Saleor are both open-source headless commerce platforms; Medusa is TypeScript-first while Saleor is Python/Django.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:salvo": {
     "outgoing": [
@@ -176432,15 +177031,6 @@
         ]
       },
       {
-        "source_id": "tech:cordova",
-        "target_id": "tech:semver",
-        "relation": "requires",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
-        ]
-      },
-      {
         "source_id": "tech:cspell",
         "target_id": "tech:semver",
         "relation": "requires",
@@ -178796,6 +179386,19 @@
         ]
       },
       {
+        "source_id": "tech:imagemagick",
+        "target_id": "tech:sharp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both convert and transform images; ImageMagick is a CLI toolkit while sharp is a Node.js library built on libvips.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:xenova-transformers",
         "target_id": "tech:sharp",
         "relation": "requires",
@@ -178950,7 +179553,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:woocommerce",
+        "target_id": "tech:shopify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WooCommerce is a WordPress plugin while Shopify is a hosted commerce platform; both run online stores.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:shopify-flash-list": {
     "outgoing": [
@@ -179256,21 +179873,28 @@
     ],
     "incoming": [
       {
-        "source_id": "resource:cyclonedx-specification",
-        "target_id": "tech:sigstore",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-005"
-        ]
-      },
-      {
         "source_id": "tech:openssf-scorecard",
         "target_id": "tech:sigstore",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard checks repository practices that complement SLSA provenance and Sigstore signing.",
+        "status": "conditional",
         "evidence_ids": [
+          "ev-005",
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:slsa",
+        "target_id": "tech:sigstore",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SLSA provenance and Sigstore signing are combined in supply-chain hardening pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ]
@@ -180169,9 +180793,44 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:sigstore",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SLSA provenance and Sigstore signing are combined in supply-chain hardening pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:openssf-scorecard",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scorecard checks repository security practices that complement SLSA build provenance.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:openssf-scorecard",
+        "target_id": "tech:slsa",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Scorecard GitHub Action runs checks in GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:slugify": {
     "outgoing": [
@@ -181900,6 +182559,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Spark reads and writes Delta Lake tables through the Delta Spark connector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:doris",
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Doris tables through the Spark Doris Connector.",
         "status": "verified",
         "evidence_ids": [
           "ev-006"
@@ -185223,6 +185894,17 @@
         ]
       },
       {
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Stable Diffusion model weights and model cards are distributed through Hugging Face Hub.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "target_id": "tech:pytorch",
         "relation": "works_with",
         "source_version_range": null,
@@ -186168,6 +186850,30 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Steel and Browserbase both provide hosted browser sessions for agents; Steel is open source while Browserbase is a managed cloud.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:puppeteer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Steel sessions can be driven by Puppeteer over CDP.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       }
     ],
@@ -189373,6 +190079,18 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:cyclonedx-specification",
+        "target_id": "tech:syft",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Syft generates CycloneDX SBOMs that can be attached to builds and releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "resource:spdx-specification",
         "target_id": "tech:syft",
         "relation": "works_with",
@@ -192460,6 +193178,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:azure-cli",
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure CLI and Terraform both provision and manage Azure resources.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -199199,9 +199929,12 @@
         "source_id": "resource:cyclonedx-specification",
         "target_id": "tech:trivy",
         "relation": "works_with",
-        "status": "unknown",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Trivy can emit CycloneDX SBOM reports for container images and filesystems.",
+        "status": "verified",
         "evidence_ids": [
-          "ev-006"
+          "ev-005"
         ]
       },
       {
@@ -199286,15 +200019,6 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
-        ]
-      },
-      {
-        "source_id": "tech:openssf-scorecard",
-        "target_id": "tech:trivy",
-        "relation": "works_with",
-        "status": "unknown",
-        "evidence_ids": [
-          "ev-007"
         ]
       },
       {
@@ -204412,6 +205136,19 @@
         "conditions": "Unity is an actively developed C# multiplatform engine/editor with a large asset ecosystem; CRYENGINE is a Crytek C++ engine treated as maintenance-stage here.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:godot",
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are game engines; Godot is open source with GDScript while Unity ships a commercial editor and C# runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       },
       {
@@ -213150,6 +213887,19 @@
         ]
       },
       {
+        "source_id": "tech:livekit",
+        "target_id": "tech:webrtc",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LiveKit is a WebRTC SFU that uses WebRTC transports for real-time audio and video.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:signalwire",
         "target_id": "tech:webrtc",
         "relation": "works_with",
@@ -213608,7 +214358,34 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:curl",
+        "target_id": "tech:wget",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl and Wget both download over HTTP and FTP; curl is a library and CLI while Wget focuses on recursive retrieval.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:rsync",
+        "target_id": "tech:wget",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rsync, curl, and Wget all transfer files over the network; rsync adds delta synchronization and archive mode.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:whatweb": {
     "outgoing": [
@@ -214979,6 +215756,18 @@
         "conditions": "WooCommerce is a WordPress plugin and runs inside a WordPress installation.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:shopify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WooCommerce is a WordPress plugin while Shopify is a hosted commerce platform; both run online stores.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       },
       {

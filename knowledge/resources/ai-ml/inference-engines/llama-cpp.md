@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llama-cpp"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "llama.cpp"
 aliases: ["llama-cpp", "llama.cpp"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained with very frequent commits and release tags; v1.1.1 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -82,6 +82,13 @@ relationships:
     conditions: "Both run models locally; Ollama packages the experience as a daemon/CLI service, llama.cpp is the low-level engine and library underneath such tools."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:huggingface"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "llama.cpp loads GGUF model files published on Hugging Face Hub."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -101,12 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:llama-cpp: links.documentation (source: https://github.com/ggml-org/llama.cpp/tree/master/docs).'
-    source_url: https://github.com/ggml-org/llama.cpp/tree/master/docs
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official llama.cpp documentation directory covers build, server, and GGUF model tooling."
+    source_url: "https://github.com/ggml-org/llama.cpp/tree/master/docs"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Hugging Face Hub documentation describes the GGUF model format used by llama.cpp."
+    source_url: "https://huggingface.co/docs/hub/gguf"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Historical llama.cpp build-number tags (b####) and the current semver release tags coexist in the repo history; pin an explicit tag rather than a floating branch."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:k3s"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "K3s"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "K3s tracks Kubernetes releases closely and is intended for edge, IoT, CI, and small production clusters."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.37.3+k3s1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need a real Kubernetes cluster on small hardware, at the edge, or in CI without running a full cloud-grade control plane."
@@ -64,6 +64,13 @@ relationships:
     conditions: "K3s is a certified Kubernetes distribution implementing the standard Kubernetes APIs and workloads."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Helm charts install workloads on K3s clusters through the documented Helm integration."
+    status: "verified"
+    evidence_ids: ["ev-004"]
   - target_id: "tech:docker"
     relation: "works_with"
     source_version_range: null
@@ -90,14 +97,19 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms k3s-io/k3s latest stable version 1.37.3+k3s1 (accessed 2026-12-12)."
-    source_url: https://github.com/k3s-io/k3s/releases/tag/v1.37.3+k3s1
-    source_tier: tier2_registry_advisory
-    version_scope: "1.37.3+k3s1"
-    observed_at: '2026-12-12'
-unknowns:
-  - "Latest stable K3s release number is not pinned in this entry; check k3s-io/k3s releases and track matching Kubernetes versions before pinning."
+  - id: "ev-003"
+    claim: "Official k3s-io/k3s release v1.37.3+k3s1 confirms latest stable version 1.37.3+k3s1 published 2026-12-02."
+    source_url: "https://github.com/k3s-io/k3s/releases/tag/v1.37.3+k3s1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.37.3"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official K3s documentation describes installing Helm charts on a K3s cluster."
+    source_url: "https://docs.k3s.io/helm"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+unknowns: []
 spec:
   role: "runtime"
   target_languages: ["YAML (Kubernetes manifests)"]
@@ -141,12 +153,10 @@ kubectl get nodes -o wide
 - Keep K3s patched to its tracked Kubernetes minor; subscribe to k3s-io security advisories and node OS updates.
 
 ## Version notes
-- K3s versions track upstream Kubernetes (for example `v1.x+k3s1` style suffixes); the exact latest patch is not pinned in this entry.
+- K3s versions track upstream Kubernetes (for example `v1.x+k3s1` style suffixes).
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | The k3s-io/k3s repository publishes K3s under the Apache-2.0 license on GitHub. | github.com | 2026-12-11 |
 | `ev-002` | Official K3s documentation covers installation, architecture, networking, storage, and cluster upgrades. | docs.k3s.io | 2026-12-11 |
-
-**Unknowns:** Latest stable K3s release number is not pinned in this entry; check k3s-io/k3s releases and track matching Kubernetes versions before pinning.

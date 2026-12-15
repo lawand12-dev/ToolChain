@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:owasp-asvs
-record_revision: 2
+record_revision: 3
 kind: engineering_resource
 name: OWASP ASVS (Application Security Verification Standard)
 aliases:
@@ -58,7 +58,7 @@ versions:
   scheme: semver
   latest_stable: 5.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: You are designing authentication, session cookies, access control, SSRF protection, or API rate limits and want concrete, testable acceptance criteria.
@@ -138,12 +138,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to resource:owasp-asvs: links.documentation (source: https://asvs.owasp.org/).'
-    source_url: https://asvs.owasp.org/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official OWASP/ASVS release v5.0.0_release publishes ASVS 5.0.0."
+    source_url: "https://github.com/OWASP/ASVS/releases/tag/v5.0.0_release"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact mapping between ASVS v5.0 control numbers and legacy v4.0.3 spreadsheets requires consulting the official OWASP migration notes.
 spec:

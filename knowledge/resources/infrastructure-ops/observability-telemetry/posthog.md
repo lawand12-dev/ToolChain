@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:posthog
-record_revision: 3
+record_revision: 4
 kind: cloud_service
 name: PostHog
 aliases:
@@ -76,11 +76,11 @@ software_status:
   note: Unified product engineering platform consolidating analytics, feature flags, experiments, surveys, and session replay.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
-  latest_stable: 1.456.4
+  latest_stable: "1.461.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2020-02-20"}]
   lts: null
 fit:
@@ -148,7 +148,7 @@ security:
   trust_notes: "Mask sensitive form inputs in session replays (`maskAllInputs: true`), respect cookie/GDPR consent rules, and keep personal API keys server-side."
 evidence:
   - id: ev-001
-    claim: PostHog is an MIT-licensed product analytics, feature flag, replay, and experimentation platform with posthog-js 1.456.4.
+    claim: PostHog is an MIT-licensed product analytics, feature flag, replay, and experimentation platform with posthog-js 1.461.0.
     source_url: https://posthog.com/docs
     source_tier: tier1_official_primary
     version_scope: 1.x
@@ -177,42 +177,42 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/posthog-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/posthog-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-006"
+    claim: "Official PostHog/posthog-js release posthog-js@1.461.0 confirms latest posthog-js version 1.461.0 published 2026-12-15."
+    source_url: "https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.461.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.461.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official PostHog/posthog-js releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/PostHog/posthog-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: "Official Y Combinator directory page lists this company in the Winter 2020 batch (Active)."
     source_url: https://www.ycombinator.com/companies/posthog
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:dompurify for tech:posthog: npm registry dependencies of posthog-js@1.458.9: dompurify ^3.5.0 (source: https://registry.npmjs.org/posthog-js).'
-    source_url: https://registry.npmjs.org/posthog-js
-    source_tier: tier2_registry_advisory
+  - id: "ev-009"
+    claim: "Official PostHog JavaScript library documentation covers installation and event capture."
+    source_url: "https://posthog.com/docs/libraries/js"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official PostHog changelog documents product and SDK releases."
+    source_url: "https://posthog.com/changelog"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:preact for tech:posthog: npm registry dependencies of posthog-js@1.458.9: preact ^10.29.3 (source: https://registry.npmjs.org/posthog-js).'
-    source_url: https://registry.npmjs.org/posthog-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:web-vitals for tech:posthog: npm registry dependencies of posthog-js@1.458.9: web-vitals ^6.2.1 (source: https://registry.npmjs.org/posthog-js).'
-    source_url: https://registry.npmjs.org/posthog-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official PostHog/posthog-js releases page lists versioned JavaScript SDK releases."
+    source_url: "https://github.com/PostHog/posthog-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.
 spec:
@@ -266,12 +266,12 @@ posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
 - Choose EU Cloud hosting when GDPR data residency in Europe is required.
 
 ## Version notes
-- `posthog-js 1.456.4` (verified 2026-12-01 via npm): active browser SDK release.
+- `posthog-js 1.461.0` (verified 2026-12-15 via official releases): active browser SDK release.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | MIT product analytics, feature flags, replay, `posthog-js 1.456.4` | PostHog docs / npm | 2026-12-01 |
+| `ev-001` | MIT product analytics, feature flags, replay, `posthog-js 1.461.0` | PostHog docs / releases | 2026-12-15 |
 | `ev-002` | Monthly free tiers and usage-based cloud pricing | PostHog pricing | 2026-12-01 |
 | `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:cyclonedx-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "CycloneDX Specification"
 aliases: ["cyclonedx", "cyclonedx bom"]
@@ -35,12 +35,12 @@ software_status:
   note: "SBOM standard stewarded in the CycloneDX community under OWASP; generators/validators implement versioned schemas."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.7.2
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You must publish or consume SBOMs for compliance, vulnerability response, or supply-chain inventories.", evidence_ids: ["ev-002"]}
@@ -51,26 +51,27 @@ fit:
   tradeoffs:
     - {statement: "Rich, tool-supported SBOM interchange (components, dependencies, vulns, services), traded against schema-version variance across producers.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
-  - target_id: tech:github-actions
-    relation: works_with
-    status: unknown
+  - target_id: "tech:syft"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Syft generates CycloneDX SBOMs that can be attached to builds and releases."
+    status: "verified"
     evidence_ids: ["ev-003"]
-  - target_id: tech:osv-scanner
-    relation: works_with
-    status: unknown
+  - target_id: "resource:spdx-specification"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CycloneDX and SPDX are both SBOM standards; CycloneDX also models services and vulnerabilities."
+    status: "conditional"
     evidence_ids: ["ev-004"]
-  - target_id: tech:sigstore
-    relation: works_with
-    status: unknown
+  - target_id: "tech:trivy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Trivy can emit CycloneDX SBOM reports for container images and filesystems."
+    status: "verified"
     evidence_ids: ["ev-005"]
-  - target_id: tech:trivy
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-006"]
-  - target_id: tech:cosign
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-007"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -78,42 +79,30 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official CycloneDX/cyclonedx-specification repository publishes the CycloneDX specification under the Apache-2.0 licence.", source_url: "https://github.com/CycloneDX/cyclonedx-specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CycloneDX documentation describes SBOM structure: metadata, components (incl. purl/hash), dependencies, vulnerabilities, and document formats.", source_url: "https://cyclonedx.org/docs/", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship works_with tech:github-actions for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official CycloneDX/specification release 1.7.2 confirms latest specification version 1.7.2 published 2026-09-17."
+    source_url: "https://github.com/CycloneDX/specification/releases/tag/1.7.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.2"
+    observed_at: "2026-12-15"
+  - id: "ev-003"
+    claim: "Official Anchore Syft repository documents SBOM generation, including CycloneDX output."
+    source_url: "https://github.com/anchore/syft"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:osv-scanner for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official SPDX site describes the SPDX open standard for software bill of materials."
+    source_url: "https://spdx.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:sigstore for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Aqua Trivy repository documents SBOM scanning and CycloneDX report output."
+    source_url: "https://github.com/aquasecurity/trivy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:trivy for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cosign for resource:cyclonedx-specification: collection supply-chain-signing-and-sbom-gate co-listing (catalog index) (source: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate).'
-    source_url: https://toolchain.run/collections#supply-chain-signing-and-sbom-gate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to resource:cyclonedx-specification: versions.latest_stable (source: https://github.com/CycloneDX/specification/releases/tag/1.7.2).'
-    source_url: https://github.com/CycloneDX/specification/releases/tag/1.7.2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable spec version number was not pinned for this record on 2026-12-11; check the official docs/releases and record the version your documents declare."
   - "Tool/vocabulary adoption varies by spec version; validate generated SBOMs against the declared specVersion."

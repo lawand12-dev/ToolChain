@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:livekit"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "LiveKit"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,20 @@ fit:
     - {statement: "LiveKit's SFU scales group media efficiently, but you still operate signalling tokens, TURN, and bandwidth costs.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:redis", relation: "works_with", status: "conditional", conditions: "LiveKit server clusters can coordinate through Redis in distributed deployments when configured.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:webrtc"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LiveKit is a WebRTC SFU that uses WebRTC transports for real-time audio and video."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:mediasoup"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LiveKit and mediasoup are both WebRTC SFUs; LiveKit ships a server with rooms and SDKs while mediasoup is a Node.js SFU library."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -75,13 +89,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "LiveKit server is distributed under the Apache License 2.0 in the livekit/livekit repository on GitHub.", source_url: "https://github.com/livekit/livekit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LiveKit documentation describes the WebRTC SFU server, rooms and participants, client SDKs, tokens, and cloud deployment.", source_url: "https://docs.livekit.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms livekit/livekit latest stable version 1.14.0 (accessed 2026-12-12).","source_url":"https://github.com/livekit/livekit/releases/tag/v1.14.0","source_tier":"tier2_registry_advisory","version_scope":"1.14.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:livekit: versions.tracked_majors (source: https://github.com/livekit/livekit/releases).'
-    source_url: https://github.com/livekit/livekit/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official livekit/livekit release v1.14.0 confirms latest stable version 1.14.0 published 2026-12-10.", source_url: "https://github.com/livekit/livekit/releases/tag/v1.14.0", source_tier: "tier1_official_primary", version_scope: "1.14.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official livekit/livekit releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/livekit/livekit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official WebRTC site describes WebRTC as real-time communication APIs for browsers and apps."
+    source_url: "https://webrtc.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mediasoup documentation describes a WebRTC SFU for selective forwarding."
+    source_url: "https://mediasoup.org/documentation/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:livekit: pricing.tiers (source: https://livekit.com/pricing).'
     source_url: https://livekit.com/pricing

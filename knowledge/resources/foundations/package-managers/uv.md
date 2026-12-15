@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uv"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "uv"
 aliases:
@@ -56,11 +56,11 @@ software_status:
   note: "Pre-1.0 SemVer with rapid release cadence and broad production adoption across Python projects."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "0.13.6"
+  latest_stable: "0.13.15"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-02-15"}]
   lts: null
 fit:
@@ -143,18 +143,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/uv/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/uv/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official astral-sh/uv release 0.13.15 confirms latest stable version 0.13.15 published 2026-12-12."
+    source_url: "https://github.com/astral-sh/uv/releases/tag/0.13.15"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.15"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official astral-sh/uv releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/astral-sh/uv/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact timeline for a 1.0.0 stability milestone has not been announced in this revision."
 spec:
@@ -240,7 +240,7 @@ default-groups = ["dev"]
 Deterministic production Docker install using `uv sync --locked --no-dev`:
 
 ```dockerfile
-FROM ghcr.io/astral-sh/uv:0.13.6-python3.13-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
@@ -259,7 +259,7 @@ CMD ["uv", "run", "--no-sync", "uvicorn", "src.main:app", "--host", "0.0.0.0", "
 - Monitor advisories at `https://github.com/astral-sh/uv/security/advisories`.
 
 ## Version notes
-- Latest verified stable release is `0.13.6` (observed 2026-12-01).
+- Latest verified stable release is `0.13.15` (observed 2026-12-15).
 - Review changelog entries when upgrading minor `0.x` versions in monorepos using `[tool.uv.workspace]`.
 
 ## Sources and unknowns

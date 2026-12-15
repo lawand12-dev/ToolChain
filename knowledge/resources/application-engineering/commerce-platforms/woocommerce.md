@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:woocommerce"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "WooCommerce"
 aliases: ["Woo"]
@@ -29,7 +29,7 @@ software_status:
   note: "WooCommerce releases track WordPress and PHP support windows; pin WordPress, WooCommerce, theme, and extension versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,13 @@ fit:
     - {statement: "WooCommerce reuses WordPress content and extension depth, but you operate PHP hosting, updates, and plugin security yourself.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:wordpress", relation: "requires", status: "verified", conditions: "WooCommerce is a WordPress plugin and runs inside a WordPress installation.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:shopify"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "WooCommerce is a WordPress plugin while Shopify is a hosted commerce platform; both run online stores."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "WooCommerce core is written in PHP and runs on a PHP web server with WordPress.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
@@ -72,13 +79,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "WooCommerce is distributed under the GNU General Public License v3.0 only in the woocommerce/woocommerce repository on GitHub.", source_url: "https://github.com/woocommerce/woocommerce", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WooCommerce developer documentation covers the plugin architecture, hooks, REST API, blocks, extensions, and store customisation on WordPress.", source_url: "https://developer.woocommerce.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms woocommerce/woocommerce latest stable version 11.3.2 (accessed 2026-12-12).","source_url":"https://github.com/woocommerce/woocommerce/releases/tag/11.3.2","source_tier":"tier2_registry_advisory","version_scope":"11.3.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:woocommerce: versions.tracked_majors (source: https://github.com/woocommerce/woocommerce/releases).'
-    source_url: https://github.com/woocommerce/woocommerce/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official woocommerce/woocommerce release 11.3.2 confirms latest stable version 11.3.2 published 2026-12-10.", source_url: "https://github.com/woocommerce/woocommerce/releases/tag/11.3.2", source_tier: "tier1_official_primary", version_scope: "11.3.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official woocommerce/woocommerce releases page publishes the 7.x through 11.x release history used for tracked majors."
+    source_url: "https://github.com/woocommerce/woocommerce/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Shopify site describes Shopify as a commerce platform for selling online."
+    source_url: "https://www.shopify.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable WooCommerce patch version was not verified in this revision; check official WooCommerce releases."
   - "Paid extension, theme, and Automattic service pricing were not verified in this revision."

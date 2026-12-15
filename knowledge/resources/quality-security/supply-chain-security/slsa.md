@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:slsa"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "SLSA"
 aliases: ["supply-chain-levels-for-software-artifacts"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://slsa.dev"
   documentation: "https://slsa.dev/spec/latest/"
-  repository: null
+  repository: "https://github.com/slsa-framework/slsa"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "Defines tracks (notably the Build track, levels 0-3) and provenance requirements rather than an installable binary."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A release organisation wants a levelled model for build integrity and provenance attestations attached to release artifacts."
@@ -62,6 +62,20 @@ relationships:
     conditions: "SLSA provenance attestations are commonly signed and verified with Sigstore/Cosign tooling."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:sigstore"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SLSA provenance and Sigstore signing are combined in supply-chain hardening pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:openssf-scorecard"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Scorecard checks repository security practices that complement SLSA build provenance."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -87,12 +101,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:slsa: license.spdx (source: https://slsa.dev/spec/latest/).'
-    source_url: https://slsa.dev/spec/latest/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official SLSA specification v1.2 is published at slsa.dev/spec/v1.2/."
+    source_url: "https://slsa.dev/spec/v1.2/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Sigstore documentation covers signing and verifying software artifacts."
+    source_url: "https://docs.sigstore.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OpenSSF Scorecard repository documents automated supply-chain security checks for repositories."
+    source_url: "https://github.com/ossf/scorecard"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact normative SLSA specification version adopted by your tooling was not pinned in this entry; pin the spec version in provenance expectations."
   - "License terms for SLSA specification text/repositories were not pinned in this entry; verify before redistributing spec content."

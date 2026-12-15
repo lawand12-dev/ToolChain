@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:59:10.000Z",
+  "generated_at": "2026-12-15T11:24:51.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -666,11 +666,11 @@
         "typescript"
       ],
       "summary": "Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots.",
-      "latest_stable": "0.0.86",
+      "latest_stable": "0.0.87",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "mcp:miro-mcp",
@@ -1997,7 +1997,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "resource:did-specification",
@@ -4559,7 +4559,7 @@
       "license_spdx": "AGPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:aframe",
@@ -8138,7 +8138,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:azure-core",
@@ -12394,7 +12394,7 @@
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cliui",
@@ -14294,7 +14294,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:coreweave",
@@ -15168,7 +15168,7 @@
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:curl-cffi",
@@ -17735,7 +17735,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dokku",
@@ -17832,11 +17832,11 @@
         "mysql"
       ],
       "summary": "MPP columnar analytical database providing real-time SQL querying over large partitioned tables for dashboards and reporting workloads.",
-      "latest_stable": "4.1.5-release",
+      "latest_stable": "4.2.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dot-prop",
@@ -20931,7 +20931,7 @@
       "license_spdx": "LGPL-2.1-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ffuf",
@@ -23834,7 +23834,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:golangci-lint",
@@ -26193,7 +26193,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:highlight",
@@ -27437,11 +27437,11 @@
         "local-first"
       ],
       "summary": "ImageMagick suite of command-line image tools (magick/convert/identify) for creating, converting, compositing, and inspecting raster and vector images.",
-      "latest_stable": "7.1.2-37",
+      "latest_stable": "7.1.2-38",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:imgui",
@@ -29385,7 +29385,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:k6",
@@ -30191,7 +30191,7 @@
       "license_spdx": "AGPL-3.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:kokoro",
@@ -31894,7 +31894,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:livekit-agents",
@@ -32010,7 +32010,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:llama-index",
@@ -34021,11 +34021,11 @@
         "payments"
       ],
       "summary": "Open-source headless commerce platform and TypeScript framework on Node.js and PostgreSQL, exposing REST Store and Admin APIs with modules and workflows for custom logic.",
-      "latest_stable": "2.23.2",
+      "latest_stable": "2.24.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:meilisearch",
@@ -34428,7 +34428,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:meteor",
@@ -39546,7 +39546,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:openssh",
@@ -39588,7 +39588,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:openstack",
@@ -43189,11 +43189,11 @@
         "y-combinator"
       ],
       "summary": "Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observability suite backed by ClickHouse.",
-      "latest_stable": "1.456.4",
+      "latest_stable": "1.461.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:posthog-node",
@@ -49039,7 +49039,7 @@
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:rt-thread",
@@ -49546,7 +49546,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:salvo",
@@ -51834,7 +51834,7 @@
       "license_spdx": "Community-Spec-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:slugify",
@@ -53489,7 +53489,7 @@
       "license_spdx": "LicenseRef-CreativeML-Open-RAIL++-M",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:stack",
@@ -53862,7 +53862,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:stencil",
@@ -59478,11 +59478,11 @@
         "cli-first"
       ],
       "summary": "Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs.",
-      "latest_stable": "0.13.6",
+      "latest_stable": "0.13.15",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:uvicorn",
@@ -62201,7 +62201,7 @@
       "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:woodpecker-ci",

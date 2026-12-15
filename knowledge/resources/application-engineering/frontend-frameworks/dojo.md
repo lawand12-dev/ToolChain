@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dojo"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Dojo Toolkit"
 aliases: ["Dojo"]
@@ -29,13 +29,13 @@ software_status:
   note: "Classic Dojo Toolkit 1.x is in maintenance; verify support needs before adopting for new work."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.17.3
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You maintain a legacy enterprise app built on Dojo AMD modules, Dijit widgets, and dojo.data stores.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,13 @@ fit:
     - {statement: "Dojo's widget breadth suits legacy enterprise screens, traded against heavyweight tooling and a shrinking ecosystem.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:backbone", relation: "alternative_to", status: "conditional", conditions: "Backbone supplies models, views, and routing while you assemble widgets; Dojo supplies a full widget and utility toolkit.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:angularjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dojo and AngularJS are both legacy browser frameworks; Dojo uses AMD modules and Dijit widgets while AngularJS uses declarative templates."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
   - {target_id: "tech:knockout", relation: "alternative_to", status: "conditional", conditions: "Knockout focuses on observables and DOM bindings; Dojo provides widgets, Ajax, and utilities in a larger toolkit.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
@@ -57,14 +64,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dojo Toolkit is distributed under a BSD license in the dojo/dojo repository on GitHub.", source_url: "https://github.com/dojo/dojo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Dojo Toolkit documentation covers asynchronous module loading, Dijit widgets, dojo.store, and cross-browser utilities.", source_url: "https://dojotoolkit.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dojo: versions.latest_stable (source: https://download.dojotoolkit.org/).'
-    source_url: https://download.dojotoolkit.org/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official dojo/dojo release tag 1.17.3 marks the latest 1.x Dojo Toolkit release."
+    source_url: "https://github.com/dojo/dojo/releases/tag/1.17.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.17.3"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official AngularJS documentation describes declarative templates and two-way data binding."
+    source_url: "https://docs.angularjs.org/guide/introduction"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable 1.x patch version was not verified in this revision; check official Dojo releases."
   - "Which Dojo 2-era packages supersede classic Toolkit modules was not pinned in this revision."
 spec:
   package_ecosystem: "cdn"
@@ -115,7 +127,6 @@ require(["dijit/form/Button", "dojo/domReady!"], function (Button) {
 
 ## Version notes
 - Dojo Toolkit 1.x releases are maintenance updates to a mature toolkit; pin a known-good build.
-- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -123,4 +134,4 @@ require(["dijit/form/Button", "dojo/domReady!"], function (Button) {
 | `ev-001` | Dojo Toolkit is distributed under a BSD license in the dojo/dojo repository on GitHub. | https://github.com/dojo/dojo/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Dojo Toolkit documentation covers asynchronous module loading, Dijit widgets, dojo.store, and cross-browser utilities. | https://dojotoolkit.org/documentation/ | 2026-12-11 |
 
-**Unknowns:** Exact latest stable 1.x patch version was not verified in this revision; check official Dojo releases. Which Dojo 2-era packages supersede classic Toolkit modules was not pinned in this revision.
+**Unknowns:** Which Dojo 2-era packages supersede classic Toolkit modules was not pinned in this revision.

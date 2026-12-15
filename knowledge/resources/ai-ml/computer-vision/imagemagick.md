@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:imagemagick"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ImageMagick"
 aliases: ["magick", "convert", "identify"]
@@ -39,13 +39,13 @@ software_status:
   note: "The default shell image tool (magick/convert/identify/montage); version 7 renamed convert to magick."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "7.1.2-37"
+  latest_stable: "7.1.2-38"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need shell-driven image conversion, resizing, montage/thumbnail batches, or format fixes in scripts and CI.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,20 @@ fit:
     - {statement: "One ubiquitous CLI for nearly every image operation, traded against a sprawling option surface and coder-delegate risk.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:opencv", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Shell image conversion/inspection versus OpenCV programmatic image IO and classical CV algorithms.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:ffmpeg"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ImageMagick and FFmpeg both process image and video files in command-line media pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:sharp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both convert and transform images; ImageMagick is a CLI toolkit while sharp is a Node.js library built on libvips."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -66,7 +80,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "ImageMagick is published under the ImageMagick License on Apache-2.0 terms, per the official licence page and repository.", source_url: "https://imagemagick.org/license/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ImageMagick command-line tool documentation covers magick/convert/identify/montage operations and formats.", source_url: "https://imagemagick.org/script/command-line-tools.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ImageMagick/ImageMagick latest stable version 7.1.2-37 (accessed 2026-12-12).","source_url":"https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-37","source_tier":"tier2_registry_advisory","version_scope":"7.1.2-37","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official ImageMagick/ImageMagick release 7.1.2-38 confirms latest stable version 7.1.2-38 published 2026-12-13.", source_url: "https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-38", source_tier: "tier1_official_primary", version_scope: "7.1.2-38", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official sharp documentation describes sharp as a Node.js image processing library.", source_url: "https://sharp.pixelplumbing.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable ImageMagick release was not pinned for this record on 2026-12-11; check imagemagick.org downloads before citing one."
   - "Delegate availability (Ghostscript, heic, webp, avif) varies by build; verify with magick -list format on the target host."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:doris
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Doris"
 aliases: ["Doris"]
@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: "4.1.5-release"
+  latest_stable: "4.2.0"
   lts: null
   tracked_majors:
     - major: '0'
@@ -65,6 +65,13 @@ fit:
     - {statement: "Columnar MPP scans are fast, but row-level updates and small-table overhead make Doris a poor primary transactional store.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both are columnar analytical engines; Doris targets MySQL-protocol SQL serving while ClickHouse uses its own client protocol and SQL dialect.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spark"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Spark reads and writes Doris tables through the Spark Doris Connector."
+    status: "verified"
+    evidence_ids: ["ev-006"]
   - {target_id: tech:starrocks, relation: alternative_to, status: conditional, conditions: "Both run distributed analytical SQL; Doris and StarRocks differ in storage, indexing, and ecosystem despite similar workloads.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
@@ -78,21 +85,26 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Doris GitHub repository publishes Doris under the Apache License 2.0.", source_url: "https://github.com/apache/doris", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Doris documentation covers frontend and backend nodes, partitioning, streaming loads, and SQL querying.", source_url: "https://doris.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms apache/doris latest stable version 4.1.5-release (accessed 2026-12-12).","source_url":"https://github.com/apache/doris/releases/tag/4.1.5-release","source_tier":"tier2_registry_advisory","version_scope":"4.1.5-release","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:doris: versions.tracked_majors (source: https://github.com/apache/doris/releases).'
-    source_url: https://github.com/apache/doris/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/doris release 4.2.0 confirms latest stable version 4.2.0 published 2026-12-14.", source_url: "https://github.com/apache/doris/releases/tag/4.2.0", source_tier: "tier1_official_primary", version_scope: "4.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/doris releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/apache/doris/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/doris releases page lists 4.x releases with their publication dates."
+    source_url: "https://github.com/apache/doris/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Apache Doris documentation covers the Spark Doris Connector for reading and writing Doris tables from Spark."
+    source_url: "https://doris.apache.org/docs/ecosystem/spark-doris-connector/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/doris/releases?per_page=100&page=1). github releases apache/doris: major 0 last tag 0.14.0 published 2021-05-26; major 2 first tag 2.0.6…'
-    source_url: https://api.github.com/repos/apache/doris/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Doris offerings and cloud pricing were not verified in this record."
 spec:
   data_model: "columnar_mpp_analytical"
@@ -139,7 +151,6 @@ PROPERTIES ('replication_num' = '1');
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -147,4 +158,4 @@ PROPERTIES ('replication_num' = '1');
 | `ev-001` | Official product page | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
 
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Managed Doris offerings and cloud pricing were not verified in this record.
+**Unknowns:** Managed Doris offerings and cloud pricing were not verified in this record.

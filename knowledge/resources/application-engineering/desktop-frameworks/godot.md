@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:godot"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Godot Engine"
 aliases: ["Godot"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "4.8-stable"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build 2D/3D games and want a complete editor, scene system, and export pipeline in one free engine.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,20 @@ fit:
     - {statement: "Godot is fully free with source available, but its ecosystem and platform-certification tooling trail commercial engines.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:cpp", relation: "works_with", status: "verified", conditions: "Godot engine core is C++; games can extend it via C++ modules/GDExtension.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:blender"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Godot imports 3D scenes authored in Blender."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:unity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are game engines; Godot is open source with GDScript while Unity ships a commercial editor and C# runtime."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -56,9 +70,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Godot Engine is distributed under the MIT License in the godotengine/godot repository on GitHub.", source_url: "https://github.com/godotengine/godot/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Godot documentation introduces the editor, scenes/nodes, GDScript, and exporting projects.", source_url: "https://docs.godotengine.org/en/stable/getting_started/introduction_to_godot.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms godotengine/godot latest stable version 4.8-stable (accessed 2026-12-12).","source_url":"https://github.com/godotengine/godot/releases/tag/4.8-stable","source_tier":"tier2_registry_advisory","version_scope":"4.8-stable","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official godotengine/godot release 4.8-stable confirms latest stable version 4.8-stable published 2026-12-10.", source_url: "https://github.com/godotengine/godot/releases/tag/4.8-stable", source_tier: "tier1_official_primary", version_scope: "4.8", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Godot documentation describes importing 3D scenes authored in Blender.", source_url: "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Unity site describes Unity as a real-time 3D engine for games and interactive experiences.", source_url: "https://unity.com/products/unity-engine", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Godot releases."
   - "Exact export-template/platform support per release was not pinned in this revision."
 spec:
   domain: "game_engine"
@@ -113,7 +128,6 @@ func _ready() -> void:
 
 ## Version notes
 - Godot releases stable minors with patch updates; follow migration notes between majors.
-- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -121,4 +135,4 @@ func _ready() -> void:
 | `ev-001` | Godot Engine is distributed under the MIT License in the godotengine/godot repository on GitHub. | https://github.com/godotengine/godot/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Godot documentation introduces the editor, scenes/nodes, GDScript, and exporting projects. | https://docs.godotengine.org/en/stable/getting_started/introduction_to_godot.html | 2026-12-11 |
 
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Godot releases. Exact export-template/platform support per release was not pinned in this revision.
+**Unknowns:** Exact export-template/platform support per release was not pinned in this revision.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:metasploit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Metasploit Framework"
 aliases: ["msf", "msfconsole"]
@@ -39,13 +39,13 @@ software_status:
   note: "msfconsole drives modules (exploit, auxiliary, post, payload, encoder); Meterpreter is the flagship post-exploitation payload/session handler."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 6.5.14
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "An authorised penetration test needs exploit development, module execution, and post-exploitation sessions against in-scope targets."
@@ -64,6 +64,13 @@ relationships:
     conditions: "Feed scoped Nmap discovery results into authorised Metasploit auxiliary/exploit modules."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:ruby"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Metasploit Framework runs on Ruby."
+    status: "verified"
+    evidence_ids: ["ev-005"]
   - target_id: "tech:burp"
     relation: "works_with"
     source_version_range: null
@@ -90,20 +97,25 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12)."
-    source_url: https://raw.githubusercontent.com/rapid7/metasploit-framework/HEAD/COPYING
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official COPYING file in rapid7/metasploit-framework states BSD-3-Clause terms."
+    source_url: "https://raw.githubusercontent.com/rapid7/metasploit-framework/HEAD/COPYING"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:metasploit: versions.latest_stable (source: https://github.com/rapid7/metasploit-framework/releases.atom).'
-    source_url: https://github.com/rapid7/metasploit-framework/releases.atom
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rapid7/metasploit-framework release 6.5.14 confirms latest stable version 6.5.14."
+    source_url: "https://github.com/rapid7/metasploit-framework/releases/tag/6.5.14"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.5.14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Ruby site describes Ruby as a dynamic programming language."
+    source_url: "https://www.ruby-lang.org/en/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Metasploit Framework release was not pinned in this entry; check GitHub releases before pinning."
   - "Module licences/contributions vary per module; verify per-module terms before redistribution."
 spec:
   interface: "cli"
@@ -161,7 +173,6 @@ Authorisation and scope checks happen before any `run`; record module options an
 
 ## Version notes
 - Framework and module updates are frequent; pin versions per engagement and re-validate modules after upgrades.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -169,4 +180,4 @@ Authorisation and scope checks happen before any `run`; record module options an
 | `ev-001` | Metasploit Framework is Rapid7's open-source framework published on GitHub; no SPDX licence is pinned for it here. | https://github.com/rapid7/metasploit-framework | 2026-12-11 |
 | `ev-002` | Official Metasploit documentation describes msfconsole, modules, payloads, and penetration-testing workflows. | https://docs.metasploit.com/ | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Metasploit Framework release was not pinned in this entry; check GitHub releases before pinning. Module licences/contributions vary per module; verify per-module terms before redistribution.
+**Unknowns:** Module licences/contributions vary per module; verify per-module terms before redistribution.

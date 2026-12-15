@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ffmpeg"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "FFmpeg"
 aliases: ["ffmpeg", "ffprobe"]
@@ -39,13 +39,13 @@ software_status:
   note: "Placed in ai-ml/multimodal-generation by media theme (the standard local audio/video tool of generative pipelines), not model inference."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '9.1'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "9", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need to transcode, trim, extract frames/audio, or normalise media files for a generative or ML pipeline.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,20 @@ fit:
     - {statement: "Universal media Swiss knife with every codec/filter, traded against config-dependent licensing and a steep CLI surface.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:opencv", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "OpenCV video capture/decode commonly delegates to FFmpeg backends for container and codec support.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:imagemagick"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FFmpeg and ImageMagick both process media files in command-line pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:blender"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Blender renders video output through FFmpeg encoding."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -66,13 +80,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "FFmpeg is LGPL-2.1-or-later by default; optional GPL parts enabled at configure time change the licence to GPL-2.0-or-later.", source_url: "https://ffmpeg.org/legal.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FFmpeg documentation covers ffmpeg/ffprobe tools, codecs, formats, filters, and transcoding workflows.", source_url: "https://ffmpeg.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-2.1-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ffmpeg: versions.latest_stable (source: https://ffmpeg.org/download.html).'
-    source_url: https://ffmpeg.org/download.html
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official FFmpeg LICENSE.md in the FFmpeg/FFmpeg repository states LGPL-2.1-or-later terms for the default build.", source_url: "https://raw.githubusercontent.com/FFmpeg/FFmpeg/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official FFmpeg download page lists release 9.1 as current."
+    source_url: "https://ffmpeg.org/download.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Blender manual documents video output rendering, which uses FFmpeg for encoding."
+    source_url: "https://docs.blender.org/manual/en/latest/render/output/index.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable FFmpeg release was not pinned for this record on 2026-12-11; check ffmpeg.org/download before citing one."
   - "No single SPDX identifier is claimed: the effective licence depends on configure flags (LGPL default versus GPL builds); check ffmpeg -version output."

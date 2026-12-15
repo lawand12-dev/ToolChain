@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:steel-browser
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Steel
 aliases:
@@ -50,13 +50,13 @@ software_status:
   note: Open-source self-hostable browser API with a hosted cloud offering; cloud pricing was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "0.5.7-beta"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need throwaway hosted browser sessions but you must self-host the browser infrastructure.
@@ -85,6 +85,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:browserbase"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Steel and Browserbase both provide hosted browser sessions for agents; Steel is open source while Browserbase is a managed cloud."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-004"]
+- target_id: "tech:puppeteer"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Steel sessions can be driven by Puppeteer over CDP."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -106,12 +120,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms steel-dev/steel-browser latest stable version 0.5.7-beta (accessed 2026-12-12)."
-  source_url: https://github.com/steel-dev/steel-browser/releases/tag/v0.5.7-beta
-  source_tier: tier2_registry_advisory
-  version_scope: "0.5.7-beta"
-  observed_at: '2026-12-12'
+- id: "ev-003"
+  claim: "Official steel-dev/steel-browser release v0.5.7-beta confirms latest stable version 0.5.7-beta published 2026-12-04."
+  source_url: "https://github.com/steel-dev/steel-browser/releases/tag/v0.5.7-beta"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.5.7"
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Browserbase documentation describes cloud browser infrastructure for AI agents."
+  source_url: "https://docs.browserbase.com/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Puppeteer documentation describes browser automation over the Chrome DevTools Protocol."
+  source_url: "https://pptr.dev/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted Steel cloud pricing, limits, and regions were not pinned here.
 spec:
@@ -164,12 +190,10 @@ Steel API base URL and session endpoint come from your local or cloud Steel depl
 - Sessions run untrusted web content; isolate the API, expire sessions promptly, and never reuse credentials meant for production sites.
 
 ## Version notes
-Recorded with `latest_stable: null`: no exact stable version was pinned during verification, so none is invented. Check the official package/repository releases before budgeting an upgrade.
+`latest_stable` is pinned to 0.5.7-beta from the official steel-dev/steel-browser release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | steel-dev/steel-browser is licensed under MIT and provides the Steel open-sour | Official primary source | 2026-12-11 |
 | `ev-002` | Official Steel documentation describes session-based browser APIs that agents c | Official docs/site | 2026-12-11 |
-
-**Unknowns:** Exact latest stable version was not pinned during this verification; check the official package or repository releases.

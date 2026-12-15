@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rsync"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "rsync"
 aliases: ["rsync sync"]
@@ -39,7 +39,7 @@ software_status:
   note: "Standard incremental sync/backup workhorse on Unix-like systems."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
@@ -59,26 +59,27 @@ fit:
   tradeoffs:
     - {statement: "Fast delta-efficient sync with precise control, traded against flag complexity and destructive-mirror footguns.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
-  - target_id: tech:curl
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-004"]
-  - target_id: tech:docker-compose
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-005"]
-  - target_id: tech:ffmpeg
-    relation: works_with
-    status: unknown
+  - target_id: "tech:openssh"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rsync commonly runs over SSH for encrypted remote transfers."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-004"]
+  - target_id: "tech:wget"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rsync, curl, and Wget all transfer files over the network; rsync adds delta synchronization and archive mode."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+  - target_id: "tech:curl"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "curl and Wget are both command-line transfer tools used alongside rsync in scripts."
+    status: "conditional"
     evidence_ids: ["ev-006"]
-  - target_id: tech:imagemagick
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-007"]
-  - target_id: tech:kubectl
-    relation: works_with
-    status: unknown
-    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -89,36 +90,9 @@ evidence:
   - {id: "ev-001", claim: "rsync is free software published under GPL-3.0-or-later terms by the rsync project.", source_url: "https://rsync.samba.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official rsync documentation covers local/remote/daemon modes, archive mode, delta transfer, filters, and SSH transport.", source_url: "https://rsync.samba.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim": "Official RsyncProject/rsync GitHub releases page lists \"v3.5.2 Latest\", confirming latest stable version 3.5.2.","source_url": "https://github.com/RsyncProject/rsync/releases/tag/v3.5.2","source_tier":"tier1_official_primary","version_scope":"3.5.2","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:curl for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
-    source_url: https://toolchain.run/collections#flagship-developer-tools
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:docker-compose for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
-    source_url: https://toolchain.run/collections#flagship-developer-tools
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:ffmpeg for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
-    source_url: https://toolchain.run/collections#flagship-developer-tools
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:imagemagick for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
-    source_url: https://toolchain.run/collections#flagship-developer-tools
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:kubectl for tech:rsync: co-members of collection flagship-developer-tools in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#flagship-developer-tools).'
-    source_url: https://toolchain.run/collections#flagship-developer-tools
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-004", claim: "Official OpenSSH site describes OpenSSH as the connectivity tool suite for encrypted remote access.", source_url: "https://www.openssh.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official GNU Wget site describes Wget as a non-interactive network downloader.", source_url: "https://www.gnu.org/software/wget/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official curl documentation covers command-line transfer options and protocols.", source_url: "https://curl.se/docs/manpage.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - id: ev-009
     claim: "Official RsyncProject/rsync GitHub release v3.4.0 published 2025-01-14 confirms tracked major 3 released_at 2025-01-14."
     source_url: https://github.com/RsyncProject/rsync/releases

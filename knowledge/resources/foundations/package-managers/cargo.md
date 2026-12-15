@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cargo"
-record_revision: 1
+record_revision: 3
 kind: "runtime_toolchain"
 name: "Cargo"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "rust-lang/cargo"
 links:
   official_site: "https://doc.rust-lang.org/cargo/"
-  documentation: null
+  documentation: "https://doc.rust-lang.org/cargo/"
   repository: "https://github.com/rust-lang/cargo"
   changelog: null
   pricing: null
@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Ships with rustup; manages crates.io dependencies and Cargo.lock lockfiles."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.100.0", "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.100.0", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build Rust applications or libraries and need dependency resolution, workspace builds, tests, and publishing via crates.io."
@@ -41,16 +41,42 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Cargo is Rust's official build system and package manager, installed alongside rustc via rustup.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:rust-analyzer"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rust-analyzer reads Cargo project metadata to provide IDE features."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cargo commands run as CI steps in GitHub Actions workflows."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Audit build scripts (build.rs) of dependencies: they compile and run at build time. Commit Cargo.lock for binaries."}
 evidence:
   - {"id": "ev-001", "claim": "Cargo is dual-licensed under MIT OR Apache-2.0; see rust-lang/cargo LICENSE-MIT and LICENSE-APACHE files.", "source_url": "https://github.com/rust-lang/cargo/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Cargo book describes Cargo as Rust's build system and package manager for dependencies, workspaces, and publishing.", "source_url": "https://doc.rust-lang.org/cargo/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cargo: versions.latest_stable (source: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/).'
-    source_url: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Rust 1.100.0 release announcement documents the Rust release that ships Cargo 1.100.0."
+    source_url: "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.100.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rust-analyzer site describes a Rust language server that works with Cargo projects."
+    source_url: "https://rust-analyzer.github.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Cargo book documents continuous integration usage with cargo build, test, and clippy steps."
+    source_url: "https://doc.rust-lang.org/cargo/guide/continuous-integration.html"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Cargo versions track the rustc release train (1.x) rather than an independent scheme; no separate latest_stable is recorded."
 spec:

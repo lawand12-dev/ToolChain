@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:microsoft-playwright"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "Playwright MCP"
 aliases: ["@playwright/mcp", "playwright-mcp"]
@@ -38,14 +38,14 @@ languages: ["TypeScript"]
 software_status:
   state: "active"
   replaced_by: null
-  note: "Requires Node.js 20+ as of v0.0.86; supports Linux ARM64 Chrome installer."
+  note: "Requires Node.js 20+; supports Linux ARM64 Chrome installer."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "0.0.86"
+  latest_stable: "0.0.87"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2025-03-21"}]
   lts: null
 fit:
@@ -113,18 +113,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.0.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40playwright%2Fmcp
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40playwright%2Fmcp
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official microsoft/playwright-mcp release v0.0.87 confirms latest stable version 0.0.87 published 2026-12-10."
+    source_url: "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.87"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official microsoft/playwright-mcp releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/microsoft/playwright-mcp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: "Official playwright.dev Playwright MCP introduction page (https://playwright.dev/mcp/introduction) documents the MCP server for Playwright browser automation."
     source_url: https://playwright.dev/mcp/introduction
@@ -142,7 +142,7 @@ spec:
     filesystem: "workspace_write"
     network: "arbitrary_outbound"
     external_mutations: true
-  install_command: "npx -y @playwright/mcp@0.0.86"
+  install_command: "npx -y @playwright/mcp@0.0.87"
   remote_url: null
   env_vars: []
 ---
@@ -164,7 +164,7 @@ Playwright MCP is Microsoft's Apache-2.0 Model Context Protocol server that lets
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@0.0.86"]
+      "args": ["-y", "@playwright/mcp@0.0.87"]
     }
   }
 }
@@ -180,7 +180,7 @@ Use `browser_navigate`, `browser_snapshot`, `browser_click`, and `browser_consol
 - Runs a real browser with arbitrary network access and optional file downloads; never attach authenticated personal profiles when browsing untrusted sites.
 
 ## Version notes
-- `v0.0.86` (2026-11-18) requires Node.js 20+ and adds Linux ARM64 Chrome support.
+- `v0.0.87` (2026-12-10) is the current release; `v0.0.86` added Node.js 20+ and Linux ARM64 Chrome support.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

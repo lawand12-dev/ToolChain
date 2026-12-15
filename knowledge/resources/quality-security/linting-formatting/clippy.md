@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clippy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Clippy"
 aliases: ["rust-clippy", "cargo clippy"]
@@ -39,13 +39,13 @@ software_status:
   note: "Ships as a rustup component matched to your toolchain channel; lint levels configure in Cargo.toml."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.100.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A Rust codebase wants `cargo clippy -- -D warnings` enforced in CI and idiomatic suggestions during review."
@@ -64,6 +64,20 @@ relationships:
     conditions: "Clippy runs through Cargo as `cargo clippy` for Rust crates."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Clippy runs through the cargo clippy subcommand in Cargo projects."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Clippy can run as a cargo clippy step in continuous integration pipelines."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -83,14 +97,20 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:clippy: versions.latest_stable (source: https://releasealert.dev/github/rust-lang/rust-clippy).'
-    source_url: https://releasealert.dev/github/rust-lang/rust-clippy
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official rust-lang/rust release 1.100.0 ships the Clippy version distributed with that Rust toolchain."
+    source_url: "https://github.com/rust-lang/rust/releases/tag/1.100.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.100.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Clippy documentation describes running Clippy in continuous integration with cargo clippy."
+    source_url: "https://doc.rust-lang.org/clippy/continuous_integration/index.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Clippy ruleset was not pinned in this entry; it tracks your rustup toolchain version."
+  - "Exact lint ruleset varies by rustup toolchain version."
   - "Rules promoted between warn/deny across releases can break `-D warnings` builds after toolchain upgrades."
 spec:
   interface: "cli"
@@ -145,8 +165,7 @@ cargo clippy
 - Review `cargo clippy --fix` diffs; apply fixes in reviewed commits.
 
 ## Version notes
-- Clippy versions track rustc releases and are not pinned here; upgrade toolchain and Clippy together.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Clippy versions track rustc releases; upgrade the toolchain and Clippy together.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -154,4 +173,4 @@ cargo clippy
 | `ev-001` | Clippy is part of the Rust project and is MIT or Apache-2.0 licensed. | https://github.com/rust-lang/rust-clippy/blob/master/LICENSE-APACHE | 2026-12-11 |
 | `ev-002` | Official Clippy documentation lists lint groups and explains running cargo clippy with warning levels. | https://doc.rust-lang.org/clippy/ | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Clippy ruleset was not pinned in this entry; it tracks your rustup toolchain version. Rules promoted between warn/deny across releases can break `-D warnings` builds after toolchain upgrades.
+**Unknowns:** Exact lint ruleset varies by rustup toolchain version. Rules promoted between warn/deny across releases can break `-D warnings` builds after toolchain upgrades.

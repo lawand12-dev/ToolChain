@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openssl"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenSSL"
 aliases: ["libssl", "libcrypto"]
@@ -39,13 +39,13 @@ software_status:
   note: "Default TLS/crypto provider for nginx, curl, Python, Node, and most server stacks; 3.x is the current major line."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.1.1
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need TLS configuration, X.509 certificate inspection/issuance, or hashing/signing from C code or the openssl CLI.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,20 @@ fit:
     - {statement: "Ubiquitous, battle-tested TLS/crypto primitives, traded against a large C API surface and sharp CLI edges.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:nginx", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "nginx terminates TLS using OpenSSL (or a compatible fork) for certificate and cipher handling.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:curl"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "curl can use OpenSSL as its TLS backend for HTTPS transfers."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Python's ssl module builds on OpenSSL for TLS support."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -66,12 +80,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "The openssl/openssl repository publishes OpenSSL 3.x under the Apache-2.0 licence.", source_url: "https://github.com/openssl/openssl", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OpenSSL documentation covers the libssl/libcrypto APIs and the openssl command-line tool for certificates and TLS.", source_url: "https://docs.openssl.org/", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:openssl: versions.latest_stable (source: https://github.com/openssl/openssl/releases/tag/openssl-4.1.1).'
-    source_url: https://github.com/openssl/openssl/releases/tag/openssl-4.1.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official openssl/openssl release openssl-4.1.1 confirms latest stable version 4.1.1 published 2026-12-01."
+    source_url: "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Python documentation states the ssl module uses OpenSSL for TLS and certificate handling."
+    source_url: "https://docs.python.org/3/library/ssl.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable OpenSSL release was not pinned for this record on 2026-12-11; check openssl.org releases before citing one."
   - "Distro builds differ in providers, FIPS modules, and default policies; verify with openssl list on the target host."
