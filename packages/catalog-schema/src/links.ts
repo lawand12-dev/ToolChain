@@ -36,6 +36,9 @@ const ADVISORY_HOSTS = new Set([
   "www.cve.org",
 ]);
 
+/** Code hosts whose per-repo /security/advisories pages count as advisories. */
+const ADVISORY_PATH_HOSTS = new Set(["github.com", "gitlab.com", "bitbucket.org"]);
+
 export type SourceAuthorityClass =
   | "official_primary"
   | "official_repository"
@@ -95,14 +98,23 @@ export function extractHostDomain(raw?: string | null): string | null {
 export function classifySourceAuthority(sourceUrl: string, links: Links): SourceAuthorityClass {
   const host = extractHostDomain(sourceUrl);
   if (!host) return "third_party";
-  if (ADVISORY_HOSTS.has(host) || sourceUrl.includes("/security/advisories")) {
+  if (
+    ADVISORY_HOSTS.has(host) ||
+    (ADVISORY_PATH_HOSTS.has(host) && sourceUrl.includes("/security/advisories"))
+  ) {
     return "security_advisory";
   }
   if (REGISTRY_HOSTS.has(host)) return "package_registry";
 
   const repoCanon = canonicalizeUrl(links.repository);
   const srcCanon = canonicalizeUrl(sourceUrl);
-  if (repoCanon && srcCanon?.startsWith(repoCanon)) {
+  if (
+    repoCanon &&
+    srcCanon &&
+    (srcCanon === repoCanon ||
+      srcCanon.startsWith(`${repoCanon}/`) ||
+      srcCanon.startsWith(`${repoCanon}?`))
+  ) {
     return "official_repository";
   }
   const officialHost = extractHostDomain(links.official_site);
