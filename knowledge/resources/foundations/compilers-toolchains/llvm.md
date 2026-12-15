@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llvm"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "LLVM"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Provides LLVM IR, optimizer passes, and backends (x86, AArch64, WebAssembly, others)."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": [{"major": "23", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build a language toolchain, JIT, or compiler backend and need proven optimization passes and multi-target machine-code generation."
@@ -42,6 +42,7 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "rustc uses LLVM as its code-generation backend for native and WebAssembly targets.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:swift", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The Swift compiler lowers Swift to LLVM IR and uses LLVM optimizers and backends.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:clang", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Clang is the C language frontend built on LLVM compiler infrastructure.", status: "verified", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": [], "trust_notes": null}
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT states LLVM is distributed under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

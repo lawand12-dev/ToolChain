@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:awesome-claude-code
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Awesome Claude Code
 aliases:
@@ -48,7 +48,7 @@ software_status:
   note: Curated index of Claude Code ecosystem resources, not a single skill pack.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -85,6 +85,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The collection curates Claude Code resources for Claude Code users."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null

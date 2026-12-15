@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuttx"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Apache NuttX"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Apache NuttX is an Apache top-level project with continuing releases and board support."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "13.1.1", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "13.1.1", "lts": null, "tracked_majors": [{"major": "13", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You want POSIX-like APIs (filesystems, pthreads, sockets) on a microcontroller-class RTOS target."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr and NuttX both offer scalable open RTOS platforms; NuttX leans harder on POSIX compatibility.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a minimal kernel; NuttX provides a fuller POSIX-like OS above the kernel.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:riot-os", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are real-time operating systems for constrained embedded devices, with NuttX providing a POSIX-like environment and RIOT providing a microkernel Internet of Things system.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Kernel and driver code runs privileged on the target; review board configurations and enable supported memory protections."}
 evidence:
   - {"id": "ev-001", "claim": "The apache/nuttx repository LICENSE states Apache NuttX is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/nuttx", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

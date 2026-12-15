@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:percona
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Percona Server"
 aliases: ["Percona Server for MySQL"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "8.4.13-13"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "MySQL workloads needing enhanced InnoDB performance, thread pooling, and operational diagnostics without changing SQL dialect.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both are MySQL-dialect relational servers; Percona Server enhances upstream MySQL with performance and tooling features.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mariadb, relation: alternative_to, status: conditional, conditions: "Both are MySQL-compatible servers; Percona Server tracks MySQL releases with Percona plugins while MariaDB maintains its own fork and features.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Percona Server is a MySQL-compatible relational database server, while PostgreSQL is an independent object-relational database system."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null

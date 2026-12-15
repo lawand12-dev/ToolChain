@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mlc-llm"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MLC LLM"
 aliases: ["MLC"]
@@ -41,13 +41,13 @@ software_status:
   note: "TVM-compiled universal inference runtime (MLC chat, REST server, mobile runtimes); pin model + runtime builds together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.20.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want one inference engine compiling LLMs to many backends including phones and browsers-adjacent runtimes.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Datacenter GPU serving alternative to this universal compiled runtime.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:llama-cpp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GGUF CPU/GPU local inference alternative with a different backend strategy.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {target_id: "tech:sglang", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both serve large language models, with MLC LLM compiling models through TVM across backends and SGLang providing a high-throughput serving framework.", status: "conditional", evidence_ids: ["ev-001", "ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"

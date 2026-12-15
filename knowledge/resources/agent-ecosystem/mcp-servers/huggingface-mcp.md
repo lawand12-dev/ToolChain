@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:huggingface-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Hugging Face MCP Server
 aliases:
@@ -50,14 +50,14 @@ software_status:
   note: Hosted remote server at huggingface.co/mcp plus open server code; anonymous callers get read-only discovery.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "0.5.7"
   recommended_version: "0.5.7"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs Hub model/dataset/space search or token-scoped Hub actions via MCP.
@@ -80,6 +80,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:huggingface-hub"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The hosted endpoint exposes Hugging Face Hub repositories, models, and Jobs tools to MCP clients."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+- target_id: "tech:cursor"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The server README documents Cursor install URLs for connecting Cursor to the hosted endpoint at huggingface.co/mcp."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

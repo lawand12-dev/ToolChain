@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zsh"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Zsh"
 aliases: ["Z shell"]
@@ -34,12 +34,12 @@ software_status:
   note: "Default interactive shell on macOS; POSIX-mode compatible enough for most scripts, richer interactively than Bash."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.9.2"
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want programmable completion, glob qualifiers, and prompt control beyond Bash in an interactive shell.", evidence_ids: ["ev-002"]}
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:nushell", relation: "alternative_to", conditions: "Both are modern interactive shells; Zsh extends the POSIX text-pipeline model, Nushell carries typed structured data.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "Zsh commonly runs as the pane shell inside tmux sessions; tmux provides multiplexing, Zsh provides completion and prompts.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:bash"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zsh and Bash are both interactive shells; Zsh extends command-line interaction with programmable completion while Bash is the default shell on many Linux systems."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["terminal_shell", "filesystem_read", "filesystem_write"]

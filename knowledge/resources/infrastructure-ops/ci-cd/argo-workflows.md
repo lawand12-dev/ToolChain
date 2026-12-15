@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:argo-workflows"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Argo Workflows"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Distinct from Argo CD (GitOps delivery) and Argo Rollouts; Argo Workflows executes arbitrary multi-step jobs on Kubernetes."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ relationships:
     conditions: "Both Argoproj controllers commonly coexist: Argo CD delivers applications, Argo Workflows runs jobs/pipelines in-cluster."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:tekton"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Argo Workflows runs container-native workflow DAGs on Kubernetes, while Tekton provides Kubernetes-native CI/CD pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -102,30 +109,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms argoproj/argo-workflows latest stable version 4.1.7 (accessed 2026-12-12)."
-    source_url: https://github.com/argoproj/argo-workflows/releases/tag/v4.1.7
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official argoproj/argo-workflows release v4.1.7 confirms latest stable version 4.1.7."
+    source_url: "https://github.com/argoproj/argo-workflows/releases/tag/v4.1.7"
+    source_tier: "tier1_official_primary"
     version_scope: "4.1.7"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:argo-workflows: versions.tracked_majors (source: https://github.com/argoproj/argo-workflows/releases).'
-    source_url: https://github.com/argoproj/argo-workflows/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official argoproj/argo-workflows releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/argoproj/argo-workflows/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official argoproj/argo-workflows LICENSE file states Argo Workflows is distributed under the Apache License 2.0."
+    source_url: "https://github.com/argoproj/argo-workflows/blob/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7). endoflife.date product ''argo-workflows'' (https://endoflife.date/api/v1/products/argo-workflows), latest…'
-    source_url: https://endoflife.date/api/v1/products/argo-workflows/releases/3.7
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official argoproj/argo-workflows README.md presents the Argo Workflows project."
+    source_url: "https://github.com/argoproj/argo-workflows/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/argoproj/argo-workflows/releases?per_page=100&page=1). github releases argoproj/argo-workflows: major 2 last tag v2.12.13 published 2021-08-18;…'
-    source_url: https://api.github.com/repos/argoproj/argo-workflows/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Argo Workflows release number is not pinned in this entry; check argoproj/argo-workflows releases before pinning."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:haproxy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "HAProxy"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "The free Community Edition (GPL-2.0) is recorded here; HAProxy Technologies' Enterprise distribution is a separate commercial product."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need a proven, extremely fast Layer-4/7 load balancer with fine-grained ACLs, TLS handling, and rich metrics in one C binary."
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Simpler static-config alternative to Envoy: HAProxy lacks xDS/service-mesh control planes in favour of one daemon."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:traefik"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Layer 7 proxies and load balancers, with HAProxy specialising in high-performance balancing and Traefik emphasising service discovery configuration."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"

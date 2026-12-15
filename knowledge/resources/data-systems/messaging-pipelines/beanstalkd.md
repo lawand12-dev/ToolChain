@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:beanstalkd
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Beanstalkd"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "1.13"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Small systems needing a dead-simple TCP work queue for background jobs without broker routing features.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:celery, relation: alternative_to, status: conditional, conditions: "Both execute background jobs; Beanstalkd is a minimal standalone queue daemon while Celery is a Python distributed task framework.", evidence_ids: ["ev-002"]}
   - {target_id: tech:rabbitmq, relation: alternative_to, status: conditional, conditions: "Both deliver work to consumers; Beanstalkd is a simple in-memory job queue while RabbitMQ provides routable durable messaging.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sidekiq"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both run background jobs; Beanstalkd is a standalone job-queue daemon while Sidekiq is a Ruby job framework backed by Redis."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null

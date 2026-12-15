@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:antora"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Antora"
 aliases: ["antora docs"]
@@ -32,12 +32,12 @@ software_status:
   note: "Built by the Asciidoctor lead maintainers for versioned multi-repo doc sets; content stays in Git repositories."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.2.3"
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your documentation is AsciiDoc spread across several Git repositories and needs one versioned site.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,13 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both build versioned documentation sites; Antora assembles AsciiDoc from many repos, Docusaurus uses React/MDX in typically one repo.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mdbook", relation: "alternative_to", conditions: "Both build documentation sites; Antora is multi-repo and versioned, mdBook is a single linear Markdown book.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:asciidoctor"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Antora processes AsciiDoc content through Asciidoctor when building documentation sites."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "network_remote_access", "static_build_pipeline"]

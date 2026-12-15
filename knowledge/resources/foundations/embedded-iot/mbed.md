@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mbed"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: Arm Mbed
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: 'Arm moved Mbed OS to maintenance mode: LTS bug-fix releases only, no new features. New designs should prefer Zephyr or vendor SDKs.'
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "6.17.0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: semver, latest_stable: "6.17.0", lts: null, tracked_majors: [{major: "6", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: You maintain existing Cortex-M products already built on Mbed OS and need its LTS bug-fix stream.
@@ -40,6 +40,8 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: 'tech:cmake', relation: works_with, source_version_range: null, target_version_range: null, conditions: Current Mbed OS releases build with CMake and the Arm GNU toolchain., status: verified, evidence_ids: [ev-002]}
+  - {target_id: "tech:zephyr", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both provide operating systems for Cortex-M and constrained embedded devices, with Mbed OS in maintenance mode and Zephyr offering a broad-vendor RTOS.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:freertos", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both target constrained embedded devices, with Mbed OS providing drivers and networking over a fuller platform and FreeRTOS providing a minimal kernel.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write], trust_notes: Firmware runs privileged on-device; plan migration since security fixes ride the LTS maintenance stream.}
 evidence:
   - {id: ev-001, claim: The ArmMbed/mbed-os repository LICENSE states Mbed OS is distributed under the Apache License 2.0., source_url: 'https://github.com/ArmMbed/mbed-os/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}

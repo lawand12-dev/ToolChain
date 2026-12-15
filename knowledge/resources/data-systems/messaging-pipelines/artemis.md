@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:artemis
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache Artemis"
 aliases: ["ActiveMQ Artemis"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.57.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "New JMS or AMQP brokers need high throughput with modern journaling and clustering from the ActiveMQ project.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:rabbitmq, relation: alternative_to, status: conditional, conditions: "Both broker messages with routing; Artemis is a Java JMS and AMQP broker while RabbitMQ is a multi-protocol Erlang broker.", evidence_ids: ["ev-002"]}
   - {target_id: tech:apache-pulsar, relation: alternative_to, status: conditional, conditions: "Both deliver messages between producers and consumers; Artemis is a traditional broker while Pulsar is a distributed log-based system.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:activemq"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Artemis is the successor broker line to ActiveMQ Classic within the Apache ActiveMQ project."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null

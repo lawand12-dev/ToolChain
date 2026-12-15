@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mediawiki"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "MediaWiki"
 aliases: []
@@ -35,12 +35,12 @@ software_status:
   note: "Mature, large-scale wiki platform operated by Wikimedia, requiring a web server and relational database."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.47.0"
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need a proven large-scale collaborative wiki with revisions, categories, and extensions, as operated for Wikipedia.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:bookstack", relation: "alternative_to", conditions: "Both are self-hosted documentation wikis; BookStack targets polished team documentation, MediaWiki targets large-scale collaborative editing.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wikijs", relation: "alternative_to", conditions: "Both publish self-hosted wiki content; Wiki.js is a modern Node application, MediaWiki is the mature PHP platform behind Wikipedia.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:wordpress", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are PHP systems for publishing web content, with MediaWiki providing wiki collaboration and WordPress providing blog and content management publishing.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]

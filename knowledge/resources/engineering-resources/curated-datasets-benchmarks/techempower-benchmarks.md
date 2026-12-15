@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:techempower-benchmarks"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "TechEmpower Framework Benchmarks"
 aliases: ["TechEmpower Benchmarks", "FrameworkBenchmarks", "Round 23"]
@@ -39,13 +39,13 @@ software_status:
   note: "Repository archived on GitHub; Round 23 (Feb 2025, release R23) is the latest published round and is treated as the final canonical dataset."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "date_based"
   latest_stable: "R23"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "23", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need comparable, reproducible throughput/latency numbers across many web frameworks under identical hardware and load profiles."

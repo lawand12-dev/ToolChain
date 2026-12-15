@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lingo-dev"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Lingo.dev"
 aliases: ["lingo.dev"]
@@ -49,13 +49,13 @@ software_status:
   note: "Hosted platform is proprietary; the open-source CLI/tools repo lingodotdev/lingo.dev is Apache-2.0."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need localization engines with configured models, glossaries, rules, and brand voice applied consistently across products and content types."
@@ -74,6 +74,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Lingo.dev runs configurable translation engines via CLI, API, MCP and GitHub App, while react-i18next provides React bindings for i18next translations."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:i18next"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lingo.dev produces localized resources that i18next applications consume for runtime translations."
+    status: "verified"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lingo.dev integrations run through a GitHub App and CLI in repository workflows."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:

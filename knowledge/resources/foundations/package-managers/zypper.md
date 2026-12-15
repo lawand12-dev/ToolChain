@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zypper"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Zypper"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Default package manager on openSUSE and SUSE Linux Enterprise, backed by libzypp."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "1.14.103", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "1.14.103", lts: null, tracked_majors: [{major: "1", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You provision openSUSE/SLE hosts and images, installing RPMs, patterns, and products from signed repositories."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:dnf", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "DNF is the Fedora/RHEL RPM manager; Zypper is the openSUSE/SLE equivalent on the same RPM format.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:apt", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apt is the Debian package manager; Zypper covers the RPM/openSUSE ecosystem instead.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:pacman"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zypper manages RPM packages for openSUSE, while pacman manages binary packages for Arch Linux."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Zypper installs run as root from signed repos; add third-party repositories only with verified GPG keys."}
 evidence:
   - {"id": "ev-001", "claim": "The openSUSE/zypper repository states Zypper is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/openSUSE/zypper", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

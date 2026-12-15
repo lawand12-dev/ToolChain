@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mono"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Mono"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Historically the cross-platform .NET implementation; modern .NET (Core) supersedes it for most new work."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "6.12.0.206", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "6.12.0.206", "lts": null, "tracked_majors": [{"major": "6", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain legacy Mono/.NET Framework cross-platform apps or Xamarin-era mobile/embedded targets built on Mono."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:dotnet-runtime", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Modern .NET (Core) is Microsoft's supported cross-platform successor to Mono for new C# development.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:fsharp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "F# code historically ran on Mono via the .NET implementation and its compiler toolchain.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:xamarin", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Mono provided the runtime underlying Xamarin mobile applications for .NET code on Android and iOS.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "NuGet", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Audit NuGet packages as build-time code; Mono historically loads full-trust assemblies, so sandboxing must come from the host app."}
 evidence:
   - {"id": "ev-001", "claim": "The mono/mono repository LICENSE states Mono's runtime/compiler components are distributed under the MIT License (with some LGPL parts).", "source_url": "https://github.com/mono/mono/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

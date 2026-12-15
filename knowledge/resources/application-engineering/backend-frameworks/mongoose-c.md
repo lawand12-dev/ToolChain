@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mongoose-c"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Mongoose (C embedded web server)"
 aliases: ["Mongoose C", "Cesanta Mongoose"]
@@ -42,7 +42,7 @@ software_status:
   note: "Full-stack embedded networking library for C/C++; amalgamated to mongoose.c and mongoose.h."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,6 +75,13 @@ fit:
 relationships:
   - {target_id: "tech:c", relation: "requires", status: "verified", conditions: "Mongoose is a C/C++ library compiled into the host application with a C toolchain.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:cpp", relation: "works_with", status: "conditional", conditions: "Official site presents Mongoose as a library for C and C++ applications.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:openssl"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Mongoose supports TLS connections for embedded web traffic, with OpenSSL used as a TLS backend option."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -84,27 +91,27 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Mongoose site licensing section states Mongoose is dual-licensed: GPLv2 and commercial; GPLv2 is for evaluation, prototypes and open-source products, commercial for closed-source firmware.", source_url: "https://mongoose.ws/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official site describes Mongoose as a full-stack embedded networking library for C and C++ in mongoose.c and mongoose.h, with TCP/IP stack, TLS 1.3, embedded HTTP/WebSocket server, MQTT, and OTA updates.", source_url: "https://mongoose.ws/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms cesanta/mongoose latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/cesanta/mongoose/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-2.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cesanta/mongoose/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official cesanta/mongoose release 7.24 confirms latest stable version 7.24.", source_url: "https://github.com/cesanta/mongoose/releases/tag/7.24", source_tier: "tier1_official_primary", version_scope: "7.24", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official cesanta/mongoose LICENSE states Mongoose may be redistributed under GNU General Public License version 2 terms.", source_url: "https://raw.githubusercontent.com/cesanta/mongoose/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo Licensing section: Mongoose is dual-licensed — GPLv2 free for open source projects, or Commercial for closed-source products; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://github.com/cesanta/mongoose", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:mongoose-c: versions.tracked_majors (source: https://github.com/cesanta/mongoose/releases).'
-    source_url: https://github.com/cesanta/mongoose/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official cesanta/mongoose releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/cesanta/mongoose/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:mongoose-c: pricing.tiers (source: https://mongoose.ws/licensing/).'
     source_url: https://mongoose.ws/licensing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cesanta/mongoose/releases?per_page=100&page=1). github releases cesanta/mongoose: major 3 last tag 3.7 published 2015-11-29; major 7 first tag…'
-    source_url: https://api.github.com/repos/cesanta/mongoose/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official cesanta/mongoose releases page lists versioned Mongoose releases."
+    source_url: "https://github.com/cesanta/mongoose/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

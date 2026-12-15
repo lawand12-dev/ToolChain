@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nim"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Nim"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Compiles to C/C++/JavaScript/ObjC; ARC/ORC memory models give deterministic cleanup without a GC pause."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.4.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "2.4.2", "lts": null, "tracked_majors": [{"major": "2", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You want a fast native systems tool or CLI with Python-like syntax, compile-time macros, and no mandatory garbage collector."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both target fast native systems code; Rust enforces ownership at compile time while Nim offers ARC/manual models and macros with C output.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:zig", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zig also targets manual-memory systems programming with a C interop story and a simpler compile-time model.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:gcc", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Nim compiles through generated C that is built with a system C compiler such as GCC.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Externally compiled C backend code and Nimble packages execute at build time; audit dependencies like any native toolchain."}
 evidence:
   - {"id": "ev-001", "claim": "The nim-lang/Nim repository LICENSE states Nim is distributed under the MIT License.", "source_url": "https://github.com/nim-lang/Nim/blob/devel/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

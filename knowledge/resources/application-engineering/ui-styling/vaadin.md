@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vaadin"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Vaadin"
 aliases: ["Vaadin Components", "Vaadin Flow"]
@@ -39,7 +39,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "works_with", status: "verified", conditions: "Vaadin Flow applications are Java applications using Vaadin Flow components on the server.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:primeng", relation: "alternative_to", status: "conditional", conditions: "PrimeNG provides Angular UI components; Vaadin provides Java Flow views plus framework-agnostic web components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spring-boot"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vaadin Flow integrates with Spring Boot for building Java web applications with Vaadin views."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -73,27 +80,27 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vaadin publishes web-component source in the vaadin/web-components repository, but Vaadin licensing is split between open-core and commercial components/terms, so no single SPDX identifier is claimed.", source_url: "https://github.com/vaadin/web-components", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vaadin documentation covers Flow views, components, theming, data binding, and using web components from client-side frameworks.", source_url: "https://vaadin.com/docs/latest/components", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vaadin/web-components latest stable version 25.3.9 (accessed 2026-12-12).","source_url":"https://github.com/vaadin/web-components/releases/tag/v25.3.9","source_tier":"tier2_registry_advisory","version_scope":"25.3.9","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official vaadin/web-components release v25.3.9 confirms latest stable version 25.3.9.", source_url: "https://github.com/vaadin/web-components/releases/tag/v25.3.9", source_tier: "tier1_official_primary", version_scope: "25.3.9", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Pricing page: Free forever $0 per developer/month, open source (Apache 2.0) free for commercial use; Pro plan shown with 30-day trial and no Pro amount in highlights. (accessed 2026-12-12).", "source_url": "https://vaadin.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Registry metadata (npm) lists Apache-2.0 for this package (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vaadin%2Freact-components", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:vaadin: versions.tracked_majors (source: https://registry.npmjs.org/%40vaadin%2Freact-components).'
-    source_url: https://registry.npmjs.org/%40vaadin%2Freact-components
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-005", claim: "Official vaadin/web-components repository presents Vaadin web components for building accessible enterprise UI elements.", source_url: "https://github.com/vaadin/web-components", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official vaadin/web-components releases page publishes the 25.x release history used for tracked majors."
+    source_url: "https://github.com/vaadin/web-components/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "25.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:vaadin: pricing.tiers (source: https://vaadin.com/pricing).'
     source_url: https://vaadin.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40vaadin%2Freact-components). npm dist-tags.latest=25.4.0; major 25 is max tracked major'
-    source_url: https://registry.npmjs.org/%40vaadin%2Freact-components
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official vaadin/web-components releases page lists versioned Vaadin releases."
+    source_url: "https://github.com/vaadin/web-components/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "25.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

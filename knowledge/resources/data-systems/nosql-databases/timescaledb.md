@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:timescaledb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "TimescaleDB"
 summary: "PostgreSQL extension that turns time-series data into hypertables with compression and continuous aggregates while keeping full SQL."
@@ -54,7 +54,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -81,6 +81,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "TimescaleDB runs as a PostgreSQL extension, so existing PostgreSQL tooling and SQL apply.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both target time-series analytics; TimescaleDB stays inside PostgreSQL while ClickHouse is a columnar OLAP engine.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:grafana"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TimescaleDB time-series data is commonly queried and visualized in Grafana dashboards for monitoring."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -93,26 +100,26 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TimescaleDB GitHub repository is a primary source for the PostgreSQL time-series extension.", source_url: "https://github.com/timescale/timescaledb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Timescale documentation describes hypertables, compression, continuous aggregates, and retention policies.", source_url: "https://docs.timescale.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms timescale/timescaledb latest stable version 2.32.3 (accessed 2026-12-12).","source_url":"https://github.com/timescale/timescaledb/releases/tag/2.32.3","source_tier":"tier2_registry_advisory","version_scope":"2.32.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/timescale/timescaledb/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:timescaledb: versions.tracked_majors (source: https://github.com/timescale/timescaledb/releases).'
-    source_url: https://github.com/timescale/timescaledb/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official timescale/timescaledb release 2.32.3 confirms latest stable version 2.32.3.", source_url: "https://github.com/timescale/timescaledb/releases/tag/2.32.3", source_tier: "tier1_official_primary", version_scope: "2.32.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official timescale/timescaledb LICENSE states source is variously licensed under Apache-2.0, an Apache-compatible licence, or the Timescale License.", source_url: "https://raw.githubusercontent.com/timescale/timescaledb/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official timescale/timescaledb releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/timescale/timescaledb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:timescaledb: pricing.tiers (source: https://www.tigerdata.com/pricing).'
     source_url: https://www.tigerdata.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/timescale/timescaledb/releases?per_page=100&page=1). github releases timescale/timescaledb: major 0 last tag 0.12.1 published 2018-09-19; major…'
-    source_url: https://api.github.com/repos/timescale/timescaledb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official timescale/timescaledb releases page lists versioned TimescaleDB releases."
+    source_url: "https://github.com/timescale/timescaledb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."

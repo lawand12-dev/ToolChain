@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buildroot"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Buildroot"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Kconfig-driven; defconfigs per board produce a complete toolchain-to-image build."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: calver, latest_stable: "2026.11", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: calver, latest_stable: "2026.11", lts: null, tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build a fixed embedded Linux system for one board and want toolchain, kernel, and rootfs from one menuconfig."
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr is the RTOS choice for MCUs; Buildroot builds full embedded Linux systems.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:cmake", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Buildroot packages commonly build CMake-based upstream projects into the root filesystem.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:yocto"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Buildroot and Yocto both generate embedded Linux systems; Buildroot uses a single tree driven by menuconfig while Yocto composes layers and recipes."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Builds compile upstream source locally; audit packages and produce legal-info reports for shipped images."}
 evidence:
   - {"id": "ev-001", "claim": "The Buildroot user manual states Buildroot itself is released under the GNU General Public License version 2 or any later version.", "source_url": "https://buildroot.org/downloads/manual/manual.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

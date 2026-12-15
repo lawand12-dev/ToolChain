@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:avro"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Apache Avro"
 aliases: ["Avro"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.12.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Streaming or RPC payloads need compact row-oriented binary encoding with explicit JSON schemas and evolution rules.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,20 @@ fit:
     - {statement: "Avro gives compact encoding and strong schema evolution, but payloads are opaque without schemas and tooling.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:grpc", relation: "alternative_to", status: "conditional", conditions: "gRPC defines RPC services in Protocol Buffers; Avro defines data schemas for serialization and RPC with JSON schema files.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:protobuf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Avro defines JSON-described schemas with binary encoding while Protocol Buffers defines .proto message schemas."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:parquet"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Avro is a row-oriented serialization format for data pipelines while Parquet is a columnar file format for analytics."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "pypi"

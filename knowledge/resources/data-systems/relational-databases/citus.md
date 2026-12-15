@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:citus
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Citus"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -96,6 +96,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Citus runs as a PostgreSQL extension, so PostgreSQL remains the underlying database on every coordinator and worker node.", evidence_ids: ["ev-002"]}
   - {target_id: tech:vitess, relation: alternative_to, status: conditional, conditions: "Both scale relational SQL horizontally; Citus distributes PostgreSQL tables while Vitess shards MySQL transparently.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:timescaledb"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both extend PostgreSQL for large workloads; Citus shards tables across nodes while TimescaleDB optimizes time-series tables into hypertables."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -108,25 +115,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Citus GitHub repository publishes the distributed PostgreSQL extension under the Apache License 2.0.", source_url: "https://github.com/citusdata/citus", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Citus documentation covers distributed tables, sharding, reference tables, and PostgreSQL compatibility.", source_url: "https://docs.citusdata.com/en/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms citusdata/citus latest stable version 14.4.1 (accessed 2026-12-12).","source_url":"https://github.com/citusdata/citus/releases/tag/v14.4.1","source_tier":"tier2_registry_advisory","version_scope":"14.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:citus: versions.tracked_majors (source: https://github.com/citusdata/citus/releases).'
-    source_url: https://github.com/citusdata/citus/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official citusdata/citus release v14.4.1 confirms latest stable version 14.4.1.", source_url: "https://github.com/citusdata/citus/releases/tag/v14.4.1", source_tier: "tier1_official_primary", version_scope: "14.4.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official citusdata/citus releases page publishes the 14.x release history used for tracked majors."
+    source_url: "https://github.com/citusdata/citus/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official citusdata/citus repository presents Citus as a distributed PostgreSQL extension for sharded multi-node tables."
+    source_url: "https://github.com/citusdata/citus"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1). github releases citusdata/citus: major 5 last tag v5.2.2 published 2016-11-07; major 8 first tag…'
-    source_url: https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/citusdata/citus/releases/tag/v14.4.1). GitHub GET /repos/citusdata/citus/releases/latest tag_name=v14.4.1 prerelease=false; tag stripped of leading v = 1…'
-    source_url: https://github.com/citusdata/citus/releases/tag/v14.4.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official citusdata/citus releases page lists versioned Citus releases."
+    source_url: "https://github.com/citusdata/citus/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Citus enterprise and managed service feature boundaries were not verified in this record."

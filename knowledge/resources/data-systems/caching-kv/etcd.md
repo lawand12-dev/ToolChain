@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:etcd
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "etcd"
 summary: "Distributed reliable key-value store providing strongly consistent configuration, service discovery, and leader election via Raft consensus."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,25 +71,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "etcd GitHub repository publishes the distributed key-value store under the Apache License 2.0.", source_url: "https://github.com/etcd-io/etcd", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official etcd documentation describes Raft consensus, watches, leases, and client APIs for coordination.", source_url: "https://etcd.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms etcd-io/etcd latest stable version 3.7.4 (accessed 2026-12-12).","source_url":"https://github.com/etcd-io/etcd/releases/tag/v3.7.4","source_tier":"tier2_registry_advisory","version_scope":"3.7.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:etcd: versions.tracked_majors (source: https://github.com/etcd-io/etcd/releases).'
-    source_url: https://github.com/etcd-io/etcd/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official etcd-io/etcd release v3.7.4 confirms latest stable version 3.7.4.", source_url: "https://github.com/etcd-io/etcd/releases/tag/v3.7.4", source_tier: "tier1_official_primary", version_scope: "3.7.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official etcd-io/etcd releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/etcd-io/etcd/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official etcd-io/etcd README states etcd is frequently teamed with applications such as Kubernetes in critical deployments."
+    source_url: "https://raw.githubusercontent.com/etcd-io/etcd/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:kubernetes for tech:etcd: etcd README: "etcd is frequently teamed with applications such as Kubernetes" in critical deployment scenarios. (source:…'
-    source_url: https://raw.githubusercontent.com/etcd-io/etcd/main/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/etcd-io/etcd/releases?per_page=100&page=1). github releases etcd-io/etcd: major 0 last tag v0.4.9 published 2015-03-31; major 3 first tag v3.0.…'
-    source_url: https://api.github.com/repos/etcd-io/etcd/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official etcd-io/etcd releases page lists versioned etcd releases."
+    source_url: "https://github.com/etcd-io/etcd/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed etcd service offerings and pricing were not verified in this record."
@@ -103,6 +103,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:consul"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Consul provides service discovery and configuration with Raft consensus; etcd provides a distributed key-value store focused on coordination metadata."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:zookeeper"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ZooKeeper is a coordination service for distributed systems; etcd provides consistent key-value storage with watches and leader election."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 ---
 
 # etcd

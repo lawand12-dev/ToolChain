@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spinnaker"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Spinnaker"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; Spinnaker is self-hosted software (Halyard-managed or Operator-managed), not a Spinnaker-party SaaS."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.2.7"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You deploy the same services to multiple clouds/clusters and need guarded pipelines, bake/test stages, and canary strategies in one CD system."
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Spinnaker's original AWS provider orchestrates ECS/EC2/ASG deployments, bake stages, and load balancer strategies."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:argo-cd"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Spinnaker provides multi-cloud application delivery pipelines, while Argo CD automates Kubernetes deployments through GitOps reconciliation."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gemma"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "Gemma (Gemma 4 Open-Weight Family)"
 aliases:
@@ -56,13 +56,13 @@ software_status:
   note: "Four sizes: E2B and E4B effective-parameter on-device models, 12B, 26B-A4B MoE, and 31B dense; small models carry 128K context."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "unversioned"
   latest_stable: "gemma-4-31B-it"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need Apache-2.0 multimodal weights that run from phones (E2B/E4B) to a 31B dense server model."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:portage"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Portage (Gentoo)"
 aliases: ["Portage"]
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Gentoo source-based distribution package manager; binary packages are increasingly supported alongside ebuilds."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "3.0.84", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "3.0.84", lts: null, tracked_majors: [{major: "3", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You run Gentoo and want per-host compiled packages tuned with USE flags, or maintain ebuilds for local packages."
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {"target_id": "tech:dnf", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "DNF is Fedora binary RPM management; Portage is Gentoo source-based ebuild management.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:apt", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apt installs Debian binaries; Portage rebuilds Gentoo packages from source per host.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:pacman"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Portage compiles Gentoo packages from ebuilds on each host, while pacman installs prebuilt binary packages for Arch Linux."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Ebuilds execute shell as root during builds; audit overlays and local ebuilds before emerging them."}
 evidence:
   - {"id": "ev-001", "claim": "The Gentoo Portage repository COPYING states Portage is distributed under the GNU General Public License version 2.", "source_url": "https://gitweb.gentoo.org/proj/portage.git", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

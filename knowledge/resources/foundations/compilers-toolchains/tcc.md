@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tcc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Tiny C Compiler"
 aliases: ["TinyCC"]
@@ -25,8 +25,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Small stable compiler for a C11 subset; development is slow and infrequent."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "0.9.27", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "0.9.27", lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You compile and run small C programs instantly, teach C, or script with C without a full build step."
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {"target_id": "tech:gcc", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GCC is the full production C compiler; TCC is the tiny instant-compile alternative.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:clang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Clang/LLVM offers modern diagnostics and optimisation that TCC deliberately omits.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:zig"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TCC is a tiny C compiler that can run source directly, while Zig provides a C/C++ cross-compiler and a systems programming language toolchain."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The TinyCC repository COPYING file states Tiny C Compiler is distributed under the MIT License.", "source_url": "https://repo.or.cz/tinycc.git/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:vitess
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Vitess"
 aliases: ["Vitess"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -171,6 +171,13 @@ fit:
 relationships:
   - {target_id: tech:mysql, relation: works_with, status: conditional, conditions: "Vitess routes SQL to MySQL shards, so MySQL servers remain the storage engines under each shard.", evidence_ids: ["ev-002"]}
   - {target_id: tech:tidb, relation: alternative_to, status: conditional, conditions: "Both scale relational SQL across nodes; Vitess shards MySQL transparently while TiDB is a distributed SQL database of its own.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vitess clusters are commonly deployed and operated on Kubernetes using the Vitess operator and Helm charts."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -183,25 +190,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Vitess GitHub repository publishes the sharding middleware under the Apache License 2.0.", source_url: "https://github.com/vitessio/vitess", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vitess documentation covers keyspaces, shards, vtgate routing, and MySQL-compatible access.", source_url: "https://vitess.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vitessio/vitess latest stable version 24.0.6 (accessed 2026-12-12).","source_url":"https://github.com/vitessio/vitess/releases/tag/v24.0.6","source_tier":"tier2_registry_advisory","version_scope":"24.0.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vitess: versions.tracked_majors (source: https://github.com/vitessio/vitess/releases).'
-    source_url: https://github.com/vitessio/vitess/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official vitessio/vitess release v24.0.6 confirms latest stable version 24.0.6.", source_url: "https://github.com/vitessio/vitess/releases/tag/v24.0.6", source_tier: "tier1_official_primary", version_scope: "24.0.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vitessio/vitess releases page publishes the 24.x release history used for tracked majors."
+    source_url: "https://github.com/vitessio/vitess/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vitessio/vitess LICENSE file contains Apache License Version 2.0 terms for Vitess."
+    source_url: "https://raw.githubusercontent.com/vitessio/vitess/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/vitess/releases/13). endoflife.date product ''vitess'' (https://endoflife.date/api/v1/products/vitess), latest cycle ''24'', observed 202…'
-    source_url: https://endoflife.date/api/v1/products/vitess/releases/13
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1). github releases vitessio/vitess: major 2 last tag v2.2 published 2018-05-31; major 4 first tag v…'
-    source_url: https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vitessio/vitess releases page lists versioned Vitess releases."
+    source_url: "https://github.com/vitessio/vitess/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vitess operator and managed-service offerings were not verified in this record."

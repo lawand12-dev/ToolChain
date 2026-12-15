@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:linkerd"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Linkerd"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "Linkerd's data plane is the Rust linkerd2-proxy sidecar; the control plane is deliberately small compared with Istio."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.14.10"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your Kubernetes services need default mTLS, golden-signal metrics, retries/timeouts, and traffic policy without a heavyweight mesh."
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Ultralight mesh alternative to Istio: Linkerd prioritises minimal footprint and defaults over maximal configurability."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:consul"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide service mesh connectivity for distributed workloads, with Linkerd using a Rust micro-proxy on Kubernetes and Consul providing a broader service registry and mesh."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"

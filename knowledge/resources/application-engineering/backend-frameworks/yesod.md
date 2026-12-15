@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yesod"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Yesod"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: "Yesod is a mature Haskell framework; the official book covers the Yesod 1.6 line. Check current releases before starting new work."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.6.2.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a type-safe Haskell web application and want compile-time routing, templates, and persistence helpers.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:haskell", relation: "requires", status: "verified", conditions: "Yesod applications are written in Haskell and built with the Haskell toolchain.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:phoenix", relation: "alternative_to", status: "conditional", conditions: "Phoenix is an Elixir web framework with channels and LiveView; Yesod is the type-safe Haskell alternative.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:stack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Yesod is a Haskell web framework, and Haskell projects such as Yesod are built with the Stack build tool."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

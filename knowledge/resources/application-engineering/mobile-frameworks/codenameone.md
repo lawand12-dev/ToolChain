@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codenameone"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Codename One"
 aliases: []
@@ -45,7 +45,7 @@ software_status:
   note: "Codename One continues to release; cloud build features sit behind paid plans."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -85,6 +85,13 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "Codename One applications are written in Java.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter builds native mobile UI from Dart; Codename One builds native mobile UI from Java.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:react-native"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "React Native builds native mobile apps from JavaScript and TypeScript; Codename One builds native mobile apps from Java."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -94,25 +101,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The codenameone/CodenameOne repository distributes Codename One under GPL version 2 with the Classpath Exception.", source_url: "https://github.com/codenameone/CodenameOne", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Codename One site presents native iOS and Android development in Java with a designer and cloud builds.", source_url: "https://www.codenameone.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms codenameone/CodenameOne latest stable version 7.0.289 (accessed 2026-12-12).","source_url":"https://github.com/codenameone/CodenameOne/releases/tag/7.0.289","source_tier":"tier2_registry_advisory","version_scope":"7.0.289","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:codenameone: versions.tracked_majors (source: https://github.com/codenameone/CodenameOne/releases).'
-    source_url: https://github.com/codenameone/CodenameOne/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official codenameone/CodenameOne release 7.0.289 confirms latest stable version 7.0.289.", source_url: "https://github.com/codenameone/CodenameOne/releases/tag/7.0.289", source_tier: "tier1_official_primary", version_scope: "7.0.289", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official codenameone/CodenameOne releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/codenameone/CodenameOne/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Codename One pricing page presents plan tiers with build credits and cloud-build features."
+    source_url: "https://www.codenameone.com/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:codenameone: pricing.tiers (source: https://www.codenameone.com/pricing.html).'
-    source_url: https://www.codenameone.com/pricing.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/codenameone/CodenameOne/releases?per_page=100&page=1). github releases codenameone/CodenameOne: major 3 last tag v3.8.3 published 2018-02-16; m…'
-    source_url: https://api.github.com/repos/codenameone/CodenameOne/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official codenameone/CodenameOne releases page lists versioned Codename One releases."
+    source_url: "https://github.com/codenameone/CodenameOne/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Codename One version was not verified in this revision; check official Codename One releases."
   - "Exact Codename One plan limits and pricing tiers were not verified in this revision; check codenameone.com pricing."

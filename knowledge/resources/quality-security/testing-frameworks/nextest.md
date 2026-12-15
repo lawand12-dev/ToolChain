@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nextest"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "cargo-nextest"
 aliases: ["cargo nextest", "nextest"]
@@ -39,13 +39,13 @@ software_status:
   note: "Runs each test in its own process; profiles and filters live in .config/nextest.toml."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.9.152"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A Rust workspace wants faster, parallel test execution and better failure/retries reporting than cargo test in CI."
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Compare nextest process-per-test execution and filtering with cargo test."
     status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cargo-nextest runs as a Cargo subcommand that executes Cargo test binaries in parallel processes."
+    status: "verified"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"

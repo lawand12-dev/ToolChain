@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:appwrite"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Appwrite"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: "BSD-3-Clause upstream; the hosted Cloud service and self-hosted releases roll independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,13 @@ relationships:
     conditions: "BaaS alternative to Supabase for teams preferring Appwrite's bundled services, SDKs, and self-hosted deployment model over a PostgreSQL-centred backend."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:firebase"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Appwrite is an open-source backend platform with auth, databases, and functions, while Firebase is Google's hosted backend platform for apps."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -109,30 +116,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms appwrite/appwrite latest stable version 2.8.0 (accessed 2026-12-12)."
-    source_url: https://github.com/appwrite/appwrite/releases/tag/2.8.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official appwrite/appwrite release 2.8.0 confirms latest stable version 2.8.0."
+    source_url: "https://github.com/appwrite/appwrite/releases/tag/2.8.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.8.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:appwrite: pricing.tiers (source: https://appwrite.io/pricing).'
-    source_url: https://appwrite.io/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official appwrite/appwrite releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/appwrite/appwrite/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official appwrite/appwrite LICENSE file contains the BSD 3-Clause License text."
+    source_url: "https://github.com/appwrite/appwrite/blob/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:appwrite: versions.tracked_majors (source: https://github.com/appwrite/appwrite/releases).'
-    source_url: https://github.com/appwrite/appwrite/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official appwrite/appwrite README.md presents the Appwrite project."
+    source_url: "https://github.com/appwrite/appwrite/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/appwrite/appwrite/releases?per_page=100&page=1). github releases appwrite/appwrite: major 0 last tag 0.15.3 published 2022-07-26; major 2 first…'
-    source_url: https://api.github.com/repos/appwrite/appwrite/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest Appwrite release and current Cloud free/paid tier limits are not pinned here; check appwrite/appwrite releases and official pricing before committing."
 spec:

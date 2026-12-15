@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:heaptrack"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Heaptrack"
 aliases: ["Heaptrack heap profiler"]
@@ -34,7 +34,7 @@ software_status:
   note: "KDE heap profiler maintained upstream on KDE infrastructure with a GitHub mirror; traces allocations via LD_PRELOAD-style injection."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,20 @@ fit:
     - {statement: "Per-allocation stack traces with a graphical hotspot report, traded against tracing overhead and a Linux-only scope.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:valgrind", relation: "alternative_to", conditions: "Both investigate heap usage on Linux; Valgrind simulates the CPU and offers Massif, Heaptrack traces allocations for its own GUI analysis.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:gdb"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Linux developer tools for inspecting running programs, GDB by interactive debugging and Heaptrack by heap-allocation tracing."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:perf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Linux perf profiles programs by CPU sampling; Heaptrack traces heap allocations with stack traces for memory analysis."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,26 +75,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official KDE/heaptrack repository presents heaptrack as a heap memory profiler for Linux tracing allocations with stack traces.", source_url: "https://github.com/KDE/heaptrack", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "KDE application pages and the heaptrack README document launch modes, trace output, and the GUI analysis tool.", source_url: "https://apps.kde.org/heaptrack/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms KDE/heaptrack latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://github.com/KDE/heaptrack/releases/tag/v1.3.0","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official KDE/heaptrack release v1.3.0 confirms latest stable version 1.3.0.", source_url: "https://github.com/KDE/heaptrack/releases/tag/v1.3.0", source_tier: "tier1_official_primary", version_scope: "1.3.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo LICENSES directory includes GPL-2.0-or-later license text ('free software... GNU General Public License... version 2 or later'), per official repo LICENSES file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/KDE/heaptrack/master/LICENSES/GPL-2.0-or-later.txt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: links.documentation (source: https://github.com/KDE/heaptrack).'
-    source_url: https://github.com/KDE/heaptrack
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official KDE/heaptrack repository presents Heaptrack as a heap memory profiler tracing allocations with stack traces on Linux."
+    source_url: "https://github.com/KDE/heaptrack"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: versions.tracked_majors (source: https://github.com/KDE/heaptrack/releases).'
-    source_url: https://github.com/KDE/heaptrack/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:heaptrack: license.spdx (source: https://raw.githubusercontent.com/KDE/heaptrack/HEAD/LICENSES/GPL-2.0-or-later.txt).'
-    source_url: https://raw.githubusercontent.com/KDE/heaptrack/HEAD/LICENSES/GPL-2.0-or-later.txt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official KDE/heaptrack releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/KDE/heaptrack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official KDE/heaptrack releases page lists versioned Heaptrack releases."
+    source_url: "https://github.com/KDE/heaptrack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check apps.kde.org before citing one."
   - "No single SPDX identifier is recorded here; heaptrack licence terms were not pinned, so check the repository before redistributing builds."

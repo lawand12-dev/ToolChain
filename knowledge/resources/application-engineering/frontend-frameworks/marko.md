@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:marko"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Marko"
 aliases: ["Marko.js"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,13 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:svelte"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Svelte compiles components to vanilla JavaScript at build time; Marko compiles tag templates to fast server and browser renderers."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -80,25 +87,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Marko is distributed under the MIT License in the marko-js/marko repository on GitHub.", source_url: "https://github.com/marko-js/marko/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Marko documentation describes getting started, templates, components, and rendering.", source_url: "https://markojs.com/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms marko latest stable version 6.5.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/marko","source_tier":"tier2_registry_advisory","version_scope":"6.5.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:marko: versions.tracked_majors (source: https://registry.npmjs.org/marko).'
-    source_url: https://registry.npmjs.org/marko
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official marko-js/marko release @marko/runtime-tags@6.5.6 confirms latest stable version 6.5.6.", source_url: "https://github.com/marko-js/marko/releases/tag/%40marko%2Fruntime-tags%406.5.6", source_tier: "tier1_official_primary", version_scope: "6.5.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official marko-js/marko releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/marko-js/marko/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official marko-js/marko LICENSE file contains MIT License terms for Marko."
+    source_url: "https://raw.githubusercontent.com/marko-js/marko/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:marko: npm registry dependencies of marko@6.5.6: ^1.4.5 (source: https://registry.npmjs.org/marko).'
-    source_url: https://registry.npmjs.org/marko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/marko). npm time: major 1 last published 2015-09-27; major 4 first published 2016-10-26; zero publishes since || npm time: major 3 last published…'
-    source_url: https://registry.npmjs.org/marko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official marko-js/marko releases page lists versioned Marko releases."
+    source_url: "https://github.com/marko-js/marko/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Marko releases."
   - "Exact Marko major-line support windows were not pinned in this revision."

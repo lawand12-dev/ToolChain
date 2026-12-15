@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-aria"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React Aria"
 aliases: ["Adobe React Aria", "React Spectrum Aria"]
@@ -41,7 +41,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,13 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:radix-ui"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide accessible unstyled React primitives; Radix UI focuses on low-level components while React Aria focuses on hooks implementing ARIA patterns."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -79,25 +86,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "React Aria is distributed under the Apache-2.0 License in the adobe/react-spectrum repository on GitHub.", source_url: "https://github.com/adobe/react-spectrum/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for React Aria describes its purpose, installation, and core APIs at the official site.", source_url: "https://react-spectrum.adobe.com/react-aria/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms react-aria latest stable version 3.54.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-aria","source_tier":"tier2_registry_advisory","version_scope":"3.54.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-aria: versions.tracked_majors (source: https://registry.npmjs.org/react-aria).'
-    source_url: https://registry.npmjs.org/react-aria
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official adobe/react-spectrum release react-aria@3.54.0 confirms latest stable version 3.54.0.", source_url: "https://github.com/adobe/react-spectrum/releases/tag/react-aria%403.54.0", source_tier: "tier1_official_primary", version_scope: "3.54.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official adobe/react-spectrum releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/adobe/react-spectrum/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official adobe/react-spectrum LICENSE file contains Apache License Version 2.0 terms for React Spectrum and React Aria."
+    source_url: "https://raw.githubusercontent.com/adobe/react-spectrum/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:react-aria: npm registry dependencies of react-aria@3.54.0: ^2.0.0 (source: https://registry.npmjs.org/react-aria).'
-    source_url: https://registry.npmjs.org/react-aria
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-aria). npm time: major 0 last published 2018-05-22; major 3 first published 2020-10-01; zero publishes since'
-    source_url: https://registry.npmjs.org/react-aria
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official adobe/react-spectrum releases page lists versioned React Aria releases."
+    source_url: "https://github.com/adobe/react-spectrum/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

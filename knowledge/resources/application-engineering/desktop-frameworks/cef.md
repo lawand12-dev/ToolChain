@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cef"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Chromium Embedded Framework"
 aliases: ["CEF"]
@@ -29,13 +29,13 @@ software_status:
   note: "CEF release branches track Chromium versions; keeping CEF current is part of your security update duty."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "158.0.7+g8900448+chromium-158.0.8127.108"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "158", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You embed Chromium in a native app and need full browser control beyond a simple webview control.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ fit:
 relationships:
   - {target_id: "tech:cpp", relation: "requires", status: "verified", conditions: "CEF exposes C and C++ programming interfaces for host applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:electron", relation: "alternative_to", status: "conditional", conditions: "Electron bundles Chromium with Node.js desktop APIs; CEF embeds Chromium in native applications directly.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tauri", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both CEF and Tauri embed a webview in native applications, with CEF embedding Chromium through C++ APIs and Tauri using the operating system webview.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chalice"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Chalice"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "Apache-2.0 upstream from AWS; Chalice releases track Python/AWS runtime support independently of deployed Lambda runtimes."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.34.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your team builds Python Lambda/APIGateway services and wants a lightweight Flask-like app model with local run/test plus one-command packaging/deploy (SAM/Terraform/CloudFormation)."
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Lightweight Python-framework alternative to AWS CDK for small Lambda/API services preferring Chalice routing/local-run over CDK constructs/stacks."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Chalice applications are written in Python and deployed as Lambda functions behind API Gateway."
     status: "verified"
     evidence_ids: ["ev-002"]
 security:

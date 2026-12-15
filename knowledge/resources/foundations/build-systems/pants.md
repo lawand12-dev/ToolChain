@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pants"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Pants"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Bootstrapped per-repo via a pinned `./pants` launcher; backends provide Python tooling goals."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.32.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "2.32.2", "lts": null, "tracked_majors": [{"major": "2", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain a Python monorepo with many packages and want tailored, hermetic, cached test/lint/package goals without custom shell glue."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:bazel", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Pants and Bazel both provide hermetic cached monorepo builds; Pants specialises in Python developer experience.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pants builds, tests, lints, and packages Python programs and libraries from monorepo targets.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:uv"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pants and uv both manage Python projects; Pants focuses on monorepo builds and tests while uv focuses on package and environment management."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Python backends and third-party plugins execute with repo privileges; pin pants_version and review backend_packages before running."}
 evidence:
   - {"id": "ev-001", "claim": "The pantsbuild/pants repository LICENSE states Pants is distributed under the Apache License 2.0.", "source_url": "https://github.com/pantsbuild/pants/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

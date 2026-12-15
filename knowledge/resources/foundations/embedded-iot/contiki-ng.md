@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:contiki-ng"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Contiki-NG"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Research-born IoT OS with Cooja network simulator and extensive wireless examples."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.2", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: semver, latest_stable: "5.2", lts: null, tracked_majors: [{major: "5", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build low-power IPv6 sensor/mesh firmware for constrained radios and want simulation before hardware."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr is the broad-vendor modern RTOS; Contiki-NG specialises in low-power IPv6 wireless.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a minimal kernel; Contiki-NG adds networking, Cooja simulation, and IoT protocols.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:riot-os", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both target constrained Internet of Things devices, with RIOT providing a POSIX-like real-time operating system and Contiki-NG specialising in low-power IPv6 networking.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The contiki-ng/contiki-ng repository LICENSE states Contiki-NG is distributed under the BSD 3-clause license.", "source_url": "https://github.com/contiki-ng/contiki-ng/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

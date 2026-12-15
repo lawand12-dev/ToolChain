@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:maestro"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Maestro"
 aliases: ["mobile-dev-maestro"]
@@ -39,13 +39,13 @@ software_status:
   note: "Flows are declarative YAML with built-in waits; the CLI drives simulators, emulators, devices, or browsers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.13.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A mobile team wants short YAML end-to-end flows without writing Appium/Espresso/XCUITest glue code."
@@ -62,6 +62,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Compare Maestro YAML mobile flows with Selenium WebDriver automation."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:appium"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both automate mobile application testing, with Maestro using declarative YAML flows and Appium driving apps through WebDriver."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:detox"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both test native mobile applications end to end, with Maestro running YAML flows on iOS and Android and Detox focusing on React Native synchronization."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

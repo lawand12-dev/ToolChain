@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vuepress"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "VuePress"
 aliases: ["vuepress"]
@@ -34,12 +34,12 @@ software_status:
   note: "VuePress 2 builds on Vite; the v1 line used Webpack — pin your major and bundler per project upstream guidance."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.9.10"
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You publish Vue-ecosystem or Markdown documentation and want pre-rendered pages with Vue components available.", evidence_ids: ["ev-002"]}
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:vitepress", relation: "alternative_to", conditions: "Both are Vue-ecosystem docs generators; VuePress is the general generator with themes/plugins, VitePress is the focused Vite-native successor line.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both build pre-rendered documentation sites; VuePress uses Vue/Markdown, Docusaurus uses React/MDX with built-in versioning.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mkdocs-material"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "VuePress builds documentation sites from Markdown and Vue components, while Material for MkDocs builds them from MkDocs with a Material theme."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "static_build_pipeline"]

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kibana"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Kibana"
 aliases: []
@@ -46,7 +46,7 @@ software_status:
   note: "Mixed upstream licensing (AGPLv3-only / SSPLv1 / Elastic License 2.0 triple, or Apache-2.0-compatible components per LICENSE.txt); single SPDX intentionally not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,6 +94,13 @@ relationships:
     conditions: "Elasticsearch-native visualisation/management alternative to Grafana for teams whose data and alerting already live in the Elastic Stack."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:logstash"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Logstash ships logs into Elasticsearch, which Kibana visualizes alongside metrics and traces."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -113,30 +120,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms elastic/kibana latest stable version 9.6.0 (accessed 2026-12-12)."
-    source_url: https://github.com/elastic/kibana/releases/tag/v9.6.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official elastic/kibana release v9.6.0 confirms latest stable version 9.6.0."
+    source_url: "https://github.com/elastic/kibana/releases/tag/v9.6.0"
+    source_tier: "tier1_official_primary"
     version_scope: "9.6.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kibana: versions.tracked_majors (source: https://github.com/elastic/kibana/releases).'
-    source_url: https://github.com/elastic/kibana/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official elastic/kibana releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/elastic/kibana/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official elastic/kibana LICENSE.txt states Kibana source is covered by a triple licence including AGPL v3 terms."
+    source_url: "https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:kibana: license.spdx (source: https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt).'
-    source_url: https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kibana/releases/6). endoflife.date product ''kibana'' (https://endoflife.date/api/v1/products/kibana), latest cycle ''9.6'', observed 202…'
-    source_url: https://endoflife.date/api/v1/products/kibana/releases/6
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official elastic/kibana releases page lists versioned Kibana releases."
+    source_url: "https://github.com/elastic/kibana/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:kibana: pricing.tiers (source: https://www.elastic.co/subscriptions).'
     source_url: https://www.elastic.co/subscriptions

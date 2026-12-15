@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zrok"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "zrok"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 OpenZiti project; zrok controller/agent releases roll independently of the Linux/macOS/Windows clients."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Open-source, optionally self-hosted alternative to ngrok tunnels for exposing local services, with private (access-controlled) share modes."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:cloudflared"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "zrok shares services through its overlay network, while Cloudflare Tunnel exposes local services through the Cloudflare edge."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -99,18 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms openziti/zrok latest stable version 2.0.12 (accessed 2026-12-12)."
-    source_url: https://github.com/openziti/zrok/releases/tag/v2.0.12
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official openziti/zrok release v2.0.12 confirms latest stable version 2.0.12."
+    source_url: "https://github.com/openziti/zrok/releases/tag/v2.0.12"
+    source_tier: "tier1_official_primary"
     version_scope: "2.0.12"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zrok: versions.tracked_majors (source: https://github.com/openziti/zrok/releases).'
-    source_url: https://github.com/openziti/zrok/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openziti/zrok releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/openziti/zrok/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable zrok/OpenZiti release numbers and any hosted-plan limits are not pinned here; check openziti/zrok releases and official docs before pinning agents/controllers."
 spec:

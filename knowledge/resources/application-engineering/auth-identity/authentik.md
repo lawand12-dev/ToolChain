@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:authentik"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Authentik"
 aliases: ["authentik"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.11"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a self-hosted identity provider for SSO/OIDC/OAuth2, MFA, and social login under your control.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:keycloak", relation: "alternative_to", status: "conditional", conditions: "Keycloak is the established self-hosted IAM alternative to Authentik.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is managed SaaS identity; Authentik is primarily self-hosted open source.", evidence_ids: ["ev-002"]}
+  - target_id: "resource:openid-connect-specification"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Authentik acts as an authentication server providing OAuth 2.0 and OpenID Connect providers to applications."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

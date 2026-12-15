@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:gitlab-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: GitLab MCP Server
 aliases:
@@ -57,7 +57,7 @@ software_status:
   note: Platform feature of the GitLab instance itself (endpoint /api/v4/mcp); generally available, no standalone server package.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -100,6 +100,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "GitLab MCP documentation describes connecting Claude Code to the GitLab MCP server endpoint."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

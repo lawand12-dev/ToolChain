@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:mongodb-mcp-server
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: MongoDB MCP Server
 aliases:
@@ -49,14 +49,14 @@ software_status:
   note: Official MongoDB server under mongodb-js (candidate repo mongodb/mongodb-mcp-server does not exist; 404).
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "3.5.0"
   recommended_version: "3.5.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs MongoDB schema exploration or data operations through MCP.
@@ -87,6 +87,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:nodejs"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The README documents a Node 22.13+ requirement for running the server."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: npm

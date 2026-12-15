@@ -54,6 +54,17 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Atlassian MCP server exposes Jira, Confluence, and other Atlassian product tools through its remote MCP endpoint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -889,6 +900,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GitLab MCP documentation describes connecting Claude Code to the GitLab MCP server endpoint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -933,6 +955,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Remote Streamable HTTP MCP server at https://huggingface.co/mcp.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:huggingface-hub",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The hosted endpoint exposes Hugging Face Hub repositories, models, and Jobs tools to MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server README documents Cursor install URLs for connecting Cursor to the hosted endpoint at huggingface.co/mcp.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -1044,6 +1088,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:grafana",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server connects MCP clients to a Grafana instance configured with GRAFANA_URL and exposes dashboard tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:loki",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server exposes Loki logging query tools alongside Grafana dashboard tools.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -1292,6 +1358,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README documents a Node 22.13+ requirement for running the server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": [
@@ -1305,6 +1382,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:postgres-mcp",
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are database MCP servers; the archived postgres server targets PostgreSQL while mongodb-mcp-server targets MongoDB and Atlas.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -1744,6 +1833,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The archived server-postgres package implements the Model Context Protocol with read-only schema and query tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are database MCP servers; the archived postgres server targets PostgreSQL while mongodb-mcp-server targets MongoDB and Atlas.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -4454,7 +4565,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:purl-specification",
+        "target_id": "resource:cyclonedx-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CycloneDX SBOMs can identify components with Package URL (purl) identifiers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "resource:did-specification": {
     "outgoing": [
@@ -4519,6 +4643,17 @@
         "relation": "alternative_to",
         "conditions": "electron-vite is a Vite plugin with its own Electron templates; Electron Forge is the Electron project's official scaffolding/build/publish toolkit.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:electron-builder",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Electron Forge scaffolds, builds, and publishes Electron apps, while electron-builder focuses on packaging and distributing Electron applications.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -5260,6 +5395,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:atlassian-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Atlassian MCP server exposes Jira, Confluence, and other Atlassian product tools through its remote MCP endpoint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:brave-search",
         "target_id": "resource:mcp-specification",
         "relation": "works_with",
@@ -5524,6 +5671,18 @@
         ]
       },
       {
+        "source_id": "mcp:postgres-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The archived server-postgres package implements the Model Context Protocol with read-only schema and query tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:puppeteer",
         "target_id": "resource:mcp-specification",
         "relation": "works_with",
@@ -5689,6 +5848,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:arcade",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arcade documentation describes exposing Arcade tools through an MCP server for agent clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -6422,6 +6593,18 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:authentik",
+        "target_id": "resource:openid-connect-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Authentik acts as an authentication server providing OAuth 2.0 and OpenID Connect providers to applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -6631,6 +6814,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:syft",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Syft can emit Package URLs for discovered packages in software bills of materials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:cyclonedx-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CycloneDX SBOMs can identify components with Package URL (purl) identifiers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -8397,9 +8602,33 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The collection curates Claude Code resources for Claude Code users.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "skill:composio-awesome-claude-skills",
+        "target_id": "skill:awesome-claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are curated lists of Claude Code skills and resources; the ComposioHQ list focuses on Claude Skills for customizing Claude workflows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "skill:claude-code-templates": {
     "outgoing": [
@@ -8475,6 +8704,17 @@
         "target_version_range": null,
         "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:awesome-claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are curated lists of Claude Code skills and resources; the ComposioHQ list focuses on Claude Skills for customizing Claude workflows.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -9063,7 +9303,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:passbolt",
+        "target_id": "tech:1password",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "1Password is a commercial password manager service; Passbolt is an open-source self-hosted password manager for teams.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:ably": {
     "outgoing": [
@@ -9453,6 +9706,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:hbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are distributed wide-column stores on Hadoop; Accumulo adds cell-level security labels that HBase does not provide.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -9669,7 +9933,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:artemis",
+        "target_id": "tech:activemq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Artemis is the successor broker line to ActiveMQ Classic within the Apache ActiveMQ project.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:actix-web": {
     "outgoing": [
@@ -10088,7 +10365,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:polar",
+        "target_id": "tech:adyen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar handles merchant-of-record billing and sales tax through one API, while Adyen provides payment processing infrastructure through its own platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:adyen-adyen-web": {
     "outgoing": [
@@ -12061,6 +12351,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:dagster",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Airflow orchestrates DAG-based workflows, while Dagster models data pipelines as typed assets with orchestration.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -12582,6 +12883,18 @@
         ]
       },
       {
+        "source_id": "tech:wezterm",
+        "target_id": "tech:alacritty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WezTerm is a GPU-accelerated terminal emulator with multiplexing, while Alacritty is a GPU-accelerated terminal emulator focused on rendering speed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:windows-terminal",
         "target_id": "tech:alacritty",
         "relation": "alternative_to",
@@ -13017,7 +13330,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:livewire",
+        "target_id": "tech:alpinejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Livewire pairs server-rendered Laravel components with Alpine.js for lightweight client-side interactivity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:amazon-bedrock": {
     "outgoing": [
@@ -14097,9 +14423,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ant is a Java-based build tool whose build files are executed by a Java runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:maven",
+        "target_id": "tech:ant",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate JVM build tasks, with Maven and Gradle managing dependencies and Ant providing a minimal XML task runner.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:ant-design": {
     "outgoing": [
@@ -14667,6 +15017,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:asciidoctor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Antora processes AsciiDoc content through Asciidoctor when building documentation sites.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -15010,7 +15371,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:lighttpd",
+        "target_id": "tech:apache-http",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are established web servers serving HTTP content, with lighttpd favouring a small-footprint daemon and Apache HTTP Server providing a modular general server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:apache-phoenix": {
     "outgoing": [
@@ -15062,6 +15437,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both broker messages; Pulsar scales topics as segmented logs with geo-replication while RabbitMQ focuses on routed queues.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nats",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pulsar is a distributed messaging and streaming platform with BookKeeper storage, while NATS is a lightweight messaging system for pub/sub and queues.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -15435,6 +15821,17 @@
         "target_version_range": null,
         "conditions": "APISIX runs on NGINX/OpenResty internally; its data plane inherits NGINX request handling and balancer behaviour.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:traefik",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "APISIX is an API gateway with dynamic routing and plugins, while Traefik is a reverse proxy and load balancer focused on service discovery.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -15865,7 +16262,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:maestro",
+        "target_id": "tech:appium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate mobile application testing, with Maestro using declarative YAML flows and Appium driving apps through WebDriver.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:apptainer": {
     "outgoing": [
@@ -15925,6 +16335,17 @@
         "target_version_range": null,
         "conditions": "BaaS alternative to Supabase for teams preferring Appwrite's bundled services, SDKs, and self-hosted deployment model over a PostgreSQL-centred backend.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:firebase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Appwrite is an open-source backend platform with auth, databases, and functions, while Firebase is Google's hosted backend platform for apps.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -16159,6 +16580,28 @@
         "target_version_range": null,
         "conditions": "Both give agents managed access to external tools; Arcade and Composio differ in tool catalogue, auth model, and SDK surface.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arcade documentation describes exposing Arcade tools through an MCP server for agent clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langchain",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arcade documentation describes using Arcade tools from LangChain applications.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -16399,6 +16842,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:esp-idf",
+        "target_id": "tech:arduino",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arduino offers a simpler embedded framework including ESP32 cores, while ESP-IDF is the full official Espressif SDK.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:platformio",
         "target_id": "tech:arduino",
         "relation": "works_with",
@@ -16628,6 +17083,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:spinnaker",
+        "target_id": "tech:argo-cd",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spinnaker provides multi-cloud application delivery pipelines, while Argo CD automates Kubernetes deployments through GitOps reconciliation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -16689,6 +17156,17 @@
         "target_version_range": null,
         "conditions": "Both Argoproj controllers commonly coexist: Argo CD delivers applications, Argo Workflows runs jobs/pipelines in-cluster.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tekton",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Argo Workflows runs container-native workflow DAGs on Kubernetes, while Tekton provides Kubernetes-native CI/CD pipelines.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -17695,6 +18173,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:activemq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Artemis is the successor broker line to ActiveMQ Classic within the Apache ActiveMQ project.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -17923,7 +18412,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:antora",
+        "target_id": "tech:asciidoctor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Antora processes AsciiDoc content through Asciidoctor when building documentation sites.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:asgiref": {
     "outgoing": [
@@ -20024,6 +20526,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "resource:openid-connect-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Authentik acts as an authentication server providing OAuth 2.0 and OpenID Connect providers to applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -20843,6 +21356,28 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "gRPC defines RPC services in Protocol Buffers; Avro defines data schemas for serialization and RPC with JSON schema files.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:protobuf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Avro defines JSON-described schemas with binary encoding while Protocol Buffers defines .proto message schemas.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:parquet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Avro is a row-oriented serialization format for data pipelines while Parquet is a columnar file format for analytics.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -23950,6 +24485,18 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:zsh",
+        "target_id": "tech:bash",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zsh and Bash are both interactive shells; Zsh extends command-line interaction with programmable completion while Bash is the default shell on many Linux systems.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -24502,6 +25049,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both deliver work to consumers; Beanstalkd is a simple in-memory job queue while RabbitMQ provides routable durable messaging.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sidekiq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run background jobs; Beanstalkd is a standalone job-queue daemon while Sidekiq is a Ruby job framework backed by Redis.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -26898,6 +27456,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:php",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BookStack is a PHP application for self-hosted documentation wikis.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mediawiki",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MediaWiki is the wiki software behind Wikipedia; BookStack is a simpler self-hosted documentation wiki organized as books and chapters.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -28711,6 +29291,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:cmake",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Buck2 and CMake both build software projects; Buck2 targets hermetic large-scale monorepo builds while CMake generates native build systems.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -29284,6 +29875,17 @@
         "target_version_range": null,
         "conditions": "Buildroot packages commonly build CMake-based upstream projects into the root filesystem.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:yocto",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Buildroot and Yocto both generate embedded Linux systems; Buildroot uses a single tree driven by menuconfig while Yocto composes layers and recipes.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -31380,6 +31982,18 @@
         ]
       },
       {
+        "source_id": "tech:nextest",
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-nextest runs as a Cargo subcommand that executes Cargo test binaries in parallel processes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:opam",
         "target_id": "tech:cargo",
         "relation": "alternative_to",
@@ -31954,6 +32568,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:cmake",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Catch2 tutorial documents CMake integration for fetching and linking Catch2 in C++ test targets.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -32467,6 +33092,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:tauri",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both CEF and Tauri embed a webview in native applications, with CEF embedding Chromium through C++ APIs and Tauri using the operating system webview.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -32901,6 +33537,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:socket-io",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Socket.IO provides realtime client-server messaging inside an application, while Centrifugo is a standalone self-hosted pub/sub server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -33022,6 +33669,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:mui",
+        "target_id": "tech:chakra-ui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide React component libraries; MUI implements Google Material Design while Chakra UI uses a composable styled-system approach.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -33071,6 +33730,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Lightweight Python-framework alternative to AWS CDK for small Lambda/API services preferring Chalice routing/local-run over CDK constructs/stacks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chalice applications are written in Python and deployed as Lambda functions behind API Gateway.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -33824,7 +34494,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:polar",
+        "target_id": "tech:chargebee",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar is a merchant-of-record billing platform for software and AI companies, while Chargebee is a subscription billing platform using external payment gateways.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:charles": {
     "outgoing": [
@@ -33925,6 +34608,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both run cooperating LLM agents; ChatDev simulates software-company roles and phases, AutoGen provides general conversational agents.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:crewai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate cooperating LLM agents, with ChatDev simulating software-company roles and CrewAI providing role-based agent crews.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build multi-agent LLM workflows, with ChatDev using software-company role phases and LangGraph using explicit graph state machines.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -34293,6 +34998,28 @@
         "conditions": "Chokidar is a minimal cross-platform file watching library, while Watchpack is a wrapper library for directory and file watching.",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chokidar is a Node.js library for watching file-system changes cross-platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vite dev servers watch source files for HMR updates, the file-watching task Node.js tooling libraries such as Chokidar provide.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -34792,6 +35519,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:timescaledb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both extend PostgreSQL for large workloads; Citus shards tables across nodes while TimescaleDB optimizes time-series tables into hypertables.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -34969,6 +35707,18 @@
         "target_version_range": null,
         "conditions": "libFuzzer is built and linked with Clang using -fsanitize=fuzzer,address for instrumented fuzz targets.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:llvm",
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clang is the C language frontend built on LLVM compiler infrastructure.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -35291,6 +36041,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:gitlab-mcp",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GitLab MCP documentation describes connecting Claude Code to the GitLab MCP server endpoint.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:miro-mcp",
         "target_id": "tech:claude-code",
         "relation": "works_with",
@@ -35360,6 +36122,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:awesome-claude-code",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The collection curates Claude Code resources for Claude Code users.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -37883,6 +38657,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:zrok",
+        "target_id": "tech:cloudflared",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "zrok shares services through its overlay network, while Cloudflare Tunnel exposes local services through the Cloudflare edge.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -38249,12 +39035,36 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:buck2",
+        "target_id": "tech:cmake",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Buck2 and CMake both build software projects; Buck2 targets hermetic large-scale monorepo builds while CMake generates native build systems.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:buildroot",
         "target_id": "tech:cmake",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Buildroot packages commonly build CMake-based upstream projects into the root filesystem.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:catch2",
+        "target_id": "tech:cmake",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Catch2 tutorial documents CMake integration for fetching and linking Catch2 in C++ test targets.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -39220,6 +40030,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flutter builds native mobile UI from Dart; Codename One builds native mobile UI from Java.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:react-native",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Native builds native mobile apps from JavaScript and TypeScript; Codename One builds native mobile apps from Java.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -42152,6 +42973,30 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:etcd",
+        "target_id": "tech:consul",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Consul provides service discovery and configuration with Raft consensus; etcd provides a distributed key-value store focused on coordination metadata.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:linkerd",
+        "target_id": "tech:consul",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide service mesh connectivity for distributed workloads, with Linkerd using a Rust micro-proxy on Kubernetes and Consul providing a broader service registry and mesh.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nomad",
         "target_id": "tech:consul",
         "relation": "integrates_with",
@@ -42476,6 +43321,17 @@
         "target_version_range": null,
         "conditions": "FreeRTOS is a minimal kernel; Contiki-NG adds networking, Cooja simulation, and IoT protocols.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:riot-os",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target constrained Internet of Things devices, with RIOT providing a POSIX-like real-time operating system and Contiki-NG specialising in low-power IPv6 networking.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -43504,6 +44360,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:couchdb",
+        "target_id": "tech:couchbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are distributed document databases, with CouchDB using HTTP and MapReduce views and Couchbase using a bucket and N1QL query model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:ravendb",
         "target_id": "tech:couchbase",
         "relation": "alternative_to",
@@ -43531,6 +44399,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both are document stores with replication; CouchDB is self-hosted Apache-2.0 while Cosmos DB is a managed Azure service.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:couchbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are distributed document databases, with CouchDB using HTTP and MapReduce views and Couchbase using a bucket and N1QL query model.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -44273,6 +45152,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:kirby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kirby is a proprietary flat-file PHP CMS; Craft is a database-backed developer-led PHP CMS built around structured elements and Twig.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -44282,6 +45172,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Craft CMS is a commercial PHP/Twig CMS with element types; Bolt is an open-source Symfony-based CMS treated as maintenance-stage here.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:kirby",
+        "target_id": "tech:craft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Craft is a database-backed developer-led PHP CMS; Kirby is a proprietary flat-file PHP CMS with no database requirement.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -44987,6 +45889,18 @@
         "evidence_ids": [
           "ev-002",
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:chatdev",
+        "target_id": "tech:crewai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate cooperating LLM agents, with ChatDev simulating software-company roles and CrewAI providing role-based agent crews.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -47041,6 +47955,18 @@
         ]
       },
       {
+        "source_id": "mcp:huggingface-mcp",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server README documents Cursor install URLs for connecting Cursor to the hosted endpoint at huggingface.co/mcp.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:intercom-mcp",
         "target_id": "tech:cursor",
         "relation": "works_with",
@@ -47515,6 +48441,19 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:e2e",
+        "target_id": "tech:cypress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive browser end-to-end tests, with e2e adding agent goals and cache replay and Cypress providing a deterministic browser test runner.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
         ]
       },
       {
@@ -48246,7 +49185,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:airflow",
+        "target_id": "tech:dagster",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Airflow orchestrates DAG-based workflows, while Dagster models data pipelines as typed assets with orchestration.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:daily": {
     "outgoing": [
@@ -48320,6 +49272,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:preline",
+        "target_id": "tech:daisyui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide components built on Tailwind CSS; Preline ships interactive JavaScript components while daisyUI is a class-based Tailwind styling library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:skeleton",
         "target_id": "tech:daisyui",
         "relation": "alternative_to",
@@ -48367,6 +49331,28 @@
         "target_version_range": null,
         "conditions": "Dart and Swift are both modern, statically typed languages used for mobile app development.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flutter",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dart is the application language used to build Flutter interfaces for mobile, web, and desktop.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:kotlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are modern statically typed languages for mobile development, with Dart targeting Flutter and Kotlin targeting Android and JVM platforms.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -49142,6 +50128,18 @@
         "target_version_range": null,
         "conditions": "Cribl routes/reduces logs and metrics before they reach destinations such as Datadog, lowering ingestion volume while keeping the backend.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:glitchtip",
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both monitor application errors and performance, with GlitchTip offering open-source Sentry-compatible error tracking and Datadog offering a commercial observability platform.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -53694,6 +54692,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:maestro",
+        "target_id": "tech:detox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both test native mobile applications end to end, with Maestro running YAML flows on iOS and Android and Detox focusing on React Native synchronization.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -54485,6 +55495,17 @@
         "relation": "works_with",
         "status": "verified",
         "conditions": "Directus can run on SQLite for small deployments and local development.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:strapi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Strapi is a headless CMS with its own data layer; Directus wraps an existing SQL database with an admin app and generated APIs.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -55288,6 +56309,18 @@
         "target_version_range": null,
         "conditions": "DNF is the equivalent system package manager front-end for the RPM ecosystem on Fedora-family distributions.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pacman",
+        "target_id": "tech:dnf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both manage signed system packages and dependencies, with Pacman serving rolling Arch Linux releases and DNF serving Fedora-family RPM releases.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -60204,7 +61237,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:quickjs",
+        "target_id": "tech:duktape",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "QuickJS and Duktape are both embeddable JavaScript engines for C hosts; QuickJS also supports WebAssembly while Duktape focuses on a small ECMAScript footprint.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:durationpy": {
     "outgoing": [
@@ -60794,6 +61840,29 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:cypress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive browser end-to-end tests, with e2e adding agent goals and cache replay and Cypress providing a deterministic browser test runner.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:selenium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browser testing, with e2e mixing agent goals with locators and Selenium driving browsers through WebDriver.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -61268,6 +62337,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:netbeans",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Java integrated development environments, with Eclipse using an OSGi plug-in platform and NetBeans using a modular NetBeans Platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -61709,6 +62789,18 @@
         ]
       },
       {
+        "source_id": "tech:jaeger",
+        "target_id": "tech:elasticsearch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jaeger can store spans in Elasticsearch or OpenSearch storage backends for trace search and analytics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:kibana",
         "target_id": "tech:elasticsearch",
         "relation": "requires",
@@ -61773,6 +62865,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:quickwit",
+        "target_id": "tech:elasticsearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Quickwit provides search over logs and documents from object storage, while Elasticsearch stores and indexes data in its own cluster.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -62117,7 +63221,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:electron-forge",
+        "target_id": "tech:electron-builder",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Electron Forge scaffolds, builds, and publishes Electron apps, while electron-builder focuses on packaging and distributing Electron applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:element-plus": {
     "outgoing": [
@@ -62719,6 +63836,17 @@
         "relation": "alternative_to",
         "conditions": "Both are full programming editors; Emacs is a single extensible Lisp workspace, VS Code is an extension-host GUI.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vim",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are extensible keyboard-driven editors, with Emacs providing a Lisp environment and Vim providing modal editing with Vim script.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -63346,6 +64474,18 @@
         ]
       },
       {
+        "source_id": "tech:kong",
+        "target_id": "tech:envoy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Envoy is a high-performance proxy often used as a gateway dataplane; Kong Gateway adds developer-focused routing, plugins, and admin APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nginx",
         "target_id": "tech:envoy",
         "relation": "alternative_to",
@@ -63420,6 +64560,17 @@
         "target_version_range": null,
         "conditions": "Both target concurrent network services; Erlang uses actor processes and supervision where Go uses goroutines and explicit cancellation.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:scala",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target concurrent network services, with Erlang using actor processes on the BEAM and Scala running functional programs on the JVM.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -64506,6 +65657,28 @@
   "tech:esp-idf": {
     "outgoing": [
       {
+        "target_id": "tech:freertos",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ESP-IDF is built on the FreeRTOS kernel for task scheduling on ESP32 devices.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:arduino",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arduino offers a simpler embedded framework including ESP32 cores, while ESP-IDF is the full official Espressif SDK.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "target_id": "tech:cmake",
         "relation": "works_with",
         "source_version_range": null,
@@ -64866,6 +66039,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:consul",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Consul provides service discovery and configuration with Raft consensus; etcd provides a distributed key-value store focused on coordination metadata.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zookeeper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ZooKeeper is a coordination service for distributed systems; etcd provides consistent key-value storage with watches and leader election.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -66207,6 +67402,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-010"
+        ]
+      },
+      {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose models MongoDB data for Node.js applications commonly built with the Express framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -70072,6 +71279,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:appwrite",
+        "target_id": "tech:firebase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Appwrite is an open-source backend platform with auth, databases, and functions, while Firebase is Google's hosted backend platform for apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:convex",
         "target_id": "tech:firebase",
         "relation": "alternative_to",
@@ -72126,6 +73345,18 @@
         ]
       },
       {
+        "source_id": "tech:dart",
+        "target_id": "tech:flutter",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dart is the application language used to build Flutter interfaces for mobile, web, and desktop.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:dotnet-maui",
         "target_id": "tech:flutter",
         "relation": "alternative_to",
@@ -73446,6 +74677,18 @@
         ]
       },
       {
+        "source_id": "tech:esp-idf",
+        "target_id": "tech:freertos",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ESP-IDF is built on the FreeRTOS kernel for task scheduling on ESP32 devices.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:keil",
         "target_id": "tech:freertos",
         "relation": "works_with",
@@ -73467,6 +74710,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:mbed",
+        "target_id": "tech:freertos",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target constrained embedded devices, with Mbed OS providing drivers and networking over a fuller platform and FreeRTOS providing a minimal kernel.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -75059,6 +76314,18 @@
         ]
       },
       {
+        "source_id": "tech:nim",
+        "target_id": "tech:gcc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nim compiles through generated C that is built with a system C compiler such as GCC.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:sdcc",
         "target_id": "tech:gcc",
         "relation": "alternative_to",
@@ -75324,6 +76591,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:lldb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are source-level debuggers for compiled languages, with GDB covering many native targets and LLDB providing the LLVM debugger.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -75354,6 +76632,18 @@
         "target_id": "tech:gdb",
         "relation": "alternative_to",
         "conditions": "Both analyse native code; GDB is a live source debugger, Ghidra is a static binary-analysis workbench with decompilation and headless modes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:heaptrack",
+        "target_id": "tech:gdb",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Linux developer tools for inspecting running programs, GDB by interactive debugging and Heaptrack by heap-allocation tracing.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -77902,6 +79192,18 @@
         ]
       },
       {
+        "source_id": "tech:lingo-dev",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev integrations run through a GitHub App and CLI in repository workflows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:nuclei",
         "target_id": "tech:github-actions",
         "relation": "works_with",
@@ -78016,6 +79318,18 @@
         "source_version_range": ">=1.1309",
         "target_version_range": null,
         "conditions": "Snyk publishes GitHub Actions and integrates SARIF results into code scanning.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:socket",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Socket CLI scans project dependencies in CI pipelines, including GitHub Actions workflows.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -78621,6 +79935,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both collect application errors from client SDKs; GlitchTip accepts Sentry SDKs with simpler hosted per-event pricing or MIT self-hosting, Sentry is the full platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both monitor application errors and performance, with GlitchTip offering open-source Sentry-compatible error tracking and Datadog offering a commercial observability platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:newrelic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are application observability platforms, with GlitchTip focused on open-source error tracking and New Relic providing full-stack telemetry.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -82263,6 +83599,18 @@
         ]
       },
       {
+        "source_id": "tech:maven",
+        "target_id": "tech:gradle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build JVM projects, with Maven using a declarative POM lifecycle and Gradle using a flexible Groovy or Kotlin build DSL.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:scala",
         "target_id": "tech:gradle",
         "relation": "works_with",
@@ -82314,6 +83662,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:mcp-grafana",
+        "target_id": "tech:grafana",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server connects MCP clients to a Grafana instance configured with GRAFANA_URL and exposes dashboard tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:alertmanager",
         "target_id": "tech:grafana",
         "relation": "alternative_to",
@@ -82350,6 +83710,18 @@
         ]
       },
       {
+        "source_id": "tech:influxdb",
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "InfluxDB time-series data is commonly queried and visualized in Grafana dashboards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:k6",
         "target_id": "tech:grafana",
         "relation": "integrates_with",
@@ -82365,6 +83737,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Elasticsearch-native visualisation/management alternative to Grafana for teams whose data and alerting already live in the Elastic Stack.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:loki",
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Loki is commonly queried with LogQL from Grafana dashboards alongside metrics and traces.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -82401,6 +83785,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Grafana queries the Thanos Querier as a Prometheus-compatible datasource for dashboards spanning local and long-term data.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:timescaledb",
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TimescaleDB time-series data is commonly queried and visualized in Grafana dashboards for monitoring.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -85792,6 +87188,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:traefik",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Layer 7 proxies and load balancers, with HAProxy specialising in high-performance balancing and Traefik emphasising service discovery configuration.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -86071,6 +87478,17 @@
         "target_version_range": null,
         "conditions": "Scala combines functional and object-oriented programming on the JVM as a more mainstream alternative to pure Haskell.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ocaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are strongly typed functional languages, with Haskell using lazy pure evaluation and OCaml using eager evaluation with effects.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86571,6 +87989,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:accumulo",
+        "target_id": "tech:hbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are distributed wide-column stores on Hadoop; Accumulo adds cell-level security labels that HBase does not provide.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:apache-phoenix",
         "target_id": "tech:hbase",
         "relation": "requires",
@@ -86863,6 +88293,28 @@
         "relation": "alternative_to",
         "conditions": "Both investigate heap usage on Linux; Valgrind simulates the CPU and offers Massif, Heaptrack traces allocations for its own GUI analysis.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:gdb",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Linux developer tools for inspecting running programs, GDB by interactive debugging and Heaptrack by heap-allocation tracing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:perf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Linux perf profiles programs by CPU sampling; Heaptrack traces heap allocations with stack traces for memory analysis.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -88110,6 +89562,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both provide managed agent memory with user profiles; Honcho models peers with background reasoning and AGPL self-hosting, Supermemory meters closed-engine credits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide persistent memory for stateful agents, with Honcho reasoning over stored events into peer representations and Letta providing agent memory blocks.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -90093,6 +91556,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:huggingface-mcp",
+        "target_id": "tech:huggingface-hub",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The hosted endpoint exposes Hugging Face Hub repositories, models, and Jobs tools to MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:accelerate",
         "target_id": "tech:huggingface-hub",
         "relation": "requires",
@@ -91323,6 +92798,18 @@
         ]
       },
       {
+        "source_id": "tech:lingo-dev",
+        "target_id": "tech:i18next",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev produces localized resources that i18next applications consume for runtime translations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:react-i18next",
         "target_id": "tech:i18next",
         "relation": "requires",
@@ -92462,6 +93949,28 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both store time-series and analytical data; InfluxDB is purpose-built for metrics ingestion while ClickHouse is general columnar OLAP.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "InfluxDB time-series data is commonly queried and visualized in Grafana dashboards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:prometheus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prometheus is a monitoring system with its own time-series database; InfluxDB is a dedicated time-series database for metrics and telemetry storage.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -94219,6 +95728,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:zipkin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zipkin is an open-source distributed tracing system; Jaeger also collects and stores traces with vendor-neutral backends and a query UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:elasticsearch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jaeger can store spans in Elasticsearch or OpenSearch storage backends for trace search and analytics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -94232,6 +95763,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry-instrumentation-express",
+        "target_id": "tech:jaeger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Express instrumentation exports OpenTelemetry spans to backends such as Jaeger for trace storage and search.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -94455,6 +95998,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:ant",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ant is a Java-based build tool whose build files are executed by a Java runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -95737,7 +97292,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:tomcat",
+        "target_id": "tech:jetty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tomcat and Eclipse Jetty are both Java servlet containers; Tomcat ships as a standalone server while Jetty is designed for embedding.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:jinja2": {
     "outgoing": [
@@ -96984,6 +98552,17 @@
         "target_version_range": null,
         "conditions": "JRuby compiles/runs Ruby on a Java Virtual Machine, using JVM libraries and threads directly.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:truffleruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby is an alternative Ruby implementation targeting GraalVM; JRuby targets the JVM with direct Java interop.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -100021,6 +101600,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:logstash",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Logstash ships logs into Elasticsearch, which Kibana visualizes alongside metrics and traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -100253,9 +101843,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:craft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Craft is a database-backed developer-led PHP CMS; Kirby is a proprietary flat-file PHP CMS with no database requirement.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:craft",
+        "target_id": "tech:kirby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kirby is a proprietary flat-file PHP CMS; Craft is a database-backed developer-led PHP CMS built around structured elements and Twig.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:kitty": {
     "outgoing": [
@@ -101019,6 +102633,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:envoy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Envoy is a high-performance proxy often used as a gateway dataplane; Kong Gateway adds developer-focused routing, plugins, and admin APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -101172,6 +102797,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:dart",
+        "target_id": "tech:kotlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are modern statically typed languages for mobile development, with Dart targeting Flutter and Kotlin targeting Android and JVM platforms.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -103136,6 +104773,18 @@
         ]
       },
       {
+        "source_id": "tech:vitess",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vitess clusters are commonly deployed and operated on Kubernetes using the Vitess operator and Helm charts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:yamllint",
         "target_id": "tech:kubernetes",
         "relation": "works_with",
@@ -103582,6 +105231,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:arcade",
+        "target_id": "tech:langchain",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Arcade documentation describes using Arcade tools from LangChain applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -104368,6 +106029,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both implement agent/task loops; LangGraph is a maintained state-graph framework, BabyAGI is an archived autonomous-loop experiment.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:chatdev",
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build multi-agent LLM workflows, with ChatDev using software-company role phases and LangGraph using explicit graph state machines.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -105742,12 +107415,36 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:honcho",
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide persistent memory for stateful agents, with Honcho reasoning over stored events into peer representations and Letta providing agent memory blocks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mem0",
         "target_id": "tech:letta",
         "relation": "alternative_to",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both give agents persistent memory; Mem0 is an embeddable memory library, Letta is a stateful agent framework and server managing memory tiers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:supermemory",
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supermemory and Letta both provide persistent memory for AI agents; Supermemory is a hosted memory API while Letta offers stateful agent infrastructure.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -106947,6 +108644,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:apache-http",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are established web servers serving HTTP content, with lighttpd favouring a small-footprint daemon and Apache HTTP Server providing a modular general server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -107084,6 +108793,28 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:i18next",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev produces localized resources that i18next applications consume for runtime translations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev integrations run through a GitHub App and CLI in repository workflows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -107145,6 +108876,17 @@
         "target_version_range": null,
         "conditions": "Ultralight mesh alternative to Istio: Linkerd prioritises minimal footprint and defaults over maximal configurability.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:consul",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide service mesh connectivity for distributed workloads, with Linkerd using a Rust micro-proxy on Kubernetes and Consul providing a broader service registry and mesh.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -108390,6 +110132,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:alpinejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Livewire pairs server-rendered Laravel components with Alpine.js for lightweight client-side interactivity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -109157,6 +110910,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:gdb",
+        "target_id": "tech:lldb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are source-level debuggers for compiled languages, with GDB covering many native targets and LLDB providing the LLVM debugger.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:windbg",
         "target_id": "tech:lldb",
         "relation": "alternative_to",
@@ -109187,6 +110952,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "The Swift compiler lowers Swift to LLVM IR and uses LLVM optimizers and backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clang is the C language frontend built on LLVM compiler infrastructure.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -110516,6 +112292,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:kibana",
+        "target_id": "tech:logstash",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Logstash ships logs into Elasticsearch, which Kibana visualizes alongside metrics and traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:logrus",
         "target_id": "tech:logstash",
         "relation": "works_with",
@@ -110668,9 +112456,43 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:prometheus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Loki indexes logs by Prometheus-style labels and complements Prometheus metrics in Grafana deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Loki is commonly queried with LogQL from Grafana dashboards alongside metrics and traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:mcp-grafana",
+        "target_id": "tech:loki",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server exposes Loki logging query tools alongside Grafana dashboard tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:grafana",
         "target_id": "tech:loki",
@@ -112097,6 +113919,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:appium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate mobile application testing, with Maestro using declarative YAML flows and Appium driving apps through WebDriver.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:detox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both test native mobile applications end to end, with Maestro running YAML flows on iOS and Android and Detox focusing on React Native synchronization.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -112370,6 +114214,17 @@
         "target_version_range": null,
         "conditions": "GNU Make and Ninja are both incremental build executors; Ninja favours generated, precise graphs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:meson",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive incremental builds, with GNU Make executing Makefile dependency graphs and Meson configuring builds that generate Ninja or Make files.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -113565,6 +115420,17 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "target_id": "tech:svelte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Svelte compiles components to vanilla JavaScript at build time; Marko compiles tag templates to fast server and browser renderers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -114465,6 +116331,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gradle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build JVM projects, with Maven using a declarative POM lifecycle and Gradle using a flexible Groovy or Kotlin build DSL.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ant",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate JVM build tasks, with Maven and Gradle managing dependencies and Ant providing a minimal XML task runner.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -114559,6 +116447,28 @@
         "target_version_range": null,
         "conditions": "Current Mbed OS releases build with CMake and the Arm GNU toolchain.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zephyr",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide operating systems for Cortex-M and constrained embedded devices, with Mbed OS in maintenance mode and Zephyr offering a broad-vendor RTOS.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:freertos",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target constrained embedded devices, with Mbed OS providing drivers and networking over a fuller platform and FreeRTOS providing a minimal kernel.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -115322,9 +117232,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are PHP systems for publishing web content, with MediaWiki providing wiki collaboration and WordPress providing blog and content management publishing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bookstack",
+        "target_id": "tech:mediawiki",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MediaWiki is the wiki software behind Wikipedia; BookStack is a simpler self-hosted documentation wiki organized as books and chapters.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:medusa": {
     "outgoing": [
@@ -116316,6 +118250,18 @@
         ]
       },
       {
+        "source_id": "tech:make",
+        "target_id": "tech:meson",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive incremental builds, with GNU Make executing Makefile dependency graphs and Meson configuring builds that generate Ninja or Make files.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:ninja",
         "target_id": "tech:meson",
         "relation": "works_with",
@@ -116547,6 +118493,17 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Meteor applications commonly use React views on its reactive data layer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nuxt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are full-stack JavaScript frameworks for web applications, with Meteor providing integrated reactivity and Nuxt providing a Vue-based full-stack framework.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -118349,6 +120306,18 @@
         "evidence_ids": [
           "ev-023"
         ]
+      },
+      {
+        "source_id": "tech:vuepress",
+        "target_id": "tech:mkdocs-material",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "VuePress builds documentation sites from Markdown and Vue components, while Material for MkDocs builds them from MkDocs with a Material theme.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -118372,6 +120341,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "GGUF CPU/GPU local inference alternative with a different backend strategy.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sglang",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve large language models, with MLC LLM compiling models through TVM across backends and SGLang providing a high-throughput serving framework.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -120353,6 +122334,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose models MongoDB data for Node.js applications commonly built with the Express framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -120373,6 +122365,17 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Official site presents Mongoose as a library for C and C++ applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:openssl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose supports TLS connections for embedded web traffic, with OpenSSL used as a TLS backend option.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -120400,6 +122403,17 @@
         "target_version_range": null,
         "conditions": "F# code historically ran on Mono via the .NET implementation and its compiler toolchain.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:xamarin",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mono provided the runtime underlying Xamarin mobile applications for .NET code on Android and iOS.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -121732,6 +123746,17 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:chakra-ui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide React component libraries; MUI implements Google Material Design while Chakra UI uses a composable styled-system approach.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -123716,6 +125741,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:apache-pulsar",
+        "target_id": "tech:nats",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pulsar is a distributed messaging and streaming platform with BookKeeper storage, while NATS is a lightweight messaging system for pub/sub and queues.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:kafka",
         "target_id": "tech:nats",
         "relation": "alternative_to",
@@ -125075,7 +127112,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:eclipse",
+        "target_id": "tech:netbeans",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Java integrated development environments, with Eclipse using an OSGi plug-in platform and NetBeans using a modular NetBeans Platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:netbird": {
     "outgoing": [
@@ -125548,6 +127598,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:glitchtip",
+        "target_id": "tech:newrelic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are application observability platforms, with GlitchTip focused on open-source error tracking and New Relic providing full-stack telemetry.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:k6",
         "target_id": "tech:newrelic",
         "relation": "integrates_with",
@@ -125628,6 +127690,17 @@
         "target_version_range": null,
         "conditions": "Compare nextest process-per-test execution and filtering with cargo test.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-nextest runs as a Cargo subcommand that executes Cargo test binaries in parallel processes.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -126771,6 +128844,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gcc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nim compiles through generated C that is built with a system C compiler such as GCC.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -127841,6 +129925,18 @@
         ]
       },
       {
+        "source_id": "mcp:mongodb-mcp-server",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README documents a Node 22.13+ requirement for running the server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:sentry-mcp",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -128078,6 +130174,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:chokidar",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chokidar is a Node.js library for watching file-system changes cross-platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -132548,6 +134656,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:riot-os",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are real-time operating systems for constrained embedded devices, with NuttX providing a POSIX-like environment and RIOT providing a microkernel Internet of Things system.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -132684,6 +134803,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:meteor",
+        "target_id": "tech:nuxt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are full-stack JavaScript frameworks for web applications, with Meteor providing integrated reactivity and Nuxt providing a Vue-based full-stack framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -133446,6 +135577,18 @@
         "target_version_range": null,
         "conditions": "OCaml is the pragmatic strongly typed functional alternative when full dependent proofs are not required.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:haskell",
+        "target_id": "tech:ocaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are strongly typed functional languages, with Haskell using lazy pure evaluation and OCaml using eager evaluation with effects.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -137985,6 +140128,18 @@
         ]
       },
       {
+        "source_id": "tech:mongoose-c",
+        "target_id": "tech:openssl",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose supports TLS connections for embedded web traffic, with OpenSSL used as a TLS backend option.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:openvpn",
         "target_id": "tech:openssl",
         "relation": "works_with",
@@ -138787,6 +140942,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "The instrumentation hooks the incoming Express.js request and current Express route handler to create spans.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:jaeger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Express instrumentation exports OpenTelemetry spans to backends such as Jaeger for trace storage and search.",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -142136,9 +144302,56 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:dnf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both manage signed system packages and dependencies, with Pacman serving rolling Arch Linux releases and DNF serving Fedora-family RPM releases.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:portage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Linux package managers, with Pacman and DNF installing binary packages and Portage building Gentoo packages from source.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:portage",
+        "target_id": "tech:pacman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Portage compiles Gentoo packages from ebuilds on each host, while pacman installs prebuilt binary packages for Arch Linux.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zypper",
+        "target_id": "tech:pacman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zypper manages RPM packages for openSUSE, while pacman manages binary packages for Arch Linux.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:pact": {
     "outgoing": [
@@ -143798,6 +146011,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:uv",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pants and uv both manage Python projects; Pants focuses on monorepo builds and tests while uv focuses on package and environment management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -144440,6 +146664,18 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:avro",
+        "target_id": "tech:parquet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Avro is a row-oriented serialization format for data pipelines while Parquet is a columnar file format for analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -144733,6 +146969,17 @@
         "target_version_range": null,
         "conditions": "OpenPGP-based team password-manager alternative to Bitwarden for organisations preferring Passbolt's sharing model and self-hosted deployment.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:1password",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "1Password is a commercial password manager service; Passbolt is an open-source self-hosted password manager for teams.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -145715,6 +147962,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Percona Server is a MySQL-compatible relational database server, while PostgreSQL is an independent object-relational database system.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -145757,6 +148015,18 @@
         "relation": "alternative_to",
         "conditions": "Both profile live systems; DTrace uses scripted probes across kernel and user space, perf focuses on perf events and sampling on Linux.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:heaptrack",
+        "target_id": "tech:perf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Linux perf profiles programs by CPU sampling; Heaptrack traces heap allocations with stack traces for memory analysis.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -145851,6 +148121,18 @@
         "evidence_ids": [
           "ev-008"
         ]
+      },
+      {
+        "source_id": "tech:svn",
+        "target_id": "tech:perforce",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Subversion and Perforce Helix Core are both centralised version control systems; Subversion is Apache-licensed open source while Perforce is proprietary.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -145874,6 +148156,17 @@
         "target_version_range": null,
         "conditions": "Ruby offers a cleaner object-oriented scripting experience for many tasks Perl scripts traditionally handled.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:php",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Perl and PHP are both interpreted scripting languages; Perl emphasizes text processing while PHP targets web application development.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -146697,6 +148990,18 @@
         ]
       },
       {
+        "source_id": "tech:bookstack",
+        "target_id": "tech:php",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BookStack is a PHP application for self-hosted documentation wikis.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:cakephp",
         "target_id": "tech:php",
         "relation": "requires",
@@ -146845,6 +149150,18 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "OpenCart is a PHP-based online ecommerce solution installed on a PHP web server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:perl",
+        "target_id": "tech:php",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Perl and PHP are both interpreted scripting languages; Perl emphasizes text processing while PHP targets web application development.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -148628,6 +150945,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:poetry",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pip installs packages from indexes, while Poetry adds project scaffolding, dependency resolution, and publishing around package installation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -150210,6 +152538,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:sonarqube",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PMD and SonarQube both perform static code analysis; PMD runs as a command-line analyser while SonarQube provides a server platform with dashboards.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -150616,6 +152955,18 @@
         ]
       },
       {
+        "source_id": "tech:pip",
+        "target_id": "tech:poetry",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pip installs packages from indexes, while Poetry adds project scaffolding, dependency resolution, and publishing around package installation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pipenv",
         "target_id": "tech:poetry",
         "relation": "alternative_to",
@@ -150659,6 +153010,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Polar is an open-source billing platform and merchant of record for software companies, while Paddle is a merchant-of-record billing platform for SaaS and digital products.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:chargebee",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar is a merchant-of-record billing platform for software and AI companies, while Chargebee is a subscription billing platform using external payment gateways.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:adyen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar handles merchant-of-record billing and sales tax through one API, while Adyen provides payment processing infrastructure through its own platform.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -151109,9 +153482,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:pacman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Portage compiles Gentoo packages from ebuilds on each host, while pacman installs prebuilt binary packages for Arch Linux.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pacman",
+        "target_id": "tech:portage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Linux package managers, with Pacman and DNF installing binary packages and Portage building Gentoo packages from source.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:portkey-ai": {
     "outgoing": [
@@ -152309,6 +154706,18 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Payload can use the Postgres database adapter (@payloadcms/db-postgres) when configured.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:percona",
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Percona Server is a MySQL-compatible relational database server, while PostgreSQL is an independent object-relational database system.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -153750,6 +156159,17 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "target_id": "tech:daisyui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide components built on Tailwind CSS; Preline ships interactive JavaScript components while daisyUI is a class-based Tailwind styling library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -154801,6 +157221,18 @@
         ]
       },
       {
+        "source_id": "tech:influxdb",
+        "target_id": "tech:prometheus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prometheus is a monitoring system with its own time-series database; InfluxDB is a dedicated time-series database for metrics and telemetry storage.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:istio",
         "target_id": "tech:prometheus",
         "relation": "works_with",
@@ -154843,6 +157275,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:loki",
+        "target_id": "tech:prometheus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Loki indexes logs by Prometheus-style labels and complements Prometheus metrics in Grafana deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -155836,6 +158280,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-017"
+        ]
+      },
+      {
+        "source_id": "tech:avro",
+        "target_id": "tech:protobuf",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Avro defines JSON-described schemas with binary encoding while Protocol Buffers defines .proto message schemas.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -164687,6 +167143,18 @@
         ]
       },
       {
+        "source_id": "tech:chalice",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chalice applications are written in Python and deployed as Lambda functions behind API Gateway.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:chardet",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -170293,6 +172761,17 @@
   "tech:quickjs": {
     "outgoing": [
       {
+        "target_id": "tech:duktape",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "QuickJS and Duktape are both embeddable JavaScript engines for C hosts; QuickJS also supports WebAssembly while Duktape focuses on a small ECMAScript footprint.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "target_id": "tech:hermes",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -170350,6 +172829,17 @@
         "target_version_range": null,
         "conditions": "Full-text log-search alternative to Loki for teams wanting inverted-index search over object-stored logs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:elasticsearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Quickwit provides search over logs and documents from object storage, while Elasticsearch stores and indexes data in its own cluster.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -171196,6 +173686,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:react-aria",
+        "target_id": "tech:radix-ui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide accessible unstyled React primitives; Radix UI focuses on low-level components while React Aria focuses on hooks implementing ARIA patterns.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -174188,6 +176690,17 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "target_id": "tech:radix-ui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide accessible unstyled React primitives; Radix UI focuses on low-level components while React Aria focuses on hooks implementing ARIA patterns.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -174639,6 +177152,18 @@
         "target_id": "tech:react-native",
         "relation": "alternative_to",
         "conditions": "Capacitor wraps a web app/WebView; React Native renders native components from JavaScript/TypeScript.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:codenameone",
+        "target_id": "tech:react-native",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Native builds native mobile apps from JavaScript and TypeScript; Codename One builds native mobile apps from Java.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -180345,7 +182870,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:contiki-ng",
+        "target_id": "tech:riot-os",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target constrained Internet of Things devices, with RIOT providing a POSIX-like real-time operating system and Contiki-NG specialising in low-power IPv6 networking.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nuttx",
+        "target_id": "tech:riot-os",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are real-time operating systems for constrained embedded devices, with NuttX providing a POSIX-like environment and RIOT providing a microkernel Internet of Things system.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:rioxarray": {
     "outgoing": [
@@ -183352,6 +185902,18 @@
         ]
       },
       {
+        "source_id": "tech:terra",
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terra is a low-level systems language compiled through LLVM, while Rust is a systems language with ownership-based memory safety.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tokio",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -183484,6 +186046,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:vscode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rust-analyzer provides Rust IDE features to Visual Studio Code through its language server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -183555,6 +186128,17 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "RxJS is written in TypeScript and ships typed Observable APIs for JavaScript and TypeScript applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -184400,6 +186984,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:spark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Samza and Spark Structured Streaming both process event streams; Samza runs stream tasks against Kafka, while Spark executes on its own cluster engine.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -184748,6 +187343,18 @@
         "target_version_range": null,
         "conditions": "Scala is the statically typed functional language on the JVM; Clojure trades static types for Lisp homoiconicity and simpler concurrency.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:erlang",
+        "target_id": "tech:scala",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both target concurrent network services, with Erlang using actor processes on the BEAM and Scala running functional programs on the JVM.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -187398,6 +190005,18 @@
         ]
       },
       {
+        "source_id": "tech:e2e",
+        "target_id": "tech:selenium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browser testing, with e2e mixing agent goals with locators and Selenium driving browsers through WebDriver.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:maestro",
         "target_id": "tech:selenium",
         "relation": "alternative_to",
@@ -189906,6 +192525,19 @@
         ]
       },
       {
+        "source_id": "tech:mlc-llm",
+        "target_id": "tech:sglang",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve large language models, with MLC LLM compiling models through TVM across backends and SGLang providing a high-throughput serving framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:smollm3",
         "target_id": "tech:sglang",
         "relation": "works_with",
@@ -190764,6 +193396,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:beanstalkd",
+        "target_id": "tech:sidekiq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run background jobs; Beanstalkd is a standalone job-queue daemon while Sidekiq is a Ruby job framework backed by Redis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:celery",
         "target_id": "tech:sidekiq",
@@ -192819,6 +195463,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Socket CLI scans project dependencies in CI pipelines, including GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -192880,6 +195535,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Socket.IO is a self-hosted library; Ably is a hosted realtime platform with managed delivery, presence, and history.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:centrifugo",
+        "target_id": "tech:socket-io",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Socket.IO provides realtime client-server messaging inside an application, while Centrifugo is a standalone self-hosted pub/sub server.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -193390,6 +196057,18 @@
         "evidence_ids": [
           "ev-002",
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:pmd",
+        "target_id": "tech:sonarqube",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PMD and SonarQube both perform static code analysis; PMD runs as a command-line analyser while SonarQube provides a server platform with dashboards.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -193924,6 +196603,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:samza",
+        "target_id": "tech:spark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Samza and Spark Structured Streaming both process event streams; Samza runs stream tasks against Kafka, while Spark executes on its own cluster engine.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -195187,6 +197878,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:v8",
+        "target_id": "tech:spidermonkey",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "V8 and SpiderMonkey are both JavaScript engines; V8 powers Chrome and Node.js while SpiderMonkey powers Firefox.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -195248,6 +197951,17 @@
         "target_version_range": null,
         "conditions": "Spinnaker's original AWS provider orchestrates ECS/EC2/ASG deployments, bake stages, and load balancer strategies.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:argo-cd",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spinnaker provides multi-cloud application delivery pipelines, while Argo CD automates Kubernetes deployments through GitOps reconciliation.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -195579,6 +198293,18 @@
         "relation": "works_with",
         "conditions": "Spring Boot can embed Undertow as its web server instead of the default; standalone Undertow remains a handler-level server library.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vaadin",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vaadin Flow integrates with Spring Boot for building Java web applications with Vaadin views.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -197531,7 +200257,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yesod",
+        "target_id": "tech:stack",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yesod is a Haskell web framework, and Haskell projects such as Yesod are built with the Stack build tool.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:stackblitz": {
     "outgoing": [
@@ -198781,6 +201520,18 @@
         ]
       },
       {
+        "source_id": "tech:directus",
+        "target_id": "tech:strapi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Strapi is a headless CMS with its own data layer; Directus wraps an existing SQL database with an admin app and generated APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:statamic",
         "target_id": "tech:strapi",
         "relation": "alternative_to",
@@ -199262,6 +202013,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Godot offers its own editor and scripting languages; Stride centres on C# and .NET.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:unreal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Stride and Unreal Engine are both game engines; Stride is an open-source C# engine while Unreal is a commercial C++ engine.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -200532,6 +203294,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supermemory and Letta both provide persistent memory for AI agents; Supermemory is a hosted memory API while Letta offers stateful agent infrastructure.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -201045,6 +203818,18 @@
         ]
       },
       {
+        "source_id": "tech:marko",
+        "target_id": "tech:svelte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Svelte compiles components to vanilla JavaScript at build time; Marko compiles tag templates to fast server and browser renderers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:preact",
         "target_id": "tech:svelte",
         "relation": "alternative_to",
@@ -201210,6 +203995,17 @@
         "relation": "alternative_to",
         "conditions": "Both are established VCS options; SVN is centralised, Mercurial is a distributed changeset-based DVCS.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:perforce",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Subversion and Perforce Helix Core are both centralised version control systems; Subversion is Apache-licensed open source while Perforce is proprietary.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -201950,6 +204746,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "resource:purl-specification",
+        "target_id": "tech:syft",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Syft can emit Package URLs for discovered packages in software bills of materials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -203741,6 +206549,18 @@
         ]
       },
       {
+        "source_id": "tech:cef",
+        "target_id": "tech:tauri",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both CEF and Tauri embed a webview in native applications, with CEF embedding Chromium through C++ APIs and Tauri using the operating system webview.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:electron",
         "target_id": "tech:tauri",
         "relation": "alternative_to",
@@ -203860,6 +206680,17 @@
         "target_version_range": null,
         "conditions": "Clang/LLVM offers modern diagnostics and optimisation that TCC deliberately omits.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zig",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TCC is a tiny C compiler that can run source directly, while Zig provides a C/C++ cross-compiler and a systems programming language toolchain.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -203993,7 +206824,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:argo-workflows",
+        "target_id": "tech:tekton",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Argo Workflows runs container-native workflow DAGs on Kubernetes, while Tekton provides Kubernetes-native CI/CD pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:tempo": {
     "outgoing": [
@@ -205056,6 +207900,17 @@
         "target_version_range": null,
         "conditions": "Terra compiles its low-level code to LLVM IR for native machine code.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terra is a low-level systems language compiled through LLVM, while Rust is a systems language with ownership-based memory safety.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -207582,9 +210437,32 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:grafana",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TimescaleDB time-series data is commonly queried and visualized in Grafana dashboards for monitoring.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:citus",
+        "target_id": "tech:timescaledb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both extend PostgreSQL for large workloads; Citus shards tables across nodes while TimescaleDB optimizes time-series tables into hypertables.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:pgvectorscale",
         "target_id": "tech:timescaledb",
@@ -208506,6 +211384,17 @@
         "target_id": "tech:spring-boot",
         "relation": "works_with",
         "conditions": "Spring Boot commonly embeds Tomcat as its default web server; the same servlet application can also deploy to standalone Tomcat as a WAR.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:jetty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tomcat and Eclipse Jetty are both Java servlet containers; Tomcat ships as a standalone server while Jetty is designed for embedding.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -210525,6 +213414,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:apisix",
+        "target_id": "tech:traefik",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "APISIX is an API gateway with dynamic routing and plugins, while Traefik is a reverse proxy and load balancer focused on service discovery.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:caddy",
         "target_id": "tech:traefik",
         "relation": "alternative_to",
@@ -210532,6 +213433,18 @@
         "target_version_range": null,
         "conditions": "Caddy and Traefik are alternative automatic-HTTPS reverse proxies.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:haproxy",
+        "target_id": "tech:traefik",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Layer 7 proxies and load balancers, with HAProxy specialising in high-performance balancing and Traefik emphasising service discovery configuration.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -212947,7 +215860,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:jruby",
+        "target_id": "tech:truffleruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby is an alternative Ruby implementation targeting GraalVM; JRuby targets the JVM with direct Java interop.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:truststore": {
     "outgoing": [
@@ -216001,6 +218927,18 @@
         ]
       },
       {
+        "source_id": "tech:rxjs",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "RxJS is written in TypeScript and ships typed Observable APIs for JavaScript and TypeScript applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:solidjs",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -216693,6 +219631,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Drupal is an enterprise PHP CMS framework with a different module and entity model; TYPO3 centres on its backend page and content structure.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TYPO3 and WordPress are both PHP content management systems; TYPO3 targets enterprise sites with structured content while WordPress focuses on publishing and plugins.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -217992,6 +220941,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Unreal Engine is an actively developed C++ engine with broad platform support; CRYENGINE centers on Crytek's Sandbox pipeline under its own licence.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stride",
+        "target_id": "tech:unreal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Stride and Unreal Engine are both game engines; Stride is an open-source C# engine while Unreal is a commercial C++ engine.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -219468,6 +222429,18 @@
         ]
       },
       {
+        "source_id": "tech:pants",
+        "target_id": "tech:uv",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pants and uv both manage Python projects; Pants focuses on monorepo builds and tests while uv focuses on package and environment management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pip",
         "target_id": "tech:uv",
         "relation": "alternative_to",
@@ -220079,6 +223052,17 @@
   "tech:v8": {
     "outgoing": [
       {
+        "target_id": "tech:spidermonkey",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "V8 and SpiderMonkey are both JavaScript engines; V8 powers Chrome and Node.js while SpiderMonkey powers Firefox.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "target_id": "tech:nodejs",
         "relation": "works_with",
         "source_version_range": null,
@@ -220180,6 +223164,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "PrimeNG provides Angular UI components; Vaadin provides Java Flow views plus framework-agnostic web components.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vaadin Flow integrates with Spring Boot for building Java web applications with Vaadin views.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -221895,6 +224890,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:emacs",
+        "target_id": "tech:vim",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are extensible keyboard-driven editors, with Emacs providing a Lisp environment and Vim providing modal editing with Vim script.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:lapce",
         "target_id": "tech:vim",
         "relation": "works_with",
@@ -222437,6 +225444,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:chokidar",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vite dev servers watch source files for HMR updates, the file-watching task Node.js tooling libraries such as Chokidar provide.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -223039,6 +226058,17 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both scale relational SQL across nodes; Vitess shards MySQL transparently while TiDB is a distributed SQL database of its own.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vitess clusters are commonly deployed and operated on Kubernetes using the Vitess operator and Helm charts.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -224527,6 +227557,18 @@
         ]
       },
       {
+        "source_id": "tech:rust-analyzer",
+        "target_id": "tech:vscode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "rust-analyzer provides Rust IDE features to Visual Studio Code through its language server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:shellcheck",
         "target_id": "tech:vscode",
         "relation": "integrates_with",
@@ -225247,6 +228289,17 @@
         "relation": "alternative_to",
         "conditions": "Both build pre-rendered documentation sites; VuePress uses Vue/Markdown, Docusaurus uses React/MDX with built-in versioning.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mkdocs-material",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "VuePress builds documentation sites from Markdown and Vue components, while Material for MkDocs builds them from MkDocs with a Material theme.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -227602,6 +230655,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:alacritty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WezTerm is a GPU-accelerated terminal emulator with multiplexing, while Alacritty is a GPU-accelerated terminal emulator focused on rendering speed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -229359,6 +232423,18 @@
         ]
       },
       {
+        "source_id": "tech:mediawiki",
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are PHP systems for publishing web content, with MediaWiki providing wiki collaboration and WordPress providing blog and content management publishing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:moodle",
         "target_id": "tech:wordpress",
         "relation": "alternative_to",
@@ -229394,6 +232470,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "WordPress is a database-driven publishing CMS with a huge theme/plugin ecosystem; ProcessWire is a developer-led page API and fieldtype framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:typo3",
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TYPO3 and WordPress are both PHP content management systems; TYPO3 targets enterprise sites with structured content while WordPress focuses on publishing and plugins.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -229884,7 +232972,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:mono",
+        "target_id": "tech:xamarin",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mono provided the runtime underlying Xamarin mobile applications for .NET code on Android and iOS.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:xarray": {
     "outgoing": [
@@ -231503,6 +234604,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:stack",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yesod is a Haskell web framework, and Haskell projects such as Yesod are built with the Stack build tool.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -231893,6 +235005,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:buildroot",
+        "target_id": "tech:yocto",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Buildroot and Yocto both generate embedded Linux systems; Buildroot uses a single tree driven by menuconfig while Yocto composes layers and recipes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:mender",
         "target_id": "tech:yocto",
@@ -232822,6 +235946,18 @@
         ]
       },
       {
+        "source_id": "tech:mbed",
+        "target_id": "tech:zephyr",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide operating systems for Cortex-M and constrained embedded devices, with Mbed OS in maintenance mode and Zephyr offering a broad-vendor RTOS.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nuttx",
         "target_id": "tech:zephyr",
         "relation": "alternative_to",
@@ -232955,6 +236091,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:tcc",
+        "target_id": "tech:zig",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TCC is a tiny C compiler that can run source directly, while Zig provides a C/C++ cross-compiler and a systems programming language toolchain.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -233078,7 +236226,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:jaeger",
+        "target_id": "tech:zipkin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zipkin is an open-source distributed tracing system; Jaeger also collects and stores traces with vendor-neutral backends and a query UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:zitadel": {
     "outgoing": [
@@ -233469,6 +236630,18 @@
         ]
       },
       {
+        "source_id": "tech:etcd",
+        "target_id": "tech:zookeeper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ZooKeeper is a coordination service for distributed systems; etcd provides consistent key-value storage with watches and leader election.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:storm",
         "target_id": "tech:zookeeper",
         "relation": "requires",
@@ -233561,6 +236734,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:cloudflared",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "zrok shares services through its overlay network, while Cloudflare Tunnel exposes local services through the Cloudflare edge.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -233581,6 +236765,17 @@
         "relation": "works_with",
         "conditions": "Zsh commonly runs as the pane shell inside tmux sessions; tmux provides multiplexing, Zsh provides completion and prompts.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:bash",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zsh and Bash are both interactive shells; Zsh extends command-line interaction with programmable completion while Bash is the default shell on many Linux systems.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -233934,6 +237129,17 @@
         "target_version_range": null,
         "conditions": "apt is the Debian package manager; Zypper covers the RPM/openSUSE ecosystem instead.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pacman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zypper manages RPM packages for openSUSE, while pacman manages binary packages for Arch Linux.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]

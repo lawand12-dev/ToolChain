@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:craft"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Craft CMS"
 aliases: ["Craft"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Craft CMS is a PHP application run on a PHP web server with a database.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress is a free database CMS with a theme and plugin ecosystem; Craft is a commercial developer-led CMS built around elements and Twig.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:kirby"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kirby is a proprietary flat-file PHP CMS; Craft is a database-backed developer-led PHP CMS built around structured elements and Twig."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -83,31 +90,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Craft CMS source is publicly available in the craftcms/cms repository under commercial licence terms, so no SPDX identifier is claimed in this record.", source_url: "https://github.com/craftcms/cms", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Craft CMS documentation covers project configuration, elements, fields, Twig templates, the control panel, and deployment.", source_url: "https://craftcms.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms craftcms/cms latest stable version 5.12.6 (accessed 2026-12-12).","source_url":"https://github.com/craftcms/cms/releases/tag/5.12.6","source_tier":"tier2_registry_advisory","version_scope":"5.12.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:craft: versions.tracked_majors (source: https://github.com/craftcms/cms/releases).'
-    source_url: https://github.com/craftcms/cms/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official craftcms/cms release 5.12.6 confirms latest stable version 5.12.6.", source_url: "https://github.com/craftcms/cms/releases/tag/5.12.6", source_tier: "tier1_official_primary", version_scope: "5.12.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official craftcms/cms releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/craftcms/cms/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official craftcms/cms LICENSE.md states the licence terms for use, copying, modification, and distribution of Craft CMS source."
+    source_url: "https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:craft: license.spdx (source: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:craft: pricing.tiers (source: https://craftcms.com/pricing).'
     source_url: https://craftcms.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/craft-cms/releases/3). endoflife.date product ''craft-cms'' (https://endoflife.date/api/v1/products/craft-cms), latest cycle ''5'', obser…'
-    source_url: https://endoflife.date/api/v1/products/craft-cms/releases/3
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official craftcms/cms releases page lists versioned Craft CMS releases."
+    source_url: "https://github.com/craftcms/cms/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Craft CMS releases."
   - "Current Craft CMS licence pricing and edition boundaries were not verified in this revision."

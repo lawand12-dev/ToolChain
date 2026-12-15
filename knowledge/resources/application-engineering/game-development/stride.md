@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stride"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Stride"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: "Stride is the maintained successor line to Xenko; pin editor and runtime versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "4.4.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your team writes C#/.NET and wants an open-source cross-platform game engine.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is the larger commercial C# engine; Stride is the open-source .NET alternative.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot offers its own editor and scripting languages; Stride centres on C# and .NET.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:unreal"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Stride and Unreal Engine are both game engines; Stride is an open-source C# engine while Unreal is a commercial C++ engine."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"

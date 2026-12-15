@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:arcade
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Arcade.dev
 aliases: []
@@ -48,7 +48,7 @@ software_status:
   note: "Hosted agent tool platform with open-source SDKs; exact hosted pricing and tool catalogue limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -76,6 +76,20 @@ relationships:
   target_version_range: null
   conditions: Both give agents managed access to external tools; Arcade and Composio differ in tool catalogue, auth model, and SDK surface.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Arcade documentation describes exposing Arcade tools through an MCP server for agent clients."
+  status: "verified"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:langchain"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Arcade documentation describes using Arcade tools from LangChain applications."
+  status: "verified"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

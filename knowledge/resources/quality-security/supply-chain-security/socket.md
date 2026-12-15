@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:socket"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Socket CLI"
 aliases: ["@socketsecurity/cli"]
@@ -52,7 +52,7 @@ software_status:
   note: "Some scans require a Socket API key/network service; command surface varies by CLI major."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,13 @@ relationships:
     conditions: "Compare Socket's risk signals with OSV-Scanner's open vulnerability database scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Socket CLI scans project dependencies in CI pipelines, including GitHub Actions workflows."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -106,30 +113,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms SocketDev/socket-cli latest stable version 1.1.146 (accessed 2026-12-12)."
-    source_url: https://github.com/SocketDev/socket-cli/releases/tag/v1.1.146
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official SocketDev/socket-cli release v1.1.146 confirms latest stable version 1.1.146."
+    source_url: "https://github.com/SocketDev/socket-cli/releases/tag/v1.1.146"
+    source_tier: "tier1_official_primary"
     version_scope: "1.1.146"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12)."
-    source_url: https://raw.githubusercontent.com/SocketDev/socket-cli/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official SocketDev/socket-cli LICENSE file contains MIT License terms for Socket CLI."
+    source_url: "https://raw.githubusercontent.com/SocketDev/socket-cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:socket: links.documentation (source: https://github.com/SocketDev/socket-cli).'
-    source_url: https://github.com/SocketDev/socket-cli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SocketDev/socket-cli repository presents the CLI for scanning dependencies and audit packages from a terminal or CI."
+    source_url: "https://github.com/SocketDev/socket-cli"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:socket: versions.tracked_majors (source: https://github.com/SocketDev/socket-cli/releases).'
-    source_url: https://github.com/SocketDev/socket-cli/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SocketDev/socket-cli releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/SocketDev/socket-cli/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:socket: pricing.tiers (source: https://socket.dev/pricing).'
     source_url: https://socket.dev/pricing

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:emacs"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Emacs"
 aliases: ["GNU Emacs"]
@@ -33,12 +33,12 @@ software_status:
   note: "GNU Emacs is actively maintained by the GNU Project; packages and major modes extend it far beyond plain text editing."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "31.1"
-  tracked_majors: []
+  tracked_majors: [{"major": "31", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want one extensible editor environment for code, prose, Magit-style Git work, org-mode notes, and shell buffers.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are extensible keyboard-driven editors; Emacs is a Lisp environment, Neovim is a Lua/Vim-script editor.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are full programming editors; Emacs is a single extensible Lisp workspace, VS Code is an extension-host GUI.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vim", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are extensible keyboard-driven editors, with Emacs providing a Lisp environment and Vim providing modal editing with Vim script.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "terminal_shell", "package_subprocesses"]

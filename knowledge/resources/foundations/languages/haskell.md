@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:haskell"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Haskell"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "GHC is the reference compiler; GHCi provides an interactive interpreter."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "9.14.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "9.14.2", "lts": null, "tracked_majors": [{"major": "9", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You model domain logic, parsers, compilers, or concurrent systems where purity, typeclasses, and compile-time correctness reduce whole classes of bugs."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:elixir", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Elixir is also a functional language, but runs on the BEAM VM with eager per-process execution rather than GHC lazy evaluation.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:scala", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Scala combines functional and object-oriented programming on the JVM as a more mainstream alternative to pure Haskell.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:ocaml", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are strongly typed functional languages, with Haskell using lazy pure evaluation and OCaml using eager evaluation with effects.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "Hackage", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "GHC compiles and runs build-time code from Hackage packages; audit dependencies and pin versions in cabal.project/stack.yaml lockfiles."}
 evidence:
   - {"id": "ev-001", "claim": "The GHC repository LICENSE states GHC is distributed under the BSD 3-clause license.", "source_url": "https://github.com/haskell/ghc/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

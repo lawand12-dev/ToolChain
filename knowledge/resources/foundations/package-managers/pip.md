@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pip"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "pip"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Ships with CPython via ensurepip; official installer for PyPI packages."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "calver", "latest_stable": "26.3.1", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "calver", "latest_stable": "26.3.1", "lts": null, "tracked_majors": [{"major": "26", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You install Python packages from PyPI into a project virtual environment for applications, scripts, and CI jobs."
@@ -42,6 +42,13 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "pip is CPython's standard package installer, bootstrapped by ensurepip and driven as `python -m pip`.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:uv", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "uv provides a faster, lockfile-based superset workflow as an alternative to pip for Python projects.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:poetry"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pip installs packages from indexes, while Poetry adds project scaffolding, dependency resolution, and publishing around package installation."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Install only into virtual environments; verify hashes/requirements pinning in production images and audit with pip-audit."}
 evidence:
   - {"id": "ev-001", "claim": "The pypa/pip repository LICENSE.txt states pip is distributed under the MIT License.", "source_url": "https://github.com/pypa/pip/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

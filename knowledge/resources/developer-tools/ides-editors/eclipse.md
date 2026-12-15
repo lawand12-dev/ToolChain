@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eclipse"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Eclipse IDE"
 aliases: ["Eclipse"]
@@ -34,12 +34,12 @@ software_status:
   note: "Mature OSGi-based platform behind Java, C/C++, and modelling toolkits; distributions differ in bundled plug-ins."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026-12"
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You develop Java in a team that uses Eclipse Platform plug-ins, JDT tooling, or OSGi-based internal tools.", evidence_ids: ["ev-002"]}
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "tech:intellij-idea", relation: "alternative_to", conditions: "Both are GUI IDEs with strong Java support; Eclipse is EPL-2.0 and plug-in based, IntelliJ uses JetBrains proprietary editions.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are extensible GUI editors; Eclipse is a Java-centric OSGi platform, VS Code is a language-agnostic extension host.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:netbeans", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are Java integrated development environments, with Eclipse using an OSGi plug-in platform and NetBeans using a modular NetBeans Platform.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "terminal_shell", "extension_subprocesses"]

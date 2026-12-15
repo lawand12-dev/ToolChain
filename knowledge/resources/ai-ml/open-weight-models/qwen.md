@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:qwen
-record_revision: 2
+record_revision: 3
 kind: ai_model
 name: Qwen (Qwen3 & Qwen3-Coder Open-Weight Family)
 aliases:
@@ -56,13 +56,13 @@ software_status:
   note: Offers dense sizes (0.6B to 32B) for laptops and single GPUs alongside MoE and 256K-context Qwen3-Coder models.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: 2026-12-15
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: Qwen3
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: You want Apache-2.0 open weights across a full size ladder (0.6B, 4B, 14B, 32B, and MoE) for local Ollama, single-GPU vLLM, or fine-tuning.

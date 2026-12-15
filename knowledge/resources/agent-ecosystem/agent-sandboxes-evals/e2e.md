@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:e2e"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "e2e"
 aliases: ["e2e-inc/e2e"]
@@ -37,13 +37,13 @@ software_status:
   note: "Open-source framework installed locally via npx/bunx; hosted browser/device backends are optional integrations."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want end-to-end tests that mix exact locators and assertions with natural-language agent goals on web, iOS, or Android."
@@ -66,6 +66,20 @@ relationships:
     conditions: "Both drive browser end-to-end tests; e2e adds agent goals and cache replay on top of Playwright for web, Playwright alone stays deterministic-only."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:cypress"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both drive browser end-to-end tests, with e2e adding agent goals and cache replay and Cypress providing a deterministic browser test runner."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:selenium"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both automate browser testing, with e2e mixing agent goals with locators and Selenium driving browsers through WebDriver."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

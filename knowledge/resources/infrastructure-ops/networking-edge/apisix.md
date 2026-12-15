@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apisix"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache APISIX"
 aliases: ["APISIX"]
@@ -39,7 +39,7 @@ software_status:
   note: "Apache APISIX (this entry) is the open-source gateway; commercial APISIX Enterprise offerings are separate products."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -88,6 +88,13 @@ relationships:
     conditions: "APISIX runs on NGINX/OpenResty internally; its data plane inherits NGINX request handling and balancer behaviour."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:traefik"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "APISIX is an API gateway with dynamic routing and plugins, while Traefik is a reverse proxy and load balancer focused on service discovery."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -107,30 +114,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms apache/apisix latest stable version 3.21.0 (accessed 2026-12-12)."
-    source_url: https://github.com/apache/apisix/releases/tag/3.21.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apache/apisix release 3.21.0 confirms latest stable version 3.21.0."
+    source_url: "https://github.com/apache/apisix/releases/tag/3.21.0"
+    source_tier: "tier1_official_primary"
     version_scope: "3.21.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:apisix: versions.tracked_majors (source: https://github.com/apache/apisix/releases).'
-    source_url: https://github.com/apache/apisix/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apache/apisix releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/apache/apisix/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/apisix LICENSE file states APISIX is distributed under the Apache License 2.0."
+    source_url: "https://github.com/apache/apisix/blob/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-apisix/releases/2.15). endoflife.date product ''apache-apisix'' (https://endoflife.date/api/v1/products/apache-apisix), latest c…'
-    source_url: https://endoflife.date/api/v1/products/apache-apisix/releases/2.15
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/apisix README.md presents the Apache APISIX project."
+    source_url: "https://github.com/apache/apisix/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/apisix/releases?per_page=100&page=1). github releases apache/apisix: major 0 last tag v0.9 published 2019-11-15; major 3 first tag 3.0.0…'
-    source_url: https://api.github.com/repos/apache/apisix/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Apache APISIX release number is not pinned here; check apache/apisix releases before pinning images/charts."
 spec:

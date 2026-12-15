@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:atlassian-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Atlassian MCP Server
 aliases:
@@ -48,7 +48,7 @@ software_status:
   note: Official remote MCP server (Rovo MCP); README recommends the v2 endpoint https://mcp.atlassian.com/v2/mcp for new setups.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {"target_id": "tech:confluence", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: "resource:mcp-specification"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Atlassian MCP server exposes Jira, Confluence, and other Atlassian product tools through its remote MCP endpoint."
+    status: "verified"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

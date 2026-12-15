@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quickwit"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Quickwit"
 aliases: []
@@ -43,13 +43,13 @@ software_status:
   note: "Apache-2.0 open-source core; hosted Quickwit Cloud is a separate commercial service."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.9.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need cheap full-text search over logs/traces/documents at scale, indexing into S3-compatible object storage with a simple REST search API."
@@ -74,6 +74,13 @@ relationships:
     target_version_range: null
     conditions: "Full-text log-search alternative to Loki for teams wanting inverted-index search over object-stored logs."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:elasticsearch"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Quickwit provides search over logs and documents from object storage, while Elasticsearch stores and indexes data in its own cluster."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"

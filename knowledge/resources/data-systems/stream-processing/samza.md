@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:samza
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache Samza"
 aliases: ["Samza"]
@@ -36,13 +36,13 @@ software_status:
   note: "Development proceeds at maintenance pace; verify roadmap and connector support before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "1.8.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Existing Samza jobs over Kafka must continue with local state stores and checkpointed recovery.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:flink, relation: alternative_to, status: conditional, conditions: "Both run stateful stream jobs; Samza embeds tasks deployed on Kafka streams while Flink is a general distributed streaming engine.", evidence_ids: ["ev-002"]}
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Samza jobs consume Kafka topics as input streams and publish results back to Kafka topics.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spark"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Samza and Spark Structured Streaming both process event streams; Samza runs stream tasks against Kafka, while Spark executes on its own cluster engine."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null

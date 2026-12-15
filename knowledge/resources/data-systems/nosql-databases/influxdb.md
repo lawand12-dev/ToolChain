@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:influxdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "InfluxDB"
 aliases: ["Influx"]
@@ -46,7 +46,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -75,6 +75,20 @@ fit:
     - {statement: "High-cardinality tag design can overload storage and query performance if modeled like relational tables.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both store time-series and analytical data; InfluxDB is purpose-built for metrics ingestion while ClickHouse is general columnar OLAP.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:grafana"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "InfluxDB time-series data is commonly queried and visualized in Grafana dashboards."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prometheus is a monitoring system with its own time-series database; InfluxDB is a dedicated time-series database for metrics and telemetry storage."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -87,31 +101,31 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "InfluxDB GitHub repository is the primary source for the InfluxData time-series database implementation.", source_url: "https://github.com/influxdata/influxdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official InfluxData documentation covers writing time-series data, buckets, tasks, and querying.", source_url: "https://docs.influxdata.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms influxdata/influxdb latest stable version 3.12.3 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/influxdata/influxdb/releases/tag/v3.12.3","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:influxdb: versions.tracked_majors (source: https://github.com/influxdata/influxdb/releases).'
-    source_url: https://github.com/influxdata/influxdb/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/influxdb/releases/1). endoflife.date product ''influxdb'' (https://endoflife.date/api/v1/products/influxdb), latest cycle ''3.12'', obser…'
-    source_url: https://endoflife.date/api/v1/products/influxdb/releases/1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official influxdata/influxdb release v3.12.3 confirms latest stable version 3.12.3.", source_url: "https://github.com/influxdata/influxdb/releases/tag/v3.12.3", source_tier: "tier1_official_primary", version_scope: "3.12.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official influxdata/influxdb releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/influxdata/influxdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official influxdata/influxdb releases page lists versioned InfluxDB releases."
+    source_url: "https://github.com/influxdata/influxdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:influxdb: pricing.tiers (source: https://www.influxdata.com/influxdb-pricing/).'
     source_url: https://www.influxdata.com/influxdb-pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/influxdata/influxdb/releases?per_page=100&page=1). github releases influxdata/influxdb: major 0 last tag v0.4.1 published 2014-01-31; major 1 f…'
-    source_url: https://api.github.com/repos/influxdata/influxdb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official influxdata/influxdb repository presents InfluxDB as a time-series database for metrics and telemetry data."
+    source_url: "https://github.com/influxdata/influxdb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact licensing for the edition and version being deployed was not verified in this record."

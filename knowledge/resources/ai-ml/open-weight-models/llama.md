@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llama"
-record_revision: 2
+record_revision: 3
 kind: "ai_model"
 name: "Llama (Llama 4 Scout & Maverick Open-Weight Family)"
 aliases:
@@ -55,13 +55,13 @@ software_status:
   note: "Scout offers a 10M-token context window; Maverick trades context for depth with 1M tokens and 128 experts."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "unversioned"
   latest_stable: "Llama-4-Scout-17B-16E-Instruct"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need open weights with a 10M-token context window for long-document or whole-repository reasoning on your own GPUs."

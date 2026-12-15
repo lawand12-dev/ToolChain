@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quickjs"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: QuickJS
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: Single-author project by Fabrice Bellard; releases are date-stamped snapshots.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: date_based, latest_stable: "2026-06-04", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: date_based, latest_stable: "2026-06-04", lts: null, tracked_majors: [{major: "2026", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: You embed JavaScript/Wasm in a C application and want a tiny, dependency-free engine (qjs/quickjs-libc).
@@ -39,6 +39,13 @@ fit:
     - statement: Tiny embeddable footprint and simple C API versus incomplete web-platform surface and single-maintainer risk.
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:duktape"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "QuickJS and Duktape are both embeddable JavaScript engines for C hosts; QuickJS also supports WebAssembly while Duktape focuses on a small ECMAScript footprint."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
   - {target_id: 'tech:hermes', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'QuickJS and Hermes are both embeddable JS engines; QuickJS targets tiny C embeds, Hermes mobile apps.', status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:wasmtime', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'Both embed sandboxed code in native hosts; QuickJS runs JavaScript, Wasmtime runs WebAssembly components.', status: verified, evidence_ids: [ev-002]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write], trust_notes: quickjs-libc exposes host files when enabled; disable libc extensions for untrusted scripts.}

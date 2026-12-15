@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:loki"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Grafana Loki"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Loki is the log database in the Grafana LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus)."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,6 +82,20 @@ relationships:
     conditions: "Loki supports OTLP log ingestion, so OpenTelemetry collectors/pipelines can ship logs to Loki."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Loki indexes logs by Prometheus-style labels and complements Prometheus metrics in Grafana deployments."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:grafana"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Loki is commonly queried with LogQL from Grafana dashboards alongside metrics and traces."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -101,30 +115,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms grafana/loki latest stable version 3.7.11 (accessed 2026-12-12)."
-    source_url: https://github.com/grafana/loki/releases/tag/v3.7.11
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official grafana/loki release v3.7.11 confirms latest stable version 3.7.11."
+    source_url: "https://github.com/grafana/loki/releases/tag/v3.7.11"
+    source_tier: "tier1_official_primary"
     version_scope: "3.7.11"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:loki: versions.tracked_majors (source: https://github.com/grafana/loki/releases).'
-    source_url: https://github.com/grafana/loki/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official grafana/loki releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/grafana/loki/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official grafana/loki LICENSE file contains GNU Affero General Public License Version 3 terms for Loki."
+    source_url: "https://raw.githubusercontent.com/grafana/loki/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grafana-loki/releases/1.6). endoflife.date product ''grafana-loki'' (https://endoflife.date/api/v1/products/grafana-loki), latest cycle…'
-    source_url: https://endoflife.date/api/v1/products/grafana-loki/releases/1.6
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/grafana/loki/releases?per_page=100&page=1). github releases grafana/loki: major 0 last tag v0.4.0 published 2019-10-24; major 2 first tag v2.0.…'
-    source_url: https://api.github.com/repos/grafana/loki/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official grafana/loki releases page lists versioned Loki releases."
+    source_url: "https://github.com/grafana/loki/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Loki release number is not pinned in this entry; check grafana/loki releases before pinning."
 spec:

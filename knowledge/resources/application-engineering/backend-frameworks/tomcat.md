@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tomcat"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache Tomcat"
 aliases: ["Tomcat"]
@@ -29,13 +29,13 @@ software_status:
   note: "Tomcat releases follow numbered major lines tied to Jakarta EE/JDK baselines; exact latest stable is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "11.0.30"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "11", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "A Java servlet/JSP application ships as a WAR and needs a standalone servlet container daemon without a full Jakarta EE application server.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,13 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "requires", conditions: "Tomcat is a JVM servlet container; applications and Tomcat itself run on a supported JDK.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:spring-boot", relation: "works_with", conditions: "Spring Boot commonly embeds Tomcat as its default web server; the same servlet application can also deploy to standalone Tomcat as a WAR.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:jetty"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Tomcat and Eclipse Jetty are both Java servlet containers; Tomcat ships as a standalone server while Jetty is designed for embedding."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "Maven"

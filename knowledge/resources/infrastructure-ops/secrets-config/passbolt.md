@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:passbolt"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Passbolt"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: "Open-core product (Community plus paid editions/cloud); exact license split per edition is not asserted here — check official licence terms before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -100,6 +100,13 @@ relationships:
     conditions: "OpenPGP-based team password-manager alternative to Bitwarden for organisations preferring Passbolt's sharing model and self-hosted deployment."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:1password"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "1Password is a commercial password manager service; Passbolt is an open-source self-hosted password manager for teams."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -119,30 +126,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms passbolt/passbolt_api latest stable version 5.19.0 and license AGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/passbolt/passbolt_api/releases/tag/v5.19.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official passbolt/passbolt_api release v5.19.0 confirms latest stable version 5.19.0."
+    source_url: "https://github.com/passbolt/passbolt_api/releases/tag/v5.19.0"
+    source_tier: "tier1_official_primary"
     version_scope: "5.19.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:passbolt: pricing.tiers (source: https://www.passbolt.com/pricing/pro).'
-    source_url: https://www.passbolt.com/pricing/pro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Passbolt pricing page presents Passbolt editions and plan pricing for teams."
+    source_url: "https://www.passbolt.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:passbolt: versions.tracked_majors (source: https://github.com/passbolt/passbolt_api/releases).'
-    source_url: https://github.com/passbolt/passbolt_api/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official passbolt/passbolt_api releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/passbolt/passbolt_api/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official passbolt/passbolt_api LICENSE.txt contains GNU Affero General Public License Version 3 terms."
+    source_url: "https://raw.githubusercontent.com/passbolt/passbolt_api/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1). github releases passbolt/passbolt_api: major 1 last tag v1.6.10 published 2018-03-29; majo…'
-    source_url: https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current edition feature split, cloud pricing/regions, and per-edition license terms are not pinned here; check official Passbolt pricing/docs/licence before adopting beyond Community self-hosting."
 spec:

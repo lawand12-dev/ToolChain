@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typo3"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "TYPO3"
 aliases: ["TYPO3 CMS"]
@@ -29,13 +29,13 @@ software_status:
   note: "TYPO3 follows an LTS-oriented maintenance cadence; confirm the current supported LTS line before committing to a project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "14.3.13"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "14", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You run a large multi-site or enterprise website in PHP and need TYPO3's backend, extensions, and permissions model.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "TYPO3 CMS is a PHP application installed and run with Composer on a PHP web server.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:drupal", relation: "alternative_to", status: "conditional", conditions: "Drupal is an enterprise PHP CMS framework with a different module and entity model; TYPO3 centres on its backend page and content structure.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:wordpress"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TYPO3 and WordPress are both PHP content management systems; TYPO3 targets enterprise sites with structured content while WordPress focuses on publishing and plugins."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"

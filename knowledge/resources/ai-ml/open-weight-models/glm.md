@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:glm
-record_revision: 2
+record_revision: 3
 kind: ai_model
 name: GLM (GLM-4.5 & GLM-4.6 Open-Weight Family)
 aliases:
@@ -53,13 +53,13 @@ software_status:
   note: GLM-4.6 specs verified from the zai-org/GLM-4.5 README on 2026-12-11 (200K context, 355B-A32B, MIT weights; the same README now also lists GLM-4.7).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: GLM-4.6
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You need a frontier-class open-weight reasoning/coding model for agentic workflows that supports tool calling and long (200K) contexts.

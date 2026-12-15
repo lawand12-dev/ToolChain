@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:meteor"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Meteor"
 aliases: ["Meteor JS", "Meteor.js"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.6.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build real-time JavaScript apps and want reactive data synchronization between client and server.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ fit:
 relationships:
   - {target_id: "tech:nextjs", relation: "alternative_to", status: "conditional", conditions: "Next.js is a React framework with RSC/SSR; Meteor is an integrated realtime full-stack framework.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Meteor applications commonly use React views on its reactive data layer.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nuxt", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are full-stack JavaScript frameworks for web applications, with Meteor providing integrated reactivity and Nuxt providing a Vue-based full-stack framework.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"

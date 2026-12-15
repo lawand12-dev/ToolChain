@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:glitchtip
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: GlitchTip
 aliases: []
@@ -51,7 +51,7 @@ software_status:
   note: "Hosted at app.glitchtip.com (US and EU/Germany hosting) or self-hosted on your own server per the official documentation."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -79,6 +79,20 @@ relationships:
   target_version_range: null
   conditions: Both collect application errors from client SDKs; GlitchTip accepts Sentry SDKs with simpler hosted per-event pricing or MIT self-hosting, Sentry is the full platform.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:datadog"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both monitor application errors and performance, with GlitchTip offering open-source Sentry-compatible error tracking and Datadog offering a commercial observability platform."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:newrelic"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are application observability platforms, with GlitchTip focused on open-source error tracking and New Relic providing full-stack telemetry."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: mixed

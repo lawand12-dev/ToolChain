@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lighttpd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "lighttpd"
 aliases: ["lighty"]
@@ -28,13 +28,13 @@ software_status:
   note: "Active 1.4.x release line per official news; pin the exact release from official downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "1.4.85"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need a lightweight self-hosted web server or reverse proxy that serves static content and FastCGI/CGI backends with low memory and CPU use.", evidence_ids: ["ev-001", "ev-002"]}
@@ -47,6 +47,7 @@ fit:
 relationships:
   - {target_id: "tech:nginx", relation: "alternative_to", status: "conditional", conditions: "Both are self-hosted web servers/reverse proxies; lighttpd favours a small-footprint daemon while nginx covers broader gateway and ecosystem roles.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:varnish", relation: "alternative_to", status: "conditional", conditions: "Varnish is a dedicated HTTP cache in front of origins; lighttpd is a general web server that can serve and proxy content directly.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:apache-http", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are established web servers serving HTTP content, with lighttpd favouring a small-footprint daemon and Apache HTTP Server providing a modular general server.", status: "conditional", evidence_ids: ["ev-001", "ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null

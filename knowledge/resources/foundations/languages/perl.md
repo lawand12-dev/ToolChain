@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:perl"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Perl"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Ships with most Unix systems; CPAN is its long-running module ecosystem."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "5.44.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "5.44.0", "lts": null, "tracked_majors": [{"major": "5", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You glue systems together with text transformation, log parsing, regex-heavy ETL, or sysadmin automation and want unmatched built-in pattern matching."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the modern default for glue scripting and automation where Perl was historically dominant.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ruby", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Ruby offers a cleaner object-oriented scripting experience for many tasks Perl scripts traditionally handled.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:php"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Perl and PHP are both interpreted scripting languages; Perl emphasizes text processing while PHP targets web application development."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Perl scripts run with caller privileges and CPAN modules execute arbitrary code; vet modules and avoid taint-unsafe input handling."}
 evidence:
   - {"id": "ev-001", "claim": "The Perl/perl5 repository Copying file states Perl is dual-licensed under the Artistic License 1.0 and GPL v1-or-later.", "source_url": "https://github.com/Perl/perl5/blob/master/Copying", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:supermemory
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Supermemory
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "Hosted memory engine on credit-based plans; main GitHub repo is MIT and SDKs are Apache-2.0, but the memory engine itself is not open source per the pricing FAQ."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need managed memory that learns from conversations, extracts facts, and maintains user profiles without you operating extraction and retrieval.
@@ -87,6 +87,13 @@ relationships:
   target_version_range: null
   conditions: Both provide managed agent memory with profiles; Supermemory meters ingestion/search credits, Honcho reasons over peer representations and is AGPL self-hostable.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:letta"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Supermemory and Letta both provide persistent memory for AI agents; Supermemory is a hosted memory API while Letta offers stateful agent infrastructure."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: mixed

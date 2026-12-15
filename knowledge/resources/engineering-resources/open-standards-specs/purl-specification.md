@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:purl-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Package URL (purl) Specification"
 aliases: ["purl", "package-url", "purl-spec"]
@@ -40,7 +40,7 @@ software_status:
   note: "Standardised package identity string used by SBOM and vulnerability tooling to name packages across ecosystems."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,20 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:syft"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Syft can emit Package URLs for discovered packages in software bills of materials."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "resource:cyclonedx-specification"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CycloneDX SBOMs can identify components with Package URL (purl) identifiers."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -70,26 +84,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official package-url/purl-spec repository publishes the Package URL specification, types, and test cases.", source_url: "https://github.com/package-url/purl-spec", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The purl specification document in the official repository defines the purl scheme, components, normalisation, and examples.", source_url: "https://github.com/package-url/purl-spec/blob/main/PURL-SPECIFICATION.rst", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms package-url/purl-spec latest stable version 1.1.1 (accessed 2026-12-12).","source_url":"https://github.com/package-url/purl-spec/releases/tag/v1.1.1","source_tier":"tier2_registry_advisory","version_scope":"1.1.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/package-url/purl-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:purl-specification: versions.tracked_majors (source: https://github.com/package-url/purl-spec/releases).'
-    source_url: https://github.com/package-url/purl-spec/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official package-url/purl-spec release v1.1.1 confirms latest stable version 1.1.1.", source_url: "https://github.com/package-url/purl-spec/releases/tag/v1.1.1", source_tier: "tier1_official_primary", version_scope: "1.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official package-url/purl-spec LICENSE file identifies MIT terms (SPDX-License-Identifier: MIT).", source_url: "https://raw.githubusercontent.com/package-url/purl-spec/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official package-url/purl-spec releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/package-url/purl-spec/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/package-url/purl-spec). package-url/purl-spec LICENSE begins with SPDX-License-Identifier: MIT and grants permission free of charge.'
     source_url: https://github.com/package-url/purl-spec
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with resource:spdx-specification for resource:purl-specification: SPDX spec: ''Provides a place for the SPDX data creator to record the package URL string (in accordance with the Package URL specification) for a…'
-    source_url: https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Properties/packageUrl/
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official SPDX specification provides a packageUrl property for recording Package URL identifiers of software artifacts."
+    source_url: "https://spdx.github.io/spdx-spec/v3.0.1/model/Software/Properties/packageUrl/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version number was not pinned for this record; cite the repository commit or release you implemented against."

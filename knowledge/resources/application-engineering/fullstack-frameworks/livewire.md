@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:livewire"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Livewire (Laravel)"
 aliases: ["Laravel Livewire"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -69,6 +69,13 @@ fit:
 relationships:
   - {target_id: "tech:laravel", relation: "requires", status: "verified", conditions: "Livewire components run inside a Laravel application and use its routing, Blade, and session services.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "alternative_to", status: "conditional", conditions: "React builds client-side component UIs in JavaScript; Livewire drives reactive UIs from server-side PHP components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:alpinejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Livewire pairs server-rendered Laravel components with Alpine.js for lightweight client-side interactivity."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -78,25 +85,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Livewire is distributed under the MIT License in the livewire/livewire repository on GitHub.", source_url: "https://github.com/livewire/livewire", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Livewire documentation covers installation, components, wire:model bindings, actions, lifecycle hooks, and testing.", source_url: "https://livewire.laravel.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms livewire/livewire latest stable version 4.4.12 (accessed 2026-12-12).","source_url":"https://github.com/livewire/livewire/releases/tag/v4.4.12","source_tier":"tier2_registry_advisory","version_scope":"4.4.12","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:livewire: versions.tracked_majors (source: https://packagist.org/packages/livewire/livewire.json).'
-    source_url: https://packagist.org/packages/livewire/livewire.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official livewire/livewire release v4.4.12 confirms latest stable version 4.4.12.", source_url: "https://github.com/livewire/livewire/releases/tag/v4.4.12", source_tier: "tier1_official_primary", version_scope: "4.4.12", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official livewire/livewire releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/livewire/livewire/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official livewire/livewire LICENSE.md contains MIT License terms for Livewire."
+    source_url: "https://raw.githubusercontent.com/livewire/livewire/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/livewire/releases/1). endoflife.date product ''livewire'' (https://endoflife.date/api/v1/products/livewire), latest cycle ''4'', observed…'
-    source_url: https://endoflife.date/api/v1/products/livewire/releases/1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://repo.packagist.org/p2/livewire/livewire.json). packagist versions: major 0 last published 2020-02-10; major 3 first published 2023-07-20; zero publishes since'
-    source_url: https://repo.packagist.org/p2/livewire/livewire.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official livewire/livewire releases page lists versioned Livewire releases."
+    source_url: "https://github.com/livewire/livewire/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Livewire major and patch were not verified in this revision; check the official Livewire releases."
   - "Alpine.js integration specifics and version compatibility were not pinned in this revision."

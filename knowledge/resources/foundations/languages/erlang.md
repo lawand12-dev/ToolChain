@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:erlang"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Erlang"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "OTP provides the BEAM runtime, supervision trees, and distribution middleware."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "29.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "29.2", "lts": null, "tracked_majors": [{"major": "29", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build soft-real-time distributed systems needing supervision, hot code upgrade, and fault isolation across many cheap nodes, such as chat, presence, and telecom."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:elixir", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Elixir compiles to the same BEAM VM as Erlang and reuses OTP supervision, offering a more modern syntax over Erlang.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:go", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both target concurrent network services; Erlang uses actor processes and supervision where Go uses goroutines and explicit cancellation.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:scala", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both target concurrent network services, with Erlang using actor processes on the BEAM and Scala running functional programs on the JVM.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "OTP nodes execute distributed code; secure Erlang distribution cookies/ports and treat remsh access as remote code execution."}
 evidence:
   - {"id": "ev-001", "claim": "The erlang/otp repository LICENSE.txt states OTP is distributed under the Apache License 2.0.", "source_url": "https://github.com/erlang/otp/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

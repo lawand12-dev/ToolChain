@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jaeger"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Jaeger"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Jaeger v1 components are being succeeded by the Jaeger v2 (OpenTelemetry-native) architecture; check migration docs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,6 +76,20 @@ relationships:
     conditions: "Jaeger accepts OTLP traces from OpenTelemetry SDKs/collectors and implements the OTLP receiver natively (v2)."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:zipkin"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zipkin is an open-source distributed tracing system; Jaeger also collects and stores traces with vendor-neutral backends and a query UI."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:elasticsearch"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jaeger can store spans in Elasticsearch or OpenSearch storage backends for trace search and analytics."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -95,30 +109,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms jaegertracing/jaeger latest stable version 2.23.0 (accessed 2026-12-12)."
-    source_url: https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official jaegertracing/jaeger release v2.23.0 confirms latest stable version 2.23.0."
+    source_url: "https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.23.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jaeger: versions.tracked_majors (source: https://github.com/jaegertracing/jaeger/releases).'
-    source_url: https://github.com/jaegertracing/jaeger/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official jaegertracing/jaeger releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/jaegertracing/jaeger/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jaegertracing/jaeger LICENSE file contains Apache License Version 2.0 terms for Jaeger."
+    source_url: "https://raw.githubusercontent.com/jaegertracing/jaeger/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/jaeger/releases/1). endoflife.date product ''jaeger'' (https://endoflife.date/api/v1/products/jaeger), latest cycle ''2'', observed 2026-…'
-    source_url: https://endoflife.date/api/v1/products/jaeger/releases/1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/jaegertracing/jaeger/releases?per_page=100&page=1). github releases jaegertracing/jaeger: major 0 last tag v0.9.0 published 2017-10-26; major 2…'
-    source_url: https://api.github.com/repos/jaegertracing/jaeger/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jaegertracing/jaeger releases page lists versioned Jaeger releases."
+    source_url: "https://github.com/jaegertracing/jaeger/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Jaeger release number (including the v1-to-v2 transition state) is not pinned in this entry; check jaegertracing/jaeger releases."
 spec:

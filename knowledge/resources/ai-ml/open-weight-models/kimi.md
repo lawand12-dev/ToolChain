@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kimi"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "Kimi (Kimi K2 Open-Weight Family)"
 aliases:
@@ -52,13 +52,13 @@ software_status:
   note: "K2.6 is the current checkpoint in the Hugging Face org; K2 Instruct-0905 and K2.5 remain published siblings."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "unversioned"
   latest_stable: "Kimi-K2.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need an open-weight coding model evaluated inside long-horizon agent harnesses with tool calls."

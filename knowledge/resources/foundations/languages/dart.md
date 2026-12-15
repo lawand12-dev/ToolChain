@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dart"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Dart"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Compiles ahead-of-time to native code and to JavaScript/WebAssembly for the web."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "3.14.3", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "3.14.3", "lts": null, "tracked_majors": [{"major": "3", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build Flutter mobile/desktop apps or compile-to-web apps and want one statically typed language across targets."
@@ -41,6 +41,8 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:swift", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Dart and Swift are both modern, statically typed languages used for mobile app development.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:flutter", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Dart is the application language used to build Flutter interfaces for mobile, web, and desktop.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kotlin", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are modern statically typed languages for mobile development, with Dart targeting Flutter and Kotlin targeting Android and JVM platforms.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": [], "trust_notes": null}
 evidence:
   - {"id": "ev-001", "claim": "The dart-lang/sdk repository LICENSE states Dart is distributed under the BSD 3-clause license.", "source_url": "https://github.com/dart-lang/sdk/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

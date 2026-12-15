@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rust-analyzer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "rust-analyzer"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: "LSP server for Rust: goto-definition, diagnostics from rustc/clippy integrations, assists/refactorings, and inlay hints configured in editor settings."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026-12-07"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Rust developers in LSP-capable editors (VS Code and others) who need navigation, completion, diagnostics, and refactor assists on Cargo workspaces."
@@ -49,6 +49,13 @@ fit:
 relationships:
   - {target_id: "tech:rust", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "rust-analyzer indexes Cargo workspaces built by the Rust toolchain and surfaces rustc/clippy diagnostics through the editor.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:clippy", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "rust-analyzer can run Clippy checks and render them as editor diagnostics alongside rustc warnings.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vscode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rust-analyzer provides Rust IDE features to Visual Studio Code through its language server."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

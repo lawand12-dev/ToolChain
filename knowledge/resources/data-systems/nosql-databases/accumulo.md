@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:accumulo
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Accumulo"
 aliases: []
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "3.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Large sorted key-value datasets needing cell-level security labels and server-side iterators over Hadoop storage.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:cassandra, relation: alternative_to, status: conditional, conditions: "Both are distributed wide-column stores; Accumulo adds cell-level security labels on Hadoop while Cassandra uses peer replication without that model.", evidence_ids: ["ev-002"]}
   - {target_id: tech:zookeeper, relation: works_with, status: conditional, conditions: "Apache Accumulo uses ZooKeeper for coordination of tablet servers and metadata in a cluster.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:hbase"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are distributed wide-column stores on Hadoop; Accumulo adds cell-level security labels that HBase does not provide."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null

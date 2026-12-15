@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wezterm"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WezTerm"
 aliases: ["wezterm terminal"]
@@ -35,12 +35,12 @@ software_status:
   note: "Actively maintained GPU terminal with Lua configuration; also usable as a multiplexer over SSH domains."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "20240203-110809-5046fc22"
-  tracked_majors: []
+  tracked_majors: [{"major": "20240203", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a fast GPU terminal with ligatures, tabs/panes, and image protocols on Linux, macOS, and Windows.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,13 @@ fit:
 relationships:
   - {target_id: "tech:ghostty", relation: "alternative_to", conditions: "Both are modern GPU terminal emulators; WezTerm emphasises Lua configurability and multiplexing domains.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "WezTerm panes/tabs can host tmux sessions, or its own multiplexer can replace tmux for local sessions.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:alacritty"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "WezTerm is a GPU-accelerated terminal emulator with multiplexing, while Alacritty is a GPU-accelerated terminal emulator focused on rendering speed."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["terminal_shell", "filesystem_read", "filesystem_write"]

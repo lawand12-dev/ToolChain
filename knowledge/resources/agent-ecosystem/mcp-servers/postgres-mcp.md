@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:postgres-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: PostgreSQL MCP Server
 aliases:
@@ -52,13 +52,13 @@ software_status:
   note: 'Archived: moved to modelcontextprotocol/servers-archived (reference servers no longer maintained); prefer a maintained PostgreSQL MCP server for new production use.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: "0.6.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs read-only schema inspection and read-only SQL queries against a PostgreSQL database you can connect to.
@@ -81,6 +81,20 @@ relationships:
   conditions: Connects to a PostgreSQL database via connection string and exposes schema resources plus a read-only query tool.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The archived server-postgres package implements the Model Context Protocol with read-only schema and query tools."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:mongodb-mcp-server"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are database MCP servers; the archived postgres server targets PostgreSQL while mongodb-mcp-server targets MongoDB and Atlas."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: npm

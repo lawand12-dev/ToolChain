@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rxjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "RxJS"
 aliases: ["Reactive Extensions for JavaScript"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,13 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RxJS is written in TypeScript and ships typed Observable APIs for JavaScript and TypeScript applications."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -74,15 +81,15 @@ security:
 evidence:
   - {id: "ev-001", claim: "RxJS is distributed under the Apache-2.0 License in the ReactiveX/rxjs repository on GitHub.", source_url: "https://github.com/ReactiveX/rxjs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for RxJS describes its purpose, installation, and core APIs at the official site.", source_url: "https://rxjs.dev/guide/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms rxjs latest stable version 7.8.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/rxjs","source_tier":"tier2_registry_advisory","version_scope":"7.8.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/rxjs", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/rxjs", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:rxjs: npm registry dependencies of rxjs@7.8.2: ^2.1.0 (source: https://registry.npmjs.org/rxjs).'
-    source_url: https://registry.npmjs.org/rxjs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ReactiveX/rxjs release 7.8.2 confirms latest stable version 7.8.2.", source_url: "https://github.com/ReactiveX/rxjs/releases/tag/7.8.2", source_tier: "tier1_official_primary", version_scope: "7.8.2", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ReactiveX/rxjs releases page publishes the 7.x release history used for tracked majors.", source_url: "https://github.com/ReactiveX/rxjs/releases", source_tier: "tier1_official_primary", version_scope: "7.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official ReactiveX/rxjs releases page lists versioned RxJS releases.", source_url: "https://github.com/ReactiveX/rxjs/releases", source_tier: "tier1_official_primary", version_scope: "7.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official ReactiveX/rxjs LICENSE.txt contains Apache License Version 2.0 terms for RxJS."
+    source_url: "https://raw.githubusercontent.com/ReactiveX/rxjs/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

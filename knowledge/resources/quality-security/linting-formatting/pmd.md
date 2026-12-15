@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pmd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PMD"
 aliases: ["pmd-source-analyzer"]
@@ -39,13 +39,13 @@ software_status:
   note: "Rulesets (rulesets/java/quickstart.xml etc.) select rule categories; custom XPath rules and designer tooling extend built-in rules."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "7.30.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A JVM/Apex codebase wants ruleset-driven static analysis for bugs, design, and style beyond Checkstyle in CI."
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Compare PMD ruleset/XPath analysis with Semgrep pattern-taint scanning for security rules."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:sonarqube"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PMD and SonarQube both perform static code analysis; PMD runs as a command-line analyser while SonarQube provides a server platform with dashboards."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:svn"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache Subversion (SVN)"
 aliases: ["SVN", "Subversion"]
@@ -32,12 +32,12 @@ software_status:
   note: "Mature centralised VCS; new projects default to Git, but SVN remains common in legacy and some enterprise/game/binary repos."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.15.0"
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You maintain SVN repositories, migrate from SVN, or integrate tools that still expect svn working copies.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,13 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "alternative_to", conditions: "Both are version control systems; SVN is centralised with a single server repository, Git is distributed with full local history.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mercurial", relation: "alternative_to", conditions: "Both are established VCS options; SVN is centralised, Mercurial is a distributed changeset-based DVCS.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:perforce"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Subversion and Perforce Helix Core are both centralised version control systems; Subversion is Apache-licensed open source while Perforce is proprietary."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "network_remote_access"]

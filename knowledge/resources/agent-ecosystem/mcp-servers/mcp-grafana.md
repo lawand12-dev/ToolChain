@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:mcp-grafana
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Grafana MCP Server
 aliases:
@@ -50,14 +50,14 @@ software_status:
   note: Official Grafana server; runs locally via uvx/binary/Docker/Helm against GRAFANA_URL.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "2.7.0"
   recommended_version: "2.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs dashboard, panel-query, alert, or logs/traces access in Grafana.
@@ -80,6 +80,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:grafana"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The server connects MCP clients to a Grafana instance configured with GRAFANA_URL and exposes dashboard tools."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+- target_id: "tech:loki"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The server exposes Loki logging query tools alongside Grafana dashboard tools."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: Go

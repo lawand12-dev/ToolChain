@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gdb"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GDB"
 aliases: ["gnu debugger"]
@@ -33,12 +33,12 @@ software_status:
   note: "The standard native debugger on Linux; macOS increasingly steers native debugging to LLDB/Xcode."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "18.1"
-  tracked_majors: []
+  tracked_majors: [{"major": "18", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You debug native crashes, inspect core dumps, or set conditional breakpoints in C/C++/Rust binaries.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "integrates_with", conditions: "VS Code's C/C++ tooling can launch gdb as the debug backend for native Linux programs via MI/DAP adapters.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:delve", relation: "alternative_to", conditions: "Both are source-level debuggers for compiled languages; gdb is multi-language native, Delve is Go-specific.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:lldb", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are source-level debuggers for compiled languages, with GDB covering many native targets and LLDB providing the LLVM debugger.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["target_process_control", "filesystem_read"]

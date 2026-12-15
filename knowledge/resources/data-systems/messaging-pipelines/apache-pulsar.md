@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:apache-pulsar
-record_revision: 1
+record_revision: 2
 kind: framework
 name: "Apache Pulsar"
 aliases: ["Pulsar"]
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -79,6 +79,13 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Both stream durable events over replicated topics; Pulsar adds native pub/sub and queueing semantics with BookKeeper storage.", evidence_ids: ["ev-002"]}
   - {target_id: tech:rabbitmq, relation: alternative_to, status: conditional, conditions: "Both broker messages; Pulsar scales topics as segmented logs with geo-replication while RabbitMQ focuses on routed queues.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nats"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pulsar is a distributed messaging and streaming platform with BookKeeper storage, while NATS is a lightweight messaging system for pub/sub and queues."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -91,25 +98,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Pulsar GitHub repository publishes Pulsar under the Apache License 2.0.", source_url: "https://github.com/apache/pulsar", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pulsar documentation describes topics, subscriptions, BookKeeper storage, geo-replication, and tiered storage.", source_url: "https://pulsar.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms apache/pulsar latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/pulsar/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:apache-pulsar: versions.tracked_majors (source: https://github.com/apache/pulsar/releases).'
-    source_url: https://github.com/apache/pulsar/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/pulsar release v5.0.1 confirms latest stable version 5.0.1.", source_url: "https://github.com/apache/pulsar/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/pulsar releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/apache/pulsar/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/pulsar LICENSE file states Pulsar is distributed under the Apache License 2.0."
+    source_url: "https://github.com/apache/pulsar/blob/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11). endoflife.date product ''apache-pulsar'' (https://endoflife.date/api/v1/products/apache-pulsar), latest c…'
-    source_url: https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/pulsar README.md presents the Apache Pulsar project."
+    source_url: "https://github.com/apache/pulsar/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/pulsar/releases?per_page=100&page=1). github releases apache/pulsar: major 1 last tag v1.18 published 2017-06-17; major 2 first tag v2.2…'
-    source_url: https://api.github.com/repos/apache/pulsar/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Pulsar standalone image tags and managed service versions should be confirmed at install time."

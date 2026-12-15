@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:couchdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache CouchDB"
 aliases: ["CouchDB"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "3.5.4"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Applications model data as JSON documents edited independently and synced between servers or edge devices.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: tech:mongodb, relation: alternative_to, status: conditional, conditions: "Both store JSON documents; CouchDB exposes replication and MapReduce views over HTTP while MongoDB uses its own query language and drivers.", evidence_ids: ["ev-002"]}
   - {target_id: tech:cosmosdb, relation: alternative_to, status: conditional, conditions: "Both are document stores with replication; CouchDB is self-hosted Apache-2.0 while Cosmos DB is a managed Azure service.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:couchbase", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both are distributed document databases, with CouchDB using HTTP and MapReduce views and Couchbase using a bucket and N1QL query model.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null

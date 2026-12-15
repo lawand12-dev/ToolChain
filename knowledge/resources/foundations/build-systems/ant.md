@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ant"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Apache Ant"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Predecessor of Maven/Gradle for Java builds; still maintained for legacy and custom build pipelines."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "1.10.18", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "1.10.18", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain legacy Java builds or need fine-grained XML task scripting for packaging/deploy steps around javac."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:maven", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Maven superseded Ant for most Java projects by adding convention-based lifecycle and dependency management.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:gradle", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Gradle combines Ant-style tasks with incremental builds and dependency management in Groovy/Kotlin DSLs.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:java"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ant is a Java-based build tool whose build files are executed by a Java runtime."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "build.xml tasks execute arbitrary commands; review imports/macros, and pin task libraries (Ivy/Jars) in version control."}
 evidence:
   - {"id": "ev-001", "claim": "The apache/ant repository LICENSE states Apache Ant is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/ant/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

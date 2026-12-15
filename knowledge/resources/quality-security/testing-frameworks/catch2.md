@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:catch2"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Catch2"
 aliases: ["catch2-cpp"]
@@ -39,13 +39,13 @@ software_status:
   note: "Catch2 v3 splits library into a compiled target linked via CMake (Catch2::Catch2WithMain); test registration uses TEST_CASE/SECTION macros."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.16.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A C++ codebase wants BDD-style TEST_CASE/SECTION tests, generators, and matchers integrated through CMake/CTest."
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Compare Catch2's compiled library/reporter set with doctest's single-header approach."
     status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:cmake"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Catch2 tutorial documents CMake integration for fetching and linking Catch2 in C++ test targets."
+    status: "verified"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"

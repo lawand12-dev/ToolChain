@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:polar"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Polar"
 aliases: ["Polar.sh"]
@@ -52,13 +52,13 @@ software_status:
   note: "Hosted Merchant-of-Record service rolls continuously; the open-source repository code is Apache-2.0 (see license evidence)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You sell a SaaS, AI/API or digital product worldwide and want subscriptions plus usage/credit billing with the vendor as Merchant of Record for tax, fraud and chargebacks."
@@ -77,6 +77,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Polar is an open-source billing platform and merchant of record for software companies, while Paddle is a merchant-of-record billing platform for SaaS and digital products."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:chargebee"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Polar is a merchant-of-record billing platform for software and AI companies, while Chargebee is a subscription billing platform using external payment gateways."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:adyen"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Polar handles merchant-of-record billing and sales tax through one API, while Adyen provides payment processing infrastructure through its own platform."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:

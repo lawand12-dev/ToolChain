@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:centrifugo"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Centrifugo"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ fit:
 relationships:
   - {target_id: "tech:redis", relation: "works_with", status: "conditional", conditions: "Centrifugo clusters can coordinate through Redis in distributed deployments when configured.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ably", relation: "alternative_to", status: "conditional", conditions: "Ably is managed SaaS pub/sub; Centrifugo is the self-hostable open-source server option.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:socket-io"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Socket.IO provides realtime client-server messaging inside an application, while Centrifugo is a standalone self-hosted pub/sub server."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -86,25 +93,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Centrifugo is distributed under the Apache License 2.0 in the centrifugal/centrifugo repository on GitHub.", source_url: "https://github.com/centrifugal/centrifugo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Centrifugo documentation describes the realtime messaging server, transports, server API, client SDKs, channels, presence, and history.", source_url: "https://centrifugal.github.io/centrifugo/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms centrifugal/centrifugo latest stable version 6.10.5 (accessed 2026-12-12).","source_url":"https://github.com/centrifugal/centrifugo/releases/tag/v6.10.5","source_tier":"tier2_registry_advisory","version_scope":"6.10.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:centrifugo: links.documentation (source: https://github.com/centrifugal/centrifugo).'
-    source_url: https://github.com/centrifugal/centrifugo
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official centrifugal/centrifugo release v6.10.5 confirms latest stable version 6.10.5.", source_url: "https://github.com/centrifugal/centrifugo/releases/tag/v6.10.5", source_tier: "tier1_official_primary", version_scope: "6.10.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official centrifugal/centrifugo repository presents Centrifugo as a scalable realtime messaging server with WebSocket, SSE, and HTTP streaming transports."
+    source_url: "https://github.com/centrifugal/centrifugo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:centrifugo: versions.tracked_majors (source: https://github.com/centrifugal/centrifugo/releases).'
-    source_url: https://github.com/centrifugal/centrifugo/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1). github releases centrifugal/centrifugo: major 0 last tag v0.3.0 published 2015-09-20; maj…'
-    source_url: https://api.github.com/repos/centrifugal/centrifugo/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official centrifugal/centrifugo releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/centrifugal/centrifugo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official centrifugal/centrifugo releases page lists versioned Centrifugo releases."
+    source_url: "https://github.com/centrifugal/centrifugo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Centrifugo version was not verified in this revision; check the official Centrifugo releases."
   - "Centrifugo Cloud pricing and feature boundaries were not verified in this revision."

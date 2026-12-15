@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buck2"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Buck2"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Open-source successor to Buck1; cells, Starlark BUCK/TARGETS files, and Rust implementation."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "calver", "latest_stable": "2026-12-01", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "calver", "latest_stable": "2026-12-01", "lts": null, "tracked_majors": [{"major": "2026", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You run a very large polyglot monorepo and need hermetic, remotely cacheable builds of C++/Rust/Java/Python targets with a precise action graph."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:bazel", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Buck2 and Bazel both offer hermetic Starlark-based monorepo builds with remote caching at large scale.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Buck2 builds Rust targets as first-class citizens in Meta-scale polyglot monorepos.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:cmake"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Buck2 and CMake both build software projects; Buck2 targets hermetic large-scale monorepo builds while CMake generates native build systems."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Buck2 executes Starlark and toolchain actions from your repo; pin toolchains/materialisations and treat remote-cache contents as trusted build inputs."}
 evidence:
   - {"id": "ev-001", "claim": "The facebook/buck2 repository LICENSE states Buck2 is distributed under the Apache License 2.0.", "source_url": "https://github.com/facebook/buck2/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

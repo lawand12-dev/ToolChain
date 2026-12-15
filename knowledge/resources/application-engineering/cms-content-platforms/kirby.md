@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kirby"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Kirby CMS"
 aliases: ["Kirby"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Kirby is a PHP CMS run on a PHP web server with the Panel and templates.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress stores content in a database with a plugin ecosystem; Kirby stores content as files with blueprints.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:craft"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Craft is a database-backed developer-led PHP CMS; Kirby is a proprietary flat-file PHP CMS with no database requirement."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -79,25 +86,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kirby's LICENSE.md states Kirby is not free and requires a purchased license for production, so no SPDX identifier is claimed.", source_url: "https://github.com/getkirby/kirby/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kirby documentation covers installation, the Panel, blueprints, templates, and content structure for the file-based CMS.", source_url: "https://getkirby.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms getkirby/kirby latest stable version 6.0.2 (accessed 2026-12-12).","source_url":"https://github.com/getkirby/kirby/releases/tag/6.0.2","source_tier":"tier2_registry_advisory","version_scope":"6.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kirby: versions.tracked_majors (source: https://github.com/getkirby/kirby/releases).'
-    source_url: https://github.com/getkirby/kirby/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official getkirby/kirby release 6.0.2 confirms latest stable version 6.0.2.", source_url: "https://github.com/getkirby/kirby/releases/tag/6.0.2", source_tier: "tier1_official_primary", version_scope: "6.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official getkirby/kirby releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/getkirby/kirby/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official getkirby/kirby LICENSE.md is the Kirby License Agreement governing use of Kirby source."
+    source_url: "https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:kirby: license.spdx (source: https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/getkirby/kirby/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kirby/releases/4). endoflife.date product ''kirby'' (https://endoflife.date/api/v1/products/kirby), latest cycle ''6'', observed 2026-12-…'
-    source_url: https://endoflife.date/api/v1/products/kirby/releases/4
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official getkirby/kirby releases page lists versioned Kirby releases."
+    source_url: "https://github.com/getkirby/kirby/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:kirby: pricing.tiers (source: https://getkirby.com/buy).'
     source_url: https://getkirby.com/buy

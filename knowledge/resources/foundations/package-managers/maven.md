@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:maven"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Apache Maven"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Builds are declared in pom.xml; artifacts resolve from Maven Central by default."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "3.10.3", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "3.10.3", "lts": null, "tracked_majors": [{"major": "3", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain JVM projects (especially legacy/enterprise) declared in pom.xml and need Maven Central resolution plus the standard lifecycle."
@@ -41,6 +41,8 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:java", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Maven builds and resolves dependencies for Java/JVM projects declared in pom.xml.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:gradle", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both build JVM projects, with Maven using a declarative POM lifecycle and Gradle using a flexible Groovy or Kotlin build DSL.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ant", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both automate JVM build tasks, with Maven and Gradle managing dependencies and Ant providing a minimal XML task runner.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Plugins execute at build time: pin plugin versions in the POM and audit settings.xml mirrors before enterprise builds."}
 evidence:
   - {"id": "ev-001", "claim": "The apache/maven repository LICENSE states Apache Maven is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/maven/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

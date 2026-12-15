@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:electron-forge"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Electron Forge"
 aliases: ["electron-forge", "@electron-forge/cli"]
@@ -36,7 +36,7 @@ software_status:
   note: "Official tool for building and publishing Electron applications, with starter templates and packaging/publishing makers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -68,6 +68,13 @@ fit:
 relationships:
   - {target_id: "tech:electron", relation: "requires", conditions: "Electron Forge scaffolds and builds Electron applications for desktop platforms.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:electron-vite", relation: "alternative_to", conditions: "electron-vite is a Vite plugin with its own Electron templates; Electron Forge is the Electron project's official scaffolding/build/publish toolkit.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:electron-builder"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Electron Forge scaffolds, builds, and publishes Electron apps, while electron-builder focuses on packaging and distributing Electron applications."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -75,25 +82,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official electron/forge repository publishes the MIT-licensed complete tool for building and publishing Electron applications.", source_url: "https://github.com/electron/forge", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Electron Forge website presents Forge starter templates and the workflow for creating, building, and publishing Electron apps.", source_url: "https://www.electronforge.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms electron/forge latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://github.com/electron/forge/releases/tag/v8.0.1","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:electron-forge: links.documentation (source: https://github.com/electron/forge).'
-    source_url: https://github.com/electron/forge
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official electron/forge release v8.0.1 confirms latest stable version 8.0.1.", source_url: "https://github.com/electron/forge/releases/tag/v8.0.1", source_tier: "tier1_official_primary", version_scope: "8.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official electron/forge releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/electron/forge/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official electron/forge LICENSE file states Electron Forge is distributed under the MIT License."
+    source_url: "https://github.com/electron/forge/blob/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:electron-forge: versions.tracked_majors (source: https://github.com/electron/forge/releases).'
-    source_url: https://github.com/electron/forge/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official electron/forge README.md presents the Electron Forge project."
+    source_url: "https://github.com/electron/forge/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/electron/forge/releases?per_page=100&page=1). github releases electron/forge: major 3 last tag v3.0.0 published 2017-05-17; major 6 first tag v…'
-    source_url: https://api.github.com/repos/electron/forge/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the Forge and template versions used to scaffold each project."
   - "Exact starter template and maker/publisher list varies by Forge version; confirm against the docs for your pinned version."

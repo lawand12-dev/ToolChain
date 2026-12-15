@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:make"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: GNU Make
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: Ubiquitous on Unix; Windows users typically rely on bundled or MSYS2 builds.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "4.4.1", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "4.4.1", lts: null, tracked_majors: [{major: "4", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: You build incrementally from Makefiles, wrap compiler invocations, or need a universally installed build driver.
@@ -40,6 +40,7 @@ fit:
 relationships:
   - {target_id: 'tech:cmake', relation: works_with, source_version_range: null, target_version_range: null, conditions: CMake commonly generates Makefiles that GNU Make then executes., status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:ninja', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'GNU Make and Ninja are both incremental build executors; Ninja favours generated, precise graphs.', status: verified, evidence_ids: [ev-002]}
+  - {target_id: "tech:meson", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both drive incremental builds, with GNU Make executing Makefile dependency graphs and Meson configuring builds that generate Ninja or Make files.", status: "conditional", evidence_ids: ["ev-002"]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write], trust_notes: Makefile recipes run shell commands with your privileges; review third-party Makefiles before running make.}
 evidence:
   - {id: ev-001, claim: 'GNU Make is distributed under the GNU General Public License version 3 or later, per the GNU Make manual''s licence notices.', source_url: 'https://www.gnu.org/software/make/manual/html_node/index.html', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}

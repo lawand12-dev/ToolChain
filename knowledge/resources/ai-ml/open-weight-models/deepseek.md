@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:deepseek
-record_revision: 2
+record_revision: 3
 kind: ai_model
 name: DeepSeek (V3 & R1 Open-Weight Family)
 aliases:
@@ -53,13 +53,13 @@ software_status:
   note: Includes DeepSeek-V3.2 general MoE models and DeepSeek-R1 reasoning models plus distilled dense variants.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: 2026-12-15
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: DeepSeek-V3.2
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: You want MIT-licensed open-weight models with strong coding and reasoning accuracy that you can self-host via vLLM or SGLang on private GPUs.

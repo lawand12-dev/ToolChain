@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:composio-awesome-claude-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Awesome Claude Skills (Composio)
 aliases:
@@ -47,7 +47,7 @@ software_status:
   note: Curated index maintained by Composio; linked skills carry their own licences.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -84,6 +84,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "skill:awesome-claude-code"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are curated lists of Claude Code skills and resources; the ComposioHQ list focuses on Claude Skills for customizing Claude workflows."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null

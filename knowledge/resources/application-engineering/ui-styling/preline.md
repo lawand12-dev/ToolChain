@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:preline"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Preline UI"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "Preline core is open source under MIT; Pro products use the Preline UI Fair Use licence."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -79,6 +79,13 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:daisyui"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide components built on Tailwind CSS; Preline ships interactive JavaScript components while daisyUI is a class-based Tailwind styling library."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -88,31 +95,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The htmlstreamofficial/preline repository distributes Preline core under the MIT License.", source_url: "https://github.com/htmlstreamofficial/preline", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Preline site presents a free Tailwind CSS component library with Pro blocks, templates, and framework guides.", source_url: "https://preline.co", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms preline latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/preline","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:preline: versions.tracked_majors (source: https://registry.npmjs.org/preline).'
-    source_url: https://registry.npmjs.org/preline
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official htmlstreamofficial/preline release v5.1.0 confirms latest stable version 5.1.0.", source_url: "https://github.com/htmlstreamofficial/preline/releases/tag/v5.1.0", source_tier: "tier1_official_primary", version_scope: "5.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official htmlstreamofficial/preline releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/htmlstreamofficial/preline/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official htmlstreamofficial/preline LICENSE file states Preline UI is released under dual MIT and Preline UI Fair Use License terms."
+    source_url: "https://raw.githubusercontent.com/htmlstreamofficial/preline/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:culori for tech:preline: npm registry dependencies of preline@5.1.0: ^4.0.2 (source: https://registry.npmjs.org/preline).'
-    source_url: https://registry.npmjs.org/preline
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:preline: pricing.tiers (source: https://preline.co/pricing/).'
     source_url: https://preline.co/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/preline). npm time: major 1 last published 2023-06-10; major 3 first published 2025-03-04; zero publishes since'
-    source_url: https://registry.npmjs.org/preline
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official htmlstreamofficial/preline releases page lists versioned Preline releases."
+    source_url: "https://github.com/htmlstreamofficial/preline/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
   - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."

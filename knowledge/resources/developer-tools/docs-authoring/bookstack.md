@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bookstack"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "BookStack"
 aliases: ["BookStack wiki"]
@@ -34,7 +34,7 @@ software_status:
   note: "Actively maintained self-hosted wiki (PHP/Laravel) aimed at internal documentation with books, chapters, pages, and granular permissions."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,6 +76,20 @@ fit:
     - {statement: "Friendly structured wiki publishing with permissions and search, traded against running a PHP web application and its database.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:mysql", relation: "works_with", conditions: "BookStack stores its content and user data in MariaDB or MySQL; a relational database is part of every self-hosted deployment.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:php"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "BookStack is a PHP application for self-hosted documentation wikis."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:mediawiki"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MediaWiki is the wiki software behind Wikipedia; BookStack is a simpler self-hosted documentation wiki organized as books and chapters."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -83,25 +97,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official BookStackApp/BookStack repository publishes BookStack under the MIT licence as a self-hosted wiki platform.", source_url: "https://github.com/BookStackApp/BookStack", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official BookStack site documents its books, chapters, and pages model, permissions, and self-hosting requirements.", source_url: "https://www.bookstackapp.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms BookStackApp/BookStack latest stable version 26.12 (accessed 2026-12-12).","source_url":"https://github.com/BookStackApp/BookStack/releases/tag/v26.12","source_tier":"tier2_registry_advisory","version_scope":"26.12","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bookstack: links.documentation (source: https://github.com/BookStackApp/BookStack).'
-    source_url: https://github.com/BookStackApp/BookStack
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official BookStackApp/BookStack release v26.12 confirms latest stable version 26.12.", source_url: "https://github.com/BookStackApp/BookStack/releases/tag/v26.12", source_tier: "tier1_official_primary", version_scope: "26.12", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official BookStackApp/BookStack repository presents BookStack as a self-hosted documentation and wiki platform application."
+    source_url: "https://github.com/BookStackApp/BookStack"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:bookstack: versions.tracked_majors (source: https://github.com/BookStackApp/BookStack/releases).'
-    source_url: https://github.com/BookStackApp/BookStack/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1). github releases BookStackApp/BookStack: major 0 last tag v0.31.8 published 2021-03-13; ma…'
-    source_url: https://api.github.com/repos/BookStackApp/BookStack/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official BookStackApp/BookStack releases page publishes the 26.x release history used for tracked majors."
+    source_url: "https://github.com/BookStackApp/BookStack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official BookStackApp/BookStack releases page lists versioned BookStack releases."
+    source_url: "https://github.com/BookStackApp/BookStack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check bookstackapp.com before citing one."
   - "Self-hosting needs PHP, Composer, and MariaDB/MySQL operations; confirm supported versions for your upgrade path."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terra"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Terra"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Terra is maintained as a research-oriented language whose releases follow upstream development pace."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.2.2", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "1.2.2", lts: null, tracked_majors: [{major: "1", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build performance-critical libraries or DSLs inside embedded Lua and need C-like control with metaprogramming."
@@ -41,6 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:lua", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Terra extends Lua and runs Terra code alongside Lua at runtime.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:llvm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Terra compiles its low-level code to LLVM IR for native machine code.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Terra is a low-level systems language compiled through LLVM, while Rust is a systems language with ownership-based memory safety."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Terra code compiles to native code and can call C and Lua, so treat Terra libraries as privileged native code."}
 evidence:
   - {"id": "ev-001", "claim": "The terra-language/terra repository LICENSE states Terra is distributed under the MIT license.", "source_url": "https://github.com/terra-language/terra/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

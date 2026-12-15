@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:chatdev
-record_revision: 1
+record_revision: 2
 kind: framework
 name: ChatDev
 aliases:
@@ -49,13 +49,13 @@ software_status:
   note: Python multi-agent research framework; exact latest version and supported model matrix were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want a chat-driven multi-agent simulation of a software company that designs, codes, and tests a program from one request.
@@ -84,6 +84,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:crewai"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both orchestrate cooperating LLM agents, with ChatDev simulating software-company roles and CrewAI providing role-based agent crews."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:langgraph"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both build multi-agent LLM workflows, with ChatDev using software-company role phases and LangGraph using explicit graph state machines."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
