@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlmap"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "sqlmap"
 aliases: ["sqlmapproject-sqlmap"]
@@ -39,7 +39,7 @@ software_status:
   note: "Techniques cover boolean/time/union/error-based injection, DB enumeration, and file access on confirmed targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,20 @@ relationships:
     conditions: "Compare sqlmap focused SQL-injection exploitation with OWASP ZAP broader web app scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: ">=2.7,<4"
+    conditions: "sqlmap requires Python 2.7 or 3.x and runs core features with the standard library."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:metasploit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Metasploit ships an official sqlmap plugin that integrates sqlmap into its console."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -86,18 +100,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms sqlmapproject/sqlmap latest stable version 1.10 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official sqlmapproject/sqlmap release 1.10 confirms latest stable version 1.10 released 2026-01-01."
     source_url: https://github.com/sqlmapproject/sqlmap/releases/tag/1.10
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "1.10"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlmap: versions.tracked_majors (source: https://github.com/sqlmapproject/sqlmap/releases).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official sqlmapproject/sqlmap releases list the 1.x line and earlier release history with 1.x current."
     source_url: https://github.com/sqlmapproject/sqlmap/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sqlmap wiki states sqlmap requires Python 2.7 or 3.x and needs no third-party libraries for core features."
+    source_url: https://github.com/sqlmapproject/sqlmap/wiki/Dependencies
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Metasploit API documentation describes the Msf::Plugin::Sqlmap plugin that integrates sqlmap into Metasploit."
+    source_url: https://docs.metasploit.com/api/Msf/Plugin/Sqlmap.html
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable sqlmap version was not pinned in this entry; check GitHub releases before pinning."
   - "Technique/payload coverage varies by release and target stack; verify against your authorised test target."

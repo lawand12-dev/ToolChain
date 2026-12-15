@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:owasp-zap"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "OWASP ZAP"
 aliases: ["zap", "ZAP", "OWASP Zed Attack Proxy"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained DAST scanner; v2.17.1 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -82,6 +82,13 @@ relationships:
     conditions: "ZAP DAST complements Semgrep SAST: static code patterns in CI, then runtime behavior checks against the deployed app."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:java"
+    relation: "requires"
+    source_version_range: ">=2.16"
+    target_version_range: ">=17"
+    conditions: "ZAP 2.16.0 and later requires Java 17 or newer per the official FAQ."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -101,6 +108,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official ZAP FAQ states ZAP 2.16.0 and later requires a minimum of Java 17."
+    source_url: https://www.zaproxy.org/faq/what-versions-of-java-are-supported/
+    source_tier: "tier1_official_primary"
+    version_scope: "2.17.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Marketplace add-on licensing for individual ZAP add-ons can differ from the Apache-2.0 core and should be checked per add-on."
 spec:

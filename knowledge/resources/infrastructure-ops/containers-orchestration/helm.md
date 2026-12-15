@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:helm"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Helm"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Helm is a client-side package manager for Kubernetes (Helm 3); there is no server-side Tiller component."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,20 @@ relationships:
     conditions: "Helm renders and installs chart manifests into a reachable Kubernetes cluster; kubectl-compatible kubeconfig access is required."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:argo-cd"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Argo CD renders Helm charts and values for Applications through its Helm integration."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:fluxcd"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flux reconciles Helm releases through its Helm Controller and HelmRelease resources."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -97,30 +111,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms helm/helm latest stable version 4.3.3 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official helm/helm release v4.3.3 confirms latest stable version 4.3.3 released 2026-12-06."
     source_url: https://github.com/helm/helm/releases/tag/v4.3.3
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "4.3.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:helm: versions.tracked_majors (source: https://github.com/helm/helm/releases).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official helm/helm releases list the 1.x, 3.x, and 4.x lines with 4.x current."
     source_url: https://github.com/helm/helm/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/helm/helm/releases?per_page=100&page=1). github releases helm/helm: major 1 last tag v1.2.1 published 2016-03-11; major 3 first tag v3.0.0 publ…'
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub releases API for helm/helm records the 4.x line and earlier major release history."
     source_url: https://api.github.com/repos/helm/helm/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/helm/helm/releases/tag/v4.3.3). GitHub GET /repos/helm/helm/releases/latest tag_name=v4.3.3 prerelease=false; tag stripped of leading v = 4.3.3 (dotted-n…'
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official helm/helm release v4.3.3 is a stable, non-prerelease release of Helm 4.3.3."
     source_url: https://github.com/helm/helm/releases/tag/v4.3.3
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    source_tier: "tier1_official_primary"
+    version_scope: "4.3.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Argo CD Helm documentation describes rendering Helm charts and values for Applications."
+    source_url: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Flux Helm Controller documentation describes managing Helm releases through HelmRelease resources."
+    source_url: https://fluxcd.io/flux/components/helm/
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Helm release number is not pinned in this entry; check helm/helm releases before pinning a version."
 spec:

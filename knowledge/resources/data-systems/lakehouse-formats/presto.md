@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:presto
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "PrestoDB"
 aliases: ["Presto"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,7 @@ fit:
 relationships:
   - {target_id: tech:trino, relation: alternative_to, status: conditional, conditions: "Both are distributed SQL query engines; PrestoDB is the original lineage while Trino is its community fork with separate release governance.", evidence_ids: ["ev-002"]}
   - {target_id: tech:iceberg, relation: works_with, status: conditional, conditions: "Presto connectors query Apache Iceberg tables stored on object storage or in catalogs in place.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Presto is a distributed multi-node SQL engine while DuckDB is an embedded single-process analytical database.", evidence_ids: ["ev-002", "ev-005"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -69,13 +70,14 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "PrestoDB GitHub repository publishes Presto under the Apache License 2.0.", source_url: "https://github.com/prestodb/presto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Presto documentation covers coordinators, workers, catalogs, connectors, and SQL querying.", source_url: "https://prestodb.io/docs/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms prestodb/presto latest stable version 0.300 (accessed 2026-12-12).","source_url":"https://github.com/prestodb/presto/releases/tag/0.300","source_tier":"tier2_registry_advisory","version_scope":"0.300","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:presto: versions.tracked_majors (source: https://github.com/prestodb/presto/releases).'
+  - {id: "ev-003", claim: "Official prestodb/presto release 0.300 confirms latest stable version 0.300 released 2026-11-04.", source_url: "https://github.com/prestodb/presto/releases/tag/0.300", source_tier: "tier1_official_primary", version_scope: "0.300", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official prestodb/presto releases list the 0.x line and earlier release history with 0.x current."
     source_url: https://github.com/prestodb/presto/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - {id: "ev-005", claim: "Official DuckDB documentation describes DuckDB as an in-process analytical SQL database.", source_url: "https://duckdb.org/docs/", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Presto connector feature support and managed service offerings were not verified in this record."

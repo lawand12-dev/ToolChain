@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ragas"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ragas"
 aliases: ["ragas"]
@@ -42,7 +42,7 @@ software_status:
   note: "Metric library for RAG/agent evaluation, typically scoring datasets with an LLM judge and embeddings."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -170,7 +170,7 @@ evidence:
   - {"id": "ev-001", "claim": "Ragas is licensed Apache-2.0 in its GitHub repository as a library for LLM/RAG evaluation metrics.", "source_url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Ragas documentation covers metrics such as faithfulness, answer relevancy, and context precision/recall for RAG evaluation.", "source_url": "https://vibrantlabsai.github.io/ragas/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": "Official vibrantlabsai/ragas pyproject.toml at tag v0.4.4 declares name \"ragas\" with dynamic version (no literal version or Latest marker; latest-stable not asserted).","source_url": "https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml","source_tier":"tier1_official_primary","version_scope":"0.4.4","observed_at": "2026-12-13"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ragas/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official vibrantlabsai/ragas release v0.4.4 confirms latest stable version 0.4.4 released 2026-11-14.", source_url: "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4", source_tier: "tier1_official_primary", version_scope: "0.4.4", observed_at: "2026-12-15"}
   - id: ev-005
     claim: "ragas@0.4.4 (official vibrantlabsai/ragas pyproject.toml at tag v0.4.4) requires numpy>=1.21.0,<3.0.0."
     source_url: https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml

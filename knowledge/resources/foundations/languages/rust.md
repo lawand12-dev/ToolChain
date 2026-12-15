@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:rust
-record_revision: 3
+record_revision: 4
 kind: language
 name: Rust
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: 6-week release train with backward-compatible editions (2021, 2024).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -138,12 +138,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: '2026-12-11'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rust: versions.tracked_majors (source: https://github.com/rust-lang/rust/releases).'
+  - id: "ev-005"
+    claim: "Official rust-lang/rust releases confirm latest stable 1.100.1 released 2026-11-27 and the 1.x line remains current."
     source_url: https://github.com/rust-lang/rust/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Specific latest minor release number beyond the 1.x rolling release train is updated dynamically.
 spec:

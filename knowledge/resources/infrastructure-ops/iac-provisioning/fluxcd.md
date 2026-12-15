@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fluxcd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Flux CD"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Flux is a modular toolkit (source, kustomize, helm, notification, image-reflector/automation controllers) bootstrapped by the flux CLI."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,20 @@ relationships:
     conditions: "Flux controllers run in-cluster and reconcile Git-sourced manifests into Kubernetes resources."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flux reconciles Helm releases through its Helm Controller and HelmRelease resources."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:argo-cd"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Kubernetes GitOps continuous delivery tools; Flux uses toolkit controllers while Argo CD centers on Application CRDs and a UI."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -89,18 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms fluxcd/flux2 latest stable version 2.10.2 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official fluxcd/flux2 release v2.10.2 confirms latest stable version 2.10.2 released 2026-12-10."
     source_url: https://github.com/fluxcd/flux2/releases/tag/v2.10.2
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "2.10.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fluxcd: versions.tracked_majors (source: https://github.com/fluxcd/flux2/releases).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official fluxcd/flux2 releases list the 2.x line and earlier release history with 2.x current."
     source_url: https://github.com/fluxcd/flux2/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Flux Helm Controller documentation describes declaratively managing Helm chart releases with HelmRelease resources."
+    source_url: https://fluxcd.io/flux/components/helm/
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Argo CD documentation describes Argo CD as a declarative GitOps continuous delivery tool for Kubernetes."
+    source_url: https://argo-cd.readthedocs.io/en/stable/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Flux release number is not pinned in this entry; check fluxcd/flux2 releases before pinning."
 spec:
