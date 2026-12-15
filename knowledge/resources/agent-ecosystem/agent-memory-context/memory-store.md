@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:memory-store"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Memory Store"
 aliases: ["MemStore", "mem.store"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://mem.store"
 links:
   official_site: "https://mem.store"
-  documentation: null
+  documentation: "https://mem.store/guide"
   repository: null
   changelog: null
   pricing: null
@@ -44,13 +44,13 @@ software_status:
   note: "Hosted MCP service at mem.store/mcp; YC lists the company as Memory Store (memory.store)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your team's agents work across sessions and need shared context: check-ins, recorded decisions, and recall of teammates' work."
@@ -71,6 +71,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Both store agent memory retrievable across sessions; MemStore is a team-shared MCP memory with checkin/record/recall, Mem0 is an embeddable memory layer."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:supermemory"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both store agent memory retrievable across sessions; MemStore is team-shared and team-visible by default, while Supermemory provides a memory layer for agents and apps."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:letta"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both give agents persistent memory across sessions; MemStore records team-visible checkins via MCP, while Letta maintains agent state in its own runtime."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -98,12 +112,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:memory-store: license.spdx (source: https://mem.store).'
-    source_url: https://mem.store
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official MemStore terms page presents the terms governing the shared-memory MCP service."
+    source_url: "https://mem.store/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Data retention, export/deletion behaviour, and auth details beyond MCP client sign-in were not pinned here."
 spec:

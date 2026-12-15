@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:thunder-client"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Thunder Client"
 aliases: ["Thunder Client API client"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.thunderclient.com/"
 links:
   official_site: "https://www.thunderclient.com/"
-  documentation: null
+  documentation: "https://docs.thunderclient.com/"
   repository: null
 license:
   spdx: Proprietary
@@ -45,12 +45,12 @@ software_status:
   note: "Popular VS Code-native API client; the extension is distributed through the marketplace rather than as an open-source repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.2.7"
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You live in VS Code and want REST and GraphQL requests, collections, and environments without leaving the editor.", evidence_ids: ["ev-002"]}
@@ -63,6 +63,13 @@ fit:
 relationships:
   - {target_id: "tech:postman", relation: "alternative_to", conditions: "Both test REST and GraphQL APIs; Thunder Client embeds the client in VS Code, Postman is a standalone desktop and cloud platform.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "works_with", conditions: "Thunder Client runs as a VS Code extension inside the editor, using VS Code workspaces to store collections and settings.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:insomnia"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are API clients for debugging REST and GraphQL requests; Thunder Client embeds in VS Code while Insomnia is a standalone desktop app."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -72,12 +79,12 @@ evidence:
   - {id: "ev-002", claim: "The Visual Studio Marketplace listing documents Thunder Client's REST and GraphQL client features inside VS Code.", source_url: "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.2.7 confirmed via Official VS Code Marketplace listing for Thunder Client (publisher distribution channel): Versions list top entry version 3.2.7, lastUpdated Mon, 23 Nov 2026, above 3.2.6/3.2.5. (accessed 2026-12-12).", "source_url": "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client", "source_tier": "tier1_official_primary", "version_scope": "3.2.7", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Pricing page: Free $0/user/month, Starter $3/user/month, Business $7/user/month, Enterprise $16/user/month. (accessed 2026-12-12).", "source_url": "https://www.thunderclient.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:thunder-client: license.spdx (source: https://www.thunderclient.com/).'
-    source_url: https://www.thunderclient.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Thunder Client Terms of Service page presents the proprietary terms governing the Thunder Client extension."
+    source_url: "https://www.thunderclient.com/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:thunder-client: pricing.tiers (source: https://www.thunderclient.com/pricing).'
     source_url: https://www.thunderclient.com/pricing

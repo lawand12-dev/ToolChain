@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rpgmaker"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "RPG Maker"
 aliases: ["RPG Maker MZ"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["desktop"]
 maintainer: {name: "Gotcha Games", type: "company", url: "https://www.rpgmakerweb.com"}
-links: {official_site: "https://www.rpgmakerweb.com", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.rpgmakerweb.com", documentation: "https://www.rpgmakerweb.com/support", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -32,13 +32,13 @@ software_status:
   note: "This record covers the RPG Maker series generally; editor features and export formats vary by version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.9.1
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You create 2D RPGs in a visual editor with maps, events, dialogue, and database-driven systems.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is an open-source code-first engine; RPG Maker is a proprietary visual 2D RPG creator.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity builds games across genres in C#; RPG Maker focuses on database-driven 2D RPGs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:unreal"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are game engines with visual editors; RPG Maker focuses on database-driven 2D RPGs while Unreal targets high-end 3D games in C++."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,18 +67,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "RPG Maker is commercial proprietary software; exact licence terms per version were not pinned in this revision.", source_url: "https://www.rpgmakerweb.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official RPG Maker site presents RPG Maker tools for creating 2D RPG games with visual editing and exports.", source_url: "https://www.rpgmakerweb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:rpgmaker: license.spdx (source: https://www.rpgmakerweb.com).'
-    source_url: https://www.rpgmakerweb.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official RPG Maker site presents RPG Maker as commercial proprietary software for creating 2D RPGs."
+    source_url: "https://www.rpgmakerweb.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rpgmaker: versions.latest_stable (source: https://store.steampowered.com/news/app/1096900/view/512956388211687435).'
-    source_url: https://store.steampowered.com/news/app/1096900/view/512956388211687435
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official RPG Maker MZ product page presents RPG Maker MZ as the current RPG Maker editor in the series."
+    source_url: "https://www.rpgmakerweb.com/products/rpg-maker-mz"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:rpgmaker: pricing.tiers (source: https://www.rpgmakerweb.com/products).'
     source_url: https://www.rpgmakerweb.com/products

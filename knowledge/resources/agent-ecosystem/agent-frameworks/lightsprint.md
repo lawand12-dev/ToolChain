@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lightsprint"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "LightSprint"
 aliases: []
@@ -15,7 +15,7 @@ maintainer:
   url: "https://lightsprint.ai"
 links:
   official_site: "https://lightsprint.ai"
-  documentation: null
+  documentation: "https://app.lightsprint.ai/docs/"
   repository: null
   changelog: null
   pricing: "https://lightsprint.ai/pricing"
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted workspace rolls continuously; no pinned service version is recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Non-engineers (PMs/designers/ops) should ship changes on a real codebase via agents while engineering keeps merge approval."
@@ -74,6 +74,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:devin"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both use cloud agents to ship changes on a codebase; LightSprint is a shared team workspace where non-engineers build while engineering approves merges."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:replit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both run agents in cloud sandboxes on your codebase; LightSprint focuses on team approval workflows and bring-your-own model keys."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -101,12 +115,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lightsprint: license.spdx (source: https://lightsprint.ai/pricing).'
-    source_url: https://lightsprint.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official LightSprint terms page presents the terms governing the shared cloud workspace service."
+    source_url: "https://lightsprint.ai/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Public REST API/SDK surface and exact auth methods were not pinned here; check official docs before integrating."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bird"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Bird (MessageBird)"
 aliases: ["MessageBird", "Bird"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["managed-saas", "api-first", "messaging", "email"]
 maintainer: {name: "Bird", type: "company", url: "https://www.bird.com"}
-links: {official_site: "https://www.bird.com", documentation: null, repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.bird.com", documentation: "https://bird.com/docs/api", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -32,13 +32,13 @@ software_status:
   note: "MessageBird rebranded to Bird; accounts and APIs may appear under either name depending on the product surface."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your app sends SMS, voice, email, or verifies users through Bird communications APIs.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,20 @@ fit:
     - {statement: "Bird abstracts global communications channels behind APIs, traded against usage pricing and vendor lock-in.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:twilio", relation: "alternative_to", status: "conditional", conditions: "Twilio is a broad cloud communications platform; Bird competes across messaging, voice, and engagement APIs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vonage"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cloud communications platforms offering messaging and voice APIs; Bird also spans email and engagement APIs."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:sendgrid"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide transactional email APIs; Bird bundles email with SMS and voice, while SendGrid focuses on email delivery."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -59,12 +73,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bird at bird.com is the rebranded MessageBird cloud communications platform; exact proprietary terms and rates were not pinned here.", source_url: "https://www.bird.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Bird presents messaging, voice, and customer-engagement APIs for applications under the Bird brand.", source_url: "https://www.bird.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:bird: license.spdx (source: https://www.bird.com).'
-    source_url: https://www.bird.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Bird terms page presents the legal terms for the Bird communications platform."
+    source_url: "https://bird.com/legal/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://bird.com/en-de/resources/updates). Bird platform changelog entries dated/feature only: ''SIP trunks receive the dialed number in To — Dec 8, 2026 ·…'
     source_url: https://bird.com/en-de/resources/updates

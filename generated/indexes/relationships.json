@@ -31777,6 +31777,18 @@
         ]
       },
       {
+        "source_id": "tech:eslint-config-prettier",
+        "target_id": "tech:biome",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both handle formatting alongside linting; eslint-config-prettier makes ESLint and Prettier coexist, while Biome combines linting and formatting in one binary.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:oxc",
         "target_id": "tech:biome",
         "relation": "alternative_to",
@@ -32047,6 +32059,28 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Twilio is a broad cloud communications platform; Bird competes across messaging, voice, and engagement APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vonage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are cloud communications platforms offering messaging and voice APIs; Bird also spans email and engagement APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sendgrid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide transactional email APIs; Bird bundles email with SMS and voice, while SendGrid focuses on email delivery.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -61290,6 +61324,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:sqlectron",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are cross-platform SQL clients; DbVisualizer is a proprietary Java app across relational engines, while Sqlectron is open source and Electron-based.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -65262,6 +65307,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both are hosted autonomous coding agents opening PRs; Jules is Google's (winding down Dec 2026), Devin is Cognition's ongoing service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:lightsprint",
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both use cloud agents to ship changes on a codebase; LightSprint is a shared team workspace where non-engineers build while engineering approves merges.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -77583,6 +77640,28 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "target_id": "tech:prettier",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "eslint-config-prettier turns off ESLint rules that conflict with Prettier so both tools run together without fighting over formatting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:biome",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both handle formatting alongside linting; eslint-config-prettier makes ESLint and Prettier coexist, while Biome combines linting and formatting in one binary.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": []
@@ -88206,7 +88285,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:st",
+        "target_id": "tech:foot",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are minimal Linux terminals; st is X11-only and configured by editing C source, while foot is Wayland-native with a config file.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:foreman": {
     "outgoing": [
@@ -112265,6 +112357,18 @@
         ]
       },
       {
+        "source_id": "tech:thunder-client",
+        "target_id": "tech:insomnia",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are API clients for debugging REST and GraphQL requests; Thunder Client embeds in VS Code while Insomnia is a standalone desktop app.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:yaak",
         "target_id": "tech:insomnia",
         "relation": "alternative_to",
@@ -127376,6 +127480,18 @@
         ]
       },
       {
+        "source_id": "tech:memory-store",
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory across sessions; MemStore records team-visible checkins via MCP, while Letta maintains agent state in its own runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:supermemory",
         "target_id": "tech:letta",
         "relation": "alternative_to",
@@ -128700,6 +128816,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both use cloud agents to ship changes on a codebase; LightSprint is a shared team workspace where non-engineers build while engineering approves merges.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:replit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run agents in cloud sandboxes on your codebase; LightSprint focuses on team approval workflows and bring-your-own model keys.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -139578,6 +139716,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both store agent memory retrievable across sessions; MemStore is a team-shared MCP memory with checkin/record/recall, Mem0 is an embeddable memory layer.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:supermemory",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both store agent memory retrievable across sessions; MemStore is team-shared and team-visible by default, while Supermemory provides a memory layer for agents and apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:letta",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory across sessions; MemStore records team-visible checkins via MCP, while Letta maintains agent state in its own runtime.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -166689,6 +166849,18 @@
         ]
       },
       {
+        "source_id": "tech:putty",
+        "target_id": "tech:openssh",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide SSH client access; PuTTY is a Windows GUI client with bundled key tools, while OpenSSH is the OpenBSD command-line suite.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:rsync",
         "target_id": "tech:openssh",
         "relation": "works_with",
@@ -166699,6 +166871,18 @@
         "evidence_ids": [
           "ev-002",
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:winscp",
+        "target_id": "tech:openssh",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WinSCP can authenticate with PuTTYgen/Pageant or OpenSSH-style keys for SFTP sessions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -185861,6 +186045,18 @@
         ]
       },
       {
+        "source_id": "tech:eslint-config-prettier",
+        "target_id": "tech:prettier",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "eslint-config-prettier turns off ESLint rules that conflict with Prettier so both tools run together without fighting over formatting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:eslint-plugin-promise",
         "target_id": "tech:prettier",
         "relation": "works_with",
@@ -190391,6 +190587,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:openssh",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide SSH client access; PuTTY is a Windows GUI client with bundled key tools, while OpenSSH is the OpenBSD command-line suite.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:waveterm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal clients with SSH support; PuTTY is a single-purpose Windows SSH/Telnet client, while WaveTerm is a cross-platform AI terminal.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -215637,6 +215855,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:lightsprint",
+        "target_id": "tech:replit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run agents in cloud sandboxes on your codebase; LightSprint focuses on team approval workflows and bring-your-own model keys.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:stackblitz",
         "target_id": "tech:replit",
         "relation": "alternative_to",
@@ -219119,6 +219349,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:unreal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are game engines with visual editors; RPG Maker focuses on database-driven 2D RPGs while Unreal targets high-end 3D games in C++.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -219526,6 +219767,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Wget retrieves files over HTTP and FTP with resume and mirroring, while rsync synchronises files and directories efficiently.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:winscp",
+        "target_id": "tech:rsync",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both synchronize files with remote hosts; WinSCP provides GUI SFTP browsing and sync on Windows, while rsync provides delta-transfer synchronization from the command line.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -227380,6 +227633,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:bird",
+        "target_id": "tech:sendgrid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide transactional email APIs; Bird bundles email with SMS and voice, while SendGrid focuses on email delivery.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -236546,7 +236811,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:dbvisualizer",
+        "target_id": "tech:sqlectron",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are cross-platform SQL clients; DbVisualizer is a proprietary Java app across relational engines, while Sqlectron is open source and Electron-based.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:sqlfluff": {
     "outgoing": [
@@ -237930,6 +238208,17 @@
         "relation": "alternative_to",
         "conditions": "Both are fast Linux terminals; st stays minimal and patch-driven, Kitty bundles graphics, ligatures, and kittens built in.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:foot",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are minimal Linux terminals; st is X11-only and configured by editing C source, while foot is Wayland-native with a config file.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -241733,6 +242022,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:memory-store",
+        "target_id": "tech:supermemory",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both store agent memory retrievable across sessions; MemStore is team-shared and team-visible by default, while Supermemory provides a memory layer for agents and apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -249612,6 +249913,17 @@
         "relation": "works_with",
         "conditions": "Thunder Client runs as a VS Code extension inside the editor, using VS Code workspaces to store collections and settings.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:insomnia",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are API clients for debugging REST and GraphQL requests; Thunder Client embeds in VS Code while Insomnia is a standalone desktop app.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -263237,6 +263549,18 @@
         ]
       },
       {
+        "source_id": "tech:rpgmaker",
+        "target_id": "tech:unreal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are game engines with visual editors; RPG Maker focuses on database-driven 2D RPGs while Unreal targets high-end 3D games in C++.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:stride",
         "target_id": "tech:unreal",
         "relation": "alternative_to",
@@ -270304,6 +270628,18 @@
         ]
       },
       {
+        "source_id": "tech:bird",
+        "target_id": "tech:vonage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are cloud communications platforms offering messaging and voice APIs; Bird also spans email and engagement APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:twilio",
         "target_id": "tech:vonage",
         "relation": "alternative_to",
@@ -273233,7 +273569,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:putty",
+        "target_id": "tech:waveterm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal clients with SSH support; PuTTY is a single-purpose Windows SSH/Telnet client, while WaveTerm is a cross-platform AI terminal.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:wcmatch": {
     "outgoing": [
@@ -276244,6 +276593,28 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:openssh",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "WinSCP can authenticate with PuTTYgen/Pageant or OpenSSH-style keys for SFTP sessions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:rsync",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both synchronize files with remote hosts; WinSCP provides GUI SFTP browsing and sync on Windows, while rsync provides delta-transfer synchronization from the command line.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],

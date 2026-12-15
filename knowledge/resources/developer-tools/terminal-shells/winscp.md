@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:winscp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WinSCP"
 aliases: ["WinSCP SFTP client", "Windows SCP client"]
@@ -15,8 +15,8 @@ maintainer:
   url: "https://winscp.net/eng/index.php"
 links:
   official_site: "https://winscp.net/eng/index.php"
-  documentation: null
-  repository: null
+  documentation: "https://winscp.net/eng/docs/start"
+  repository: "https://github.com/winscp/winscp"
 license:
   spdx: "GPL-3.0-or-later"
   status: "verified"
@@ -33,12 +33,12 @@ software_status:
   note: "Actively maintained Windows SFTP/SCP/FTP client. Official downloads page lists a current 6.7-series release line at observation time; the exact pin is intentionally not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "6.7.2"
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are on Windows and need a graphical SFTP, SCP, or FTP file manager for routine uploads, downloads, and remote browsing.", evidence_ids: ["ev-001"]}
@@ -53,6 +53,20 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:openssh"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "WinSCP can authenticate with PuTTYgen/Pageant or OpenSSH-style keys for SFTP sessions."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:rsync"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both synchronize files with remote hosts; WinSCP provides GUI SFTP browsing and sync on Windows, while rsync provides delta-transfer synchronization from the command line."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -64,12 +78,12 @@ evidence:
   - {id: "ev-002", claim: "Official WinSCP licence page states WinSCP is free software under GPL version 3 or any later version, while the WinSCP .NET assembly uses the MPL separately.", source_url: "https://winscp.net/eng/docs/license", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official WinSCP download and install pages describe the installer download, a Microsoft Store listing, and cooperation with PuTTY, PuTTYgen, and Pageant.", source_url: "https://winscp.net/eng/download.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 6.7.2 confirmed via Official WinSCP download page: 'WinSCP 6.7 Download' with 'Download WinSCP 6.7.2' as the current download. (accessed 2026-12-12).", "source_url": "https://winscp.net/eng/download.php", "source_tier": "tier1_official_primary", "version_scope": "6.7.2", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship alternative_to tech:putty for tech:winscp: Programming Cube comparison "PuTTY vs WinSCP: What is the Difference": "PuTTY and WinSCP are both popular tools used by IT professionals and developers to remotely access and…'
-    source_url: https://www.programmingcube.com/putty-vs-winscp/
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official WinSCP documentation describes integrating PuTTY with WinSCP for SSH sessions and authenticated file transfers."
+    source_url: "https://winscp.net/eng/docs/start"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check winscp.net downloads for the current release before citing a version."
   - "No canonical repository URL is claimed here (repository null); use the official winscp.net site as the distribution source."

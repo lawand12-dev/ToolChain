@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-config-prettier"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "eslint-config-prettier"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-config-prettier"}
 links:
   official_site: null
-  documentation: null
-  repository: null
+  documentation: "https://github.com/prettier/eslint-config-prettier/blob/main/README.md"
+  repository: "https://github.com/prettier/eslint-config-prettier"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.2.0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "10.2.0", lts: null, tracked_majors: [{"major": "10", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Turns off all rules that are unnecessary or might conflict with Prettier."
@@ -42,16 +42,30 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-003"]
+  - target_id: "tech:prettier"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "eslint-config-prettier turns off ESLint rules that conflict with Prettier so both tools run together without fighting over formatting."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:biome"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both handle formatting alongside linting; eslint-config-prettier makes ESLint and Prettier coexist, while Biome combines linting and formatting in one binary."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists eslint-config-prettier version 10.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-config-prettier", "source_tier": "tier2_registry_advisory", "version_scope": "10.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 73,647,993 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eslint-config-prettier", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:eslint for tech:eslint-config-prettier: npm registry peerDependencies of eslint-config-prettier@10.2.0: eslint@>=7.0.0 (source: https://registry.npmjs.org/eslint-config-prettier).'
-    source_url: https://registry.npmjs.org/eslint-config-prettier
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {id: "ev-001", claim: "Official prettier/eslint-config-prettier LICENSE file at v10.2.0 states the MIT License terms for the package.", source_url: "https://raw.githubusercontent.com/prettier/eslint-config-prettier/v10.2.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "10.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official prettier/eslint-config-prettier release v10.2.0 confirms version 10.2.0 of the package.", source_url: "https://github.com/prettier/eslint-config-prettier/releases/tag/v10.2.0", source_tier: "tier1_official_primary", version_scope: "10.2.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official package.json at v10.2.0 declares a peer dependency on eslint >=7.0.0 for eslint-config-prettier."
+    source_url: "https://raw.githubusercontent.com/prettier/eslint-config-prettier/v10.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.2.0"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/prettier/eslint-config-prettier). README for prettier/eslint-config-prettier describes “Turns off all rules that are unnecessary or might conflict with Prettier.”…'
     source_url: https://github.com/prettier/eslint-config-prettier

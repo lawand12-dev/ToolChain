@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:putty"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PuTTY"
 aliases: ["PuTTY SSH client", "PuTTY suite"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
 links:
   official_site: "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
-  documentation: null
+  documentation: "https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html"
   repository: null
 license:
   spdx: "MIT"
@@ -33,12 +33,12 @@ software_status:
   note: "Actively maintained by Simon Tatham and volunteers. Download only from the official project site or its mirrors; lookalike domains are a known download risk."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.85"
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are on Windows and need a graphical SSH or Telnet client with saved sessions, host keys, and port forwarding.", evidence_ids: ["ev-001"]}
@@ -53,6 +53,20 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:openssh"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide SSH client access; PuTTY is a Windows GUI client with bundled key tools, while OpenSSH is the OpenBSD command-line suite."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:waveterm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are terminal clients with SSH support; PuTTY is a single-purpose Windows SSH/Telnet client, while WaveTerm is a cross-platform AI terminal."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,12 +77,12 @@ evidence:
   - {id: "ev-001", claim: "Official PuTTY site presents PuTTY as a free SSH and Telnet implementation for Windows and Unix, with an xterm terminal emulator, written and maintained primarily by Simon Tatham.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PuTTY licence page states the PuTTY executables and source code are distributed under the MIT licence, with the full MIT-style permission text reproduced there.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.85 confirmed via Official PuTTY latest-release page: 'latest released version of PuTTY. Currently this is 0.85, released on 2026-08-16' (confirmed by curl over http and Context scrape over https). (accessed 2026-12-12).", "source_url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html", "source_tier": "tier1_official_primary", "version_scope": "0.85", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship alternative_to tech:winscp for tech:putty: Programming Cube comparison "PuTTY vs WinSCP: What is the Difference": "PuTTY and WinSCP are both popular tools used by IT professionals and developers to remotely access and…'
-    source_url: https://www.programmingcube.com/putty-vs-winscp/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official WinSCP documentation describes integrating PuTTY with WinSCP, showing the two Windows tools are used together for SSH and file transfer."
+    source_url: "https://winscp.net/eng/docs/start"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check the official PuTTY site for the current release before citing a version."
   - "No canonical GitHub repository is claimed here (repository null); official distribution is via the project site and its mirrors."

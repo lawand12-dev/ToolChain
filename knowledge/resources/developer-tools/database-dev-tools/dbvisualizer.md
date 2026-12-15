@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dbvisualizer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "DbVisualizer"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 external_ids: {}
 links:
   official_site: "https://www.dbvis.com/"
-  documentation: null
+  documentation: "https://www.dbvis.com/docs/"
   repository: null
 license:
   spdx: Proprietary
@@ -44,12 +44,12 @@ software_status:
   note: "Long-established commercial cross-platform database tool with free and paid editions, run as a Java desktop application."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 26.3.1
-  tracked_majors: []
+  tracked_majors: [{"major": "26", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You work across several relational databases and want one Java desktop client for browsing, SQL, and data editing.", evidence_ids: ["ev-002"]}
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are cross-platform multi-engine database clients; DBeaver has a large open-source community edition, DbVisualizer splits free and paid Pro features.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sequel-ace", relation: "alternative_to", conditions: "Both are GUI database clients; Sequel Ace is native macOS MySQL-focused and open source, DbVisualizer is cross-platform Java across engines.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sqlectron"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cross-platform SQL clients; DbVisualizer is a proprietary Java app across relational engines, while Sqlectron is open source and Electron-based."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -69,24 +76,24 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official DbVis site describes DbVisualizer as a cross-platform database tool for developers and database administrators.", source_url: "https://www.dbvis.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DbVis documentation and feature pages cover schema browsing, SQL editing, and data management across database engines.", source_url: "https://help.dbvis.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dbvisualizer: license.spdx (source: https://www.dbvis.com/).'
-    source_url: https://www.dbvis.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official DbVis legal page covers copyright and trademarks for DbVisualizer, a proprietary product."
+    source_url: "https://www.dbvis.com/legal/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:dbvisualizer: pricing.tiers (source: https://www.dbvis.com/pricing/).'
     source_url: https://www.dbvis.com/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dbvisualizer: versions.latest_stable (source: https://www.dbvis.com/download/).'
-    source_url: https://www.dbvis.com/download/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official DbVis download page lists DbVisualizer 26.3.1 among current downloads."
+    source_url: "https://www.dbvis.com/download/"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.3.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."
