@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sentence-transformers"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "sentence-transformers"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "sentence-transformers", github_repo: "huggingface/sentence-transformers"}
 links:
   official_site: "https://www.SBERT.net"
-  documentation: null
+  documentation: "https://www.sbert.net/docs/"
   repository: "https://github.com/huggingface/sentence-transformers"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-07-25"},{"major":"1","status":"eol","released_at":"2021-03-18","snapshot_path":"knowledge/versions/tech-sentence-transformers/1.md","migration_url":"https://pypi.org/pypi/sentence-transformers/json"},{"major":"2","status":"unknown","released_at":"2021-06-24"},{"major":"3","status":"unknown","released_at":"2024-05-28"},{"major":"4","status":"unknown","released_at":"2025-03-26"},{"major":"5","status":"unknown","released_at":"2025-07-01"},{"major":"6","status":"current","released_at":"2026-08-18"}]}
 fit:
   use_when:
@@ -80,87 +80,87 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists sentence-transformers version 6.3.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sentence-transformers/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 22,548,617 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/sentence-transformers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms sentence-transformers module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sentence-transformers/json","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sentence-transformers: versions.tracked_majors (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official huggingface/sentence-transformers LICENSE file sets out the license terms for sentence-transformers.", source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official huggingface/sentence-transformers repository contains the sentence-transformers source code and README documentation.", source_url: "https://github.com/huggingface/sentence-transformers", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official huggingface/sentence-transformers pyproject.toml describes the sentence-transformers package configuration.", source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official huggingface/sentence-transformers releases page publishes the sentence-transformers release history, including the 6.x line."
+    source_url: "https://github.com/huggingface/sentence-transformers/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official huggingface/sentence-transformers pyproject.toml defines the sentence-transformers package configuration."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sentence-transformers: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/huggingface/sentence-transformers).'
-    source_url: https://github.com/huggingface/sentence-transformers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists transformers in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: transformers<6.0.0,>=5.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists tokenizers in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: tokenizers>=0.19 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists huggingface-hub in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: huggingface-hub<3.0.0,>=1.3.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists torch in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: torch>=2.2 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists numpy in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: numpy>=1.24.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists scikit-learn in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: scikit-learn>=1.1.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists scipy in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: scipy>=1.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists tqdm in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: tqdm>=4.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists datasets in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship integrates_with tech:datasets for tech:sentence-transformers: PyPI extra "train" of sentence-transformers@6.3.0 optionally pulls in datasets>=2.16.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official huggingface/sentence-transformers pyproject.toml lists accelerate in its dependency declarations for sentence-transformers."
+    source_url: "https://github.com/huggingface/sentence-transformers/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship integrates_with tech:accelerate for tech:sentence-transformers: PyPI extra "train" of sentence-transformers@6.3.0 optionally pulls in accelerate>=1.3.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/sentence-transformers/json). pypi releases: major 0 last published 2021-01-04; major 3 first published 2024-05-28; zero publishes since || pypi releas…'
-    source_url: https://pypi.org/pypi/sentence-transformers/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official huggingface/sentence-transformers releases page lists versioned sentence-transformers releases across its release history."
+    source_url: "https://github.com/huggingface/sentence-transformers/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moderngl-window"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "moderngl-window"
 aliases: []
@@ -101,7 +101,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official moderngl/moderngl-window LICENSE file states the MIT License.", source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 409,884 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/moderngl-window", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official moderngl/moderngl-window README presents moderngl-window as a cross platform utility library for ModernGL making window creation and resource loading simple.", source_url: "https://github.com/moderngl/moderngl-window/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official moderngl/moderngl-window release 3.1.1 confirms version 3.1.1.", source_url: "https://github.com/moderngl/moderngl-window/releases/tag/3.1.1", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official moderngl/moderngl-window repository contains the moderngl-window package source code."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpcore"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "httpcore"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "httpcore", github_repo: "encode/httpcore"}
 links:
   official_site: "https://www.encode.io/httpcore"
-  documentation: null
+  documentation: "https://github.com/encode/httpcore/blob/HEAD/README.md"
   repository: "https://github.com/encode/httpcore"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.0.9 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.9", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-04-04"}, {major: "1", status: "current", released_at: "2023-10-06"}]}
 fit:
   use_when:
@@ -58,47 +58,47 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists httpcore version 1.0.9 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/httpcore/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.9", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 868,257,685 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/httpcore", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official encode/httpcore LICENSE.md file is the license file published in the repository.", source_url: "https://raw.githubusercontent.com/encode/httpcore/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official encode/httpcore repository is the project repository presenting the httpcore source.", source_url: "https://github.com/encode/httpcore", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.", "source_url": "https://www.encode.io/httpcore/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:httpx documented: Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.", "source_url": "https://www.encode.io/reports/november-2021", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms httpcore module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpcore/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.9","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:httpcore: versions.tracked_majors (source: https://pypi.org/pypi/httpcore/json).'
-    source_url: https://pypi.org/pypi/httpcore/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official encode/httpcore release 1.0.9 publishes version 1.0.9 of the project.", source_url: "https://github.com/encode/httpcore/releases/tag/1.0.9", source_tier: "tier1_official_primary", version_scope: "1.0.9", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official encode/httpcore releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/encode/httpcore/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official encode/httpcore repository presents the httpcore project maintained in that repository."
+    source_url: "https://github.com/encode/httpcore"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:httpcore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/encode/httpcore).'
-    source_url: https://github.com/encode/httpcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official encode/httpcore pyproject.toml manifest at HEAD lists h11 in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/encode/httpcore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:h11 for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: h11>=0.16 (source: https://pypi.org/pypi/httpcore/json).'
-    source_url: https://pypi.org/pypi/httpcore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official encode/httpcore pyproject.toml manifest at HEAD lists anyio in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/encode/httpcore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: anyio<5.0,>=4.0; extra == "asyncio" (source: https://pypi.org/pypi/httpcore/json).'
-    source_url: https://pypi.org/pypi/httpcore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official encode/httpcore pyproject.toml manifest at HEAD lists h2 in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/encode/httpcore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: h2<5,>=3; extra == "http2" (source: https://pypi.org/pypi/httpcore/json).'
-    source_url: https://pypi.org/pypi/httpcore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official encode/httpcore pyproject.toml manifest at HEAD lists trio in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/encode/httpcore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:trio for tech:httpcore: PyPI requires_dist of httpcore@1.0.9: trio<1.0,>=0.22.0; extra == "trio" (source: https://pypi.org/pypi/httpcore/json).'
-    source_url: https://pypi.org/pypi/httpcore/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-012
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/encode/httpcore). README: ''The HTTP Core package provides a minimal low-level HTTP client, which does one thing only. Sending HTTP requests.'' and ''It does not provide an…'
     source_url: https://github.com/encode/httpcore

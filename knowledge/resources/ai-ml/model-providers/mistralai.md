@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mistralai"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "mistralai"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "mistralai", github_repo: "mistralai/client-python"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.mistral.ai/"
   repository: "https://github.com/mistralai/client-python"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.11.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-12-09"}, {major: "1", status: "unknown", released_at: "2024-08-07"}, {major: "2", status: "unknown", released_at: "2026-03-10"}, {major: "3", status: "current", released_at: "2026-09-28"}]}
 fit:
   use_when:
@@ -90,83 +90,83 @@ relationships:
     evidence_ids: ["ev-017"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mistralai version 3.11.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/mistralai/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 14,133,460 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/mistralai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/mistralai/client-python/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official mistralai/client-python LICENSE file sets out the license terms for mistralai.", source_url: "https://github.com/mistralai/client-python/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mistralai/client-python repository contains the mistralai source code and README documentation.", source_url: "https://github.com/mistralai/client-python", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official mistralai/client-python LICENSE file identifies Apache-2.0 terms for the Mistral AI client.", source_url: "https://github.com/mistralai/client-python/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Python client library repo states Apache-2.0 license for the SDK; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/mistralai/client-python", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms mistralai module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mistralai/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:mistralai: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official mistralai/client-python pyproject.toml describes the mistralai package configuration.", source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official mistralai/client-python releases page publishes the mistralai release history, including the 3.x line."
+    source_url: "https://github.com/mistralai/client-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mistralai/client-python pyproject.toml lists pydantic in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: pydantic>=2.11.2 (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mistralai/client-python pyproject.toml lists python-dateutil in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: python-dateutil>=2.8.2 (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official mistralai/client-python pyproject.toml lists authlib in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: authlib<2.0,>=1.9.1; extra == "agents" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official mistralai/client-python pyproject.toml lists mcp in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: mcp<3.0,>=2.2.0; extra == "agents" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official mistralai/client-python pyproject.toml lists google-auth in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: google-auth>=2.27.0; extra == "gcp" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official mistralai/client-python pyproject.toml lists requests in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: requests>=2.32.3; extra == "gcp" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official mistralai/client-python pyproject.toml lists websockets in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: websockets>=13.0; extra == "realtime" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official mistralai/client-python pyproject.toml lists numpy in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: numpy<3,>=1.26; extra == "voice-agents" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official mistralai/client-python pyproject.toml lists msgpack in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: msgpack<2.0.0,>=1.2.3; extra == "workflow-payload-compression" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official mistralai/client-python pyproject.toml lists zstandard in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: zstandard<0.26,>=0.25.0; extra == "workflow-payload-compression" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official mistralai/client-python pyproject.toml lists cryptography in its dependency declarations for mistralai."
+    source_url: "https://github.com/mistralai/client-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:mistralai: PyPI requires_dist of mistralai@3.11.0: cryptography<51.0.0,>=50.0.0; extra == "workflow-payload-encryption" (source: https://pypi.org/pypi/mistralai/json).'
-    source_url: https://pypi.org/pypi/mistralai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

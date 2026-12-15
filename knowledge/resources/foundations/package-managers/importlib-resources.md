@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:importlib-resources"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "importlib-resources"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "importlib-resources", github_repo: "python/importlib_resources"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/python/importlib_resources/blob/HEAD/README.rst"
   repository: "https://github.com/python/importlib_resources"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-07"},{"major":"1","status":"eol","released_at":"2018-06-28","snapshot_path":"knowledge/versions/tech-importlib-resources/1.md","migration_url":"https://pypi.org/pypi/importlib-resources/json"},{"major":"2","status":"eol","released_at":"2020-06-08","snapshot_path":"knowledge/versions/tech-importlib-resources/2.md","migration_url":"https://pypi.org/pypi/importlib-resources/json"},{"major":"3","status":"eol","released_at":"2020-06-30","snapshot_path":"knowledge/versions/tech-importlib-resources/3.md","migration_url":"https://pypi.org/pypi/importlib-resources/json"},{"major":"4","status":"eol","released_at":"2020-12-23","snapshot_path":"knowledge/versions/tech-importlib-resources/4.md","migration_url":"https://pypi.org/pypi/importlib-resources/json"},{"major":"5","status":"eol","released_at":"2021-01-10","snapshot_path":"knowledge/versions/tech-importlib-resources/5.md","migration_url":"https://pypi.org/pypi/importlib-resources/json"},{"major":"6","status":"unknown","released_at":"2023-07-07"},{"major":"7","status":"current","released_at":"2026-04-12"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists importlib-resources version 7.1.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/importlib-resources/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 63,446,824 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/importlib-resources", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms importlib-resources module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/importlib-resources/json","source_tier":"tier2_registry_advisory","version_scope":"7.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:importlib-resources: versions.tracked_majors (source: https://pypi.org/pypi/importlib-resources/json).'
-    source_url: https://pypi.org/pypi/importlib-resources/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python/importlib_resources pyproject.toml manifest at HEAD declares the Apache-2.0 license.", source_url: "https://raw.githubusercontent.com/python/importlib_resources/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python/importlib_resources repository is the project repository presenting the importlib-resources source.", source_url: "https://github.com/python/importlib_resources", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official python/importlib_resources release v7.1.0 publishes version 7.1.0 of the project.", source_url: "https://github.com/python/importlib_resources/releases/tag/v7.1.0", source_tier: "tier1_official_primary", version_scope: "7.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python/importlib_resources releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/python/importlib_resources/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python/importlib_resources repository presents the importlib-resources project maintained in that repository."
+    source_url: "https://github.com/python/importlib_resources"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:importlib-resources: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python/importlib_resources).'
-    source_url: https://github.com/python/importlib_resources
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python/importlib_resources pyproject.toml manifest at HEAD lists pytest in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python/importlib_resources/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:importlib-resources: PyPI requires_dist of importlib-resources@7.1.0: pytest!=8.1.*,>=6; extra == "test" (source: https://pypi.org/pypi/importlib-resources/json).'
-    source_url: https://pypi.org/pypi/importlib-resources/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official python/importlib_resources pyproject.toml manifest at HEAD lists sphinx in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python/importlib_resources/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:importlib-resources: PyPI requires_dist of importlib-resources@7.1.0: sphinx>=3.5; extra == "doc" (source: https://pypi.org/pypi/importlib-resources/json).'
-    source_url: https://pypi.org/pypi/importlib-resources/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python/importlib_resources pyproject.toml manifest at HEAD lists pytest-cov in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python/importlib_resources/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:importlib-resources: PyPI requires_dist of importlib-resources@7.1.0: pytest-cov; extra == "cover" (source: https://pypi.org/pypi/importlib-resources/json).'
-    source_url: https://pypi.org/pypi/importlib-resources/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official python/importlib_resources releases page lists versioned releases of the importlib-resources project."
+    source_url: "https://github.com/python/importlib_resources/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/importlib-resources/json). pypi releases: major 0 last published 2018-05-17; major 2 first published 2020-06-08; zero publishes since || pypi releases…'
-    source_url: https://pypi.org/pypi/importlib-resources/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python/importlib_resources). README.rst: ''importlib_resources is a backport of Python standard library module for older Pythons.'' and ''making reading resources included…'
     source_url: https://github.com/python/importlib_resources

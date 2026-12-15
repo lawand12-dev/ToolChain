@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graalvm"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "GraalVM"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "oracle/graal"
 links:
   official_site: "https://www.graalvm.org"
-  documentation: null
+  documentation: "https://www.graalvm.org/latest/docs/"
   repository: "https://github.com/oracle/graal"
   changelog: null
   pricing: null
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Community builds are GPLv2-with-classpath-exception; Oracle builds are commercially licensed."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "25.6", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "25.6", "lts": null, "tracked_majors": [{"major": "25", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You deploy JVM services needing fast startup and small native binaries (serverless, CLI tools) via Native Image, or polyglot Graal languages."
@@ -41,6 +41,8 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:java", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "GraalVM is a JDK distribution: ordinary Java bytecode runs on it, optionally compiled ahead-of-time with Native Image.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:v8", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both run JavaScript; GraalVM embeds its JavaScript engine in a polyglot JDK while V8 is the standalone engine behind Chrome and Node.js.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:truffleruby", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "TruffleRuby implements Ruby on the GraalVM runtime, bringing Ruby code to GraalVM polyglot execution.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Verify whether you are on Community or Oracle builds; licensing and support differ materially between editions."}
 evidence:
   - {"id": "ev-001", "claim": "The oracle/graal repository distributes GraalVM community components under GPLv2 with the Classpath exception.", "source_url": "https://github.com/oracle/graal/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

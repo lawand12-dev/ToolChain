@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:joblib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "joblib"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "joblib", github_repo: "joblib/joblib"}
 links:
   official_site: "https://joblib.readthedocs.io"
-  documentation: null
+  documentation: "https://joblib.readthedocs.io/en/latest/"
   repository: "https://github.com/joblib/joblib"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.6.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-12-28"}, {major: "1", status: "current", released_at: "2020-12-14"}]}
 fit:
   use_when:
@@ -92,99 +92,99 @@ relationships:
     evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists joblib version 1.6.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/joblib/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 218,164,724 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/joblib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms joblib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/joblib/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:joblib: versions.tracked_majors (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official joblib/joblib LICENSE.txt file sets out the license terms for joblib.", source_url: "https://github.com/joblib/joblib/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official joblib/joblib repository contains the joblib source code and README documentation.", source_url: "https://github.com/joblib/joblib", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official joblib/joblib pyproject.toml describes the joblib package configuration.", source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official joblib/joblib releases page publishes the joblib release history, including the 1.x line."
+    source_url: "https://github.com/joblib/joblib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official joblib/joblib pyproject.toml defines the joblib package configuration."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:joblib: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/joblib/joblib).'
-    source_url: https://github.com/joblib/joblib
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official joblib/joblib pyproject.toml lists cloudpickle in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:joblib: PyPI requires_dist of joblib@1.6.0: cloudpickle>=3.0 (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official joblib/joblib pyproject.toml lists lz4 in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:joblib: PyPI requires_dist of joblib@1.6.0: lz4; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official joblib/joblib pyproject.toml lists numpy in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:joblib: PyPI requires_dist of joblib@1.6.0: numpy; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official joblib/joblib pyproject.toml lists pytest in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official joblib/joblib pyproject.toml lists pytest-asyncio in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-asyncio; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official joblib/joblib pyproject.toml lists pytest-cov in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official joblib/joblib pyproject.toml lists pytest-timeout in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:joblib: PyPI requires_dist of joblib@1.6.0: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official joblib/joblib pyproject.toml lists threadpoolctl in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:joblib: PyPI requires_dist of joblib@1.6.0: threadpoolctl; extra == "test" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official joblib/joblib pyproject.toml lists matplotlib in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:joblib: PyPI requires_dist of joblib@1.6.0: matplotlib; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official joblib/joblib pyproject.toml lists pandas in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:joblib: PyPI requires_dist of joblib@1.6.0: pandas; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official joblib/joblib pyproject.toml lists psutil in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:joblib: PyPI requires_dist of joblib@1.6.0: psutil; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official joblib/joblib pyproject.toml lists sphinx in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:joblib: PyPI requires_dist of joblib@1.6.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official joblib/joblib pyproject.toml lists tqdm in its dependency declarations for joblib."
+    source_url: "https://github.com/joblib/joblib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:joblib: PyPI requires_dist of joblib@1.6.0: tqdm; extra == "docs" (source: https://pypi.org/pypi/joblib/json).'
-    source_url: https://pypi.org/pypi/joblib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

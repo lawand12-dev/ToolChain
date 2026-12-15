@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pillow"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Pillow"
 aliases: []
@@ -85,7 +85,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official python-pillow/Pillow LICENSE at tag 13.0.0 states Pillow is distributed under MIT-CMU terms.", source_url: "https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "13.0.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~715M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official python-pillow/Pillow README at 13.0.0 presents Pillow as the friendly PIL fork Python imaging library.", source_url: "https://github.com/python-pillow/Pillow/blob/13.0.0/README.md", source_tier: "tier1_official_primary", version_scope: "13.0.0", observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official python-pillow/Pillow release 13.0.0 confirms latest stable version 13.0.0.", source_url: "https://github.com/python-pillow/Pillow/releases/tag/13.0.0", source_tier: "tier1_official_primary", version_scope: "13.0.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official python-pillow/Pillow releases page publishes the Pillow release history used for tracked majors, including the 13.x line."

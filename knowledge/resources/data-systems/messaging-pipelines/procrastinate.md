@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:procrastinate"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "procrastinate"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "procrastinate", github_repo: "procrastinate-org/procrastinate"}
 links:
   official_site: "https://procrastinate.readthedocs.io/"
-  documentation: null
+  documentation: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/README.md"
   repository: "https://github.com/procrastinate-org/procrastinate"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.12.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-08-15"}, {major: "1", status: "unknown", released_at: "2024-01-13"}, {major: "2", status: "unknown", released_at: "2024-03-10"}, {major: "3", status: "current", released_at: "2025-01-24"}]}
 fit:
   use_when:
@@ -84,81 +84,81 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists procrastinate version 3.12.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/procrastinate/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,547,907 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/procrastinate", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms procrastinate module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/procrastinate/json","source_tier":"tier2_registry_advisory","version_scope":"3.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:procrastinate: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official procrastinate-org/procrastinate LICENSE.md file sets out the license terms for procrastinate.", source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official procrastinate-org/procrastinate repository contains the procrastinate source code and README documentation.", source_url: "https://github.com/procrastinate-org/procrastinate", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official procrastinate-org/procrastinate pyproject.toml describes the procrastinate package configuration.", source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official procrastinate-org/procrastinate releases page publishes the procrastinate release history, including the 3.x line."
+    source_url: "https://github.com/procrastinate-org/procrastinate/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists asgiref in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: asgiref (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists attrs in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: attrs (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists croniter in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: croniter>=6.1 (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists packaging in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: packaging (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists psycopg in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: psycopg[pool] (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists python-dateutil in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: python-dateutil (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists psycopg2-binary in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: psycopg2-binary; extra == "aiopg" (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists alembic in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: alembic; extra == "alembic" (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists django in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: django>=2.2; extra == "django" (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists sphinx in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: sphinx; extra == "sphinx" (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official procrastinate-org/procrastinate pyproject.toml lists sqlalchemy in its dependency declarations for procrastinate."
+    source_url: "https://github.com/procrastinate-org/procrastinate/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:procrastinate: PyPI requires_dist of procrastinate@3.12.0: sqlalchemy~=2.0; extra == "sqlalchemy" (source: https://pypi.org/pypi/procrastinate/json).'
-    source_url: https://pypi.org/pypi/procrastinate/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CRI-O"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "cri-o/cri-o"
 links:
   official_site: "https://cri-o.io"
-  documentation: null
+  documentation: "https://github.com/cri-o/cri-o/blob/HEAD/README.md"
   repository: "https://github.com/cri-o/cri-o"
   changelog: "https://github.com/cri-o/cri-o/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream commonly shipped with Fedora/RHCOS-style Kubernetes node OSes; releases track Kubernetes minor versions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "CRI container runtime alternative to containerd for Kubernetes nodes, chosen per node-OS/distribution rather than application embedding."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:podman"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CRI-O and Podman both run OCI containers on Linux, with CRI-O serving Kubernetes nodes through the CRI."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms cri-o/cri-o latest stable version 1.37.5 (accessed 2026-12-12)."
-    source_url: https://github.com/cri-o/cri-o/releases/tag/v1.37.5
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official cri-o/cri-o release v1.37.5 publishes CRI-O version 1.37.5."
+    source_url: "https://github.com/cri-o/cri-o/releases/tag/v1.37.5"
+    source_tier: "tier1_official_primary"
     version_scope: "1.37.5"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:crio: versions.tracked_majors (source: https://github.com/cri-o/cri-o/releases).'
-    source_url: https://github.com/cri-o/cri-o/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official cri-o/cri-o releases page publishes the CRI-O release history used for tracked majors."
+    source_url: "https://github.com/cri-o/cri-o/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable CRI-O release and supported Kubernetes/distribution matrix are not pinned here; check cri-o/cri-o releases and official docs matching your node OS before upgrading."
 spec:

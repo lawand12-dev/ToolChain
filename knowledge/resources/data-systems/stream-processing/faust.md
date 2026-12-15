@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:faust
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Faust"
 aliases: ["faust-streaming"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: faust-streaming/faust
 links:
   official_site: null
-  documentation: null
+  documentation: "https://faust.readthedocs.io/en/latest/"
   repository: "https://github.com/faust-streaming/faust"
 license:
   spdx: "Apache-2.0"
@@ -36,7 +36,7 @@ software_status:
   note: "faust-streaming is the community continuation of the original Faust project; verify release activity before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -121,91 +121,91 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "faust-streaming GitHub repository publishes Faust under the Apache License 2.0 as the community continuation.", source_url: "https://github.com/faust-streaming/faust", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Faust documentation describes streaming applications, actors, tables, windows, and Kafka integration.", source_url: "https://github.com/faust-streaming/faust", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms faust-streaming/faust latest stable version 0.15.5 (accessed 2026-12-12).","source_url":"https://github.com/faust-streaming/faust/releases/tag/v0.15.5","source_tier":"tier2_registry_advisory","version_scope":"0.15.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:faust: versions.tracked_majors (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: aiohttp<4.0,>=3.8.0 (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: click<8.4,>=6.7 (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: croniter>=0.3.16 (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: packaging>=20.0 (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:confluent-kafka for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: confluent-kafka>=2.0.0; extra == "ckafka" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: orjson<4.0,>=2.0; extra == "orjson" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: uvloop>=0.8.1; extra == "uvloop" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: cython; extra == "cython" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: fastapi>=0.100.0; extra == "fastapi" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: uvicorn>=0.27.0; extra == "fastapi" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: prometheus_client; extra == "prometheus" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: pyyaml>=5.1; extra == "yaml" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:faust: PyPI requires_dist of faust-streaming@0.15.5: dnspython; extra == "eventlet" (source: https://pypi.org/pypi/faust-streaming/json).'
-    source_url: https://pypi.org/pypi/faust-streaming/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official faust-streaming/faust release v0.15.5 confirms latest stable version 0.15.5 of Faust.", source_url: "https://github.com/faust-streaming/faust/releases/tag/v0.15.5", source_tier: "tier1_official_primary", version_scope: "0.15.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official faust-streaming/faust releases page publishes the Faust release history, including the 0.x line."
+    source_url: "https://github.com/faust-streaming/faust/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official faust-streaming/faust requirements/requirements.txt at v0.15.5 lists aiohttp in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official faust-streaming/faust requirements/requirements.txt at v0.15.5 lists click in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official faust-streaming/faust requirements/requirements.txt at v0.15.5 lists croniter in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official faust-streaming/faust requirements/requirements.txt at v0.15.5 lists packaging in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official faust-streaming/faust requirements/extras/ckafka.txt at v0.15.5 lists confluent-kafka in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/ckafka.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official faust-streaming/faust requirements/extras/orjson.txt at v0.15.5 lists orjson in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/orjson.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official faust-streaming/faust requirements/extras/uvloop.txt at v0.15.5 lists uvloop in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/uvloop.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official faust-streaming/faust requirements/extras/cython.txt at v0.15.5 lists cython in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/cython.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official faust-streaming/faust requirements/extras/fastapi.txt at v0.15.5 lists fastapi in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/fastapi.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official faust-streaming/faust requirements/extras/asgi.txt at v0.15.5 lists uvicorn in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/asgi.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official faust-streaming/faust requirements/extras/prometheus.txt at v0.15.5 lists prometheus_client in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/prometheus.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official faust-streaming/faust requirements/extras/yaml.txt at v0.15.5 lists pyyaml in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/yaml.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official faust-streaming/faust requirements/extras/eventlet.txt at v0.15.5 lists dnspython in its dependency declarations for Faust."
+    source_url: "https://github.com/faust-streaming/faust/blob/v0.15.5/requirements/extras/eventlet.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "faust-streaming release cadence and supported Python and Kafka versions were not verified in this record."

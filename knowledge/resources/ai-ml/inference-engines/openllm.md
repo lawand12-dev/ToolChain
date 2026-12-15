@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openllm"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenLLM"
 aliases: []
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/openllm"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/bentoml/OpenLLM/blob/HEAD/README.md"
   repository: "https://github.com/bentoml/OpenLLM"
   changelog: "https://github.com/bentoml/OpenLLM/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "LLM serving/operations layer on BentoML packaging popular models behind OpenAI-compatible endpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -108,67 +108,67 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The bentoml/OpenLLM repository is Apache-2.0 licensed and presents OpenLLM for operating LLMs in production.", "source_url": "https://github.com/bentoml/OpenLLM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenLLM README documents installing OpenLLM and serving models with its CLI.", "source_url": "https://github.com/bentoml/OpenLLM#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms openllm latest stable version 0.6.30 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openllm/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.30","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openllm: versions.tracked_majors (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bentoml/OpenLLM release v0.6.30 confirms version 0.6.30 of OpenLLM.", source_url: "https://github.com/bentoml/OpenLLM/releases/tag/v0.6.30", source_tier: "tier1_official_primary", version_scope: "0.6.30", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bentoml/OpenLLM releases page publishes the release history used for tracked majors of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:openllm: PyPI requires_dist of openllm@0.6.30: attrs (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists attrs among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:bentoml for tech:openllm: PyPI requires_dist of openllm@0.6.30: bentoml==1.4.8 (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists bentoml among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:openllm: PyPI requires_dist of openllm@0.6.30: huggingface-hub (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists huggingface-hub among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:openllm: PyPI requires_dist of openllm@0.6.30: openai==1.73.0 (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists openai among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:openllm: PyPI requires_dist of openllm@0.6.30: psutil (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists psutil among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:questionary for tech:openllm: PyPI requires_dist of openllm@0.6.30: questionary (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists questionary among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:openllm: PyPI requires_dist of openllm@0.6.30: tabulate (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists tabulate among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:openllm: PyPI requires_dist of openllm@0.6.30: typer (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists typer among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:uv for tech:openllm: PyPI requires_dist of openllm@0.6.30: uv (source: https://pypi.org/pypi/openllm/json).'
-    source_url: https://pypi.org/pypi/openllm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official bentoml/OpenLLM pyproject.toml lists uv among the dependencies of OpenLLM."
+    source_url: "https://github.com/bentoml/OpenLLM/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported models/backends and BentoML pairing vary by release; pin openllm, bentoml, and the engine build together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

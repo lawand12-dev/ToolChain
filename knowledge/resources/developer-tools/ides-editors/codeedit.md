@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codeedit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CodeEdit"
 aliases: ["CodeEdit for macOS"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "CodeEditApp/CodeEdit"
 links:
   official_site: "https://www.codeedit.app/"
-  documentation: null
+  documentation: "https://github.com/CodeEditApp/CodeEdit/blob/HEAD/README.md"
   repository: "https://github.com/CodeEditApp/CodeEdit"
 license:
   spdx: "MIT"
@@ -35,7 +35,7 @@ software_status:
   note: "Community-built native macOS editor positioned to supplement Xcode for projects not intended for Apple platforms, rather than replace it."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:xcode", relation: "alternative_to", conditions: "CodeEdit explicitly supplements rather than replaces Xcode; it suits non-Apple-platform projects where a lighter native editor fits.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are extensible code editors; CodeEdit is native Swift for macOS only, VS Code is Electron-based and cross-platform with a larger marketplace.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:electron", relation: "alternative_to", conditions: "CodeEdit avoids the Electron footprint of cross-platform editors as a native macOS app.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -63,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official CodeEditApp/CodeEdit repository describes a community-built code editor written entirely for macOS, licensed under the MIT licence.", source_url: "https://github.com/CodeEditApp/CodeEdit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official CodeEdit site describes a lightweight, natively built, open-source macOS code editor that supplements Xcode for non-Apple-platform projects.", source_url: "https://www.codeedit.app/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms CodeEditApp/CodeEdit latest stable version 0.3.6 (accessed 2026-12-12).","source_url":"https://github.com/CodeEditApp/CodeEdit/releases/tag/v0.3.6","source_tier":"tier2_registry_advisory","version_scope":"0.3.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:codeedit: versions.tracked_majors (source: https://github.com/CodeEditApp/CodeEdit/releases).'
-    source_url: https://github.com/CodeEditApp/CodeEdit/releases
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official CodeEditApp/CodeEdit release v0.3.6 publishes CodeEdit version 0.3.6.", "source_url": "https://github.com/CodeEditApp/CodeEdit/releases/tag/v0.3.6", "source_tier": "tier1_official_primary", "version_scope": "0.3.6", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official CodeEditApp/CodeEdit releases page publishes the CodeEdit release history used for tracked majors."
+    source_url: "https://github.com/CodeEditApp/CodeEdit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Extension and language-tooling maturity trails VS Code; test required extensions on your macOS version before team standardisation."

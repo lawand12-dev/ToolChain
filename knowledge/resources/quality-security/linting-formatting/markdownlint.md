@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:markdownlint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "markdownlint-cli2"
 aliases: ["markdownlint-cli"]
@@ -16,7 +16,7 @@ external_ids:
   github_repo: "DavidAnson/markdownlint-cli2"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/DavidAnson/markdownlint-cli2/blob/HEAD/README.md"
   repository: "https://github.com/DavidAnson/markdownlint-cli2"
   changelog: null
   pricing: null
@@ -38,13 +38,16 @@ software_status:
   note: "Config via `.markdownlint-cli2.jsonc`/YAML or `.markdownlint.jsonc`; globs control which files are linted."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.24.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "A docs-heavy repo wants consistent Markdown style (headings, lists, line length) enforced in CI with one config file."
@@ -62,6 +65,20 @@ relationships:
     target_version_range: null
     conditions: "Compare markdownlint checks with Prettier formatting for Markdown files."
     status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:eslint"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are configurable linters for CI; markdownlint checks Markdown files while ESLint checks JavaScript and TypeScript."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "markdownlint-cli2 runs as a Node.js CLI installed through npm."
+    status: "verified"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"

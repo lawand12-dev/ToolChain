@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:threadpoolctl"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "threadpoolctl"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "threadpoolctl", github_repo: "joblib/threadpoolctl"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/joblib/threadpoolctl/blob/HEAD/README.md"
   repository: "https://github.com/joblib/threadpoolctl"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.8.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-06-03"},{"major":"2","status":"unknown","released_at":"2019-12-05"},{"major":"3","status":"current","released_at":"2021-10-01"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists threadpoolctl version 3.8.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/threadpoolctl/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 254,396,188 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/threadpoolctl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms threadpoolctl module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/threadpoolctl/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:threadpoolctl: versions.tracked_majors (source: https://pypi.org/pypi/threadpoolctl/json).'
-    source_url: https://pypi.org/pypi/threadpoolctl/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official joblib/threadpoolctl LICENSE file is the license file published in the repository.", source_url: "https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official joblib/threadpoolctl repository is the project repository presenting the threadpoolctl source.", source_url: "https://github.com/joblib/threadpoolctl", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official joblib/threadpoolctl release 3.8.0 publishes version 3.8.0 of the project.", source_url: "https://github.com/joblib/threadpoolctl/releases/tag/3.8.0", source_tier: "tier1_official_primary", version_scope: "3.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official joblib/threadpoolctl releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/joblib/threadpoolctl/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official joblib/threadpoolctl repository presents the threadpoolctl project maintained in that repository."
+    source_url: "https://github.com/joblib/threadpoolctl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:threadpoolctl: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/joblib/threadpoolctl).'
-    source_url: https://github.com/joblib/threadpoolctl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official joblib/threadpoolctl releases page lists versioned releases of the threadpoolctl project."
+    source_url: "https://github.com/joblib/threadpoolctl/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/threadpoolctl/json). pypi releases: major 1 last published 2019-09-12; major 3 first published 2021-10-01; zero publishes since'
-    source_url: https://pypi.org/pypi/threadpoolctl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official joblib/threadpoolctl README mentions Python in connection with the threadpoolctl project."
+    source_url: "https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:threadpoolctl: README heading ''# Thread-pool Controls'' + ''Python helpers to limit the number of threads used in the threadpool-backed of common native libraries used for scientific…'
-    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official joblib/threadpoolctl README mentions numpy in connection with the threadpoolctl project."
+    source_url: "https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:threadpoolctl: README: ''Get a JSON description of thread-pools initialized when importing python packages such as numpy or scipy for instance:'' + ''python -m threadpoolctl -i numpy…'
-    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official joblib/threadpoolctl README mentions scipy in connection with the threadpoolctl project."
+    source_url: "https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:scipy for tech:threadpoolctl: README: ''Get a JSON description of thread-pools initialized when importing python packages such as numpy or scipy for instance:'' + ''python -m threadpoolctl -i numpy…'
-    source_url: https://raw.githubusercontent.com/joblib/threadpoolctl/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

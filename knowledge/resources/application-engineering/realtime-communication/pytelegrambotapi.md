@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytelegrambotapi"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pyTelegramBotAPI"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pyTelegramBotAPI", github_repo: "eternnoir/pyTelegramBotAPI"}
 links:
   official_site: "https://pytba.readthedocs.org"
-  documentation: null
+  documentation: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/README.md"
   repository: "https://github.com/eternnoir/pyTelegramBotAPI"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.38.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.38.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-26"},{"major":"1","status":"eol","released_at":"2015-10-26","snapshot_path":"knowledge/versions/tech-pytelegrambotapi/1.md","migration_url":"https://pypi.org/pypi/pyTelegramBotAPI/json"},{"major":"2","status":"eol","released_at":"2016-04-18","snapshot_path":"knowledge/versions/tech-pytelegrambotapi/2.md","migration_url":"https://pypi.org/pypi/pyTelegramBotAPI/json"},{"major":"3","status":"unknown","released_at":"2017-05-25"},{"major":"4","status":"current","released_at":"2021-08-30"}]}
 fit:
   use_when:
@@ -72,75 +72,75 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyTelegramBotAPI version 4.38.0 under license GNU General Public License v2 (GPLv2) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyTelegramBotAPI/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.38.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 774,370 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/pytelegrambotapi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyTelegramBotAPI module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyTelegramBotAPI/json","source_tier":"tier2_registry_advisory","version_scope":"4.38.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytelegrambotapi: versions.tracked_majors (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official eternnoir/pyTelegramBotAPI LICENSE file presents the license terms for pyTelegramBotAPI.", source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official eternnoir/pyTelegramBotAPI README describes pyTelegramBotAPI and its usage.", source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official eternnoir/pyTelegramBotAPI release 4.38.0 confirms version 4.38.0 of pyTelegramBotAPI.", source_url: "https://github.com/eternnoir/pyTelegramBotAPI/releases/tag/4.38.0", source_tier: "tier1_official_primary", version_scope: "4.38.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official eternnoir/pyTelegramBotAPI releases page publishes the 4.x release history for pyTelegramBotAPI."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official eternnoir/pyTelegramBotAPI repository presents the source code and project information for pyTelegramBotAPI."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pytelegrambotapi: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eternnoir/pyTelegramBotAPI).'
-    source_url: https://github.com/eternnoir/pyTelegramBotAPI
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists aiohttp as a dependency, supporting the requires relationship with tech:aiohttp."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:pytelegrambotapi: PyPI requires_dist of pyTelegramBotAPI@4.38.0: aiohttp (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists requests as a dependency, supporting the requires relationship with tech:requests."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:pytelegrambotapi: PyPI requires_dist of pyTelegramBotAPI@4.38.0: requests (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists fastapi as a dependency, supporting the integrates_with relationship with tech:fastapi."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:fastapi for tech:pytelegrambotapi: PyPI extra "fastapi" of pyTelegramBotAPI@4.38.0 optionally pulls in fastapi (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists ujson as a dependency, supporting the integrates_with relationship with tech:ujson."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:ujson for tech:pytelegrambotapi: PyPI extra "json" of pyTelegramBotAPI@4.38.0 optionally pulls in ujson (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists pillow as a dependency, supporting the integrates_with relationship with tech:pillow."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:pillow for tech:pytelegrambotapi: PyPI extra "pil" of pyTelegramBotAPI@4.38.0 optionally pulls in pillow (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists psutil as a dependency, supporting the integrates_with relationship with tech:psutil."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:psutil for tech:pytelegrambotapi: PyPI extra "psutil" of pyTelegramBotAPI@4.38.0 optionally pulls in psutil (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists uvicorn as a dependency, supporting the integrates_with relationship with tech:uvicorn."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:uvicorn for tech:pytelegrambotapi: PyPI extra "uvicorn" of pyTelegramBotAPI@4.38.0 optionally pulls in uvicorn (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official eternnoir/pyTelegramBotAPI pyproject.toml manifest lists watchdog as a dependency, supporting the integrates_with relationship with tech:watchdog."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship integrates_with tech:watchdog for tech:pytelegrambotapi: PyPI extra "watchdog" of pyTelegramBotAPI@4.38.0 optionally pulls in watchdog (source: https://pypi.org/pypi/pyTelegramBotAPI/json).'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official eternnoir/pyTelegramBotAPI releases page lists versioned pyTelegramBotAPI releases across its history."
+    source_url: "https://github.com/eternnoir/pyTelegramBotAPI/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyTelegramBotAPI/json). pypi releases: major 0 last published 2015-10-26; major 3 first published 2017-05-25; zero publishes since || pypi releases: m…'
-    source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-015
     claim: 'Staging draft evidence: summary enriched from official page (source: https://pytba.readthedocs.org). Official docs: ''TeleBot is synchronous and asynchronous implementation of Telegram Bot API.'''
     source_url: https://pytba.readthedocs.org

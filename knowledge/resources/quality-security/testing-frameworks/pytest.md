@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pytest
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Pytest
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: Pytest 9.2.0 verified on 2026-12-11 from GitHub releases/latest; MIT confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -129,6 +129,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 9.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official pytest-dev/pytest LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/pytest-dev/pytest/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Plugin compatibility across pytest majors (9.x) should be verified per plugin before upgrading pinned environments.
 spec:

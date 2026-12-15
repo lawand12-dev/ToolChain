@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:chrome-devtools
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Chrome DevTools & DevTools Protocol (CDP)
 aliases:
@@ -58,7 +58,7 @@ software_status:
   note: Primary web debugging, Core Web Vitals (LCP/INP/CLS), heap snapshot, and MCP browser-inspection backend.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: rolling
@@ -138,18 +138,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: evergreen
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/chrome-devtools-frontend
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/chrome-devtools-frontend
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official ChromeDevTools/devtools-frontend LICENSE file contains the BSD-3-Clause redistribution terms for the DevTools frontend."
+    source_url: "https://github.com/ChromeDevTools/devtools-frontend/blob/main/LICENSE"
+    source_tier: "tier1_official_primary"
+    version_scope: "evergreen"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ChromeDevTools/devtools-frontend package.json describes the package as the Chrome DevTools UI."
+    source_url: "https://github.com/ChromeDevTools/devtools-frontend/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "evergreen"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact Chrome milestone release number advances every four weeks on Chrome's evergreen release schedule.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:recharts"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Recharts"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "recharts", github_repo: "recharts/recharts"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/recharts/recharts/blob/HEAD/README.md"
   repository: "https://github.com/recharts/recharts"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.11.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.11.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-07"},{"major":"1","status":"eol","released_at":"2018-07-05","snapshot_path":"knowledge/versions/tech-recharts/1.md","migration_url":"https://registry.npmjs.org/recharts"},{"major":"2","status":"unknown","released_at":"2020-12-29"},{"major":"3","status":"current","released_at":"2025-06-23"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists recharts version 3.11.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/recharts", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 71,889,657 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/recharts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms recharts module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/recharts","source_tier":"tier2_registry_advisory","version_scope":"3.11.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:recharts: maintainer.name, maintainer.type (source: https://registry.npmjs.org/recharts).'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official recharts/recharts LICENSE file states MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/recharts/recharts/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official recharts/recharts repository is the project repository presenting the recharts source.", source_url: "https://github.com/recharts/recharts", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official recharts/recharts release v3.11.3 publishes version 3.11.3 of the project.", source_url: "https://github.com/recharts/recharts/releases/tag/v3.11.3", source_tier: "tier1_official_primary", version_scope: "3.11.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official recharts/recharts repository presents the recharts project maintained in that repository."
+    source_url: "https://github.com/recharts/recharts"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:redux-toolkit for tech:recharts: npm registry dependencies of recharts@3.11.3: ^1.9.0 || 2.x.x (source: https://registry.npmjs.org/recharts).'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official recharts/recharts package.json manifest at HEAD lists @reduxjs/toolkit in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/recharts/recharts/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:recharts: npm registry dependencies of recharts@3.11.3: ^5.0.1 (source: https://registry.npmjs.org/recharts).'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official recharts/recharts package.json manifest at HEAD lists eventemitter3 in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/recharts/recharts/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:immer for tech:recharts: npm registry dependencies of recharts@3.11.3: ^11.1.8 (source: https://registry.npmjs.org/recharts).'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official recharts/recharts package.json manifest at HEAD lists immer in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/recharts/recharts/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:react-redux for tech:recharts: npm registry dependencies of recharts@3.11.3: 8.x.x || 9.x.x (source: https://registry.npmjs.org/recharts).'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official recharts/recharts package.json manifest at HEAD lists react-redux in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/recharts/recharts/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/recharts). npm time: major 0 last published 2018-01-09; major 2 first published 2019-12-03; zero publishes since || npm time: major 1 last publis…'
-    source_url: https://registry.npmjs.org/recharts
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official recharts/recharts releases page lists versioned releases of the recharts project."
+    source_url: "https://github.com/recharts/recharts/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

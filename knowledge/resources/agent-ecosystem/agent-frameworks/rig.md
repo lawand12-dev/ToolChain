@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:rig
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Rig (Rust)
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   crates_crate: rig-core
 links:
   official_site: https://rig.rs
-  documentation: null
+  documentation: https://rig.rs/docs
   repository: https://github.com/0xPlaygrounds/rig
   changelog: https://github.com/0xPlaygrounds/rig/releases
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Rust LLM/agent framework from 0xPlaygrounds; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,6 +71,20 @@ relationships:
   conditions: Both build tool-using LLM agents; Rig provides typed Rust primitives, the OpenAI Agents SDK provides a Python agent loop.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:rust"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Rig is a Rust framework for building LLM-powered applications."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+- target_id: "tech:langchain"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are frameworks for building LLM applications with tools and RAG; Rig is Rust-native."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -90,12 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms 0xPlaygrounds/rig latest stable version 0.47.2 (accessed 2026-12-12)."
-  source_url: https://github.com/0xPlaygrounds/rig/releases/tag/v0.47.2
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official 0xPlaygrounds/rig release v0.47.2 publishes Rig version 0.47.2."
+  source_url: "https://github.com/0xPlaygrounds/rig/releases/tag/v0.47.2"
+  source_tier: "tier1_official_primary"
   version_scope: "0.47.2"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

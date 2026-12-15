@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mashumaro"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "mashumaro"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "mashumaro", github_repo: "Fatal1ty/mashumaro"}
 links:
   official_site: "https://mashumaro.io"
-  documentation: null
+  documentation: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/README.md"
   repository: "https://github.com/Fatal1ty/mashumaro"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.23 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.23","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-09-11"},{"major":"1","status":"eol","released_at":"2018-11-27","snapshot_path":"knowledge/versions/tech-mashumaro/1.md","migration_url":"https://pypi.org/pypi/mashumaro/json"},{"major":"2","status":"unknown","released_at":"2021-03-02"},{"major":"3","status":"current","released_at":"2022-02-09"}]}
 fit:
   use_when:
@@ -60,57 +60,57 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mashumaro version 3.23 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mashumaro/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.23", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 30,077,328 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/mashumaro", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mashumaro module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mashumaro/json","source_tier":"tier2_registry_advisory","version_scope":"3.23","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mashumaro: versions.tracked_majors (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Fatal1ty/mashumaro LICENSE file states Apache-2.0 license terms for mashumaro.", source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Fatal1ty/mashumaro README presents mashumaro: Fast and well tested serialization library.", source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Fatal1ty/mashumaro release v3.23 confirms version 3.23 of mashumaro.", source_url: "https://github.com/Fatal1ty/mashumaro/releases/tag/v3.23", source_tier: "tier1_official_primary", version_scope: "3.23", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Fatal1ty/mashumaro releases page publishes the release history used for tracked majors of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mashumaro: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Fatal1ty/mashumaro).'
-    source_url: https://github.com/Fatal1ty/mashumaro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Fatal1ty/mashumaro repository presents mashumaro under the Fatal1ty account."
+    source_url: "https://github.com/Fatal1ty/mashumaro"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:mashumaro: PyPI requires_dist of mashumaro@3.23: orjson; extra == "orjson" (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Fatal1ty/mashumaro pyproject.toml lists orjson among the dependencies of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:mashumaro: PyPI requires_dist of mashumaro@3.23: msgpack>=0.5.6; extra == "msgpack" (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Fatal1ty/mashumaro pyproject.toml lists msgpack among the dependencies of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:mashumaro: PyPI requires_dist of mashumaro@3.23: pyyaml>=3.13; extra == "yaml" (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Fatal1ty/mashumaro pyproject.toml lists pyyaml among the dependencies of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:mashumaro: PyPI requires_dist of mashumaro@3.23: tomli-w>=1.0; extra == "toml" (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Fatal1ty/mashumaro pyproject.toml lists tomli-w among the dependencies of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:mashumaro: PyPI requires_dist of mashumaro@3.23: tomli>=1.1.0; python_version < "3.11" and extra == "toml" (source: https://pypi.org/pypi/mashumaro/json).'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Fatal1ty/mashumaro pyproject.toml lists tomli among the dependencies of mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mashumaro/json). pypi releases: major 0 last published 2018-11-26; major 2 first published 2021-03-02; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/mashumaro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official Fatal1ty/mashumaro releases page lists published releases and their dates for mashumaro."
+    source_url: "https://github.com/Fatal1ty/mashumaro/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

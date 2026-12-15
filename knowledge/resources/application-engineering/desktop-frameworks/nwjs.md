@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nwjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "NW.js"
 aliases: ["nw.js", "node-webkit (historical)"]
@@ -11,7 +11,7 @@ subcategory: "desktop-frameworks"
 tags: ["open-source", "javascript", "desktop", "cross-platform", "frontend"]
 maintainer: {name: "NW.js community", type: "community", url: "https://nwjs.io"}
 external_ids: {npm_package: "nw", purl: "pkg:npm/nw", github_repo: "nwjs/nw.js"}
-links: {official_site: "https://nwjs.io", documentation: null, repository: "https://github.com/nwjs/nw.js", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://nwjs.io", documentation: "https://nwjs.io/documentation", repository: "https://github.com/nwjs/nw.js", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.121.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a small desktop utility and want a direct HTML app plus unrestricted Node.js APIs in one window.", evidence_ids: ["ev-002"]}
@@ -64,19 +64,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "NW.js is distributed under the MIT License in the nwjs/nw.js repository on GitHub.", source_url: "https://github.com/nwjs/nw.js/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official NW.js site describes building desktop apps with HTML/JavaScript and Node.js APIs in a Chromium window.", source_url: "https://nwjs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms nw latest stable version 0.121.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nw","source_tier":"tier2_registry_advisory","version_scope":"0.121.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:nwjs: npm registry dependencies of nw@0.121.0: commander ^15.1.0 (source: https://registry.npmjs.org/nw).'
-    source_url: https://registry.npmjs.org/nw
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official nwjs/nw.js release nw-v0.121.0 publishes NW.js version 0.121.0.", "source_url": "https://github.com/nwjs/nw.js/releases/tag/nw-v0.121.0", "source_tier": "tier1_official_primary", "version_scope": "0.121.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "The official nwjs/nw.js tree at tag nw-v0.121.0 publishes the NW.js source code for that release."
+    source_url: "https://github.com/nwjs/nw.js/tree/nw-v0.121.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.121.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official NW.js documentation at nwjs.io/documentation describes building desktop apps with NW.js APIs."
+    source_url: "https://nwjs.io/documentation"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nwjs: npm registry dependencies of nw@0.121.0: semver ^7.8.6 (source: https://registry.npmjs.org/nw).'
-    source_url: https://registry.npmjs.org/nw
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official NW.js releases."
 spec:

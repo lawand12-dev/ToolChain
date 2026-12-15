@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shap"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SHAP"
 aliases: ["SHapley Additive exPlanations"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/shap"
 links:
   official_site: "https://shap.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/shap/shap/blob/HEAD/README.md"
   repository: "https://github.com/shap/shap"
   changelog: "https://github.com/shap/shap/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Game-theoretic Shapley explanations via Explainer dispatch (Tree, Kernel, Deep, text and image explainers) with plotting utilities."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -100,55 +100,55 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The shap/shap repository is MIT licensed and presents SHAP for explaining ML model outputs, installable from PyPI.", "source_url": "https://github.com/shap/shap", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SHAP documentation shows shap.Explainer applied to a transformers sentiment pipeline and other model types.", "source_url": "https://shap.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms shap latest stable version 0.54.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/shap/json","source_tier":"tier2_registry_advisory","version_scope":"0.54.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:shap: versions.tracked_majors (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official shap/shap release v0.54.1 publishes version 0.54.1 of the project.", source_url: "https://github.com/shap/shap/releases/tag/v0.54.1", source_tier: "tier1_official_primary", version_scope: "0.54.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official shap/shap releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/shap/shap/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists numpy in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:shap: PyPI requires_dist of shap@0.54.1: numpy>=2 (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists scipy in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:shap: PyPI requires_dist of shap@0.54.1: scipy (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists scikit-learn in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:shap: PyPI requires_dist of shap@0.54.1: scikit-learn (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists pandas in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:shap: PyPI requires_dist of shap@0.54.1: pandas (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists tqdm in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:shap: PyPI requires_dist of shap@0.54.1: tqdm>=4.27.0 (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists packaging in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:shap: PyPI requires_dist of shap@0.54.1: packaging>20.9 (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official shap/shap pyproject.toml manifest at HEAD lists cloudpickle in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/shap/shap/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:shap: PyPI requires_dist of shap@0.54.1: cloudpickle (source: https://pypi.org/pypi/shap/json).'
-    source_url: https://pypi.org/pypi/shap/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Explainer support, background datasets, and plot APIs vary by framework and release; pin shap with each wrapped framework and validate attributions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

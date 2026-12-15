@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:linkify-it-py"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "linkify-it-py"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "linkify-it-py", github_repo: "tsutsu3/linkify-it-py"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/README.md"
   repository: "https://github.com/tsutsu3/linkify-it-py"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-11-11"},{"major":"1","status":"unknown","released_at":"2020-11-14"},{"major":"2","status":"current","released_at":"2022-05-07"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists linkify-it-py version 2.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/linkify-it-py/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 70,206,911 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/linkify-it-py", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms linkify-it-py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/linkify-it-py/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:linkify-it-py: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tsutsu3/linkify-it-py LICENSE file states MIT license terms for linkify-it-py.", source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tsutsu3/linkify-it-py README presents linkify-it-py: Links recognition library with FULL unicode support.", source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official tsutsu3/linkify-it-py release v2.2.0 confirms version 2.2.0 of linkify-it-py.", source_url: "https://github.com/tsutsu3/linkify-it-py/releases/tag/v2.2.0", source_tier: "tier1_official_primary", version_scope: "2.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tsutsu3/linkify-it-py releases page publishes the release history used for tracked majors of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tsutsu3/linkify-it-py pyproject.toml lists pytest among the dependencies of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: coverage; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tsutsu3/linkify-it-py pyproject.toml lists coverage among the dependencies of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tsutsu3/linkify-it-py pyproject.toml lists pytest-cov among the dependencies of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tsutsu3/linkify-it-py pyproject.toml lists pytest-timeout among the dependencies of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:linkify-it-py: PyPI requires_dist of linkify-it-py@2.2.1: sphinx; extra == "doc" (source: https://pypi.org/pypi/linkify-it-py/json).'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tsutsu3/linkify-it-py pyproject.toml lists sphinx among the dependencies of linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/linkify-it-py/json). pypi releases: major 0 last published 2020-11-11; major 2 first published 2022-05-07; zero publishes since'
-    source_url: https://pypi.org/pypi/linkify-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official tsutsu3/linkify-it-py releases page lists published releases and their dates for linkify-it-py."
+    source_url: "https://github.com/tsutsu3/linkify-it-py/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

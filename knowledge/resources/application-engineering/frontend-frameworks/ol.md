@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ol"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "OpenLayers (ol)"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ol", github_repo: "openlayers/openlayers"}
 links:
   official_site: "https://openlayers.org/"
-  documentation: null
+  documentation: "https://github.com/openlayers/openlayers/blob/HEAD/README.md"
   repository: "https://github.com/openlayers/openlayers"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.11.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-30"},{"major":"1","status":"eol","released_at":"2016-07-11","snapshot_path":"knowledge/versions/tech-ol/1.md","migration_url":"https://registry.npmjs.org/ol"},{"major":"4","status":"eol","released_at":"2017-04-14","snapshot_path":"knowledge/versions/tech-ol/4.md","migration_url":"https://registry.npmjs.org/ol"},{"major":"5","status":"eol","released_at":"2018-06-26","snapshot_path":"knowledge/versions/tech-ol/5.md","migration_url":"https://registry.npmjs.org/ol"},{"major":"6","status":"eol","released_at":"2019-09-26","snapshot_path":"knowledge/versions/tech-ol/6.md","migration_url":"https://registry.npmjs.org/ol"},{"major":"7","status":"unknown","released_at":"2022-08-19"},{"major":"8","status":"unknown","released_at":"2023-08-31"},{"major":"9","status":"unknown","released_at":"2024-02-25"},{"major":"10","status":"current","released_at":"2024-07-27"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists ol version 10.11.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ol", "source_tier": "tier2_registry_advisory", "version_scope": "10.11.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,191,759 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ol", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms ol module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ol","source_tier":"tier2_registry_advisory","version_scope":"10.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ol: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ol).'
-    source_url: https://registry.npmjs.org/ol
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official openlayers/openlayers LICENSE.md file states BSD-2-Clause license terms for the project.", source_url: "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official openlayers/openlayers repository is the project repository presenting the ol source.", source_url: "https://github.com/openlayers/openlayers", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official openlayers/openlayers release v10.11.0 publishes version 10.11.0 of the project.", source_url: "https://github.com/openlayers/openlayers/releases/tag/v10.11.0", source_tier: "tier1_official_primary", version_scope: "10.11.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official openlayers/openlayers repository presents the ol project maintained in that repository."
+    source_url: "https://github.com/openlayers/openlayers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:parcel for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Parcel (ol-parcel)" (source:…'
-    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openlayers/openlayers README mentions parcel in connection with the ol project."
+    source_url: "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:rollup for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Rollup (ol-rollup)" (source:…'
-    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official openlayers/openlayers README mentions rollup in connection with the ol project."
+    source_url: "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:vite for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Vite (ol-vite)" (source:…'
-    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official openlayers/openlayers README mentions vite in connection with the ol project."
+    source_url: "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:webpack for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using webpack (ol-webpack)" (source:…'
-    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official openlayers/openlayers README mentions webpack in connection with the ol project."
+    source_url: "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ol). npm time: major 0 last published 2016-08-30; major 5 first published 2018-02-06; zero publishes since || npm time: major 1 last published 20…'
-    source_url: https://registry.npmjs.org/ol
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official openlayers/openlayers releases page lists versioned releases of the ol project."
+    source_url: "https://github.com/openlayers/openlayers/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

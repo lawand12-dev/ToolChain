@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yfinance"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "yfinance"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "yfinance", github_repo: "ranaroussi/yfinance"}
 links:
   official_site: "https://ranaroussi.github.io/yfinance"
-  documentation: null
+  documentation: "https://github.com/ranaroussi/yfinance/blob/HEAD/README.md"
   repository: "https://github.com/ranaroussi/yfinance"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.8.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-05-26"}, {major: "1", status: "current", released_at: "2025-12-22"}]}
 fit:
   use_when:
@@ -92,99 +92,99 @@ relationships:
     evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists yfinance version 1.8.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/yfinance/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 15,781,467 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/yfinance", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms yfinance module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/yfinance/json","source_tier":"tier2_registry_advisory","version_scope":"1.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:yfinance: versions.tracked_majors (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ranaroussi/yfinance LICENSE.txt file sets out the license terms for yfinance.", source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ranaroussi/yfinance repository contains the yfinance source code and README documentation.", source_url: "https://github.com/ranaroussi/yfinance", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ranaroussi/yfinance pyproject.toml describes the yfinance package configuration.", source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ranaroussi/yfinance releases page publishes the yfinance release history, including the 1.x line."
+    source_url: "https://github.com/ranaroussi/yfinance/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ranaroussi/yfinance pyproject.toml defines the yfinance package configuration."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:yfinance: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ranaroussi/yfinance).'
-    source_url: https://github.com/ranaroussi/yfinance
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists beautifulsoup4 in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: beautifulsoup4>=4.11.1 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists curl_cffi in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:curl-cffi for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: curl_cffi>=0.17 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists lxml in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: lxml>=4.9.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists numpy in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: numpy>=1.16.5 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists pandas in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: pandas>=1.3.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists peewee in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:peewee for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: peewee>=3.16.2 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists platformdirs in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: platformdirs>=2.0.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists protobuf in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: protobuf>=3.19.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists pytz in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: pytz>=2022.5 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists requests in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: requests>=2.31 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists websockets in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:yfinance: PyPI requires_dist of yfinance@1.8.0: websockets>=13.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists scipy in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship integrates_with tech:scipy for tech:yfinance: PyPI extra "repair" of yfinance@1.8.0 optionally pulls in scipy>=1.6.3 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official ranaroussi/yfinance pyproject.toml lists scikit-learn in its dependency declarations for yfinance."
+    source_url: "https://github.com/ranaroussi/yfinance/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship integrates_with tech:scikit-learn for tech:yfinance: PyPI extra "repair" of yfinance@1.8.0 optionally pulls in scikit-learn>=1.0 (source: https://pypi.org/pypi/yfinance/json).'
-    source_url: https://pypi.org/pypi/yfinance/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ranaroussi/yfinance). README: ''# Download market data from Yahoo! Finance''s API''; ''**yfinance** offers a Pythonic way to fetch financial & market data from Yahoo! finance.'''
     source_url: https://github.com/ranaroussi/yfinance

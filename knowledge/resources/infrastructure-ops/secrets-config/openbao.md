@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:openbao
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: OpenBao
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: OpenBao v2.7.3 verified on 2026-12-11 from GitHub releases/latest; MPL-2.0 confirmed via GitHub license endpoint; Docker tag openbao/openbao:2.7.3 verified. Recorded because both Vault (BUSL) and Infisical already exist in this...
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -138,6 +138,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 2.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official openbao/openbao LICENSE file presents the MPL-2.0 terms governing the project codebase."
+  source_url: "https://github.com/openbao/openbao/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Long-term upstreaming/migration compatibility with future HashiCorp Vault releases should be tracked per OpenBao major.
 spec:

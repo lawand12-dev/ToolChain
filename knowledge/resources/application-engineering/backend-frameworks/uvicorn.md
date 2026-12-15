@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uvicorn"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Uvicorn"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "uvicorn", github_repo: "Kludex/uvicorn"}
 links:
   official_site: "https://uvicorn.dev/"
-  documentation: null
+  documentation: "https://github.com/Kludex/uvicorn/blob/HEAD/README.md"
   repository: "https://github.com/Kludex/uvicorn"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.56.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.56.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-06-05"}]}
 fit:
   use_when:
@@ -73,69 +73,69 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists uvicorn version 0.56.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/uvicorn/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.56.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~698M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms uvicorn module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/uvicorn/json","source_tier":"tier2_registry_advisory","version_scope":"0.56.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:uvicorn: versions.tracked_majors (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Kludex/uvicorn LICENSE.md file presents the license terms for Uvicorn.", source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Kludex/uvicorn README describes Uvicorn and its usage.", source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Kludex/uvicorn release 0.56.0 confirms version 0.56.0 of Uvicorn.", source_url: "https://github.com/Kludex/uvicorn/releases/tag/0.56.0", source_tier: "tier1_official_primary", version_scope: "0.56.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Kludex/uvicorn releases page publishes the 0.x release history for Uvicorn."
+    source_url: "https://github.com/Kludex/uvicorn/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Kludex/uvicorn repository presents the source code and project information for Uvicorn."
+    source_url: "https://github.com/Kludex/uvicorn"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:uvicorn: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Kludex/uvicorn).'
-    source_url: https://github.com/Kludex/uvicorn
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists click as a dependency, supporting the requires relationship with tech:click."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: click>=7.0 (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists h11 as a dependency, supporting the requires relationship with tech:h11."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:h11 for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: h11>=0.8 (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists httptools as a dependency, supporting the requires relationship with tech:httptools."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:httptools for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: httptools>=0.8.0; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists python-dotenv as a dependency, supporting the requires relationship with tech:python-dotenv."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: python-dotenv>=0.13; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists pyyaml as a dependency, supporting the requires relationship with tech:pyyaml."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: pyyaml>=5.1; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists uvloop as a dependency, supporting the requires relationship with tech:uvloop."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:uvicorn: PyPI requires_dist of uvicorn: uvloop>=0.15.1 (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists watchfiles as a dependency, supporting the requires relationship with tech:watchfiles."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:watchfiles for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: watchfiles>=0.20; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official Kludex/uvicorn pyproject.toml manifest lists websockets as a dependency, supporting the requires relationship with tech:websockets."
+    source_url: "https://github.com/Kludex/uvicorn/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:uvicorn: PyPI requires_dist of uvicorn@0.56.0: websockets>=13.0; extra == "standard" (source: https://pypi.org/pypi/uvicorn/json).'
-    source_url: https://pypi.org/pypi/uvicorn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

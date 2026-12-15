@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:marker"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Marker (PDF extraction)"
 aliases: ["marker-pdf"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/marker-pdf"
 links:
   official_site: "https://www.datalab.to"
-  documentation: null
+  documentation: "https://www.datalab.to/marker"
   repository: "https://github.com/datalab-to/marker"
   changelog: "https://github.com/datalab-to/marker/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "PDF-to-Markdown extraction layer (layout, OCR, tables) feeding RAG/indexing pipelines; pin model revisions it downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -146,115 +146,115 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The datalab-to/marker repository is Apache-2.0 licensed and presents Marker for PDF-to-Markdown conversion.", "source_url": "https://github.com/datalab-to/marker", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Marker README documents converting PDFs to Markdown/JSON with its command-line tools.", "source_url": "https://github.com/datalab-to/marker#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms marker-pdf latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/marker-pdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:marker: versions.tracked_majors (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official datalab-to/marker release v2.2.1 confirms latest stable version 2.2.1 of Marker (PDF extraction).", source_url: "https://github.com/datalab-to/marker/releases/tag/v2.2.1", source_tier: "tier1_official_primary", version_scope: "2.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official datalab-to/marker releases page publishes the Marker (PDF extraction) release history, including the 2.x line."
+    source_url: "https://github.com/datalab-to/marker/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official datalab-to/marker pyproject.toml lists anthropic in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: anthropic<1,>=0.69.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official datalab-to/marker pyproject.toml lists click in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: click<9,>=8.2.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official datalab-to/marker pyproject.toml lists google-genai in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:gemini-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: google-genai<3,>=1.40.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official datalab-to/marker pyproject.toml lists markdownify in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:markdownify for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: markdownify<2,>=1.1.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official datalab-to/marker pyproject.toml lists onnxruntime in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: onnxruntime<=1.23.2; python_version < "3.11" (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official datalab-to/marker pyproject.toml lists openai in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: openai<3,>=2.2.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official datalab-to/marker pyproject.toml lists pillow in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pillow<14,>=10.1.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official datalab-to/marker pyproject.toml lists psutil in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: psutil<8,>=7.0.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official datalab-to/marker pyproject.toml lists pydantic-settings in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pydantic-settings<3,>=2.0.3 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official datalab-to/marker pyproject.toml lists pydantic in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: pydantic<3,>=2.4.2 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official datalab-to/marker pyproject.toml lists python-dotenv in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: python-dotenv<2,>=1.0.0 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official datalab-to/marker pyproject.toml lists rapidfuzz in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:rapidfuzz for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: rapidfuzz<4,>=3.8.1 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official datalab-to/marker pyproject.toml lists regex in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: regex>=2024.4.28 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official datalab-to/marker pyproject.toml lists scikit-learn in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: scikit-learn<2,>=1.6.1 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official datalab-to/marker pyproject.toml lists tqdm in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: tqdm<5,>=4.66.1 (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official datalab-to/marker pyproject.toml lists openpyxl in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: openpyxl<4,>=3.1.5; extra == "full" (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official datalab-to/marker pyproject.toml lists python-pptx in its dependency declarations for Marker (PDF extraction)."
+    source_url: "https://github.com/datalab-to/marker/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:python-pptx for tech:marker: PyPI requires_dist of marker-pdf@2.2.1: python-pptx<2,>=1.0.2; extra == "full" (source: https://pypi.org/pypi/marker-pdf/json).'
-    source_url: https://pypi.org/pypi/marker-pdf/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Underlying layout/OCR model revisions and licence details for bundled models vary by release; pin marker and its models together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oauth4webapi"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "oauth4webapi"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "oauth4webapi", github_repo: "panva/oauth4webapi"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/panva/oauth4webapi/blob/HEAD/README.md"
   repository: "https://github.com/panva/oauth4webapi"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.8.9 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.8.9","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2022-10-10"},{"major":"2","status":"unknown","released_at":"2022-11-20"},{"major":"3","status":"current","released_at":"2024-10-07"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists oauth4webapi version 3.8.9 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/oauth4webapi", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.9", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 31,009,641 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/oauth4webapi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms oauth4webapi module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/oauth4webapi","source_tier":"tier2_registry_advisory","version_scope":"3.8.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:oauth4webapi: maintainer.name, maintainer.type (source: https://registry.npmjs.org/oauth4webapi).'
-    source_url: https://registry.npmjs.org/oauth4webapi
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official panva/oauth4webapi LICENSE.md file states MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official panva/oauth4webapi repository is the project repository presenting the oauth4webapi source.", source_url: "https://github.com/panva/oauth4webapi", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official panva/oauth4webapi release v3.8.9 publishes version 3.8.9 of the project.", source_url: "https://github.com/panva/oauth4webapi/releases/tag/v3.8.9", source_tier: "tier1_official_primary", version_scope: "3.8.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official panva/oauth4webapi repository presents the oauth4webapi project maintained in that repository."
+    source_url: "https://github.com/panva/oauth4webapi"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:bun for tech:oauth4webapi: README Supported Runtimes list includes Bun ("supported JavaScript runtimes include ... Browsers, Bun, Cloudflare Workers, Deno, Electron, Node.js") (source:…'
-    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official panva/oauth4webapi README mentions bun in connection with the oauth4webapi project."
+    source_url: "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cloudflare-workers for tech:oauth4webapi: README Supported Runtimes list includes Cloudflare Workers (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official panva/oauth4webapi README mentions cloudflare-workers in connection with the oauth4webapi project."
+    source_url: "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:deno for tech:oauth4webapi: README Supported Runtimes list includes Deno (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official panva/oauth4webapi README mentions deno in connection with the oauth4webapi project."
+    source_url: "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:electron for tech:oauth4webapi: README Supported Runtimes list includes Electron (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official panva/oauth4webapi README mentions electron in connection with the oauth4webapi project."
+    source_url: "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/oauth4webapi). npm time: major 1 last published 2022-11-20; major 3 first published 2024-10-07; zero publishes since'
-    source_url: https://registry.npmjs.org/oauth4webapi
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official panva/oauth4webapi releases page lists versioned releases of the oauth4webapi project."
+    source_url: "https://github.com/panva/oauth4webapi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:datasets"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Hugging Face datasets"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "datasets", github_repo: "huggingface/datasets"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://huggingface.co/docs/datasets/index"
   repository: "https://github.com/huggingface/datasets"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-18"},{"major":"1","status":"eol","released_at":"2020-09-10","snapshot_path":"knowledge/versions/tech-datasets/1.md","migration_url":"https://pypi.org/pypi/datasets/json"},{"major":"2","status":"unknown","released_at":"2022-03-15"},{"major":"3","status":"unknown","released_at":"2024-09-11"},{"major":"4","status":"unknown","released_at":"2025-07-09"},{"major":"5","status":"current","released_at":"2026-06-05"}]}
 fit:
   use_when:
@@ -141,172 +141,172 @@ relationships:
     evidence_ids: ["ev-030"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists datasets version 5.2.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/datasets/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 64,507,575 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/datasets", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in the huggingface/datasets repository states the license terms governing Hugging Face datasets.", source_url: "https://github.com/huggingface/datasets/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "5.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official huggingface/datasets README documents Hugging Face datasets installation, usage, and project features.", source_url: "https://github.com/huggingface/datasets/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:arrow documented: Hugging Face datasets documents processing datasets backed by the Apache Arrow format with zero-copy reads.", "source_url": "https://huggingface.co/docs/datasets/index", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms datasets module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/datasets/json","source_tier":"tier2_registry_advisory","version_scope":"5.2.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:datasets: maintainer.name, maintainer.type (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official pyproject.toml manifest in the huggingface/datasets repository defines the Hugging Face datasets package build and metadata for version 5.2.0.", source_url: "https://github.com/huggingface/datasets/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "5.2.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official huggingface/datasets repository presents the Hugging Face datasets source code, documentation, and project history."
+    source_url: "https://github.com/huggingface/datasets"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:datasets: PyPI requires_dist of datasets@5.2.0: filelock (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists filelock as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:datasets: PyPI requires_dist of datasets@5.2.0: numpy>=1.17 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists numpy as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:datasets: PyPI requires_dist of datasets@5.2.0: pyarrow>=24.0.0 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists pyarrow as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:dill for tech:datasets: PyPI requires_dist of datasets@5.2.0: dill<0.4.2,>=0.3.0 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists dill as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:datasets: PyPI requires_dist of datasets@5.2.0: pandas (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists pandas as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:datasets: PyPI requires_dist of datasets@5.2.0: tqdm>=4.66.3 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists tqdm as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:xxhash for tech:datasets: PyPI requires_dist of datasets@5.2.0: xxhash (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists xxhash as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:multiprocess for tech:datasets: PyPI requires_dist of datasets@5.2.0: multiprocess<0.70.20 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists multiprocess as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:datasets: PyPI requires_dist of datasets@5.2.0: fsspec<=2026.9.0,>=2023.1.0 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists fsspec as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:datasets: PyPI requires_dist of datasets@5.2.0: huggingface-hub<3.0,>=1.31.0 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the huggingface/datasets repository lists huggingface-hub as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:datasets: PyPI requires_dist of datasets@5.2.0: packaging (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists packaging as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:datasets: PyPI requires_dist of datasets@5.2.0: pyyaml>=5.1 (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists pyyaml as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:datasets: PyPI requires_dist of datasets@5.2.0: torch>=2.8.0; extra == "audio" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists torch as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:datasets: PyPI requires_dist of datasets@5.2.0: Pillow>=9.4.0; extra == "vision" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists Pillow as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tensorflow for tech:datasets: PyPI requires_dist of datasets@5.2.0: tensorflow>=2.6.0; extra == "tensorflow" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists tensorflow as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:jax for tech:datasets: PyPI requires_dist of datasets@5.2.0: jax>=0.3.14; extra == "jax" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists jax as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:biopython for tech:datasets: PyPI requires_dist of datasets@5.2.0: biopython>=1.80; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists biopython as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:datasets: PyPI requires_dist of datasets@5.2.0: numba>=0.56.4; python_version < "3.14" and extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists numba as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:decorator for tech:datasets: PyPI requires_dist of datasets@5.2.0: decorator; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists decorator as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:datasets: PyPI requires_dist of datasets@5.2.0: joblib<1.3.0; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists joblib as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:datasets: PyPI requires_dist of datasets@5.2.0: pytest; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the huggingface/datasets repository lists pytest as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:datasets: PyPI requires_dist of datasets@5.2.0: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists pytest-xdist as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:datasets: PyPI requires_dist of datasets@5.2.0: aiohttp; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists aiohttp as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:faiss for tech:datasets: PyPI requires_dist of datasets@5.2.0: faiss-cpu>=1.8.0.post1; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists faiss-cpu as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:datasets: PyPI requires_dist of datasets@5.2.0: h5py; extra == "dev" (source: https://pypi.org/pypi/datasets/json).'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official setup.py manifest in the huggingface/datasets repository lists h5py as a Hugging Face datasets dependency."
+    source_url: "https://github.com/huggingface/datasets/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/datasets/json). pypi releases: major 0 last published 2015-08-18; major 1 first published 2020-09-10; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/datasets/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official huggingface/datasets releases page publishes the 5.x release history used for tracked majors of Hugging Face datasets."
+    source_url: "https://github.com/huggingface/datasets/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

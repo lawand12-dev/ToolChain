@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tcl"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Tcl"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Tcl is designed to be embedded in C applications; Tk adds GUI widgets, and Expect builds on Tcl for interactive test automation."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You embed a scripting engine in a C application, automate EDA/test hardware flows, or need Tk GUIs with a long-lived, stable interpreter."
@@ -41,10 +41,12 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the common alternative embeddable/scripting choice where Tcl's installed base and Tk integration are not required.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Tcl is embedded through its C API, with C applications registering Tcl commands and variables.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:gtk", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Tcl pairs with Tk for desktop GUIs, while GTK provides GNOME desktop interfaces.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Tcl interpreters execute scripts with host privileges, and safe-interpreter restrictions must be used for untrusted input; audit loaded packages."}
 evidence:
   - {id: "ev-001", claim: "The tcltk/tcl repository licence terms state the Tcl core is distributed under the BSD 3-Clause license.", source_url: "https://github.com/tcltk/tcl/blob/master/license.terms", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tcl/Tk documentation describes Tcl as an embeddable scripting language with manual pages for all commands in every distribution.", source_url: "https://www.tcl-lang.org/doc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official tcltk/tcl releases page publishes versioned Tcl releases from the official Tcl repository.", source_url: "https://github.com/tcltk/tcl/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest stable Tcl minor (8.6/9.0 line) was not recorded; check tcl-lang.org before pinning extensions."
 spec:

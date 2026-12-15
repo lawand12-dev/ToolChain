@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:restify"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Restify"
 aliases: ["node-restify"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "nodejs", "javascript", "typescript", "http-framework", "api-first"]
 maintainer: {name: "Restify contributors", type: "community", url: "https://github.com/restify/node-restify"}
 external_ids: {npm_package: "restify", purl: "pkg:npm/restify", github_repo: "restify/node-restify"}
-links: {official_site: "https://restify.com", documentation: null, repository: "https://github.com/restify/node-restify", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://restify.com", documentation: "https://github.com/restify/node-restify/blob/HEAD/README.md", repository: "https://github.com/restify/node-restify", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Restify is in maintenance mode on its repository; new projects should weigh actively developed Node frameworks and existing users should pin and patch carefully."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -113,55 +113,55 @@ security:
 evidence:
   - {id: "ev-001", claim: "Restify is distributed under the MIT License in the restify/node-restify repository on GitHub.", source_url: "https://github.com/restify/node-restify/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Restify repository describes Restify as a framework for building semantically correct and performant APIs and services in Node.js.", source_url: "https://restify.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms restify latest stable version 12.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/restify","source_tier":"tier2_registry_advisory","version_scope":"12.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:formidable for tech:restify: npm registry dependencies of restify@12.1.0: formidable ^1.2.1 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official restify/node-restify release v12.1.0 publishes version 12.1.0 of the project.", source_url: "https://github.com/restify/node-restify/releases/tag/v12.1.0", source_tier: "tier1_official_primary", version_scope: "12.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists formidable in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:restify: npm registry dependencies of restify@12.1.0: lodash ^4.17.11 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists lodash in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:restify: npm registry dependencies of restify@12.1.0: lru-cache ^7.14.1 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists lru-cache in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pino for tech:restify: npm registry dependencies of restify@12.1.0: pino ^8.7.0 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists pino in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:qs for tech:restify: npm registry dependencies of restify@12.1.0: qs ^6.15.2 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists qs in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:restify: npm registry dependencies of restify@12.1.0: semver ^7.3.8 (source: https://registry.npmjs.org/restify).'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official restify/node-restify package.json manifest at HEAD lists semver in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/restify/node-restify/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:restify: versions.tracked_majors (source: https://github.com/restify/node-restify/releases).'
-    source_url: https://github.com/restify/node-restify/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official restify/node-restify releases page publishes the 12.x release history used for tracked majors."
+    source_url: "https://github.com/restify/node-restify/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official restify/node-restify releases page lists versioned releases of the restify project."
+    source_url: "https://github.com/restify/node-restify/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/restify). npm time: major 3 last published 2015-05-19; major 5 first published 2016-09-13; zero publishes since || npm time: major 4 last publish…'
-    source_url: https://registry.npmjs.org/restify
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Restify releases."
   - "The long-term maintenance horizon for Restify was not pinned in this revision."

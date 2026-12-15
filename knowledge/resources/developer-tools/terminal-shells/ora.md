@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ora"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Ora"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "ora", github_repo: "sindresorhus/ora"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/ora/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/ora"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-03"},{"major":"1","status":"eol","released_at":"2017-01-17","snapshot_path":"knowledge/versions/tech-ora/1.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"2","status":"eol","released_at":"2018-02-21","snapshot_path":"knowledge/versions/tech-ora/2.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"3","status":"eol","released_at":"2018-07-17","snapshot_path":"knowledge/versions/tech-ora/3.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"4","status":"eol","released_at":"2019-09-22","snapshot_path":"knowledge/versions/tech-ora/4.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"5","status":"eol","released_at":"2020-08-07","snapshot_path":"knowledge/versions/tech-ora/5.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"6","status":"eol","released_at":"2021-08-23","snapshot_path":"knowledge/versions/tech-ora/6.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"7","status":"eol","released_at":"2023-07-28","snapshot_path":"knowledge/versions/tech-ora/7.md","migration_url":"https://registry.npmjs.org/ora"},{"major":"8","status":"unknown","released_at":"2023-12-22"},{"major":"9","status":"unknown","released_at":"2025-09-16"},{"major":"10","status":"current","released_at":"2026-10-31"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists ora version 10.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ora", "source_tier": "tier2_registry_advisory", "version_scope": "10.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 146,146,893 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ora", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms ora module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ora","source_tier":"tier2_registry_advisory","version_scope":"10.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ora: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ora).'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sindresorhus/ora package.json manifest at HEAD declares the MIT license.", source_url: "https://raw.githubusercontent.com/sindresorhus/ora/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/ora repository is the project repository presenting the ora source.", source_url: "https://github.com/sindresorhus/ora", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official sindresorhus/ora release v10.0.0 publishes version 10.0.0 of the project.", source_url: "https://github.com/sindresorhus/ora/releases/tag/v10.0.0", source_tier: "tier1_official_primary", version_scope: "10.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/ora repository presents the ora project maintained in that repository."
+    source_url: "https://github.com/sindresorhus/ora"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:ora: npm registry dependencies of ora@10.0.0: ^6.0.1 (source: https://registry.npmjs.org/ora).'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sindresorhus/ora package.json manifest at HEAD lists chalk in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/ora/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cli-spinners for tech:ora: npm registry dependencies of ora@10.0.0: ^3.4.0 (source: https://registry.npmjs.org/ora).'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sindresorhus/ora package.json manifest at HEAD lists cli-spinners in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/ora/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:log-symbols for tech:ora: npm registry dependencies of ora@10.0.0: ^7.0.1 (source: https://registry.npmjs.org/ora).'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sindresorhus/ora package.json manifest at HEAD lists log-symbols in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/ora/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:ora: npm registry dependencies of ora@10.0.0: ^8.3.0 (source: https://registry.npmjs.org/ora).'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sindresorhus/ora package.json manifest at HEAD lists string-width in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/ora/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ora). npm time: major 0 last published 2017-01-10; major 2 first published 2018-02-21; zero publishes since || npm time: major 1 last published 2…'
-    source_url: https://registry.npmjs.org/ora
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official sindresorhus/ora releases page lists versioned releases of the ora project."
+    source_url: "https://github.com/sindresorhus/ora/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

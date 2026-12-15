@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:multipl-e"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "MultiPL-E"
 aliases: ["MultiPL-E benchmark", "multi-programming language evaluation"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "nuprl/MultiPL-E"
 links:
   official_site: "https://nuprl.github.io/MultiPL-E/"
-  documentation: null
+  documentation: "https://github.com/nuprl/MultiPL-E/blob/HEAD/README.md"
   repository: "https://github.com/nuprl/MultiPL-E"
   changelog: null
   pricing: null
@@ -38,12 +38,15 @@ software_status:
   note: "System for translating Python unit-test benchmarks (HumanEval, MBPP) into parallel benchmarks in 18 other languages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You compare the same code-generation tasks across many languages with parallel translated prompts and tests.", evidence_ids: ["ev-001", "ev-002"]}
@@ -66,7 +69,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official nuprl/MultiPL-E repository translates HumanEval and MBPP to 18 other programming languages and ships translated datasets on Hugging Face.", source_url: "https://github.com/nuprl/MultiPL-E", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official MultiPL-E site describes a suite of compilers translating Python benchmarks into parallel benchmarks in 18 programming languages.", source_url: "https://nuprl.github.io/MultiPL-E/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/nuprl/MultiPL-E/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official LICENSE file in the nuprl/MultiPL-E repository states the license terms governing the MultiPL-E project.", source_url: "https://github.com/nuprl/MultiPL-E/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE is BSD 3-Clause License with Machine Learning Restriction, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/nuprl/MultiPL-E/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A licence expression covering benchmark code, translated prompts, and tests was not pinned in this record; confirm terms before redistributing data."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chakracore"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "ChakraCore"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Microsoft", "type": "company", "url": "https://github.com/
 external_ids: {"github_repo": "chakra-core/ChakraCore"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/chakra-core/ChakraCore/blob/HEAD/README.md"
   repository: "https://github.com/chakra-core/ChakraCore"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "archived"
   replaced_by: null
   note: "Upstream project archived after Microsoft ended development; do not start new embeddings without a maintenance plan."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "1.11.24", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2016-08-24"}]}
 fit:
   use_when:
@@ -41,17 +41,18 @@ fit:
 relationships:
   - {"target_id": "tech:v8", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "V8 is the maintained high-performance engine used by Chrome and Node.js.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:spidermonkey", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "SpiderMonkey is Mozilla maintained embeddable engine alternative to the archived ChakraCore.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:javascriptcore", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "JavaScriptCore is the maintained WebKit embeddable engine alternative to the archived ChakraCore.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Archived engine has no guaranteed upstream fixes; isolate embedded scripts and plan migration to a maintained engine."}
 evidence:
   - {"id": "ev-001", "claim": "The chakra-core/ChakraCore repository states its code is licensed under the MIT License.", "source_url": "https://github.com/chakra-core/ChakraCore", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ChakraCore repository describes a JavaScript engine with a C API compilable for x64 on Linux, macOS, and Windows.", "source_url": "https://github.com/chakra-core/ChakraCore", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms chakra-core/ChakraCore latest stable version 1.11.24 (accessed 2026-12-12).","source_url":"https://github.com/chakra-core/ChakraCore/releases/tag/v1.11.24","source_tier":"tier2_registry_advisory","version_scope":"1.11.24","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chakracore: versions.tracked_majors (source: https://github.com/chakra-core/ChakraCore/releases).'
-    source_url: https://github.com/chakra-core/ChakraCore/releases
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official chakra-core/ChakraCore release v1.11.24 publishes ChakraCore version 1.11.24.", "source_url": "https://github.com/chakra-core/ChakraCore/releases/tag/v1.11.24", "source_tier": "tier1_official_primary", "version_scope": "1.11.24", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official chakra-core/ChakraCore releases page publishes the ChakraCore release history used for tracked majors."
+    source_url: "https://github.com/chakra-core/ChakraCore/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest ChakraCore release was not recorded; check the repository before pinning."
   - "No upstream security maintenance is guaranteed since development ceased; backport status was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:yarn
-record_revision: 2
+record_revision: 3
 kind: runtime_toolchain
 name: Yarn (Berry)
 aliases:
@@ -57,7 +57,7 @@ software_status:
   note: Yarn @yarnpkg/cli 4.19.0 verified on 2026-12-11 from GitHub releases/latest (tag @yarnpkg/cli/4.19.0); BSD-2-Clause confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -132,6 +132,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 4.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official yarnpkg/berry LICENSE.md file at master presents the BSD-2-Clause terms governing the project codebase."
+  source_url: "https://github.com/yarnpkg/berry/blob/master/LICENSE.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - PnP compatibility still varies across third-party build tools; validate your toolchain before migrating an existing node_modules layout.
 spec:

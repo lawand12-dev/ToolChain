@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:voltagent-awesome-agent-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Awesome Agent Skills (VoltAgent)
 aliases:
@@ -48,13 +48,16 @@ software_status:
   note: Curated cross-agent index; linked skills live in their own repositories.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You want cross-agent (Claude Code/Codex/Cursor/Gemini CLI) skill discovery in one index.
@@ -85,6 +88,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -104,6 +114,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official VoltAgent/awesome-agent-skills LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/VoltAgent/awesome-agent-skills/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Individual listed skills carry their own licences; the MIT licence covers this index repository.
 spec:

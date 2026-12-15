@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-plugin-sonarjs"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "eslint-plugin-sonarjs"
 aliases: []
@@ -60,30 +60,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-15"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: minimatch ^11.0.9 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
-    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official SonarSource/SonarJS package.json lists minimatch 11.0.12."
+    source_url: "https://github.com/SonarSource/SonarJS/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: semver ^7.8.6 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
-    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SonarSource/SonarJS package.json lists semver 7.8.6."
+    source_url: "https://github.com/SonarSource/SonarJS/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:eslint-plugin-sonarjs: npm registry dependencies of eslint-plugin-sonarjs@4.2.3: yaml ^2.9.1 (source: https://registry.npmjs.org/eslint-plugin-sonarjs).'
-    source_url: https://registry.npmjs.org/eslint-plugin-sonarjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SonarSource/SonarJS package.json lists yaml 2.9.1."
+    source_url: "https://github.com/SonarSource/SonarJS/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-sonarjs: versions.tracked_majors (source: https://github.com/SonarSource/SonarJS/releases).'
-    source_url: https://github.com/SonarSource/SonarJS/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official SonarSource/SonarJS releases page publishes the SonarJS release history."
+    source_url: "https://github.com/SonarSource/SonarJS/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/SonarSource/SonarJS). README for SonarSource/SonarJS describes “SonarJS rules for ESLint.” (heading: SonarJS); install tokens seen: npm.'
     source_url: https://github.com/SonarSource/SonarJS
@@ -96,12 +96,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/SonarSource/SonarJS/releases?per_page=100&page=1). github releases SonarSource/SonarJS: major 3 last tag 3.3.0.5702 published 2017-11-22; major…'
-    source_url: https://api.github.com/repos/SonarSource/SonarJS/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-010"
+    claim: "Official SonarJS README describes SonarJS inspecting JavaScript, TypeScript, and CSS for bugs, vulnerabilities, and maintainability issues."
+    source_url: "https://github.com/SonarSource/SonarJS/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

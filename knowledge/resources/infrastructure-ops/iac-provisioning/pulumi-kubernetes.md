@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pulumi-kubernetes"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@pulumi/kubernetes"
 aliases: []
@@ -47,7 +47,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official pulumi/pulumi-kubernetes sdk/nodejs/package.json at v4.35.2 names the @pulumi/kubernetes package under the Apache-2.0 license.", source_url: "https://github.com/pulumi/pulumi-kubernetes/blob/v4.35.2/sdk/nodejs/package.json", source_tier: "tier1_official_primary", version_scope: "4.35.2", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,386,517 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@pulumi%2Fkubernetes", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official pulumi/pulumi-kubernetes release v4.35.2 confirms @pulumi/kubernetes version 4.35.2.", source_url: "https://github.com/pulumi/pulumi-kubernetes/releases/tag/v4.35.2", source_tier: "tier1_official_primary", version_scope: "4.35.2", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:kubernetes documented: The Pulumi Kubernetes provider deploys Kubernetes resources from YAML manifests and Helm charts using kubeconfig credentials.", "source_url": "https://github.com/pulumi/pulumi-kubernetes", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - id: "ev-004"
     claim: "Official pulumi/pulumi-kubernetes repository is maintained by Pulumi as the @pulumi/kubernetes provider repository."

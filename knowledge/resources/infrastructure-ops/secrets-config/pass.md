@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pass"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pass (Unix password manager)"
 aliases: []
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.passwordstore.org/"
 links:
   official_site: "https://www.passwordstore.org/"
-  documentation: null
+  documentation: "https://git.zx2c4.com/password-store/tree/"
   repository: "https://git.zx2c4.com/password-store"
   changelog: null
   pricing: null
@@ -37,13 +37,16 @@ software_status:
   note: "Long-lived ZX2C4 upstream shell script (official site lists a current release); exact latest stable is not pinned here — check passwordstore.org."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.7.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want a scriptable, local-first password store as plain GPG-encrypted files in ~/.password-store, manipulated with standard Unix tools and synced via git."
@@ -69,6 +72,13 @@ relationships:
     conditions: "CLI/files-first local store for Unix/scripting workflows, where Bitwarden provides hosted/self-hosted vaults with client apps and sync."
     status: "verified"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pass uses git to commit each store change so the encrypted password store can be pushed and pulled between machines."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

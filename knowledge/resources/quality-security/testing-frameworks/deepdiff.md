@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepdiff"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "deepdiff"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "deepdiff", github_repo: "qlustered/deepdiff"}
 links:
   official_site: "https://zepworks.com/deepdiff/"
-  documentation: null
+  documentation: "https://github.com/qlustered/deepdiff/blob/HEAD/README.md"
   repository: "https://github.com/qlustered/deepdiff"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 9.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"9.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-09-27"},{"major":"1","status":"eol","released_at":"2016-02-27","snapshot_path":"knowledge/versions/tech-deepdiff/1.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"2","status":"eol","released_at":"2016-08-07","snapshot_path":"knowledge/versions/tech-deepdiff/2.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"3","status":"eol","released_at":"2017-01-27","snapshot_path":"knowledge/versions/tech-deepdiff/3.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"4","status":"eol","released_at":"2019-03-24","snapshot_path":"knowledge/versions/tech-deepdiff/4.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"5","status":"eol","released_at":"2020-06-23","snapshot_path":"knowledge/versions/tech-deepdiff/5.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"6","status":"eol","released_at":"2022-10-18","snapshot_path":"knowledge/versions/tech-deepdiff/6.md","migration_url":"https://pypi.org/pypi/deepdiff/json"},{"major":"7","status":"unknown","released_at":"2024-04-08"},{"major":"8","status":"unknown","released_at":"2024-08-27"},{"major":"9","status":"current","released_at":"2026-03-30"}]}
 fit:
   use_when:
@@ -100,117 +100,117 @@ relationships:
     evidence_ids: ["ev-020"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists deepdiff version 9.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deepdiff/json", "source_tier": "tier2_registry_advisory", "version_scope": "9.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 61,359,696 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/deepdiff", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deepdiff module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepdiff/json","source_tier":"tier2_registry_advisory","version_scope":"9.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deepdiff: versions.tracked_majors (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official qlustered/deepdiff LICENSE file sets out the license terms for deepdiff.", source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official qlustered/deepdiff repository contains the deepdiff source code and README documentation.", source_url: "https://github.com/qlustered/deepdiff", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official qlustered/deepdiff pyproject.toml describes the deepdiff package configuration.", source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official qlustered/deepdiff releases page publishes the deepdiff release history, including the 9.x line."
+    source_url: "https://github.com/qlustered/deepdiff/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official qlustered/deepdiff pyproject.toml defines the deepdiff package configuration."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:deepdiff: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/qlustered/deepdiff).'
-    source_url: https://github.com/qlustered/deepdiff
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official qlustered/deepdiff pyproject.toml lists click in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: click~=8.5.1; extra == "cli" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pyyaml in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pyyaml~=6.0.3; extra == "cli" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official qlustered/deepdiff pyproject.toml lists coverage in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: coverage~=7.17.3; extra == "coverage" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official qlustered/deepdiff pyproject.toml lists numpy in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: numpy~=2.5.4; extra == "dev" and python_version >= "3.12" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official qlustered/deepdiff pyproject.toml lists python-dateutil in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: python-dateutil~=4.0.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official qlustered/deepdiff pyproject.toml lists orjson in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: orjson~=3.13.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official qlustered/deepdiff pyproject.toml lists tomli-w in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: tomli-w~=1.2.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pandas in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pandas~=3.1.1; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official qlustered/deepdiff pyproject.toml lists polars in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: polars~=2.1.0; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pytz in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytz; extra == "dev" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official qlustered/deepdiff pyproject.toml lists Sphinx in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: Sphinx~=9.0.4; extra == "docs" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pydantic in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pydantic~=2.14.3; extra == "static" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pytest in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytest~=9.2.0; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official qlustered/deepdiff pyproject.toml lists pytest-cov in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: pytest-cov~=7.1.0; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official qlustered/deepdiff pyproject.toml lists python-dotenv in its dependency declarations for deepdiff."
+    source_url: "https://github.com/qlustered/deepdiff/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:deepdiff: PyPI requires_dist of deepdiff@9.3.0: python-dotenv~=1.2.4; extra == "test" (source: https://pypi.org/pypi/deepdiff/json).'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/deepdiff/json). pypi releases: major 0 last published 2015-12-15; major 3 first published 2017-01-27; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/deepdiff/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official qlustered/deepdiff releases page lists versioned deepdiff releases across its release history."
+    source_url: "https://github.com/qlustered/deepdiff/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

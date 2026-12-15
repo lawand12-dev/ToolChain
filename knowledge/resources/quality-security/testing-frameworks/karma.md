@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:karma"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "karma"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "karma", github_repo: "karma-runner/karma"}
 links:
   official_site: "https://karma-runner.github.io/"
-  documentation: null
+  documentation: "https://karma-runner.github.io/latest/intro/installation.html"
   repository: "https://github.com/karma-runner/karma"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.4.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.4.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-04"},{"major":"1","status":"eol","released_at":"2016-06-23","snapshot_path":"knowledge/versions/tech-karma/1.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"2","status":"eol","released_at":"2017-12-21","snapshot_path":"knowledge/versions/tech-karma/2.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"3","status":"eol","released_at":"2018-08-09","snapshot_path":"knowledge/versions/tech-karma/3.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"4","status":"eol","released_at":"2019-01-23","snapshot_path":"knowledge/versions/tech-karma/4.md","migration_url":"https://registry.npmjs.org/karma"},{"major":"5","status":"unknown","released_at":"2020-04-09"},{"major":"6","status":"current","released_at":"2021-01-13"}]}
 fit:
   use_when:
@@ -88,104 +88,104 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists karma version 6.4.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/karma", "source_tier": "tier2_registry_advisory", "version_scope": "6.4.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,758,442 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/karma", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:karma: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/karma-runner/karma).'
-    source_url: https://github.com/karma-runner/karma
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official karma-runner/karma LICENSE file sets out the license terms for karma.", source_url: "https://github.com/karma-runner/karma/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official karma-runner/karma repository contains the karma source code and README documentation.", source_url: "https://github.com/karma-runner/karma", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official karma-runner/karma package.json defines the karma package configuration."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:karma: npm registry dependencies of karma@6.4.4: body-parser ^1.19.0 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official karma-runner/karma package.json lists body-parser in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:karma: npm registry dependencies of karma@6.4.4: chokidar ^3.5.1 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official karma-runner/karma package.json lists chokidar in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:karma: npm registry dependencies of karma@6.4.4: glob ^7.1.7 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official karma-runner/karma package.json lists glob in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:graceful-fs for tech:karma: npm registry dependencies of karma@6.4.4: graceful-fs ^4.2.6 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official karma-runner/karma package.json lists graceful-fs in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:http-proxy for tech:karma: npm registry dependencies of karma@6.4.4: http-proxy ^1.18.1 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official karma-runner/karma package.json lists http-proxy in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:karma: npm registry dependencies of karma@6.4.4: lodash ^4.17.21 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official karma-runner/karma package.json lists lodash in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:log4js for tech:karma: npm registry dependencies of karma@6.4.4: log4js ^6.4.1 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official karma-runner/karma package.json lists log4js in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:karma: npm registry dependencies of karma@6.4.4: minimatch ^3.0.4 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official karma-runner/karma package.json lists minimatch in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:karma: npm registry dependencies of karma@6.4.4: mkdirp ^0.5.5 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official karma-runner/karma package.json lists mkdirp in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:rimraf for tech:karma: npm registry dependencies of karma@6.4.4: rimraf ^3.0.2 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official karma-runner/karma package.json lists rimraf in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:socket-io for tech:karma: npm registry dependencies of karma@6.4.4: socket.io ^4.7.2 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official karma-runner/karma package.json lists socket.io in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:karma: npm registry dependencies of karma@6.4.4: yargs ^16.1.1 (source: https://registry.npmjs.org/karma).'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official karma-runner/karma package.json lists yargs in its dependency declarations for karma."
+    source_url: "https://github.com/karma-runner/karma/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: registry draft applied to tech:karma: versions.tracked_majors (source: https://github.com/karma-runner/karma/releases).'
-    source_url: https://github.com/karma-runner/karma/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official karma-runner/karma releases page publishes the karma release history, including the 6.x line."
+    source_url: "https://github.com/karma-runner/karma/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-017
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/karma-runner/karma). README for karma-runner/karma describes “Spectacular Test Runner for JavaScript.” (heading: Karma); install tokens seen: npm.'
     source_url: https://github.com/karma-runner/karma
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-018
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/karma). npm time: major 0 last published 2016-03-08; major 2 first published 2017-12-21; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/karma
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-018"
+    claim: "Official karma-runner/karma releases page lists versioned karma releases across its release history."
+    source_url: "https://github.com/karma-runner/karma/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/karma-runner/karma). README: ''A simple tool that allows you to execute JavaScript code in multiple real browsers.'' ''The main purpose of Karma is to make your test-driven…'
     source_url: https://github.com/karma-runner/karma

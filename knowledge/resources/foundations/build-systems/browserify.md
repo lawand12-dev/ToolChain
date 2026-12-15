@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:browserify"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Browserify"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Browserify community", "type": "community", "url": "https:
 external_ids: {"github_repo": "browserify/browserify"}
 links:
   official_site: "https://browserify.org/"
-  documentation: null
+  documentation: "https://github.com/browserify/browserify/blob/HEAD/readme.markdown"
   repository: "https://github.com/browserify/browserify"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Browserify is a mature, widely cached tool; development is slow as webpack/esbuild dominate new builds."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"17.0.1","lts":null,"tracked_majors":[{"major":"13","status":"eol","released_at":"2016-05-06"},{"major":"15","status":"eol","released_at":"2018-01-11","snapshot_path":"knowledge/versions/tech-browserify/15.md","migration_url":"https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1"},{"major":"16","status":"unknown","released_at":"2018-04-11"},{"major":"17","status":"current","released_at":"2020-10-10"}]}
 fit:
   use_when:
@@ -40,24 +40,25 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:webpack", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Webpack bundles ESM and CommonJS with a large plugin ecosystem; Browserify wraps Node-style require for browsers.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:esbuild", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both bundle JavaScript for the browser; Browserify uses the CommonJS require graph while esbuild targets ESM and speed.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Browserify reuses the Node.js CommonJS module conventions and many npm packages unchanged.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Browserify transforms execute build-time Node code from local packages; pin versions and review any custom transforms."}
 evidence:
   - {"id": "ev-001", "claim": "The browserify/browserify repository LICENSE states Browserify is distributed under the MIT license.", "source_url": "https://github.com/browserify/browserify", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Browserify presents itself as letting you require modules in the browser by bundling Node-style packages for browser use.", "source_url": "https://browserify.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 17.0.1 confirmed via Official browserify/browserify GitHub latest release tag v17.0.1; npm browserify latest 17.0.1 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/browserify/browserify/releases/tag/v17.0.1", "source_tier": "tier1_official_primary", "version_scope": "17.0.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:browserify: versions.tracked_majors (source: https://github.com/browserify/browserify/releases).'
-    source_url: https://github.com/browserify/browserify/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official browserify/browserify releases page publishes the Browserify release history used for tracked majors."
+    source_url: "https://github.com/browserify/browserify/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1). github releases browserify/browserify: major 13 last tag 13.0.1 published 2016-05-06; majo…'
-    source_url: https://api.github.com/repos/browserify/browserify/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official browserify/browserify releases page lists versioned Browserify releases across maintained majors."
+    source_url: "https://github.com/browserify/browserify/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Browserify release was not recorded; check browserify.org before pinning transforms."
   - "Which Browserify transforms your legacy bundle depends on was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:inngest"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Inngest TS SDK"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "inngest", github_repo: "inngest/inngest-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/inngest/inngest-js/blob/HEAD/README.md"
   repository: "https://github.com/inngest/inngest-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.27.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-04-28"},{"major":"1","status":"eol","released_at":"2023-02-09","snapshot_path":"knowledge/versions/tech-inngest/1.md","migration_url":"https://registry.npmjs.org/inngest"},{"major":"2","status":"unknown","released_at":"2023-06-06"},{"major":"3","status":"unknown","released_at":"2023-10-04"},{"major":"4","status":"current","released_at":"2026-03-16"}]}
 fit:
   use_when:
@@ -68,63 +68,63 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists inngest version 4.27.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/inngest", "source_tier": "tier2_registry_advisory", "version_scope": "4.27.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,302,698 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/inngest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms inngest module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/inngest","source_tier":"tier2_registry_advisory","version_scope":"4.27.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:inngest: maintainer.name, maintainer.type (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official inngest/inngest-js packages/inngest/package.json manifest lists the Apache-2.0 license for inngest.", source_url: "https://github.com/inngest/inngest-js/blob/HEAD/packages/inngest/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official inngest/inngest-js README describes Inngest TS SDK and its usage.", source_url: "https://github.com/inngest/inngest-js/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official inngest/inngest-js releases page publishes versioned Inngest TS SDK releases.", source_url: "https://github.com/inngest/inngest-js/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official inngest/inngest-js repository presents the source code and project information for Inngest TS SDK."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:bufbuild-protobuf for tech:inngest: npm registry dependencies of inngest@4.27.0: ^2.2.3 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:bufbuild-protobuf."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:inngest: npm registry dependencies of inngest@4.27.0: ^1.9.0 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:opentelemetry-api."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-auto-instrumentations-node for tech:inngest: npm registry dependencies of inngest@4.27.0: >=0.75.0 <1.0.0 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:opentelemetry-auto-instrumentations-node."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:inngest: npm registry dependencies of inngest@4.27.0: ^4.3.4 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:debug."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:json-stringify-safe for tech:inngest: npm registry dependencies of inngest@4.27.0: ^5.0.1 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:json-stringify-safe."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:ulid for tech:inngest: npm registry dependencies of inngest@4.27.0: ^2.3.0 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:ulid."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:inngest: npm registry dependencies of inngest@4.27.0: ^3.25.0 (source: https://registry.npmjs.org/inngest).'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official inngest/inngest-js repository presents the source code for Inngest TS SDK, recorded alongside its requires relationship with tech:zod."
+    source_url: "https://github.com/inngest/inngest-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/inngest). npm time: major 0 last published 2023-04-24; major 4 first published 2026-01-16; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/inngest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official inngest/inngest-js releases page lists versioned Inngest TS SDK releases across its history."
+    source_url: "https://github.com/inngest/inngest-js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

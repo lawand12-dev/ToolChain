@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepseek-coder"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "DeepSeek-Coder"
 aliases: ["deepseek-coder-6.7b", "DeepSeek-Coder-V1"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "deepseek-ai/DeepSeek-Coder"
 links:
   official_site: "https://www.deepseek.com"
-  documentation: null
+  documentation: "https://github.com/deepseek-ai/DeepSeek-Coder/blob/HEAD/README.md"
   repository: "https://github.com/deepseek-ai/DeepSeek-Coder"
   changelog: null
   pricing: null
@@ -39,13 +39,16 @@ software_status:
   note: "DeepSeek-Coder-V1 base/instruct family; the later DeepSeek-Coder-V2 line is a separate 128K-context MoE family."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need an open-weight code model with a documented 16384-token context across small-to-large sizes (1.3B to 33B) for self-hosted completion.", "evidence_ids": ["ev-001"]}
@@ -66,7 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepSeek-Coder V1 checkpoints span 1.3B to 33B parameters with a 16384-token context length on Hugging Face.", "source_url": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base", "source_tier": "tier1_official_primary", "version_scope": "DeepSeek-Coder-V1", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official DeepSeek-Coder repository publishes code, benchmarks, and usage guidance for the family.", "source_url": "https://github.com/deepseek-ai/DeepSeek-Coder", "source_tier": "tier1_official_primary", "version_scope": "DeepSeek-Coder-V1", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms deepseek-ai/DeepSeek-Coder license MIT (accessed 2026-12-12).","source_url":"https://github.com/deepseek-ai/DeepSeek-Coder/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official LICENSE-MODEL file in the deepseek-ai/DeepSeek-Coder repository states the DeepSeek model license terms for the checkpoints.", source_url: "https://github.com/deepseek-ai/DeepSeek-Coder/blob/HEAD/LICENSE-MODEL", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns: ["Weights are under the DeepSeek Model License (see LICENSE-MODEL in the official repos), not a plain SPDX licence; confirm terms per checkpoint.", "A conservative 4096-token maximum generation length is used here; max useful output depends on your serving settings and prompt.", "DeepSeek-Coder-V2's 128K context belongs to a different MoE family and is not claimed for this V1 entry."]
 spec:
   modality_in: ["text", "code"]

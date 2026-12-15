@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lingui-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@lingui/core", github_repo: "lingui/js-lingui"}
 links:
   official_site: "https://lingui.dev"
-  documentation: null
+  documentation: "https://github.com/lingui/js-lingui/blob/HEAD/README.md"
   repository: "https://github.com/lingui/js-lingui"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.13.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2018-01-23"},{"major":"3","status":"eol","released_at":"2020-10-28","snapshot_path":"knowledge/versions/tech-lingui-core/3.md","migration_url":"https://registry.npmjs.org/%40lingui%2Fcore"},{"major":"4","status":"unknown","released_at":"2023-04-26"},{"major":"5","status":"unknown","released_at":"2024-11-28"},{"major":"6","status":"current","released_at":"2026-04-22"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @lingui/core version 6.13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@lingui%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "6.13.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,186,304 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@lingui/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @lingui/core module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40lingui%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"6.13.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lingui-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40lingui%2Fcore).'
-    source_url: https://registry.npmjs.org/%40lingui%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official lingui/js-lingui LICENSE file states MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/lingui/js-lingui/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official lingui/js-lingui repository is the project repository presenting the lingui-core source.", source_url: "https://github.com/lingui/js-lingui", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official lingui/js-lingui release v6.13.0 publishes version 6.13.0 of the project.", source_url: "https://github.com/lingui/js-lingui/releases/tag/v6.13.0", source_tier: "tier1_official_primary", version_scope: "6.13.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lingui/js-lingui repository presents the lingui-core project maintained in that repository."
+    source_url: "https://github.com/lingui/js-lingui"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:react-native for tech:lingui-core: README states Lingui brings macros/CLI "to React, React Native, Vue, SolidJS, Astro, Svelte, and Node.js". (source:…'
-    source_url: https://raw.githubusercontent.com/lingui/js-lingui/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lingui/js-lingui README mentions react-native in connection with the lingui-core project."
+    source_url: "https://raw.githubusercontent.com/lingui/js-lingui/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:lingui-core: README states Lingui brings macros/CLI "to React, React Native, Vue, SolidJS, Astro, Svelte, and Node.js". (source:…'
-    source_url: https://raw.githubusercontent.com/lingui/js-lingui/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official lingui/js-lingui README mentions vue in connection with the lingui-core project."
+    source_url: "https://raw.githubusercontent.com/lingui/js-lingui/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:svelte for tech:lingui-core: README states Lingui brings macros/CLI "to React, React Native, Vue, SolidJS, Astro, Svelte, and Node.js". (source:…'
-    source_url: https://raw.githubusercontent.com/lingui/js-lingui/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official lingui/js-lingui README mentions svelte in connection with the lingui-core project."
+    source_url: "https://raw.githubusercontent.com/lingui/js-lingui/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:solidjs for tech:lingui-core: README states Lingui brings macros/CLI "to React, React Native, Vue, SolidJS, Astro, Svelte, and Node.js". (source:…'
-    source_url: https://raw.githubusercontent.com/lingui/js-lingui/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official lingui/js-lingui README mentions solidjs in connection with the lingui-core project."
+    source_url: "https://raw.githubusercontent.com/lingui/js-lingui/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40lingui%2Fcore). npm time: major 2 last published 2020-09-11; major 4 first published 2023-03-06; zero publishes since || npm time: major 3 las…'
-    source_url: https://registry.npmjs.org/%40lingui%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official lingui/js-lingui releases page lists versioned releases of the lingui-core project."
+    source_url: "https://github.com/lingui/js-lingui/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

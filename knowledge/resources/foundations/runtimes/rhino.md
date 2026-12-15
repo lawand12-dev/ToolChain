@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rhino"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Rhino"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Mozilla", "type": "foundation", "url": "https://mozilla.gi
 external_ids: {"github_repo": "mozilla/rhino"}
 links:
   official_site: "https://mozilla.github.io/rhino/"
-  documentation: null
+  documentation: "https://github.com/mozilla/rhino/blob/HEAD/README.md"
   repository: "https://github.com/mozilla/rhino"
   changelog: "https://github.com/mozilla/rhino/releases"
   pricing: null
@@ -26,8 +26,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Mozilla Rhino is in maintenance mode: the engine is kept working for existing Java embeddings rather than actively adding new JavaScript features."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "1.9.3", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "1.9.3", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain a Java application that already embeds Rhino scripting and need a pure-Java engine with no native code."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:java", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Rhino is written in Java and embeds into JVM applications, exposing Java objects to scripts.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:v8", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "V8 is the actively developed high-performance JavaScript engine; Rhino is the pure-Java maintenance engine.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:graalvm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both bring JavaScript to the JVM; Rhino is a pure-Java maintenance-mode engine while GraalVM is a polyglot JDK with ahead-of-time compilation.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Embedded scripts run with host JVM privileges; sandbox untrusted scripts and restrict Java class access from scripting."}
 evidence:
   - {"id": "ev-001", "claim": "The mozilla/rhino repository LICENSE states Rhino is distributed under the Mozilla Public License 2.0.", "source_url": "https://github.com/mozilla/rhino", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

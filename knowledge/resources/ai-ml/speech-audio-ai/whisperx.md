@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:whisperx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "WhisperX"
 aliases: ["whisperx"]
@@ -20,7 +20,7 @@ external_ids:
   purl: "pkg:pypi/whisperx"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/m-bain/whisperx/blob/HEAD/README.md"
   repository: "https://github.com/m-bain/whisperx"
   changelog: "https://github.com/m-bain/whisperx/releases"
   pricing: null
@@ -42,7 +42,7 @@ software_status:
   note: "Batched faster-whisper transcription plus wav2vec2 forced alignment and pyannote diarisation (separate HF token/models)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -110,68 +110,68 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The m-bain/whisperx repository is MIT licensed and describes WhisperX with word-level timestamps and diarisation.", "source_url": "https://github.com/m-bain/whisperx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The WhisperX README documents load_model/transcribe plus alignment and speaker-assignment workflows.", "source_url": "https://github.com/m-bain/whisperx#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms whisperx latest stable version 3.8.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/whisperx/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.6","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/whisperx/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ctranslate2 for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: ctranslate2>=4.5.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official m-bain/whisperx release v3.8.6 confirms version 3.8.6 of WhisperX.", source_url: "https://github.com/m-bain/whisperx/releases/tag/v3.8.6", source_tier: "tier1_official_primary", version_scope: "3.8.6", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official m-bain/whisperx releases page lists versioned WhisperX releases across its history.", source_url: "https://github.com/m-bain/whisperx/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists ctranslate2 as a dependency, supporting the requires relationship with tech:ctranslate2."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: nltk>=3.9.1 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists nltk as a dependency, supporting the requires relationship with tech:nltk."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: numpy>=2.1.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists numpy as a dependency, supporting the requires relationship with tech:numpy."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: omegaconf>=2.3.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists omegaconf as a dependency, supporting the requires relationship with tech:omegaconf."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: pandas>=2.2.3 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists pandas as a dependency, supporting the requires relationship with tech:pandas."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: huggingface-hub<1.0.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists huggingface-hub as a dependency, supporting the requires relationship with tech:huggingface-hub."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: torch~=2.8.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists pytorch as a dependency, supporting the requires relationship with tech:pytorch."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: torchaudio~=2.8.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists torchaudio as a dependency, supporting the requires relationship with tech:torchaudio."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: transformers>=4.48.0 (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists transformers as a dependency, supporting the requires relationship with tech:transformers."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:whisperx: PyPI requires_dist of whisperx@3.8.6: pytest; extra == "dev" (source: https://pypi.org/pypi/whisperx/json).'
-    source_url: https://pypi.org/pypi/whisperx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official m-bain/whisperx pyproject.toml manifest lists pytest as a dependency, supporting the requires relationship with tech:pytest."
+    source_url: "https://github.com/m-bain/whisperx/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Alignment languages, diarisation models, and batch-size behaviour vary by release; pin whisperx and the HF diarisation model together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

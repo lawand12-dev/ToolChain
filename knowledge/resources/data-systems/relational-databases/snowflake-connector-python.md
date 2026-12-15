@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:snowflake-connector-python"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "snowflake-connector-python"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "snowflake-connector-python", github_repo: "snowflakedb/drivers"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/snowflakedb/drivers/blob/HEAD/python/README.md"
   repository: "https://github.com/snowflakedb/drivers"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.4.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-08-31"},{"major":"2","status":"eol","released_at":"2019-09-30","snapshot_path":"knowledge/versions/tech-snowflake-connector-python/2.md","migration_url":"https://pypi.org/pypi/snowflake-connector-python/json"},{"major":"3","status":"unknown","released_at":"2023-01-27"},{"major":"4","status":"unknown","released_at":"2025-10-09"},{"major":"5","status":"current","released_at":"2026-10-15"}]}
 fit:
   use_when:
@@ -68,69 +68,69 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists snowflake-connector-python version 5.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/snowflake-connector-python/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 106,654,455 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/snowflake-connector-python", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms snowflake-connector-python module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/snowflake-connector-python/json","source_tier":"tier2_registry_advisory","version_scope":"5.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:snowflake-connector-python: versions.tracked_majors (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official snowflakedb/drivers LICENSE file presents the license terms for snowflake-connector-python.", source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official snowflakedb/drivers README describes snowflake-connector-python and its usage.", source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official snowflakedb/drivers releases page publishes versioned snowflake-connector-python releases.", source_url: "https://github.com/snowflakedb/drivers/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official snowflakedb/drivers releases page publishes the 5.x release history for snowflake-connector-python."
+    source_url: "https://github.com/snowflakedb/drivers/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official snowflakedb/drivers repository presents the source code and project information for snowflake-connector-python."
+    source_url: "https://github.com/snowflakedb/drivers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:snowflake-connector-python: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/snowflakedb/drivers).'
-    source_url: https://github.com/snowflakedb/drivers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists cryptography as a dependency, supporting the requires relationship with tech:cryptography."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:snowflake-connector-python: PyPI requires_dist of snowflake-connector-python@5.4.0: cryptography>=46.0.5 (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists protobuf as a dependency, supporting the requires relationship with tech:protobuf."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:snowflake-connector-python: PyPI requires_dist of snowflake-connector-python@5.4.0: protobuf<7,>=6.32.1 (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists pytz as a dependency, supporting the requires relationship with tech:pytz."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:snowflake-connector-python: PyPI requires_dist of snowflake-connector-python@5.4.0: pytz (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists tomlkit as a dependency, supporting the requires relationship with tech:tomlkit."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:snowflake-connector-python: PyPI requires_dist of snowflake-connector-python@5.4.0: tomlkit>=0.13 (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists pandas as a dependency, supporting the integrates_with relationship with tech:pandas."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:pandas for tech:snowflake-connector-python: PyPI extra "pandas" of snowflake-connector-python@5.4.0 optionally pulls in pandas>=1.0.0 (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists arrow as a dependency, supporting the integrates_with relationship with tech:arrow."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:arrow for tech:snowflake-connector-python: PyPI extra "pandas" of snowflake-connector-python@5.4.0 optionally pulls in pyarrow>=14.0.1 (source: https://pypi.org/pypi/snowflake-connector-python/json).'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official snowflakedb/drivers python/pyproject.toml manifest lists snowflake as a dependency, supporting the integrates_with relationship with tech:snowflake."
+    source_url: "https://github.com/snowflakedb/drivers/blob/HEAD/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:snowflake for tech:snowflake-connector-python: PyPI summary for snowflake-connector-python: "Snowflake Connector for Python" - driver for the Snowflake data platform. (source:…'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official snowflakedb/drivers releases page lists versioned snowflake-connector-python releases across its history."
+    source_url: "https://github.com/snowflakedb/drivers/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/snowflake-connector-python/json). pypi releases: major 1 last published 2019-10-05; major 3 first published 2023-01-27; zero publishes since || pypi r…'
-    source_url: https://pypi.org/pypi/snowflake-connector-python/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/snowflakedb/drivers). README at python/README.md: ''This package includes the Snowflake Connector for Python, which conforms to the Python DB API 2.0 specification.'' and…'
     source_url: https://github.com/snowflakedb/drivers

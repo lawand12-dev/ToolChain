@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mdit-py-plugins"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "mdit-py-plugins"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "mdit-py-plugins", github_repo: "executablebooks/mdit-py-plugins"}
 links:
   official_site: "https://mdit-py-plugins.readthedocs.io"
-  documentation: null
+  documentation: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/README.md"
   repository: "https://github.com/executablebooks/mdit-py-plugins"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-12-14"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mdit-py-plugins version 0.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mdit-py-plugins/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 78,140,753 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/mdit-py-plugins", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mdit-py-plugins module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mdit-py-plugins/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mdit-py-plugins: versions.tracked_majors (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official executablebooks/mdit-py-plugins LICENSE file states MIT license terms for mdit-py-plugins.", source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official executablebooks/mdit-py-plugins README presents mdit-py-plugins: Collection of plugins for markdown-it-py.", source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official executablebooks/mdit-py-plugins release v0.7.0 confirms version 0.7.0 of mdit-py-plugins.", source_url: "https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.7.0", source_tier: "tier1_official_primary", version_scope: "0.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official executablebooks/mdit-py-plugins releases page publishes the release history used for tracked majors of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mdit-py-plugins: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/executablebooks/mdit-py-plugins).'
-    source_url: https://github.com/executablebooks/mdit-py-plugins
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official executablebooks/mdit-py-plugins repository presents mdit-py-plugins under the executablebooks account."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it-py for tech:mdit-py-plugins: PyPI requires_dist of mdit-py-plugins@0.7.0: markdown-it-py<5.0.0,>=3.0.0 (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official executablebooks/mdit-py-plugins pyproject.toml lists markdown-it-py among the dependencies of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:mdit-py-plugins: PyPI requires_dist of mdit-py-plugins@0.7.0: coverage; extra == "testing" (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official executablebooks/mdit-py-plugins pyproject.toml lists coverage among the dependencies of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mdit-py-plugins: PyPI requires_dist of mdit-py-plugins@0.7.0: pytest; extra == "testing" (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official executablebooks/mdit-py-plugins pyproject.toml lists pytest among the dependencies of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:mdit-py-plugins: PyPI requires_dist of mdit-py-plugins@0.7.0: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official executablebooks/mdit-py-plugins pyproject.toml lists pytest-cov among the dependencies of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:mdit-py-plugins: PyPI requires_dist of mdit-py-plugins@0.7.0: pytest-timeout; extra == "testing" (source: https://pypi.org/pypi/mdit-py-plugins/json).'
-    source_url: https://pypi.org/pypi/mdit-py-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official executablebooks/mdit-py-plugins pyproject.toml lists pytest-timeout among the dependencies of mdit-py-plugins."
+    source_url: "https://github.com/executablebooks/mdit-py-plugins/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

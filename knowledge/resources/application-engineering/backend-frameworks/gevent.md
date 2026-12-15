@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gevent"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "gevent"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "gevent", github_repo: "gevent/gevent"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/gevent/gevent/blob/HEAD/README.rst"
   repository: "https://github.com/gevent/gevent"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"26.9.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2009-07-20"},{"major":"1","status":"eol","released_at":"2013-11-26","snapshot_path":"knowledge/versions/tech-gevent/1.md","migration_url":"https://pypi.org/pypi/gevent/json"},{"major":"20","status":"eol","released_at":"2020-04-22","snapshot_path":"knowledge/versions/tech-gevent/20.md","migration_url":"https://pypi.org/pypi/gevent/json"},{"major":"21","status":"eol","released_at":"2021-01-15","snapshot_path":"knowledge/versions/tech-gevent/21.md","migration_url":"https://pypi.org/pypi/gevent/json"},{"major":"22","status":"eol","released_at":"2022-10-08","snapshot_path":"knowledge/versions/tech-gevent/22.md","migration_url":"https://pypi.org/pypi/gevent/json"},{"major":"23","status":"eol","released_at":"2023-07-11","snapshot_path":"knowledge/versions/tech-gevent/23.md","migration_url":"https://pypi.org/pypi/gevent/json"},{"major":"24","status":"unknown","released_at":"2024-02-14"},{"major":"25","status":"unknown","released_at":"2025-04-17"},{"major":"26","status":"current","released_at":"2026-04-08"}]}
 fit:
   use_when:
@@ -70,59 +70,59 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists gevent version 26.9.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/gevent/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 27,512,626 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/gevent", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gevent/gevent/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official gevent/gevent LICENSE file presents the license terms for gevent.", source_url: "https://github.com/gevent/gevent/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official gevent/gevent README describes gevent and its usage.", source_url: "https://github.com/gevent/gevent/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official gevent/gevent LICENSE file text identifies the license terms for gevent.", source_url: "https://github.com/gevent/gevent/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE file is the MIT License text (permission granted free of charge to deal in the Software without restriction), per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gevent/gevent/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms gevent module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gevent/json","source_tier":"tier2_registry_advisory","version_scope":"26.9.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:gevent: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official gevent/gevent release 26.9.0 confirms version 26.9.0 of gevent.", source_url: "https://github.com/gevent/gevent/releases/tag/26.9.0", source_tier: "tier1_official_primary", version_scope: "26.9.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official gevent/gevent releases page publishes the 26.x release history for gevent."
+    source_url: "https://github.com/gevent/gevent/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official gevent/gevent pyproject.toml manifest lists greenlet as a dependency, supporting the requires relationship with tech:greenlet."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:gevent: PyPI requires_dist of gevent@26.9.0: greenlet>=3.2.2; platform_python_implementation == "CPython" (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official gevent/gevent setup.py manifest lists dnspython as a dependency, supporting the requires relationship with tech:dnspython."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:gevent: PyPI requires_dist of gevent@26.9.0: dnspython<2.0,>=1.16.0; python_version < "3.10" and extra == "dnspython" (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official gevent/gevent setup.py manifest lists psutil as a dependency, supporting the requires relationship with tech:psutil."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:gevent: PyPI requires_dist of gevent: psutil>=6.0.0 (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official gevent/gevent setup.py manifest lists sphinx as a dependency, supporting the requires relationship with tech:sphinx."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:gevent: PyPI requires_dist of gevent@26.9.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official gevent/gevent setup.py manifest lists requests as a dependency, supporting the requires relationship with tech:requests."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gevent: PyPI requires_dist of gevent@26.9.0: requests; extra == "test" (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official gevent/gevent setup.py manifest lists coverage as a dependency, supporting the requires relationship with tech:coverage."
+    source_url: "https://github.com/gevent/gevent/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:gevent: PyPI requires_dist of gevent@26.9.0: coverage<7.13,>=5.0; sys_platform != "win32" and extra == "test" (source: https://pypi.org/pypi/gevent/json).'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official gevent/gevent releases page lists versioned gevent releases across its history."
+    source_url: "https://github.com/gevent/gevent/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/gevent/json). pypi releases: major 0 last published 2012-09-06; major 1 first published 2013-11-26; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/gevent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/gevent/gevent/blob/master/docs/_about.rst). README.rst includes docs/_about.rst: ''gevent is a coroutine-based Python networking library that uses greenlet to provide a h…'
     source_url: https://github.com/gevent/gevent/blob/master/docs/_about.rst

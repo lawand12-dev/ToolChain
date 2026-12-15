@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:moon
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: Moon
 aliases:
@@ -58,7 +58,7 @@ software_status:
   note: moon v2.6.9 verified on 2026-12-11 from GitHub releases/latest; MIT license confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -133,6 +133,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 2.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official moonrepo/moon LICENSE file at master presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/moonrepo/moon/blob/master/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact cloud remote-cache pricing and retention terms should be checked on moonrepo.dev before adopting hosted caching.
 spec:

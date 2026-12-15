@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:granian"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "granian"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "granian", github_repo: "sponsors/gi0baro"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/emmett-framework/granian/blob/HEAD/README.md"
   repository: "https://github.com/sponsors/gi0baro"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.8.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.8.10", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-12-05"}, {major: "1", status: "unknown", released_at: "2024-01-28"}, {major: "2", status: "current", released_at: "2025-03-03"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists granian version 2.8.10 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/granian/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.8.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 13,032,743 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/granian", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms granian module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/granian/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:granian: versions.tracked_majors (source: https://pypi.org/pypi/granian/json).'
-    source_url: https://pypi.org/pypi/granian/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official emmett-framework/granian LICENSE file is the license file published in the repository.", source_url: "https://raw.githubusercontent.com/emmett-framework/granian/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official emmett-framework/granian repository is the project repository presenting the granian source.", source_url: "https://github.com/emmett-framework/granian", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official emmett-framework/granian release v2.8.10 publishes version 2.8.10 of the project.", source_url: "https://github.com/emmett-framework/granian/releases/tag/v2.8.10", source_tier: "tier1_official_primary", version_scope: "2.8.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official emmett-framework/granian releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/emmett-framework/granian/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official emmett-framework/granian pyproject.toml manifest at HEAD lists click in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/emmett-framework/granian/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:granian: PyPI requires_dist of granian@2.8.10: click>=8.1.0 (source: https://pypi.org/pypi/granian/json).'
-    source_url: https://pypi.org/pypi/granian/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official emmett-framework/granian pyproject.toml manifest at HEAD lists python-dotenv in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/emmett-framework/granian/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:granian: PyPI requires_dist of granian@2.8.10: python-dotenv~=1.1; extra == "dotenv" (source: https://pypi.org/pypi/granian/json).'
-    source_url: https://pypi.org/pypi/granian/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official emmett-framework/granian pyproject.toml manifest at HEAD lists watchfiles in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/emmett-framework/granian/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:watchfiles for tech:granian: PyPI requires_dist of granian@2.8.10: watchfiles~=1.0; extra == "reload" (source: https://pypi.org/pypi/granian/json).'
-    source_url: https://pypi.org/pypi/granian/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official emmett-framework/granian pyproject.toml manifest at HEAD lists uvloop in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/emmett-framework/granian/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:granian: PyPI requires_dist of granian: uvloop>=0.18.0 (source: https://pypi.org/pypi/granian/json).'
-    source_url: https://pypi.org/pypi/granian/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official emmett-framework/granian repository presents the granian project maintained in that repository."
+    source_url: "https://github.com/emmett-framework/granian"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:granian: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/emmett-framework).'
-    source_url: https://github.com/emmett-framework
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

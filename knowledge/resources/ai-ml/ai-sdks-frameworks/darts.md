@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:darts"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Darts (Unit8)"
 aliases: ["Darts"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/darts"
 links:
   official_site: "https://unit8co.github.io/darts/"
-  documentation: null
+  documentation: "https://github.com/unit8co/darts/blob/HEAD/README.md"
   repository: "https://github.com/unit8co/darts"
   changelog: "https://github.com/unit8co/darts/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Unified TimeSeries API across statistical, ML, and deep-learning forecasters (deep models need optional extras)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -157,139 +157,139 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The unit8co/darts repository is Apache-2.0 licensed and presents Darts for time-series forecasting in Python.", "source_url": "https://github.com/unit8co/darts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Darts documentation covers the TimeSeries API, forecasting models, backtesting, and utilities.", "source_url": "https://unit8co.github.io/darts/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms darts latest stable version 0.48.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/darts/json","source_tier":"tier2_registry_advisory","version_scope":"0.48.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:darts: versions.tracked_majors (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official unit8co/darts release 0.48.1 confirms Darts (Unit8) latest stable version 0.48.1.", source_url: "https://github.com/unit8co/darts/releases/tag/0.48.1", source_tier: "tier1_official_primary", version_scope: "0.48.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official unit8co/darts releases page publishes the 0.x release history used for tracked majors of Darts (Unit8)."
+    source_url: "https://github.com/unit8co/darts/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists joblib as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:darts: PyPI requires_dist of darts@0.48.1: joblib>=0.16.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists matplotlib as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:darts: PyPI requires_dist of darts@0.48.1: matplotlib>=3.3.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists narwhals as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:darts: PyPI requires_dist of darts@0.48.1: narwhals>=1.25.1 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists numpy as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:darts: PyPI requires_dist of darts@0.48.1: numpy>=1.26.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists pandas as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:darts: PyPI requires_dist of darts@0.48.1: pandas>=2.2.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists requests as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:darts: PyPI requires_dist of darts@0.48.1: requests>=2.22.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists scikit-learn as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:darts: PyPI requires_dist of darts@0.48.1: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists scipy as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:darts: PyPI requires_dist of darts@0.48.1: scipy>=1.3.2 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists shap as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:shap for tech:darts: PyPI requires_dist of darts@0.48.1: shap>=0.40.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists statsmodels as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:darts: PyPI requires_dist of darts@0.48.1: statsmodels>=0.14.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists tqdm as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:darts: PyPI requires_dist of darts@0.48.1: tqdm>=4.60.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists xarray as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:darts: PyPI requires_dist of darts@0.48.1: xarray>=0.17.0 (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists numba as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:darts: PyPI requires_dist of darts@0.48.1: numba<0.63; sys_platform == "darwin" and platform_machine == "x86_64" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists llvmlite as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:llvmlite for tech:darts: PyPI requires_dist of darts@0.48.1: llvmlite<0.46; sys_platform == "darwin" and platform_machine == "x86_64" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists torch as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:darts: PyPI requires_dist of darts@0.48.1: torch>=2.6.0; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists huggingface-hub as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:darts: PyPI requires_dist of darts@0.48.1: huggingface-hub>=0.35.3; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists safetensors as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:darts: PyPI requires_dist of darts@0.48.1: safetensors>=0.6.2; extra == "torch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists catboost as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:catboost for tech:darts: PyPI requires_dist of darts@0.48.1: catboost>=1.0.6; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists lightgbm as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:lightgbm for tech:darts: PyPI requires_dist of darts@0.48.1: lightgbm>=3.2.0; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists prophet as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:darts: PyPI requires_dist of darts@0.48.1: prophet>=1.1.1; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the unit8co/darts repository lists xgboost as a Darts (Unit8) dependency."
+    source_url: "https://github.com/unit8co/darts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:darts: PyPI requires_dist of darts@0.48.1: xgboost>=2.1.4; extra == "notorch" (source: https://pypi.org/pypi/darts/json).'
-    source_url: https://pypi.org/pypi/darts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Optional model extras (for example torch) and model APIs vary by release; pin darts with the extras for your chosen forecasters."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

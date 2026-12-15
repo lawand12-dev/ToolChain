@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cssselect2"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cssselect2"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "cssselect2", github_repo: "Kozea/cssselect2"}
 links:
   official_site: "https://doc.courtbouillon.org/cssselect2/"
-  documentation: null
+  documentation: "https://github.com/Kozea/cssselect2/blob/main/README.rst"
   repository: "https://github.com/Kozea/cssselect2"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.10.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.10.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-07-07"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cssselect2 version 0.10.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cssselect2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.10.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 63,448,229 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cssselect2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cssselect2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cssselect2/json","source_tier":"tier2_registry_advisory","version_scope":"0.10.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cssselect2: versions.tracked_majors (source: https://pypi.org/pypi/cssselect2/json).'
-    source_url: https://pypi.org/pypi/cssselect2/json
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "Official Kozea/cssselect2 LICENSE file presents the BSD-3-Clause terms governing the project codebase.", "source_url": "https://github.com/Kozea/cssselect2/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official Kozea/cssselect2 repository presents cssselect2 as a CSS selector implementation for markup documents.", "source_url": "https://github.com/Kozea/cssselect2", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-003", "claim": "Official Kozea/cssselect2 pyproject.toml manifest declares the cssselect2 package metadata and build configuration.", "source_url": "https://github.com/Kozea/cssselect2/blob/main/pyproject.toml", "source_tier": "tier1_official_primary", "version_scope": "0.10.1", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Kozea/cssselect2 releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/Kozea/cssselect2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cssselect2 README.rst presents cssselect2 as a straightforward implementation of CSS selectors for ElementTree-like documents."
+    source_url: "https://github.com/Kozea/cssselect2/blob/main/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cssselect2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Kozea/cssselect2).'
-    source_url: https://github.com/Kozea/cssselect2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tinycss2 for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: tinycss2 (source: https://pypi.org/pypi/cssselect2/json).'
-    source_url: https://pypi.org/pypi/cssselect2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: sphinx; extra == "doc" (source: https://pypi.org/pypi/cssselect2/json).'
-    source_url: https://pypi.org/pypi/cssselect2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: pytest; extra == "test" (source: https://pypi.org/pypi/cssselect2/json).'
-    source_url: https://pypi.org/pypi/cssselect2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:cssselect2: PyPI requires_dist of cssselect2@0.10.1: ruff; extra == "test" (source: https://pypi.org/pypi/cssselect2/json).'
-    source_url: https://pypi.org/pypi/cssselect2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kozea/cssselect2 pyproject.toml declares the tinycss2 runtime dependency."
+    source_url: "https://github.com/Kozea/cssselect2/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Kozea/cssselect2 pyproject.toml declares sphinx in its doc optional dependencies."
+    source_url: "https://github.com/Kozea/cssselect2/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Kozea/cssselect2 pyproject.toml declares pytest in its test optional dependencies."
+    source_url: "https://github.com/Kozea/cssselect2/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Kozea/cssselect2 pyproject.toml declares ruff in its test optional dependencies."
+    source_url: "https://github.com/Kozea/cssselect2/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.10.1"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Kozea/cssselect2). README.rst: ''cssselect2 is a straightforward implementation of CSS4 Selectors for markup documents (HTML, XML, etc.) that can be read by ElementTree-l…'
     source_url: https://github.com/Kozea/cssselect2

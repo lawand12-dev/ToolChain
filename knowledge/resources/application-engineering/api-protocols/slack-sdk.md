@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:slack-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "slack-sdk"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "slack-sdk", github_repo: "slackapi/python-slack-sdk"}
 links:
   official_site: "https://docs.slack.dev/tools/python-slack-sdk/"
-  documentation: null
+  documentation: "https://github.com/slackapi/python-slack-sdk/blob/HEAD/README.md"
   repository: "https://github.com/slackapi/python-slack-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.51.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.51.0", lts: null, tracked_majors: [{major: "3", status: "current", released_at: "2020-11-09"}]}
 fit:
   use_when:
@@ -60,45 +60,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists slack-sdk version 3.51.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/slack-sdk/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.51.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 97,598,795 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/slack-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms slack-sdk module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/slack-sdk/json","source_tier":"tier2_registry_advisory","version_scope":"3.51.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:slack-sdk: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official slackapi/python-slack-sdk LICENSE file states MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official slackapi/python-slack-sdk repository is the project repository presenting the slack-sdk source.", source_url: "https://github.com/slackapi/python-slack-sdk", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official slackapi/python-slack-sdk release v3.51.0 publishes version 3.51.0 of the project.", source_url: "https://github.com/slackapi/python-slack-sdk/releases/tag/v3.51.0", source_tier: "tier1_official_primary", version_scope: "3.51.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official slackapi/python-slack-sdk releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/slackapi/python-slack-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official slackapi/python-slack-sdk requirements/optional.txt file at HEAD lists aiohttp in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:aiohttp for tech:slack-sdk: PyPI extra "optional" of slack-sdk@3.51.0 optionally pulls in aiohttp<3.9,>=3.7.3 (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official slackapi/python-slack-sdk requirements/optional.txt file at HEAD lists boto3 in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:boto3 for tech:slack-sdk: PyPI extra "optional" of slack-sdk@3.51.0 optionally pulls in boto3<=2 (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official slackapi/python-slack-sdk requirements/optional.txt file at HEAD lists SQLAlchemy in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:sqlalchemy for tech:slack-sdk: PyPI extra "optional" of slack-sdk@3.51.0 optionally pulls in SQLAlchemy[asyncio]<3,>=2.0.59 (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official slackapi/python-slack-sdk requirements/optional.txt file at HEAD lists websockets in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:websockets for tech:slack-sdk: PyPI extra "optional" of slack-sdk@3.51.0 optionally pulls in websockets<12,>=9.1 (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official slackapi/python-slack-sdk requirements/optional.txt file at HEAD lists websocket-client in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/slackapi/python-slack-sdk/HEAD/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:websocket-client for tech:slack-sdk: PyPI extra "optional" of slack-sdk@3.51.0 optionally pulls in websocket-client<1.6.2,>=1 (source: https://pypi.org/pypi/slack-sdk/json).'
-    source_url: https://pypi.org/pypi/slack-sdk/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: summary enriched from official page (source: https://docs.slack.dev/tools/python-slack-sdk/). Official Slack docs: ''The Slack Python SDK has corresponding packages for Slack APIs. They are small and powerful when used independently,…'
     source_url: https://docs.slack.dev/tools/python-slack-sdk/

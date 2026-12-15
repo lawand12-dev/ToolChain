@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codeceptjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "CodeceptJS"
 aliases: ["codeceptjs-e2e"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "codeceptjs/CodeceptJS"
 links:
   official_site: "https://codecept.io"
-  documentation: null
+  documentation: "https://codecept.io/configuration"
   repository: "https://github.com/codeceptjs/CodeceptJS"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Actor (I) object abstracts the underlying driver helper (Playwright/WebDriverIO/Selenium/Puppeteer) behind Scenario steps and Page Objects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -196,144 +196,144 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms codeceptjs/CodeceptJS latest stable version 4.2.10 (accessed 2026-12-12)."
-    source_url: https://github.com/codeceptjs/CodeceptJS/releases/tag/4.2.10
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official codeceptjs/CodeceptJS release 4.2.10 confirms CodeceptJS latest stable version 4.2.10."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/releases/tag/4.2.10"
+    source_tier: "tier1_official_primary"
     version_scope: "4.2.10"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:codeceptjs: versions.tracked_majors (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official codeceptjs/CodeceptJS releases page publishes the 4.x release history used for tracked majors of CodeceptJS."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.26.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.26.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 8.15.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 8.15.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.0.132 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:vercel-ai-sdk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.0.132 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.20.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.20.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.1.2 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 4.1.2 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.0.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^1.0.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^5.0.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^5.0.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 15.0.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 15.0.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.1.2 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.1.2 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.0.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 4.0.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.2.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:figures for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 3.2.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.4.1 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 11.4.1 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^7.0.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:fuse-js for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^7.0.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official codeceptjs/CodeceptJS repository presents the CodeceptJS source code, documentation, and project history."
+    source_url: "https://github.com/codeceptjs/CodeceptJS"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: >=9.0.0 <14 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^8.2.7 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:inquirer for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^8.2.7 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.0.1 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 3.0.1 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^12.0.3 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:mocha for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^12.0.3 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^2.0.2 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:multer for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: ^2.0.2 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.3.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:parse5 for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 7.3.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.1.0 as a CodeceptJS dependency."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:codeceptjs: npm registry dependencies of codeceptjs@4.2.10: 11.1.0 (source: https://registry.npmjs.org/codeceptjs).'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/codeceptjs). npm time: major 0 last published 2017-05-17; major 2 first published 2018-12-26; zero publishes since || npm time: major 1 last publ…'
-    source_url: https://registry.npmjs.org/codeceptjs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official codeceptjs/CodeceptJS releases page publishes the 4.x release history used for tracked majors of CodeceptJS."
+    source_url: "https://github.com/codeceptjs/CodeceptJS/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable CodeceptJS version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Helper/driver compatibility (Playwright/WebDriverIO versions) changes per release; verify the pinned combination."

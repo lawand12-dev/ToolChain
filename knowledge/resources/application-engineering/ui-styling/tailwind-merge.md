@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tailwind-merge"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "tailwind-merge"
 aliases: []
@@ -44,7 +44,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official dcastil/tailwind-merge packages/tailwind-merge/package.json lists tailwind-merge version 3.7.3 under the MIT license.", source_url: "https://github.com/dcastil/tailwind-merge/blob/HEAD/packages/tailwind-merge/package.json", source_tier: "tier1_official_primary", version_scope: "3.7.3", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 124,108,534 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/tailwind-merge", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official dcastil/tailwind-merge README describes tailwind-merge as a utility function to efficiently merge Tailwind CSS classes in JS without style conflicts.", source_url: "https://github.com/dcastil/tailwind-merge/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official dcastil/tailwind-merge releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/dcastil/tailwind-merge/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "works_with tie to tech:tailwindcss documented: Tailwind-merge merges Tailwind CSS classes without style conflicts and supports Tailwind v4.", "source_url": "https://github.com/dcastil/tailwind-merge", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-005", claim: "Official dcastil/tailwind-merge packages/tailwind-merge/package.json defines entry points for tailwind-merge through its main ./dist/bundle-cjs.js field and exports field.", source_url: "https://github.com/dcastil/tailwind-merge/blob/HEAD/packages/tailwind-merge/package.json", source_tier: "tier1_official_primary", version_scope: "3.7.3", observed_at: "2026-12-15"}

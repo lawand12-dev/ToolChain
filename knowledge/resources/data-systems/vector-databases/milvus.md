@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:milvus
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: Milvus
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: Milvus v3.0.7 verified on 2026-12-11 from GitHub releases/latest; Apache-2.0 confirmed via GitHub license endpoint; Docker tag milvusdb/milvus:v3.0.7 verified on Docker Hub.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -131,6 +131,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 3.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official milvus-io/milvus LICENSE file at master presents the Apache-2.0 terms governing the project codebase."
+  source_url: "https://github.com/milvus-io/milvus/blob/master/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Zilliz Cloud feature/version parity with self-hosted 3.0.7 should be confirmed for managed deployments.
 spec:

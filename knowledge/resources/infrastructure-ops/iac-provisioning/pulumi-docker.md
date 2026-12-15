@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pulumi-docker"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@pulumi/docker"
 aliases: []
@@ -47,7 +47,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official pulumi/pulumi-docker LICENSE file sets out the Apache-2.0 license terms for @pulumi/docker.", source_url: "https://raw.githubusercontent.com/pulumi/pulumi-docker/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,564,335 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@pulumi%2Fdocker", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official pulumi/pulumi-docker release v5.3.0 confirms @pulumi/docker version 5.3.0.", source_url: "https://github.com/pulumi/pulumi-docker/releases/tag/v5.3.0", source_tier: "tier1_official_primary", version_scope: "5.3.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:docker documented: The Docker Pulumi resource package provides multi-language access to Docker resources and building images.", "source_url": "https://github.com/pulumi/pulumi-docker", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - id: "ev-004"
     claim: "Official pulumi/pulumi-docker repository contains the @pulumi/docker source and documentation."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:titanium"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Appcelerator Titanium"
 aliases: ["Titanium SDK", "Appcelerator Titanium SDK"]
@@ -11,7 +11,7 @@ subcategory: "mobile-frameworks"
 tags: ["mobile", "javascript", "typescript", "cross-platform", "open-source"]
 maintainer: {name: "Appcelerator", type: "company", url: "https://www.appcelerator.com"}
 external_ids: {github_repo: "appcelerator/titanium_mobile"}
-links: {official_site: "https://www.appcelerator.com", documentation: null, repository: "https://github.com/appcelerator/titanium_mobile", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.appcelerator.com", documentation: "https://github.com/appcelerator/titanium_mobile/blob/HEAD/README.md", repository: "https://github.com/appcelerator/titanium_mobile", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,13 +29,16 @@ software_status:
   note: "This record covers the original Appcelerator Titanium line, now archived; any community continuation is a separate stewardship."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "14.0.1.GA"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "14"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You maintain a legacy Appcelerator Titanium app already built against native iOS and Android APIs.", evidence_ids: ["ev-002"]}
@@ -48,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:react-native", relation: "alternative_to", status: "conditional", conditions: "React Native builds native mobile UI from JavaScript with the React model; Titanium used its own native API mapping.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter targets mobile from Dart with its own rendering; archived Titanium targeted native APIs from JavaScript.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:capacitor", relation: "alternative_to", status: "conditional", conditions: "Both let web developers ship mobile apps; archived Titanium compiled JavaScript against native APIs while Capacitor wraps web apps in native shells.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

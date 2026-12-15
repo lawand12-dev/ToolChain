@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:cargo-fuzz
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: cargo-fuzz
 aliases: [cargo_fuzz]
@@ -18,7 +18,7 @@ external_ids:
   crates_crate: cargo-fuzz
 links:
   official_site: https://rust-fuzz.github.io/book/cargo-fuzz.html
-  documentation: null
+  documentation: https://rust-fuzz.github.io/book/
   repository: https://github.com/rust-fuzz/cargo-fuzz
   changelog: https://github.com/rust-fuzz/cargo-fuzz/blob/main/CHANGELOG.md
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: "Installed with cargo install cargo-fuzz; README requires a nightly compiler, LLVM sanitizer support, and a C++11 compiler."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -72,6 +72,20 @@ relationships:
   conditions: cargo-fuzz builds and runs fuzz targets with libFuzzer as the coverage-guided in-process engine.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:cargo"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "cargo-fuzz runs as a Cargo subcommand through cargo fuzz."
+  status: "verified"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:rust"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "cargo-fuzz builds and fuzzes Rust crates with the Rust toolchain."
+  status: "verified"
+  evidence_ids: ["ev-003"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -97,12 +111,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-004
-  claim: "GitHub latest release confirms rust-fuzz/cargo-fuzz latest stable version 0.13.2 (accessed 2026-12-12)."
-  source_url: https://github.com/rust-fuzz/cargo-fuzz/releases/tag/0.13.2
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official rust-fuzz/cargo-fuzz release 0.13.2 publishes cargo-fuzz version 0.13.2."
+  source_url: "https://github.com/rust-fuzz/cargo-fuzz/releases/tag/0.13.2"
+  source_tier: "tier1_official_primary"
   version_scope: "0.13.2"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Exact nightly compiler and LLVM versions that pair with a given cargo-fuzz release were not pinned here; check the Rust Fuzz Book before CI rollout.
 spec:

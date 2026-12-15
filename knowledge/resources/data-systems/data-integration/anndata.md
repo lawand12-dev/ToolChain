@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:anndata"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "anndata"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "anndata", github_repo: "scverse/anndata"}
 links:
   official_site: "https://anndata.scverse.org/"
-  documentation: null
+  documentation: "https://anndata.scverse.org/en/stable/"
   repository: "https://github.com/scverse/anndata"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.14.0", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2017-11-07"}]}
 fit:
   use_when:
@@ -80,76 +80,76 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists anndata version 0.14.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/anndata/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.14.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,253,862 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/anndata", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/anndata/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms anndata module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/anndata/json","source_tier":"tier2_registry_advisory","version_scope":"0.14.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:anndata: maintainer.name, maintainer.type (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official scverse/anndata LICENSE file sets out the license terms for anndata.", source_url: "https://github.com/scverse/anndata/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official scverse/anndata repository contains the anndata source code and README documentation.", source_url: "https://github.com/scverse/anndata", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official scverse/anndata releases page publishes the anndata release history, including the 0.x line.", source_url: "https://github.com/scverse/anndata/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official scverse/anndata pyproject.toml describes the anndata package configuration.", source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official scverse/anndata pyproject.toml defines the anndata package configuration."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:anndata: PyPI requires_dist of anndata@0.14.0: h5py>=3.12 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official scverse/anndata pyproject.toml lists h5py in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:anndata: PyPI requires_dist of anndata@0.14.0: numpy>=2.2 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scverse/anndata pyproject.toml lists numpy in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:anndata: PyPI requires_dist of anndata@0.14.0: packaging>=24.2 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scverse/anndata pyproject.toml lists packaging in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:anndata: PyPI requires_dist of anndata@0.14.0: pandas>=2.3 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official scverse/anndata pyproject.toml lists pandas in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:anndata: PyPI requires_dist of anndata@0.14.0: scipy!=1.17,>=1.15 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official scverse/anndata pyproject.toml lists scipy in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:zarr for tech:anndata: PyPI requires_dist of anndata@0.14.0: zarr>=3.1 (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official scverse/anndata pyproject.toml lists zarr in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:anndata: PyPI requires_dist of anndata: dask!=2024.8.*,!=2024.9.*,!=2025.2.*,!=2025.3.*,!=2025.4.*,!=2025.5.*,!=2025.6.*,!=2025.7.*,!=2025.8.* (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official scverse/anndata pyproject.toml lists dask in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:anndata: PyPI requires_dist of anndata@0.14.0: aiohttp; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official scverse/anndata pyproject.toml lists aiohttp in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:anndata: PyPI requires_dist of anndata@0.14.0: requests; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official scverse/anndata pyproject.toml lists requests in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:anndata: PyPI requires_dist of anndata@0.14.0: xarray>=2025.6.1; extra == "lazy" (source: https://pypi.org/pypi/anndata/json).'
-    source_url: https://pypi.org/pypi/anndata/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official scverse/anndata pyproject.toml lists xarray in its dependency declarations for anndata."
+    source_url: "https://github.com/scverse/anndata/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-016
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/scverse/anndata). README: ''anndata is a Python package for handling annotated data matrices in memory and on disk, positioned between pandas and xarray. anndata offers a…'
     source_url: https://github.com/scverse/anndata

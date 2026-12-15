@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:envoy
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Envoy
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: Envoy v1.40.2 verified on 2026-12-11 from GitHub releases/latest; Apache-2.0 confirmed via GitHub license endpoint; Docker tag envoyproxy/envoy:v1.40.2 verified on Docker Hub.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -129,6 +129,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 1.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official envoyproxy/envoy release v1.40.2 confirms Envoy version 1.40.2."
+  source_url: "https://github.com/envoyproxy/envoy/releases/tag/v1.40.2"
+  source_tier: "tier1_official_primary"
+  version_scope: "1.40.2"
+  observed_at: "2026-12-15"
 unknowns:
 - Production xDS control-plane choice (Istio, Contour, Gloo, Ambassador, or custom) determines operational burden and is not fixed by Envoy itself.
 spec:

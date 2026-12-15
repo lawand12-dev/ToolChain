@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dnspython"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dnspython"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "dnspython", github_repo: "rthalley/dnspython"}
 links:
   official_site: "https://dnspython.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: "https://github.com/rthalley/dnspython/blob/HEAD/README.md"
   repository: "https://github.com/rthalley/dnspython"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.9.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.9.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-07-22"},{"major":"2","status":"current","released_at":"2020-07-17"}]}
 fit:
   use_when:
@@ -76,75 +76,75 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists dnspython version 2.9.2 under license ISC (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dnspython/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.9.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 335,629,289 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/dnspython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms dnspython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dnspython/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dnspython: maintainer.name, maintainer.type (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official rthalley/dnspython LICENSE file presents the license terms for dnspython.", source_url: "https://github.com/rthalley/dnspython/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official rthalley/dnspython README describes dnspython and its usage.", source_url: "https://github.com/rthalley/dnspython/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official rthalley/dnspython release v2.9.2 confirms version 2.9.2 of dnspython.", source_url: "https://github.com/rthalley/dnspython/releases/tag/v2.9.2", source_tier: "tier1_official_primary", version_scope: "2.9.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rthalley/dnspython repository presents the source code and project information for dnspython."
+    source_url: "https://github.com/rthalley/dnspython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: coverage>=7.15; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists coverage as a dependency, supporting the requires relationship with tech:coverage."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: hypercorn>=0.18.0; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists hypercorn as a dependency, supporting the requires relationship with tech:hypercorn."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: pytest>=9.1; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists pytest as a dependency, supporting the requires relationship with tech:pytest."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: pytest-cov>=7.1; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists pytest-cov as a dependency, supporting the requires relationship with tech:pytest-cov."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: ruff>=0.16.0; extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists ruff as a dependency, supporting the requires relationship with tech:ruff."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: sphinx>=9.1.0; python_full_version >= "3.12" and extra == "dev" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists sphinx as a dependency, supporting the requires relationship with tech:sphinx."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: cryptography>=50; extra == "dnssec" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists cryptography as a dependency, supporting the requires relationship with tech:cryptography."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: h2>=4.4; extra == "doh" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists h2 as a dependency, supporting the requires relationship with tech:h2."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:trio for tech:dnspython: PyPI requires_dist of dnspython@2.9.2: trio>=0.34; extra == "trio" (source: https://pypi.org/pypi/dnspython/json).'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official rthalley/dnspython pyproject.toml manifest lists trio as a dependency, supporting the requires relationship with tech:trio."
+    source_url: "https://github.com/rthalley/dnspython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dnspython/json). pypi releases: major 1 last published 2018-12-08; major 2 first published 2020-06-20; zero publishes since'
-    source_url: https://pypi.org/pypi/dnspython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official rthalley/dnspython releases page lists versioned dnspython releases across its history."
+    source_url: "https://github.com/rthalley/dnspython/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

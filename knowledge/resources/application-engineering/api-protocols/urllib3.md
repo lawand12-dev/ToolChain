@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:urllib3"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "urllib3"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "urllib3", github_repo: "urllib3/urllib3"}
 links:
   official_site: "https://urllib3.readthedocs.io"
-  documentation: null
+  documentation: "https://urllib3.readthedocs.io/en/stable/"
   repository: "https://github.com/urllib3/urllib3"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2009-12-11"},{"major":"1","status":"unknown","released_at":"2011-10-09"},{"major":"2","status":"current","released_at":"2023-04-26"}]}
 fit:
   use_when:
@@ -50,40 +50,40 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists urllib3 version 2.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/urllib3/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,599,022,152 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/urllib3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-001", "claim": "Official urllib3/urllib3 LICENSE.txt file presents the MIT terms governing the project codebase.", "source_url": "https://github.com/urllib3/urllib3/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official urllib3/urllib3 repository presents urllib3 as a Python HTTP library with thread-safe connection pooling.", "source_url": "https://github.com/urllib3/urllib3", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:requests documented: Urllib3's documentation states it is a dependency of popular Python packages like Requests.", "source_url": "https://urllib3.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms urllib3 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/urllib3/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:urllib3: versions.tracked_majors (source: https://pypi.org/pypi/urllib3/json).'
-    source_url: https://pypi.org/pypi/urllib3/json
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-004", "claim": "Official urllib3/urllib3 pyproject.toml manifest declares the urllib3 package metadata and build configuration.", "source_url": "https://github.com/urllib3/urllib3/blob/main/pyproject.toml", "source_tier": "tier1_official_primary", "version_scope": "2.8.0", "observed_at": "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official urllib3/urllib3 releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/urllib3/urllib3/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official urllib3 README presents urllib3 features and usage for Python HTTP clients."
+    source_url: "https://github.com/urllib3/urllib3/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:urllib3: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/urllib3/urllib3).'
-    source_url: https://github.com/urllib3/urllib3
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official urllib3 pyproject.toml declares the brotli optional dependency for Brotli compression support."
+    source_url: "https://github.com/urllib3/urllib3/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official urllib3 pyproject.toml declares the h2 optional dependency for HTTP/2 support."
+    source_url: "https://github.com/urllib3/urllib3/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official urllib3/urllib3 releases page lists versioned urllib3 releases across its major lines."
+    source_url: "https://github.com/urllib3/urllib3/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:urllib3: PyPI requires_dist of urllib3@2.8.0: brotli>=1.2.0; platform_python_implementation == "CPython" and extra == "brotli" (source: https://pypi.org/pypi/urllib3/json).'
-    source_url: https://pypi.org/pypi/urllib3/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:urllib3: PyPI requires_dist of urllib3@2.8.0: h2<5,>=4; extra == "h2" (source: https://pypi.org/pypi/urllib3/json).'
-    source_url: https://pypi.org/pypi/urllib3/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/urllib3/json). pypi releases: major 0 last published 2009-12-11; major 1 first published 2011-10-09; zero publishes since'
-    source_url: https://pypi.org/pypi/urllib3/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

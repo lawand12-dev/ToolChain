@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:together"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "together"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "together", github_repo: "togethercomputer/together-py"}
 links:
   official_site: "https://docs.together.ai/"
-  documentation: null
+  documentation: "https://docs.together.ai/docs/quickstart"
   repository: "https://github.com/togethercomputer/together-py"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-04-05"}, {major: "1", status: "unknown", released_at: "2024-04-05"}, {major: "2", status: "unknown", released_at: "2026-02-04"}, {major: "3", status: "current", released_at: "2026-10-22"}]}
 fit:
   use_when:
@@ -96,105 +96,105 @@ relationships:
     evidence_ids: ["ev-019"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists together version 3.7.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/together/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,895,026 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/together", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms together module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/together/json","source_tier":"tier2_registry_advisory","version_scope":"3.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:together: versions.tracked_majors (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official togethercomputer/together-py LICENSE file sets out the license terms for together.", source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official togethercomputer/together-py repository contains the together source code and README documentation.", source_url: "https://github.com/togethercomputer/together-py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official togethercomputer/together-py pyproject.toml describes the together package configuration.", source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official togethercomputer/together-py releases page publishes the together release history, including the 3.x line."
+    source_url: "https://github.com/togethercomputer/together-py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official togethercomputer/together-py pyproject.toml defines the together package configuration."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:together: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/togethercomputer/together-py).'
-    source_url: https://github.com/togethercomputer/together-py
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official togethercomputer/together-py pyproject.toml lists anyio in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:together: PyPI requires_dist of together@3.7.0: anyio<5,>=3.5.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official togethercomputer/together-py pyproject.toml lists cyclopts in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cyclopts for tech:together: PyPI requires_dist of together@3.7.0: cyclopts<5,>=4.6.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official togethercomputer/together-py pyproject.toml lists distro in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:distro for tech:together: PyPI requires_dist of together@3.7.0: distro<2,>=1.7.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official togethercomputer/together-py pyproject.toml lists filelock in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:together: PyPI requires_dist of together@3.7.0: filelock<4,>=3.13.1 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official togethercomputer/together-py pyproject.toml lists httpx in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:together: PyPI requires_dist of together@3.7.0: httpx<1,>=0.23.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official togethercomputer/together-py pyproject.toml lists pydantic in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:together: PyPI requires_dist of together@3.7.0: pydantic<3,>=1.9.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official togethercomputer/together-py pyproject.toml lists rich in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:together: PyPI requires_dist of together@3.7.0: rich<15,>=14.2.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official togethercomputer/together-py pyproject.toml lists tomli in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:together: PyPI requires_dist of together@3.7.0: tomli<3,>=2.0.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official togethercomputer/together-py pyproject.toml lists aiofiles in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship integrates_with tech:aiofiles for tech:together: PyPI extra "aiofiles" of together@3.7.0 optionally pulls in aiofiles>=25.0.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official togethercomputer/together-py pyproject.toml lists aiohttp in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship integrates_with tech:aiohttp for tech:together: PyPI extra "aiohttp" of together@3.7.0 optionally pulls in aiohttp (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official togethercomputer/together-py pyproject.toml lists pyyaml in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship integrates_with tech:pyyaml for tech:together: PyPI extra "cli" of together@3.7.0 optionally pulls in pyyaml (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official togethercomputer/together-py pyproject.toml lists questionary in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship integrates_with tech:questionary for tech:together: PyPI extra "cli" of together@3.7.0 optionally pulls in questionary<3,>=2.1.1 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official togethercomputer/together-py pyproject.toml lists pyarrow in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship integrates_with tech:arrow for tech:together: PyPI extra "pyarrow" of together@3.7.0 optionally pulls in pyarrow>=16.1.0 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official togethercomputer/together-py pyproject.toml lists websockets in its dependency declarations for together."
+    source_url: "https://github.com/togethercomputer/together-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship integrates_with tech:websockets for tech:together: PyPI extra "realtime" of together@3.7.0 optionally pulls in websockets<16,>=13 (source: https://pypi.org/pypi/together/json).'
-    source_url: https://pypi.org/pypi/together/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:whisper"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenAI Whisper"
 aliases: ["openai-whisper"]
@@ -20,7 +20,7 @@ external_ids:
   context7_id: "/openai/whisper"
 links:
   official_site: "https://openai.com/research/whisper"
-  documentation: null
+  documentation: "https://github.com/openai/whisper/blob/HEAD/README.md"
   repository: "https://github.com/openai/whisper"
   changelog: "https://github.com/openai/whisper/releases"
   pricing: null
@@ -42,7 +42,7 @@ software_status:
   note: "Reference implementation and checkpoints (tiny to large) for Whisper speech recognition; faster-whisper is the optimized runtime."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,56 +103,56 @@ evidence:
   - {"id": "ev-001", "claim": "The openai/whisper repository is MIT licensed and presents Whisper for robust speech recognition.", "source_url": "https://github.com/openai/whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Whisper README documents loading models and transcribing audio with translation options.", "source_url": "https://github.com/openai/whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).", "source_url": "https://pypi.org/project/openai-whisper/", "source_tier": "tier1_official_primary", "version_scope": "20250625", "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:whisper: PyPI requires_dist of openai-whisper@20250625: more-itertools (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official openai/whisper releases page publishes the release history used for tracked majors of OpenAI Whisper.", source_url: "https://github.com/openai/whisper/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official openai/whisper release v20250625 confirms version 20250625 of openai-whisper.", source_url: "https://github.com/openai/whisper/releases/tag/v20250625", source_tier: "tier1_official_primary", version_scope: "20250625", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official openai/whisper pyproject.toml lists more-itertools among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:whisper: PyPI requires_dist of openai-whisper@20250625: numba (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official openai/whisper pyproject.toml lists numba among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:whisper: PyPI requires_dist of openai-whisper@20250625: numpy (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official openai/whisper pyproject.toml lists numpy among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:whisper: PyPI requires_dist of openai-whisper@20250625: tiktoken (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official openai/whisper pyproject.toml lists tiktoken among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:whisper: PyPI requires_dist of openai-whisper@20250625: torch (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official openai/whisper pyproject.toml lists torch among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:whisper: PyPI requires_dist of openai-whisper@20250625: tqdm (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official openai/whisper pyproject.toml lists tqdm among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:whisper: PyPI requires_dist of openai-whisper@20250625: pytest; extra == "dev" (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official openai/whisper pyproject.toml lists pytest among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:whisper: PyPI requires_dist of openai-whisper@20250625: scipy; extra == "dev" (source: https://pypi.org/pypi/openai-whisper/json).'
-    source_url: https://pypi.org/pypi/openai-whisper/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official openai/whisper pyproject.toml lists scipy among the dependencies of openai-whisper."
+    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

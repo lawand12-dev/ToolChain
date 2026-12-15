@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:geopandas"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "geopandas"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "geopandas", github_repo: "geopandas/geopandas"}
 links:
   official_site: "https://geopandas.org"
-  documentation: null
+  documentation: "https://geopandas.org/en/stable/"
   repository: "https://github.com/geopandas/geopandas"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.2.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-07-13"}, {major: "1", status: "current", released_at: "2024-06-24"}]}
 fit:
   use_when:
@@ -92,93 +92,93 @@ relationships:
     evidence_ids: ["ev-017"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists geopandas version 1.2.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/geopandas/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 14,263,560 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/geopandas", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms geopandas module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/geopandas/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:geopandas: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official geopandas/geopandas LICENSE.txt file sets out the license terms for geopandas.", source_url: "https://github.com/geopandas/geopandas/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official geopandas/geopandas repository contains the geopandas source code and README documentation.", source_url: "https://github.com/geopandas/geopandas", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official geopandas/geopandas pyproject.toml describes the geopandas package configuration.", source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official geopandas/geopandas releases page publishes the geopandas release history, including the 1.x line."
+    source_url: "https://github.com/geopandas/geopandas/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official geopandas/geopandas pyproject.toml lists numpy in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: numpy>=2 (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official geopandas/geopandas pyproject.toml lists packaging in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: packaging (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official geopandas/geopandas pyproject.toml lists pandas in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: pandas>=2.2.0 (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official geopandas/geopandas pyproject.toml lists pyogrio in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pyogrio for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: pyogrio>=0.8 (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official geopandas/geopandas pyproject.toml lists pyproj in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyproj for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: pyproj>=3.7.0 (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official geopandas/geopandas pyproject.toml lists shapely in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: shapely>=2.1.0 (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official geopandas/geopandas pyproject.toml lists contextily in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:contextily for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: contextily; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official geopandas/geopandas pyproject.toml lists folium in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:folium for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: folium; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official geopandas/geopandas pyproject.toml lists matplotlib in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: matplotlib>=3.9; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official geopandas/geopandas pyproject.toml lists psycopg in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: psycopg[binary]>=3.2.0; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official geopandas/geopandas pyproject.toml lists pyarrow in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: pyarrow>=15.0.0; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official geopandas/geopandas pyproject.toml lists scipy in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: scipy; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official geopandas/geopandas pyproject.toml lists sqlalchemy in its dependency declarations for geopandas."
+    source_url: "https://github.com/geopandas/geopandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:geopandas: PyPI requires_dist of geopandas@1.2.1: sqlalchemy>=2.0; extra == "all" (source: https://pypi.org/pypi/geopandas/json).'
-    source_url: https://pypi.org/pypi/geopandas/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-018
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/geopandas/geopandas). README: ''GeoPandas is a project to add support for geographic data to pandas objects. It currently implements GeoSeries and GeoDataFrame types whic…'
     source_url: https://github.com/geopandas/geopandas

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:babyagi
-record_revision: 1
+record_revision: 2
 kind: framework
 name: BabyAGI
 aliases: []
@@ -47,13 +47,16 @@ software_status:
   note: BabyAGI is an early archived autonomous-agent experiment/demonstration, not an actively maintained production framework.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 0.1.4
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You are studying early autonomous-agent loop designs (create, prioritize, execute tasks) in a small demonstration.
@@ -82,6 +85,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:langchain"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "BabyAGI is an archived autonomous-agent loop experiment, while LangChain is a maintained framework for building LLM applications."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:autogen"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "BabyAGI is a minimal archived agent loop, while AutoGen is a maintained multi-agent framework."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -103,6 +120,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official yoheinakajima/babyagi_archive README identifies itself as an archive of the original BabyAGI repo and describes its task create/prioritize/execute objective."
+  source_url: "https://github.com/yoheinakajima/babyagi_archive/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - No maintained packaged release was pinned here; BabyAGI is archived example code.

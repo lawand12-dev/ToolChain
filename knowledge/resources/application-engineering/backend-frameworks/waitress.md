@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:waitress"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "waitress"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "waitress", github_repo: "Pylons/waitress"}
 links:
   official_site: "https://docs.pylonsproject.org/projects/waitress/en/latest/index.html"
-  documentation: null
+  documentation: "https://github.com/Pylons/waitress/blob/HEAD/README.rst"
   repository: "https://github.com/Pylons/waitress"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-12-30"},{"major":"1","status":"eol","released_at":"2016-09-01","snapshot_path":"knowledge/versions/tech-waitress/1.md","migration_url":"https://pypi.org/pypi/waitress/json"},{"major":"2","status":"eol","released_at":"2021-03-08","snapshot_path":"knowledge/versions/tech-waitress/2.md","migration_url":"https://pypi.org/pypi/waitress/json"},{"major":"3","status":"current","released_at":"2024-02-04"}]}
 fit:
   use_when:
@@ -61,51 +61,51 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists waitress version 3.0.2 under license Zope Public License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/waitress/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,139,170 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/waitress", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms waitress module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/waitress/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:waitress: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Pylons/waitress LICENSE.txt file states Zope Public License 2.1 license terms for waitress.", source_url: "https://github.com/Pylons/waitress/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Pylons/waitress README presents waitress: Waitress is a production-quality pure-Python WSGI server with very acceptable performance, no non-stdlib dependencies, running on CPython and PyPy with HTTP/1.0 and…", source_url: "https://github.com/Pylons/waitress/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Pylons/waitress release v3.0.2 confirms version 3.0.2 of waitress.", source_url: "https://github.com/Pylons/waitress/releases/tag/v3.0.2", source_tier: "tier1_official_primary", version_scope: "3.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Pylons/waitress releases page publishes the release history used for tracked majors of waitress."
+    source_url: "https://github.com/Pylons/waitress/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:waitress: PyPI requires_dist of waitress@3.0.2: Sphinx>=1.8.1; extra == "docs" (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Pylons/waitress pyproject.toml lists Sphinx among the dependencies of waitress."
+    source_url: "https://github.com/Pylons/waitress/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:waitress: PyPI requires_dist of waitress@3.0.2: docutils; extra == "docs" (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Pylons/waitress pyproject.toml lists docutils among the dependencies of waitress."
+    source_url: "https://github.com/Pylons/waitress/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:waitress: PyPI requires_dist of waitress@3.0.2: pytest; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Pylons/waitress pyproject.toml lists pytest among the dependencies of waitress."
+    source_url: "https://github.com/Pylons/waitress/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:waitress: PyPI requires_dist of waitress@3.0.2: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Pylons/waitress pyproject.toml lists pytest-cov among the dependencies of waitress."
+    source_url: "https://github.com/Pylons/waitress/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:waitress: PyPI requires_dist of waitress@3.0.2: coverage>=7.6.0; extra == "testing" (source: https://pypi.org/pypi/waitress/json).'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Pylons/waitress pyproject.toml lists coverage among the dependencies of waitress."
+    source_url: "https://github.com/Pylons/waitress/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/waitress/json). pypi releases: major 0 last published 2016-04-15; major 2 first published 2020-11-27; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/waitress/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Pylons/waitress releases page lists published releases and their dates for waitress."
+    source_url: "https://github.com/Pylons/waitress/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Pylons/waitress). README.rst: ''Waitress is a production-quality pure-Python WSGI server with very acceptable performance. It has no dependencies except ones which live i…'
     source_url: https://github.com/Pylons/waitress

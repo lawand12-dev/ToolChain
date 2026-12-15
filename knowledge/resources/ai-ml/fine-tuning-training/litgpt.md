@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:litgpt"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LitGPT"
 aliases: ["lit-gpt"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/litgpt"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Lightning-AI/litgpt/blob/HEAD/README.md"
   repository: "https://github.com/Lightning-AI/litgpt"
   changelog: "https://github.com/Lightning-AI/litgpt/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Modular GPT implementation with CLI workflows for pretraining, LoRA/full fine-tuning, and inference across many open architectures."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -141,115 +141,115 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LitGPT repository is Apache-2.0 licensed and describes hackable pretraining and fine-tuning for decoder LLMs.", "source_url": "https://github.com/Lightning-AI/litgpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LitGPT releases page lists versioned releases of the Lightning AI training library.", "source_url": "https://github.com/Lightning-AI/litgpt/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms litgpt latest stable version 0.5.13 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/litgpt/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.13","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:litgpt: versions.tracked_majors (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Lightning-AI/litgpt release v0.5.13 confirms latest stable version 0.5.13 of LitGPT.", source_url: "https://github.com/Lightning-AI/litgpt/releases/tag/v0.5.13", source_tier: "tier1_official_primary", version_scope: "0.5.13", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Lightning-AI/litgpt releases page publishes the LitGPT release history, including the 0.x line."
+    source_url: "https://github.com/Lightning-AI/litgpt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists huggingface-hub in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: huggingface-hub<1.4,>=0.30 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists lightning in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lightning for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: lightning>=2.6.1 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists psutil in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: psutil==7.2.2 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists safetensors in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: safetensors>=0.4.3 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists tokenizers in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: tokenizers>=0.21 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists torch in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: torch>=2.7 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists tqdm in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: tqdm>4.66 (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists datasets in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: datasets<4,>=2.18; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists pandas in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pandas>=1.9; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists pyarrow in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pyarrow>=15.0.2; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists requests in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: requests>=2.31; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists transformers in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: transformers<4.57,>=4.51.3; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists uvloop in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: uvloop>=0.2; sys_platform != "win32" and extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists zstandard in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: zstandard>=0.22; extra == "extra" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists protobuf in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: protobuf>=4.23.4; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists pytest in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pytest>=8.1.1; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official Lightning-AI/litgpt pyproject.toml lists pytest-timeout in its dependency declarations for LitGPT."
+    source_url: "https://github.com/Lightning-AI/litgpt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:litgpt: PyPI requires_dist of litgpt@0.5.13: pytest-timeout>=2.3.1; extra == "test" (source: https://pypi.org/pypi/litgpt/json).'
-    source_url: https://pypi.org/pypi/litgpt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "CLI subcommands, config names, and supported architectures evolve; confirm against the pinned release's README/docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

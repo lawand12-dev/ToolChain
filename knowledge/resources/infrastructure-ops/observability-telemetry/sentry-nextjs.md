@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sentry-nextjs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Nextjs"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@sentry/nextjs", github_repo: "getsentry/sentry-javascript"}
 links:
   official_site: "https://github.com/getsentry/sentry-javascript/tree/master/packages/nextjs"
-  documentation: null
+  documentation: "https://github.com/getsentry/sentry-javascript/blob/HEAD/README.md"
   repository: "https://github.com/getsentry/sentry-javascript"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.27.0","lts":null,"tracked_majors":[{"major":"6","status":"eol","released_at":"2021-04-20"},{"major":"7","status":"unknown","released_at":"2022-05-30"},{"major":"8","status":"unknown","released_at":"2024-05-13"},{"major":"9","status":"unknown","released_at":"2025-02-10"},{"major":"10","status":"unknown","released_at":"2025-07-31"},{"major":"11","status":"current","released_at":"2026-09-23"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @sentry/nextjs version 11.27.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sentry%2fnextjs", "source_tier": "tier2_registry_advisory", "version_scope": "11.27.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 17,560,711 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sentry/nextjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @sentry/nextjs module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sentry%2Fnextjs","source_tier":"tier2_registry_advisory","version_scope":"11.27.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sentry-nextjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official getsentry/sentry-javascript LICENSE file states MIT license terms for @sentry/nextjs.", source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official getsentry/sentry-javascript README presents Nextjs: Sentry Next.js SDK for full-stack monitoring.", source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official getsentry/sentry-javascript release 11.27.0 confirms version 11.27.0 of @sentry/nextjs.", source_url: "https://github.com/getsentry/sentry-javascript/releases/tag/11.27.0", source_tier: "tier1_official_primary", version_scope: "11.27.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official getsentry/sentry-javascript repository presents Nextjs under the getsentry account."
+    source_url: "https://github.com/getsentry/sentry-javascript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: ^1.9.1 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official getsentry/sentry-javascript packages/nextjs/package.json lists @opentelemetry/api among the dependencies of @sentry/nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/packages/nextjs/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 28.0.1 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official getsentry/sentry-javascript packages/nextjs/package.json lists @rollup/plugin-commonjs among the dependencies of @sentry/nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/packages/nextjs/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sentry for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 11.27.0 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official getsentry/sentry-javascript packages/nextjs/package.json lists @sentry/core among the dependencies of @sentry/nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/packages/nextjs/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:sentry-react for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: 11.27.0 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official getsentry/sentry-javascript packages/nextjs/package.json lists @sentry/react among the dependencies of @sentry/nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/packages/nextjs/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:sentry-nextjs: npm registry dependencies of @sentry/nextjs@11.27.0: ^4.60.3 (source: https://registry.npmjs.org/%40sentry%2Fnextjs).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official getsentry/sentry-javascript packages/nextjs/package.json lists rollup among the dependencies of @sentry/nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/HEAD/packages/nextjs/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sentry%2Fnextjs). npm time: major 6 last published 2022-04-26; major 8 first published 2024-03-05; zero publishes since'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnextjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official getsentry/sentry-javascript releases page lists published releases and their dates for Nextjs."
+    source_url: "https://github.com/getsentry/sentry-javascript/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

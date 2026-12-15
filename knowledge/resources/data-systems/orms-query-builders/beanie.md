@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:beanie
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Beanie (MongoDB ODM)"
 aliases: ["Beanie"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: roman-right/beanie
 links:
   official_site: "https://beanie-odm.dev"
-  documentation: null
+  documentation: "https://beanie-odm.dev/getting-started/"
   repository: "https://github.com/roman-right/beanie"
 license:
   spdx: "Apache-2.0"
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -147,127 +147,127 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Beanie GitHub repository publishes Beanie under the Apache License 2.0.", source_url: "https://github.com/roman-right/beanie", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Beanie documentation covers Document models, initialization, queries, relations, and migrations.", source_url: "https://beanie-odm.dev", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms roman-right/beanie latest stable version 2.2.0 (accessed 2026-12-12).","source_url":"https://github.com/roman-right/beanie/releases/tag/2.2.0","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:beanie: versions.tracked_majors (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official roman-right/beanie release 2.2.0 confirms latest stable version 2.2.0 of Beanie (MongoDB ODM).", source_url: "https://github.com/roman-right/beanie/releases/tag/2.2.0", source_tier: "tier1_official_primary", version_scope: "2.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official roman-right/beanie releases page publishes the Beanie (MongoDB ODM) release history, including the 2.x line."
+    source_url: "https://github.com/roman-right/beanie/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official roman-right/beanie pyproject.toml lists pydantic in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:beanie: PyPI requires_dist of beanie@2.2.0: pydantic<3.0,>=2.4 (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official roman-right/beanie pyproject.toml lists click in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:beanie: PyPI requires_dist of beanie@2.2.0: click>=7 (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official roman-right/beanie pyproject.toml lists pymongo in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:beanie: PyPI requires_dist of beanie@2.2.0: pymongo!=4.15.0,<5.0.0,>=4.11.0 (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official roman-right/beanie pyproject.toml lists tomli in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:beanie: PyPI requires_dist of beanie@2.2.0: tomli<3.0.0,>=2.2.1; extra == "ci" and python_version < "3.11" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official roman-right/beanie pyproject.toml lists tomli-w in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:beanie: PyPI requires_dist of beanie@2.2.0: tomli-w<2.0.0,>=1.0.0; extra == "ci" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official roman-right/beanie pyproject.toml lists requests in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:beanie: PyPI requires_dist of beanie@2.2.0: requests; extra == "ci" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official roman-right/beanie pyproject.toml lists Pygments in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:beanie: PyPI requires_dist of beanie@2.2.0: Pygments>=2.8.0; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official roman-right/beanie pyproject.toml lists Markdown in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:beanie: PyPI requires_dist of beanie@2.2.0: Markdown>=3.3; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official roman-right/beanie pyproject.toml lists mkdocs-material in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for tech:beanie: PyPI requires_dist of beanie@2.2.0: mkdocs-material>=9.0; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official roman-right/beanie pyproject.toml lists jinja2 in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:beanie: PyPI requires_dist of beanie@2.2.0: jinja2>=3.0.3; extra == "doc" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official roman-right/beanie pyproject.toml lists pytest in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest>=9.0.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official roman-right/beanie pyproject.toml lists pytest-asyncio in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest-asyncio>=1.3.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official roman-right/beanie pyproject.toml lists pytest-cov in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:beanie: PyPI requires_dist of beanie@2.2.0: pytest-cov>=7.0.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official roman-right/beanie pyproject.toml lists dnspython in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:beanie: PyPI requires_dist of beanie@2.2.0: dnspython>=2.1.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official roman-right/beanie pyproject.toml lists ruff in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:beanie: PyPI requires_dist of beanie@2.2.0: ruff==0.14.14; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official roman-right/beanie pyproject.toml lists httpx in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:beanie: PyPI requires_dist of beanie@2.2.0: httpx>=0.23.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official roman-right/beanie pyproject.toml lists fastapi in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:beanie: PyPI requires_dist of beanie@2.2.0: fastapi<0.130.0; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official roman-right/beanie pyproject.toml lists pydantic-settings in its dependency declarations for Beanie (MongoDB ODM)."
+    source_url: "https://github.com/roman-right/beanie/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:beanie: PyPI requires_dist of beanie@2.2.0: pydantic-settings>=2; extra == "test" (source: https://pypi.org/pypi/beanie/json).'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/beanie/json). pypi releases: major 0 last published 2021-04-25; major 2 first published 2025-07-20; zero publishes since'
-    source_url: https://pypi.org/pypi/beanie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official roman-right/beanie releases page lists versioned Beanie (MongoDB ODM) releases across its release history."
+    source_url: "https://github.com/roman-right/beanie/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Beanie v3 upgrade behaviour and migration compatibility across major versions were not verified in this record."

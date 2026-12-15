@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tcpdump"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "tcpdump"
 aliases: ["tcpdump packet capture"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "the-tcpdump-group/tcpdump"
 links:
   official_site: "https://www.tcpdump.org/"
+  documentation: "https://github.com/the-tcpdump-group/tcpdump/blob/HEAD/README.md"
   repository: "https://github.com/the-tcpdump-group/tcpdump"
   changelog: "https://github.com/the-tcpdump-group/tcpdump/releases"
 license:
@@ -34,12 +35,15 @@ software_status:
   note: "The classic libpcap-based capture tool; the command-line counterpart to Wireshark's GUI analysis."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "4.99.7"
-  tracked_majors: []
+  tracked_majors:
+    - major: "4"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You debug network behaviour from a server shell where no GUI packet analyser is available.", evidence_ids: ["ev-002"]}
@@ -51,6 +55,8 @@ fit:
     - {statement: "Universal low-level packet capture from any shell, traded against terse text output best finished in a GUI analyser.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:wireshark", relation: "alternative_to", conditions: "Both analyse packets via libpcap captures; tcpdump is the CLI capture tool, Wireshark is the interactive GUI analyser.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nmap", relation: "works_with", conditions: "tcpdump captures the packets that Nmap probes generate, making the two tools complementary for network diagnosis.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:strace", relation: "works_with", conditions: "tcpdump shows packet-level traffic while strace shows the system calls of the process generating it, so the pair narrows network faults from both sides.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["network_capture", "root_capabilities"]

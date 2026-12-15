@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:insightface"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "InsightFace"
 aliases: ["insightface"]
@@ -41,7 +41,7 @@ software_status:
   note: "Face recognition/analysis stack (SCRFD detection, ArcFace embeddings, attribute models) with ONNX Runtime model packs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -142,115 +142,115 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "InsightFace official licensing states its inference code/Python SDK are MIT licensed while open-source model packages are for non-commercial academic research only.", "source_url": "https://github.com/deepinsight/insightface/blob/master/server/LICENSING.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The deepinsight/insightface repository is MIT licensed for code and presents InsightFace for face recognition and analysis with downloadable model packs.", "source_url": "https://github.com/deepinsight/insightface", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms insightface latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/insightface/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:insightface: versions.tracked_majors (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official deepinsight/insightface README presents InsightFace as a 2D and 3D face analysis project.", source_url: "https://github.com/deepinsight/insightface/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official deepinsight/insightface python-package/setup.py declares the insightface Python library package with python_requires >=3.10."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:insightface: PyPI requires_dist of insightface@2.1: numpy (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official deepinsight/insightface python-package/setup.py lists numpy in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:insightface: PyPI requires_dist of insightface@2.1: onnx>=1.13 (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official deepinsight/insightface python-package/setup.py lists onnx>=1.13 in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:insightface: PyPI requires_dist of insightface@2.1: onnxruntime (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official deepinsight/insightface python-package/setup.py lists onnxruntime in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:opencv for tech:insightface: PyPI requires_dist of insightface@2.1: opencv-python (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official deepinsight/insightface python-package/setup.py lists opencv-python in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:insightface: PyPI requires_dist of insightface@2.1: tqdm (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official deepinsight/insightface python-package/setup.py lists tqdm in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:insightface: PyPI requires_dist of insightface@2.1: requests (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official deepinsight/insightface python-package/setup.py lists requests in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:insightface: PyPI requires_dist of insightface@2.1: scipy (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official deepinsight/insightface python-package/setup.py lists scipy in install_requires."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:insightface: PyPI requires_dist of insightface@2.1: Pillow>=9.1; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official deepinsight/insightface python-package/setup.py lists Pillow>=9.1 in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:reportlab for tech:insightface: PyPI requires_dist of insightface@2.1: reportlab; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official deepinsight/insightface python-package/setup.py lists reportlab in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:insightface: PyPI requires_dist of insightface@2.1: scikit-learn; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official deepinsight/insightface python-package/setup.py lists scikit-learn in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:insightface: PyPI requires_dist of insightface@2.1: cryptography>=42.0.0; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official deepinsight/insightface python-package/setup.py lists cryptography>=42.0.0 in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:av for tech:insightface: PyPI requires_dist of insightface@2.1: av>=12; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official deepinsight/insightface python-package/setup.py lists av>=12 in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:insightface: PyPI requires_dist of insightface@2.1: PyYAML>=6.0; extra == "gui" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official deepinsight/insightface python-package/setup.py lists PyYAML>=6.0 in the gui extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:insightface: PyPI requires_dist of insightface@2.1: cython; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official deepinsight/insightface python-package/setup.py lists cython in the face3d extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:albumentations for tech:insightface: PyPI requires_dist of insightface@2.1: albumentations; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official deepinsight/insightface python-package/setup.py lists albumentations in the face3d extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:insightface: PyPI requires_dist of insightface@2.1: matplotlib; extra == "face3d" (source: https://pypi.org/pypi/insightface/json).'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official deepinsight/insightface python-package/setup.py lists matplotlib in the face3d extra requirements."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/python-package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/insightface/json). pypi releases: major 0 last published 2023-04-02; major 1 first published 2026-05-23; zero publishes since'
-    source_url: https://pypi.org/pypi/insightface/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official deepinsight/insightface README describes the InsightFace 2.0 update adding PrivateFrame for local video face blur and mosaic."
+    source_url: "https://github.com/deepinsight/insightface/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-model-pack terms (buffalo_l, antelope_v2) differ and change; read each MODEL.LICENSE/checkpoint card before any commercial deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

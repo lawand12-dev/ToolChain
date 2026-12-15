@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ipython"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "ipython"
 aliases: []
@@ -109,7 +109,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official ipython/ipython LICENSE file is the BSD 3-Clause License text.", source_url: "https://raw.githubusercontent.com/ipython/ipython/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "9.19.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 121,579,704 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/ipython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official ipython/ipython release 9.19.1 confirms IPython version 9.19.1.", source_url: "https://github.com/ipython/ipython/releases/tag/9.19.1", source_tier: "tier1_official_primary", version_scope: "9.19.1", observed_at: "2026-12-15"}
   - id: "ev-003"
     claim: "Official ipython/ipython releases page publishes the 0.x release history used for tracked majors."
     source_url: "https://github.com/ipython/ipython/releases"

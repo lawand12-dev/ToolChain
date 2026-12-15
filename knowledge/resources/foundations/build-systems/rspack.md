@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rspack"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Rspack"
 aliases: []
@@ -15,7 +15,7 @@ external_ids:
   npm_package: "@rspack/core"
 links:
   official_site: "https://rspack.rs"
-  documentation: null
+  documentation: "https://github.com/web-infra-dev/rspack/blob/HEAD/README.md"
   repository: "https://github.com/web-infra-dev/rspack"
   changelog: "https://github.com/web-infra-dev/rspack/releases"
   pricing: null
@@ -28,7 +28,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Drop-in-oriented migration path for webpack projects; written in Rust."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "2.3.7", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2023-03-10"}, {major: "1", status: "unknown", released_at: "2024-08-28"}, {major: "2", status: "current", released_at: "2026-04-22"}]}
 fit:
   use_when:
@@ -42,17 +42,19 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:webpack", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Official Rspack material positions it as a fast Rust-based bundler with a modernized, webpack-compatible API.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:rollup", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both bundle JavaScript for the web; Rspack is a fast Rust-based bundler with webpack compatibility.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:esbuild", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are fast bundlers for JavaScript; Rspack is Rust-based with a webpack-compatible API.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Audit npm dependencies and webpack loaders/plugins; Rspack executes build-time code with developer privileges."}
 evidence:
   - {"id": "ev-001", "claim": "The web-infra-dev/rspack repository LICENSE states Rspack is distributed under the MIT License.", "source_url": "https://github.com/web-infra-dev/rspack/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Rspack site describes Rspack as a fast Rust-based bundler for the web with a modernized webpack API and strong webpack compatibility.", "source_url": "https://rspack.rs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.3.7 confirmed via npm registry dist-tag latest for @rspack/core = 2.3.7 (GitHub v2.3.7 agrees). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/%40rspack%2Fcore/latest", "source_tier": "tier1_official_primary", "version_scope": "2.3.7", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rspack: versions.tracked_majors (source: https://github.com/web-infra-dev/rspack/releases).'
-    source_url: https://github.com/web-infra-dev/rspack/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official web-infra-dev/rspack releases page publishes the Rspack release history used for tracked majors."
+    source_url: "https://github.com/web-infra-dev/rspack/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Rspack minor release was not recorded; check rspack.rs or GitHub releases before pinning."
 spec:

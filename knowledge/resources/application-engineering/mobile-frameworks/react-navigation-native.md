@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-navigation-native"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "React Navigation"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-navigation/native", github_repo: "react-navigation/react-navigation"}
 links:
   official_site: "https://reactnavigation.org"
-  documentation: null
+  documentation: "https://reactnavigation.org/docs/getting-started"
   repository: "https://github.com/react-navigation/react-navigation"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.5.3", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "7.5.3", lts: null, tracked_majors: [{"major": "7", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Navigation core for React Navigation in React Native apps."
@@ -52,32 +52,32 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-navigation/native version 7.5.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-navigation%2fnative", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,513,836 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-navigation/native", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:react-navigation-native: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/react-navigation/react-navigation).'
-    source_url: https://github.com/react-navigation/react-navigation
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "The react-navigation/react-navigation packages/native LICENSE file states the MIT License terms.", "source_url": "https://github.com/react-navigation/react-navigation/blob/main/packages/native/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "7.5.3", "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "The @react-navigation/native package README describes the navigation core for React Navigation in React Native apps.", "source_url": "https://github.com/react-navigation/react-navigation/blob/main/packages/native/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
+  - id: "ev-003"
+    claim: "The react-navigation/react-navigation repository presents React Navigation, including the @react-navigation/native package."
+    source_url: "https://github.com/react-navigation/react-navigation"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:react-navigation-native: npm registry dependencies of @react-navigation/native: escape-string-regexp^4.0.0 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "The packages/native/package.json manifest in react-navigation/react-navigation declares escape-string-regexp as a dependency."
+    source_url: "https://github.com/react-navigation/react-navigation/blob/main/packages/native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:react-navigation-native: npm registry dependencies of @react-navigation/native@7.5.3: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The packages/native/package.json manifest in react-navigation/react-navigation declares fast-deep-equal as a dependency."
+    source_url: "https://github.com/react-navigation/react-navigation/blob/main/packages/native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:nanoid for tech:react-navigation-native: npm registry dependencies of @react-navigation/native@7.5.3: nanoid ^3.3.20 (source: https://registry.npmjs.org/%40react-navigation%2Fnative).'
-    source_url: https://registry.npmjs.org/%40react-navigation%2Fnative
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "The packages/native/package.json manifest in react-navigation/react-navigation declares nanoid as a dependency."
+    source_url: "https://github.com/react-navigation/react-navigation/blob/main/packages/native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Navigation core for React Navigation in React Native apps.”; model/capa…'
     source_url: https://github.com/react-navigation/react-navigation

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cyclopts"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cyclopts"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "cyclopts", github_repo: "BrianPugh/cyclopts"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://cyclopts.readthedocs.io/en/latest/"
   repository: "https://github.com/BrianPugh/cyclopts"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.7.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.7.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2023-11-03"},{"major":"1","status":"unknown","released_at":"2023-12-05"},{"major":"2","status":"unknown","released_at":"2024-01-15"},{"major":"3","status":"unknown","released_at":"2024-11-09"},{"major":"4","status":"unknown","released_at":"2025-10-20"},{"major":"5","status":"current","released_at":"2026-09-23"}]}
 fit:
   use_when:
@@ -108,123 +108,123 @@ relationships:
     evidence_ids: ["ev-021"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cyclopts version 5.7.5 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cyclopts/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.7.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 132,012,348 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cyclopts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cyclopts module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cyclopts/json","source_tier":"tier2_registry_advisory","version_scope":"5.7.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cyclopts: maintainer.name, maintainer.type (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the BrianPugh/cyclopts repository states the license terms governing cyclopts.", source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "5.7.5", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official BrianPugh/cyclopts README documents cyclopts installation, usage, and project features.", source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository defines the cyclopts package build and metadata for version 5.7.5.", source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "5.7.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official BrianPugh/cyclopts repository presents the cyclopts source code, documentation, and project history."
+    source_url: "https://github.com/BrianPugh/cyclopts"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: attrs>=23.1.0 (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists attrs as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: docstring-parser<4.0,>=0.15 (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists docstring-parser as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:rich-rst for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: rich-rst<3,>=2.0.1 (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists rich-rst as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: rich>=13.6.0 (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists rich as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: coverage[toml]>=5.1; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists coverage as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pexpect for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pexpect>=4.9.0; sys_platform != "win32" and extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pexpect as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pydantic<3.0.0,>=2.11.2; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pydantic as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pytest-cov>=3.0.0; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pytest-cov as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pytest-mock>=3.7.0; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pytest-mock as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pytest-timeout>=2.3.0; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pytest-timeout as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pytest>=8.2.0; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pytest as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: pyyaml>=6.0.1; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists pyyaml as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:toml for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: toml<1.0.0,>=0.10.2; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists toml as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:trio for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: trio>=0.10.0; extra == "dev" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists trio as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: gitpython>=3.1.31; extra == "docs" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists gitpython as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: sphinx<10.0.0,>=7.4.7; extra == "docs" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists sphinx as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:cyclopts: PyPI requires_dist of cyclopts@5.7.6: markdown>=3.3; extra == "mkdocs" (source: https://pypi.org/pypi/cyclopts/json).'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the BrianPugh/cyclopts repository lists markdown as a cyclopts dependency."
+    source_url: "https://github.com/BrianPugh/cyclopts/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cyclopts/json). pypi releases: major 0 last published 2023-12-04; major 4 first published 2025-10-13; zero publishes since'
-    source_url: https://pypi.org/pypi/cyclopts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official BrianPugh/cyclopts releases page publishes the 5.x release history used for tracked majors of cyclopts."
+    source_url: "https://github.com/BrianPugh/cyclopts/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

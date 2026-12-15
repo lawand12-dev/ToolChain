@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:strawberry-graphql"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Strawberry GraphQL"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "strawberry-graphql", github_repo: "sponsors/strawberry-graphql"}
 links:
   official_site: "https://strawberry.rocks/"
-  documentation: null
+  documentation: "https://strawberry.rocks/docs"
   repository: "https://github.com/sponsors/strawberry-graphql"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.345.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.345.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-03-01"}]}
 fit:
   use_when:
@@ -108,117 +108,117 @@ relationships:
     evidence_ids: ["ev-021"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists strawberry-graphql version 0.345.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/strawberry-graphql/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.345.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,030,113 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/strawberry-graphql", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms strawberry-graphql module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/strawberry-graphql/json","source_tier":"tier2_registry_advisory","version_scope":"0.345.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:strawberry-graphql: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official strawberry-graphql/strawberry LICENSE file sets out the license terms for Strawberry GraphQL.", source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official strawberry-graphql/strawberry repository contains the Strawberry GraphQL source code and README documentation.", source_url: "https://github.com/strawberry-graphql/strawberry", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official strawberry-graphql/strawberry pyproject.toml describes the Strawberry GraphQL package configuration.", source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official strawberry-graphql/strawberry releases page publishes the Strawberry GraphQL release history, including the 0.x line."
+    source_url: "https://github.com/strawberry-graphql/strawberry/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists graphql-core in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:graphql-core for tech:strawberry-graphql: PyPI requires_dist of strawberry-graphql@0.345.4: graphql-core<3.4.0,>=3.3.0 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists python-dateutil in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:strawberry-graphql: PyPI requires_dist of strawberry-graphql@0.345.4: python-dateutil>=2.7 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists packaging in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:strawberry-graphql: PyPI requires_dist of strawberry-graphql@0.345.4: packaging>=23 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists aiohttp in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:aiohttp for tech:strawberry-graphql: PyPI extra "aiohttp" of strawberry-graphql@0.345.4 optionally pulls in aiohttp<4,>=3.7.4.post0 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists protobuf in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:protobuf for tech:strawberry-graphql: PyPI extra "apollo-federation" of strawberry-graphql@0.345.4 optionally pulls in protobuf>=3.20 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists python-multipart in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:python-multipart for tech:strawberry-graphql: PyPI extra "asgi" of strawberry-graphql@0.345.4 optionally pulls in python-multipart>=0.0.7 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists django in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:django for tech:strawberry-graphql: PyPI extra "channels" of strawberry-graphql@0.345.4 optionally pulls in django>=5.2 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists asgiref in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:asgiref for tech:strawberry-graphql: PyPI extra "channels" of strawberry-graphql@0.345.4 optionally pulls in asgiref>=3.2 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists typer in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship integrates_with tech:typer for tech:strawberry-graphql: PyPI extra "cli" of strawberry-graphql@0.345.4 optionally pulls in typer>=0.12.4 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists pygments in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship integrates_with tech:pygments for tech:strawberry-graphql: PyPI extra "cli" of strawberry-graphql@0.345.4 optionally pulls in pygments>=2.3 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists rich in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship integrates_with tech:rich for tech:strawberry-graphql: PyPI extra "cli" of strawberry-graphql@0.345.4 optionally pulls in rich>=12.0.0 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists uvicorn in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship integrates_with tech:uvicorn for tech:strawberry-graphql: PyPI extra "cli" of strawberry-graphql@0.345.4 optionally pulls in uvicorn>=0.11.6 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists websockets in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship integrates_with tech:websockets for tech:strawberry-graphql: PyPI extra "cli" of strawberry-graphql@0.345.4 optionally pulls in websockets<17,>=15.0.1 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists fastapi in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship integrates_with tech:fastapi for tech:strawberry-graphql: PyPI extra "fastapi" of strawberry-graphql@0.345.4 optionally pulls in fastapi>=0.65.2 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists flask in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship integrates_with tech:flask for tech:strawberry-graphql: PyPI extra "flask" of strawberry-graphql@0.345.4 optionally pulls in flask>=1.1 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists pydantic in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship integrates_with tech:pydantic for tech:strawberry-graphql: PyPI extra "pydantic" of strawberry-graphql@0.345.4 optionally pulls in pydantic>1.6.1 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official strawberry-graphql/strawberry pyproject.toml lists pyinstrument in its dependency declarations for Strawberry GraphQL."
+    source_url: "https://github.com/strawberry-graphql/strawberry/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship integrates_with tech:pyinstrument for tech:strawberry-graphql: PyPI extra "pyinstrument" of strawberry-graphql@0.345.4 optionally pulls in pyinstrument>=4.0.0 (source: https://pypi.org/pypi/strawberry-graphql/json).'
-    source_url: https://pypi.org/pypi/strawberry-graphql/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

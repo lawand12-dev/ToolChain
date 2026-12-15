@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:matplotlib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "matplotlib"
 aliases: []
@@ -12,7 +12,7 @@ tags: [python]
 external_ids: {pypi_package: "matplotlib", github_repo: "matplotlib/matplotlib"}
 links:
   official_site: "https://matplotlib.org"
-  documentation: null
+  documentation: "https://github.com/matplotlib/matplotlib/blob/HEAD/README.md"
   repository: "https://github.com/matplotlib/matplotlib"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.11.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.11.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-01-09"},{"major":"1","status":"eol","released_at":"2011-08-15","snapshot_path":"knowledge/versions/tech-matplotlib/1.md","migration_url":"https://pypi.org/pypi/matplotlib/json"},{"major":"2","status":"unknown","released_at":"2017-01-17"},{"major":"3","status":"current","released_at":"2018-09-18"}]}
 fit:
   use_when:
@@ -71,60 +71,60 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists matplotlib version 3.11.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/matplotlib/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 213,110,497 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/matplotlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official matplotlib/matplotlib LICENSE/LICENSE file presents the license terms for matplotlib.", source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/LICENSE/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official matplotlib/matplotlib README describes matplotlib and its usage.", source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:numpy documented: Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.", "source_url": "https://matplotlib.org/stable/tutorials/pyplot.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE agreement for matplotlib 1.3.0+ grants a nonexclusive, royalty-free, worldwide license, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/matplotlib/matplotlib/main/LICENSE/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms matplotlib license PSF-2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - {"id":"ev-006","claim":"PyPI registry confirms matplotlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.2","observed_at":"2026-12-12"}
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:matplotlib: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official matplotlib/matplotlib release v3.11.2 confirms version 3.11.2 of matplotlib.", source_url: "https://github.com/matplotlib/matplotlib/releases/tag/v3.11.2", source_tier: "tier1_official_primary", version_scope: "3.11.2", observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official matplotlib/matplotlib release v3.11.2 confirms version 3.11.2 of matplotlib, the recorded latest stable version.", source_url: "https://github.com/matplotlib/matplotlib/releases/tag/v3.11.2", source_tier: "tier1_official_primary", version_scope: "3.11.2", observed_at: "2026-12-15"}
+  - id: "ev-007"
+    claim: "Official matplotlib/matplotlib releases page publishes the 3.x release history for matplotlib."
+    source_url: "https://github.com/matplotlib/matplotlib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists fonttools as a dependency, supporting the requires relationship with tech:fonttools."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fonttools for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: fonttools>=4.28.2 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists numpy as a dependency, supporting the requires relationship with tech:numpy."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: numpy>=1.25 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists packaging as a dependency, supporting the requires relationship with tech:packaging."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: packaging>=20.0 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists pillow as a dependency, supporting the requires relationship with tech:pillow."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: pillow>=9 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists pyparsing as a dependency, supporting the requires relationship with tech:pyparsing."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: pyparsing>=3 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official matplotlib/matplotlib pyproject.toml manifest lists python-dateutil as a dependency, supporting the requires relationship with tech:python-dateutil."
+    source_url: "https://github.com/matplotlib/matplotlib/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:matplotlib: PyPI requires_dist of matplotlib@3.11.2: python-dateutil>=2.7 (source: https://pypi.org/pypi/matplotlib/json).'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official matplotlib/matplotlib releases page lists versioned matplotlib releases across its history."
+    source_url: "https://github.com/matplotlib/matplotlib/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/matplotlib/json). pypi releases: major 0 last published 2007-11-30; major 1 first published 2011-08-15; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/matplotlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

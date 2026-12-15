@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:unbuild"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "unbuild"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "unbuild", github_repo: "unjs/unbuild"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/unjs/unbuild/blob/HEAD/README.md"
   repository: "https://github.com/unjs/unbuild"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.6.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2023-03-31"},{"major":"2","status":"eol","released_at":"2023-08-22","snapshot_path":"knowledge/versions/tech-unbuild/2.md","migration_url":"https://api.github.com/repos/unjs/unbuild/releases?per_page=100&page=1"},{"major":"3","status":"current","released_at":"2024-12-13"}]}
 fit:
   use_when:
@@ -72,68 +72,68 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists unbuild version 3.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unbuild", "source_tier": "tier2_registry_advisory", "version_scope": "3.6.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 416,913 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/unbuild", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:unbuild: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/unjs/unbuild).'
-    source_url: https://github.com/unjs/unbuild
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official unjs/unbuild LICENSE file presents the license terms for unbuild.", source_url: "https://github.com/unjs/unbuild/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official unjs/unbuild README describes unbuild and its usage.", source_url: "https://github.com/unjs/unbuild/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official unjs/unbuild repository presents the source code and project information for unbuild."
+    source_url: "https://github.com/unjs/unbuild"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-commonjs for tech:unbuild: npm registry dependencies of unbuild@3.6.1: @rollup/plugin-commonjs ^28.0.6 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official unjs/unbuild package.json manifest lists rollup/plugin-commonjs as a dependency, supporting the requires relationship with tech:rollup-plugin-commonjs."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:rollup-pluginutils for tech:unbuild: npm registry dependencies of unbuild@3.6.1: @rollup/pluginutils ^5.2.0 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official unjs/unbuild package.json manifest lists rollup/pluginutils as a dependency, supporting the requires relationship with tech:rollup-pluginutils."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:citty for tech:unbuild: npm registry dependencies of unbuild@3.6.1: citty ^0.1.6 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official unjs/unbuild package.json manifest lists citty as a dependency, supporting the requires relationship with tech:citty."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:consola for tech:unbuild: npm registry dependencies of unbuild@3.6.1: consola ^3.4.2 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official unjs/unbuild package.json manifest lists consola as a dependency, supporting the requires relationship with tech:consola."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:unbuild: npm registry dependencies of unbuild@3.6.1: esbuild ^0.25.9 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official unjs/unbuild package.json manifest lists esbuild as a dependency, supporting the requires relationship with tech:esbuild."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:unbuild: npm registry dependencies of unbuild@3.6.1: magic-string ^0.30.17 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official unjs/unbuild package.json manifest lists magic-string as a dependency, supporting the requires relationship with tech:magic-string."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:rollup for tech:unbuild: npm registry dependencies of unbuild@3.6.1: rollup ^4.46.2 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official unjs/unbuild package.json manifest lists rollup as a dependency, supporting the requires relationship with tech:rollup."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:rollup-plugin-dts for tech:unbuild: npm registry dependencies of unbuild@3.6.1: rollup-plugin-dts ^6.2.1 (source: https://registry.npmjs.org/unbuild).'
-    source_url: https://registry.npmjs.org/unbuild
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official unjs/unbuild package.json manifest lists rollup-plugin-dts as a dependency, supporting the requires relationship with tech:rollup-plugin-dts."
+    source_url: "https://github.com/unjs/unbuild/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: registry draft applied to tech:unbuild: versions.tracked_majors (source: https://github.com/unjs/unbuild/releases).'
-    source_url: https://github.com/unjs/unbuild/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official unjs/unbuild releases page publishes the 3.x release history for unbuild."
+    source_url: "https://github.com/unjs/unbuild/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-013
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/unbuild). README for unjs/unbuild describes “A unified JavaScript build system.”; install tokens seen: npm, npx, pnpm.'
     source_url: https://github.com/unjs/unbuild
@@ -146,12 +146,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-015
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/unjs/unbuild/releases?per_page=100&page=1). github releases unjs/unbuild: major 1 last tag v1.2.1 published 2023-04-13; major 3 first tag v3.0.…'
-    source_url: https://api.github.com/repos/unjs/unbuild/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-015"
+    claim: "Official unjs/unbuild releases page lists versioned unbuild releases across its history."
+    source_url: "https://github.com/unjs/unbuild/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

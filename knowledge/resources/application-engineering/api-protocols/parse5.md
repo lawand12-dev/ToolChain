@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parse5"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "parse5"
 aliases: []
@@ -47,7 +47,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official inikulin/parse5 packages/parse5/package.json lists parse5 version 8.1.1 under the MIT license.", source_url: "https://github.com/inikulin/parse5/blob/HEAD/packages/parse5/package.json", source_tier: "tier1_official_primary", version_scope: "8.1.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 272,768,064 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/parse5", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official inikulin/parse5 release v8.1.1 confirms parse5 version 8.1.1.", source_url: "https://github.com/inikulin/parse5/releases/tag/v8.1.1", source_tier: "tier1_official_primary", version_scope: "8.1.1", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Parse5 is an HTML parsing and serialization toolset for Node.js compliant with the WHATWG HTML Living Standard.", "source_url": "https://github.com/inikulin/parse5", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official inikulin/parse5 packages/parse5/package.json defines ESM entry points for parse5 through its type module setting and main and module dist/index.js fields.", source_url: "https://github.com/inikulin/parse5/blob/HEAD/packages/parse5/package.json", source_tier: "tier1_official_primary", version_scope: "8.1.1", observed_at: "2026-12-15"}
   - id: "ev-005"

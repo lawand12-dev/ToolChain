@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webpack-dev-server"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "webpack-dev-server"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "webpack-dev-server", github_repo: "webpack/webpack-dev-server"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://webpack.js.org/configuration/dev-server/"
   repository: "https://github.com/webpack/webpack-dev-server"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.2.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-10-30"},{"major":"2","status":"eol","released_at":"2017-01-17","snapshot_path":"knowledge/versions/tech-webpack-dev-server/2.md","migration_url":"https://registry.npmjs.org/webpack-dev-server"},{"major":"3","status":"eol","released_at":"2018-02-25","snapshot_path":"knowledge/versions/tech-webpack-dev-server/3.md","migration_url":"https://registry.npmjs.org/webpack-dev-server"},{"major":"4","status":"unknown","released_at":"2021-08-18"},{"major":"5","status":"unknown","released_at":"2024-02-12"},{"major":"6","status":"current","released_at":"2026-07-03"}]}
 fit:
   use_when:
@@ -80,92 +80,92 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists webpack-dev-server version 6.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/webpack-dev-server", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 21,240,963 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/webpack-dev-server", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:webpack-dev-server: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/webpack-dev-server).'
-    source_url: https://github.com/webpack/webpack-dev-server
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack/webpack-dev-server LICENSE file sets out the license terms for webpack-dev-server.", source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack/webpack-dev-server repository contains the webpack-dev-server source code and README documentation.", source_url: "https://github.com/webpack/webpack-dev-server", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack/webpack-dev-server package.json defines the webpack-dev-server package configuration."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:types-express for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: @types/express ^5.0.6 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webpack/webpack-dev-server package.json lists @types/express in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: chokidar ^5.0.0 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official webpack/webpack-dev-server package.json at v6.2.1 lists chokidar in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/v6.2.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack/webpack-dev-server package.json lists compression in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:compression for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: compression ^1.8.2 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official webpack/webpack-dev-server package.json lists express in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:express for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: express ^5.3.0 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official webpack/webpack-dev-server package.json at v6.2.1 lists graceful-fs in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/v6.2.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official webpack/webpack-dev-server package.json lists http-proxy-middleware in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:graceful-fs for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: graceful-fs ^4.2.12 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official webpack/webpack-dev-server package.json lists open in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:http-proxy-middleware for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: http-proxy-middleware ^4.2.2 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official webpack/webpack-dev-server package.json at v6.2.1 lists p-retry in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/v6.2.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official webpack/webpack-dev-server package.json lists schema-utils in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:open for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: open ^11.0.4 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official webpack/webpack-dev-server package.json lists ws in its dependency declarations for webpack-dev-server."
+    source_url: "https://github.com/webpack/webpack-dev-server/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:p-retry for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: p-retry ^9.0.0 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:schema-utils for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: schema-utils ^4.8.6 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:webpack-dev-server: npm registry dependencies of webpack-dev-server@6.2.1: ws ^8.23.1 (source: https://registry.npmjs.org/webpack-dev-server).'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: registry draft applied to tech:webpack-dev-server: versions.tracked_majors (source: https://github.com/webpack/webpack-dev-server/releases).'
-    source_url: https://github.com/webpack/webpack-dev-server/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official webpack/webpack-dev-server releases page publishes the webpack-dev-server release history, including the 6.x line."
+    source_url: "https://github.com/webpack/webpack-dev-server/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-015
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/webpack-dev-server). README for webpack/webpack-dev-server describes “Serves a webpack app. Updates the browser on changes.”; install tokens seen: npm, npx…'
     source_url: https://github.com/webpack/webpack-dev-server
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-016
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/webpack-dev-server). npm time: major 1 last published 2017-04-26; major 4 first published 2020-11-27; zero publishes since || npm time: major 2 l…'
-    source_url: https://registry.npmjs.org/webpack-dev-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-016"
+    claim: "Official webpack/webpack-dev-server releases page lists versioned webpack-dev-server releases across its release history."
+    source_url: "https://github.com/webpack/webpack-dev-server/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

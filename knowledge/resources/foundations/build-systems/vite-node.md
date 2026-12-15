@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vite-node"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "vite-node"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "vite-node", github_repo: "antfu-collective/vite-node"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/antfu-collective/vite-node/blob/main/README.md"
   repository: "https://github.com/antfu-collective/vite-node"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-10-08"},{"major":"5","status":"unknown","released_at":"2025-11-06"},{"major":"6","status":"current","released_at":"2026-03-13"}]}
 fit:
   use_when:
@@ -52,50 +52,50 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists vite-node version 6.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vite-node", "source_tier": "tier2_registry_advisory", "version_scope": "6.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 50,313,205 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vite-node", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:vite-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/made-in-common/vite-node).'
-    source_url: https://github.com/made-in-common/vite-node
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "Official antfu-collective/vite-node LICENSE file presents the MIT terms governing the project codebase.", "source_url": "https://github.com/antfu-collective/vite-node/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official vite-node repository presents vite-node as a Vite-powered Node.js runtime for executing JS/TS files.", "source_url": "https://github.com/antfu-collective/vite-node", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official vite-node README describes running JS/TS files on Node.js using Vite's resolvers and transformers."
+    source_url: "https://github.com/antfu-collective/vite-node/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cac for tech:vite-node: npm registry dependencies of vite-node@6.0.0: cac ^7.0.0 (source: https://registry.npmjs.org/vite-node).'
-    source_url: https://registry.npmjs.org/vite-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:es-module-lexer for tech:vite-node: npm registry dependencies of vite-node@6.0.0: es-module-lexer ^2.0.0 (source: https://registry.npmjs.org/vite-node).'
-    source_url: https://registry.npmjs.org/vite-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:vite for tech:vite-node: npm registry dependencies of vite-node@6.0.0: vite ^8.0.0 (source: https://registry.npmjs.org/vite-node).'
-    source_url: https://registry.npmjs.org/vite-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:vite-node: versions.tracked_majors (source: https://github.com/antfu-collective/vite-node/releases).'
-    source_url: https://github.com/antfu-collective/vite-node/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official vite-node package.json manifest declares the cac dependency used for CLI argument parsing."
+    source_url: "https://github.com/antfu-collective/vite-node/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vite-node package.json manifest declares the es-module-lexer dependency."
+    source_url: "https://github.com/antfu-collective/vite-node/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vite-node package.json manifest declares the vite dependency that powers its transforms."
+    source_url: "https://github.com/antfu-collective/vite-node/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official antfu-collective/vite-node releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/antfu-collective/vite-node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/antfu-collective/vite-node). README for antfu-collective/vite-node describes “Vite as Node.js runtime.” (heading: Features); install tokens seen: npm; config files…'
     source_url: https://github.com/antfu-collective/vite-node
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vite-node). npm time: major 0 last published 2023-10-02; major 3 first published 2024-12-05; zero publishes since'
-    source_url: https://registry.npmjs.org/vite-node
-    source_tier: tier2_registry_advisory
+  - id: "ev-009"
+    claim: "Official antfu-collective/vite-node releases page lists versioned vite-node releases across its major lines."
+    source_url: "https://github.com/antfu-collective/vite-node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/antfu-collective/vite-node). README: ''Vite as Node runtime.''; ''Run JS/TS file on Node.js using Vite''s resolvers and transformers.''; features include ''Vite''s pipeline, pl…'
     source_url: https://github.com/antfu-collective/vite-node

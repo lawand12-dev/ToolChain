@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitpython"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "GitPython"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "gitpython", github_repo: "gitpython-developers/GitPython"}
 links:
   official_site: "https://gitpython.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: "https://github.com/gitpython-developers/GitPython/blob/HEAD/README.md"
   repository: "https://github.com/gitpython-developers/GitPython"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-03-21"},{"major":"1","status":"eol","released_at":"2015-04-08","snapshot_path":"knowledge/versions/tech-gitpython/1.md","migration_url":"https://pypi.org/pypi/gitpython/json"},{"major":"2","status":"unknown","released_at":"2016-04-22"},{"major":"3","status":"current","released_at":"2019-08-12"}]}
 fit:
   use_when:
@@ -66,59 +66,59 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists gitpython version 3.2.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/gitpython/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 143,238,974 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/gitpython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/gitpython-developers/GitPython/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official gitpython-developers/GitPython LICENSE file presents the license terms for GitPython.", source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official gitpython-developers/GitPython README describes GitPython and its usage.", source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official gitpython-developers/GitPython LICENSE file text identifies the license terms for GitPython.", source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE section: 3-Clause BSD License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/gitpython-developers/GitPython", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms gitpython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gitpython/json","source_tier":"tier2_registry_advisory","version_scope":"3.2.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:gitpython: versions.tracked_majors (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official gitpython-developers/GitPython release 3.2.1 confirms version 3.2.1 of GitPython.", source_url: "https://github.com/gitpython-developers/GitPython/releases/tag/3.2.1", source_tier: "tier1_official_primary", version_scope: "3.2.1", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official gitpython-developers/GitPython releases page publishes the 3.x release history for GitPython."
+    source_url: "https://github.com/gitpython-developers/GitPython/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official gitpython-developers/GitPython repository presents the source code and project information for GitPython."
+    source_url: "https://github.com/gitpython-developers/GitPython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:gitpython: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/gitpython-developers/GitPython).'
-    source_url: https://github.com/gitpython-developers/GitPython
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official gitpython-developers/GitPython pyproject.toml manifest lists coverage as a dependency, supporting the requires relationship with tech:coverage."
+    source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official gitpython-developers/GitPython pyproject.toml manifest lists mypy as a dependency, supporting the requires relationship with tech:mypy."
+    source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: mypy==1.18.2; python_version >= "3.9" and extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official gitpython-developers/GitPython pyproject.toml manifest lists pytest as a dependency, supporting the requires relationship with tech:pytest."
+    source_url: "https://github.com/gitpython-developers/GitPython/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest>=7.3.1; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official gitpython-developers/GitPython repository presents the source code for GitPython, recorded alongside its requires relationship with tech:pytest-cov."
+    source_url: "https://github.com/gitpython-developers/GitPython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official gitpython-developers/GitPython repository presents the source code for GitPython, recorded alongside its requires relationship with tech:pytest-mock."
+    source_url: "https://github.com/gitpython-developers/GitPython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:gitpython: PyPI requires_dist of gitpython@3.2.1: pytest-mock; extra == "test" (source: https://pypi.org/pypi/gitpython/json).'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official gitpython-developers/GitPython releases page lists versioned GitPython releases across its history."
+    source_url: "https://github.com/gitpython-developers/GitPython/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/gitpython/json). pypi releases: major 0 last published 2015-04-08; major 2 first published 2016-04-22; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/gitpython/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

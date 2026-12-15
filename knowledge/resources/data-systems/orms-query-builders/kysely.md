@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:kysely
-record_revision: 2
+record_revision: 3
 kind: library
 name: Kysely
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: Kysely v0.29.9 verified on 2026-12-11 from GitHub releases/latest; MIT confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -129,6 +129,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 0.29.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official kysely-org/kysely release v0.29.9 confirms Kysely version 0.29.9."
+  source_url: "https://github.com/kysely-org/kysely/releases/tag/v0.29.9"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.29.9"
+  observed_at: "2026-12-15"
 unknowns:
 - '0.x API stability: minor releases may include breaking type-level changes; pin exact versions and run type tests in CI.'
 spec:

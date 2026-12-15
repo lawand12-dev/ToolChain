@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:actionlint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "actionlint"
 aliases: ["actionlint-cli"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "rhysd/actionlint"
 links:
   official_site: "https://rhysd.github.io/actionlint/"
-  documentation: null
+  documentation: "https://github.com/rhysd/actionlint/blob/HEAD/README.md"
   repository: "https://github.com/rhysd/actionlint"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Validates workflow YAML/expressions, shellcheck/scoped shell, and popular-actions metadata; popular-action checks can use network metadata unless disabled."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "actionlint delegates shell-script checking in `run:` steps to ShellCheck when available."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:yamllint"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "actionlint checks GitHub Actions workflow semantics beyond generic YAML linting."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -93,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rhysd/actionlint latest stable version 1.7.12 (accessed 2026-12-12)."
-    source_url: https://github.com/rhysd/actionlint/releases/tag/v1.7.12
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rhysd/actionlint release v1.7.12 publishes actionlint version 1.7.12."
+    source_url: "https://github.com/rhysd/actionlint/releases/tag/v1.7.12"
+    source_tier: "tier1_official_primary"
     version_scope: "1.7.12"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:actionlint: versions.tracked_majors (source: https://github.com/rhysd/actionlint/releases).'
-    source_url: https://github.com/rhysd/actionlint/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rhysd/actionlint releases page publishes the actionlint release history used for tracked majors."
+    source_url: "https://github.com/rhysd/actionlint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable actionlint version was not pinned in this entry; check GitHub releases before pinning."
   - "Popular-actions database freshness and affected-check behaviour vary by version; pin the binary used in CI."

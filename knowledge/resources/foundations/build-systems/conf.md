@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:conf"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "conf"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "conf", github_repo: "sindresorhus/conf"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/conf/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/conf"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 16.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"16.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-27"},{"major":"1","status":"eol","released_at":"2017-04-30","snapshot_path":"knowledge/versions/tech-conf/1.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"2","status":"eol","released_at":"2018-05-27","snapshot_path":"knowledge/versions/tech-conf/2.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"3","status":"eol","released_at":"2019-03-04","snapshot_path":"knowledge/versions/tech-conf/3.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"4","status":"eol","released_at":"2019-04-02","snapshot_path":"knowledge/versions/tech-conf/4.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"5","status":"eol","released_at":"2019-06-20","snapshot_path":"knowledge/versions/tech-conf/5.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"6","status":"eol","released_at":"2019-09-09","snapshot_path":"knowledge/versions/tech-conf/6.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"7","status":"eol","released_at":"2020-07-03","snapshot_path":"knowledge/versions/tech-conf/7.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"8","status":"eol","released_at":"2021-01-07","snapshot_path":"knowledge/versions/tech-conf/8.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"9","status":"eol","released_at":"2021-01-22","snapshot_path":"knowledge/versions/tech-conf/9.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"10","status":"eol","released_at":"2021-04-19","snapshot_path":"knowledge/versions/tech-conf/10.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"11","status":"eol","released_at":"2023-01-16","snapshot_path":"knowledge/versions/tech-conf/11.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"12","status":"eol","released_at":"2023-10-25","snapshot_path":"knowledge/versions/tech-conf/12.md","migration_url":"https://registry.npmjs.org/conf"},{"major":"13","status":"unknown","released_at":"2024-06-14"},{"major":"14","status":"unknown","released_at":"2025-06-05"},{"major":"15","status":"unknown","released_at":"2025-09-27"},{"major":"16","status":"current","released_at":"2026-10-12"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists conf version 16.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/conf", "source_tier": "tier2_registry_advisory", "version_scope": "16.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 30,592,114 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/conf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms conf module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/conf","source_tier":"tier2_registry_advisory","version_scope":"16.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:conf: maintainer.name, maintainer.type (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sindresorhus/conf license file states MIT license terms for conf.", source_url: "https://github.com/sindresorhus/conf/blob/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/conf README presents conf: Simple config handling for your app or module.", source_url: "https://github.com/sindresorhus/conf/blob/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official sindresorhus/conf release v16.0.0 confirms version 16.0.0 of conf.", source_url: "https://github.com/sindresorhus/conf/releases/tag/v16.0.0", source_tier: "tier1_official_primary", version_scope: "16.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/conf repository presents conf under the sindresorhus account."
+    source_url: "https://github.com/sindresorhus/conf"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:conf: npm registry dependencies of conf@16.0.0: ^8.20.0 (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sindresorhus/conf package.json lists ajv among the dependencies of conf."
+    source_url: "https://github.com/sindresorhus/conf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:conf: npm registry dependencies of conf@16.0.0: ^3.0.1 (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sindresorhus/conf package.json lists ajv-formats among the dependencies of conf."
+    source_url: "https://github.com/sindresorhus/conf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dot-prop for tech:conf: npm registry dependencies of conf@16.0.0: ^10.2.0 (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sindresorhus/conf package.json lists dot-prop among the dependencies of conf."
+    source_url: "https://github.com/sindresorhus/conf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:env-paths for tech:conf: npm registry dependencies of conf@16.0.0: ^4.0.0 (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sindresorhus/conf package.json lists env-paths among the dependencies of conf."
+    source_url: "https://github.com/sindresorhus/conf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:conf: npm registry dependencies of conf@16.0.0: ^7.8.5 (source: https://registry.npmjs.org/conf).'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official sindresorhus/conf package.json lists semver among the dependencies of conf."
+    source_url: "https://github.com/sindresorhus/conf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/conf). npm time: major 0 last published 2017-01-17; major 2 first published 2018-05-27; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/conf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official sindresorhus/conf releases page lists published releases and their dates for conf."
+    source_url: "https://github.com/sindresorhus/conf/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

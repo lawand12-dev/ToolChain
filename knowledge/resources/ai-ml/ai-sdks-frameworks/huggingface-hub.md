@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:huggingface-hub"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "huggingface-hub"
 aliases: []
@@ -149,7 +149,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official huggingface/huggingface_hub LICENSE at v2.7.0 states Apache-2.0 terms.", source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 316,310,085 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/huggingface-hub", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official huggingface/huggingface_hub README at v2.7.0 presents the Hugging Face Hub Python client library.", source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/README.md", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official huggingface/huggingface_hub release v2.7.0 confirms version 2.7.0.", source_url: "https://github.com/huggingface/huggingface_hub/releases/tag/v2.7.0", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official huggingface/huggingface_hub releases page publishes the 2.x release history used for tracked majors."

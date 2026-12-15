@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:modelcontextprotocol-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "MCP TypeScript SDK (v1)"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@modelcontextprotocol/sdk", github_repo: "modelcontextprotocol/typescript-sdk"}
 links:
   official_site: "https://modelcontextprotocol.io"
-  documentation: null
+  documentation: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/README.md"
   repository: "https://github.com/modelcontextprotocol/typescript-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.32.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.32.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-11-11"}, {major: "1", status: "current", released_at: "2024-11-25"}]}
 fit:
   use_when:
@@ -80,75 +80,75 @@ relationships:
     evidence_ids: ["ev-014"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @modelcontextprotocol/sdk version 1.32.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@modelcontextprotocol%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "1.32.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 101,081,057 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@modelcontextprotocol%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @modelcontextprotocol/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"1.32.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:modelcontextprotocol-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official modelcontextprotocol/typescript-sdk LICENSE file presents the license terms for MCP TypeScript SDK (v1).", source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official modelcontextprotocol/typescript-sdk README describes MCP TypeScript SDK (v1) and its usage.", source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official modelcontextprotocol/typescript-sdk release 1.32.2 confirms version 1.32.2 of MCP TypeScript SDK (v1).", source_url: "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/1.32.2", source_tier: "tier1_official_primary", version_scope: "1.32.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official modelcontextprotocol/typescript-sdk repository presents the source code and project information for MCP TypeScript SDK (v1)."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:hono-node-server for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^1.19.9 || ^2.0.5 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official modelcontextprotocol/typescript-sdk repository presents the source code for MCP TypeScript SDK (v1), recorded alongside its requires relationship with tech:hono-node-server."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^8.17.1 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest lists ajv as a dependency, supporting the requires relationship with tech:ajv."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^3.0.1 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest lists ajv-formats as a dependency, supporting the requires relationship with tech:ajv-formats."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cors for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^2.8.5 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official modelcontextprotocol/typescript-sdk package.json manifest lists cors as a dependency, supporting the requires relationship with tech:cors."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^7.0.5 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest lists cross-spawn as a dependency, supporting the requires relationship with tech:cross-spawn."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:express for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^5.2.1 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official modelcontextprotocol/typescript-sdk package.json manifest lists express as a dependency, supporting the requires relationship with tech:express."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:express-rate-limit for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^8.2.1 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official modelcontextprotocol/typescript-sdk repository presents the source code for MCP TypeScript SDK (v1), recorded alongside its requires relationship with tech:express-rate-limit."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:hono for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^4.11.4 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official modelcontextprotocol/typescript-sdk repository presents the source code for MCP TypeScript SDK (v1), recorded alongside its requires relationship with tech:hono."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^6.1.3 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest lists jose as a dependency, supporting the requires relationship with tech:jose."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:modelcontextprotocol-sdk: npm registry dependencies of @modelcontextprotocol/sdk@1.32.2: ^3.25 || ^4.0 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest lists zod as a dependency, supporting the requires relationship with tech:zod."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

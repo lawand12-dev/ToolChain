@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:segment-anything"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Segment Anything"
 aliases: ["SAM", "segment-anything-model"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "facebookresearch/segment-anything"
 links:
   official_site: "https://segment-anything.com"
-  documentation: null
+  documentation: "https://github.com/facebookresearch/segment-anything/blob/HEAD/README.md"
   repository: "https://github.com/facebookresearch/segment-anything"
   changelog: "https://github.com/facebookresearch/segment-anything/releases"
   pricing: null
@@ -39,13 +39,13 @@ software_status:
   note: "Reference SAM implementation (ViT encoders) with predictor API; checkpoints are downloaded separately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '2.1'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need interactive/promptable segmentation masks for arbitrary objects from points or boxes.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,12 +68,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/segment-anything repository is Apache-2.0 licensed and presents SAM for promptable segmentation.", "source_url": "https://github.com/facebookresearch/segment-anything", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Segment Anything project page presents the SAM model and SA-1B dataset for image segmentation.", "source_url": "https://segment-anything.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:segment-anything: versions.latest_stable (source: https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md).'
-    source_url: https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The facebookresearch/segment-anything LICENSE file states the Apache License 2.0 terms for the SAM code."
+    source_url: "https://github.com/facebookresearch/segment-anything/blob/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Checkpoint variants (vit_b/l/h) and download URLs are hosted outside PyPI; pin the exact checkpoint file and hash."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

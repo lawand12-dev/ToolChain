@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:awswrangler"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "awswrangler"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "awswrangler", github_repo: "aws/aws-sdk-pandas"}
 links:
   official_site: "https://aws-sdk-pandas.readthedocs.io/"
-  documentation: null
+  documentation: "https://aws-sdk-pandas.readthedocs.io/en/stable/"
   repository: "https://github.com/aws/aws-sdk-pandas"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.18.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-04-13"}]}
 fit:
   use_when:
@@ -124,142 +124,142 @@ relationships:
     evidence_ids: ["ev-026"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists awswrangler version 3.18.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/awswrangler/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.18.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 89,679,121 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/awswrangler", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/awswrangler/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms awswrangler module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/awswrangler/json","source_tier":"tier2_registry_advisory","version_scope":"3.18.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:awswrangler: maintainer.name, maintainer.type (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the aws/aws-sdk-pandas repository states the license terms governing awswrangler.", source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "3.18.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aws/aws-sdk-pandas README documents awswrangler installation, usage, and project features.", source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aws/aws-sdk-pandas repository presents the awswrangler source code, documentation, and project history.", source_url: "https://github.com/aws/aws-sdk-pandas", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository defines the awswrangler package build and metadata for version 3.18.0.", source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "3.18.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aws/aws-sdk-pandas repository presents the awswrangler source code, documentation, and project history."
+    source_url: "https://github.com/aws/aws-sdk-pandas"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: boto3<2,>=1.20.32 (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists boto3 as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: numpy<3.0,>=1.26 (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists numpy as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: packaging<27.0,>=21.1 (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists packaging as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pandas<4.0.0,>=1.2.0 (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pandas as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyarrow<27.0.0,>=8.0.0 (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pyarrow as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: setuptools; python_version >= "3.12" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists setuptools as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:deltalake for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: deltalake<1.7.0,>=0.18.0; extra == "deltalake" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists deltalake as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:geopandas for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: geopandas<2,>=1.0.0; extra == "geopandas" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists geopandas as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pyproj for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyproj<3.7.2,>=3.6; extra == "geopandas" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pyproj as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: aiohttp<4,>=3.12.14; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists aiohttp as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: async-timeout<6.0.0,>=4.0.3; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists async-timeout as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: requests<3,>=2.33.0; extra == "gremlin" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists requests as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pymysql<2,>=1.0.0; extra == "mysql" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pymysql as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: openpyxl<4,>=3.0.0; extra == "openpyxl" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists openpyxl as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: jsonpath-ng<2,>=1.5.3; extra == "opensearch" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists jsonpath-ng as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:requests-aws4auth for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: requests-aws4auth<2,>=1.1.1; extra == "opensearch" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists requests-aws4auth as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:oracledb for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: oracledb<27,>=1; extra == "oracle" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists oracledb as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pg8000 for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pg8000<2,>=1.29.0; extra == "postgres" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pg8000 as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: pyiceberg[pyarrow]<1,>=0.7.0; extra == "pyiceberg" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists pyiceberg as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:ray for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: ray[data,default]<3,>=2.55.0; python_version < "3.15" and extra == "ray" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists ray as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:redshift-connector for tech:awswrangler: PyPI requires_dist of awswrangler@3.18.0: redshift-connector<3,>=2.0.0; extra == "redshift" (source: https://pypi.org/pypi/awswrangler/json).'
-    source_url: https://pypi.org/pypi/awswrangler/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the aws/aws-sdk-pandas repository lists redshift-connector as a awswrangler dependency."
+    source_url: "https://github.com/aws/aws-sdk-pandas/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

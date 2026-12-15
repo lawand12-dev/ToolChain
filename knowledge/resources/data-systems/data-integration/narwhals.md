@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:narwhals"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "narwhals"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "narwhals", github_repo: "narwhals-dev/narwhals"}
 links:
   official_site: "https://narwhals-dev.github.io/narwhals/"
-  documentation: null
+  documentation: "https://github.com/narwhals-dev/narwhals/blob/HEAD/README.md"
   repository: "https://github.com/narwhals-dev/narwhals"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.31.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.31.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-02-20"}, {major: "1", status: "unknown", released_at: "2024-07-07"}, {major: "2", status: "current", released_at: "2025-07-28"}]}
 fit:
   use_when:
@@ -68,57 +68,57 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists narwhals version 2.31.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/narwhals/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.31.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 186,404,790 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/narwhals", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms narwhals module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/narwhals/json","source_tier":"tier2_registry_advisory","version_scope":"2.31.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:narwhals: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official narwhals-dev/narwhals LICENSE.md file states MIT license terms for narwhals.", source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official narwhals-dev/narwhals README presents narwhals: Extremely lightweight compatibility layer between dataframe libraries.", source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official narwhals-dev/narwhals release v2.31.0 confirms version 2.31.0 of narwhals.", source_url: "https://github.com/narwhals-dev/narwhals/releases/tag/v2.31.0", source_tier: "tier1_official_primary", version_scope: "2.31.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official narwhals-dev/narwhals releases page publishes the release history used for tracked majors of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: dask[dataframe]>=2024.8; extra == "dask" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists dask among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: duckdb>=1.1; extra == "duckdb" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists duckdb among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: packaging>=21.3; extra == "ibis" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists packaging among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: pandas>=1.5.0; extra == "pandas" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists pandas among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: polars>=0.20.4; extra == "polars" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists polars among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: pyarrow>=13.0.0; extra == "pyarrow" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists pyarrow among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:sqlparse for tech:narwhals: PyPI requires_dist of narwhals@2.31.0: sqlparse>=0.5.5; extra == "sql" (source: https://pypi.org/pypi/narwhals/json).'
-    source_url: https://pypi.org/pypi/narwhals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official narwhals-dev/narwhals pyproject.toml lists sqlparse among the dependencies of narwhals."
+    source_url: "https://github.com/narwhals-dev/narwhals/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

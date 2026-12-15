@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-config-airbnb"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "eslint-config-airbnb"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-config-airbnb", github_repo: "airbnb/javascript"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/airbnb/javascript/blob/HEAD/packages/eslint-config-airbnb/README.md"
   repository: "https://github.com/airbnb/javascript"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 19.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "19.0.4", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "19.0.4", lts: null, tracked_majors: [{"major": "19", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Airbnb's ESLint config, following our styleguide."
@@ -56,38 +56,38 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists eslint-config-airbnb version 19.0.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-config-airbnb", "source_tier": "tier2_registry_advisory", "version_scope": "19.0.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,580,537 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eslint-config-airbnb", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-config-airbnb: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/airbnb/javascript).'
-    source_url: https://github.com/airbnb/javascript
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "The eslint-config-airbnb LICENSE.md file in airbnb/javascript states the MIT License terms for the package.", "source_url": "https://github.com/airbnb/javascript/blob/HEAD/packages/eslint-config-airbnb/LICENSE.md", "source_tier": "tier1_official_primary", "version_scope": "19.0.4", "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "The eslint-config-airbnb README presents Airbnb's ESLint config, following the Airbnb styleguide.", "source_url": "https://github.com/airbnb/javascript/blob/HEAD/packages/eslint-config-airbnb/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
+  - id: "ev-003"
+    claim: "The airbnb/javascript repository presents the Airbnb JavaScript style guide, including eslint-config-airbnb."
+    source_url: "https://github.com/airbnb/javascript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:eslint for tech:eslint-config-airbnb: npm registry peerDependencies of eslint-config-airbnb@19.0.4: eslint@^7.32.0 || ^8.2.0 (source: https://registry.npmjs.org/eslint-config-airbnb).'
-    source_url: https://registry.npmjs.org/eslint-config-airbnb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "The eslint-config-airbnb package.json manifest declares eslint as a peer dependency."
+    source_url: "https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-react for tech:eslint-config-airbnb: npm registry peerDependencies of eslint-config-airbnb@19.0.4: eslint-plugin-react@^7.28.0 (source: https://registry.npmjs.org/eslint-config-airbnb).'
-    source_url: https://registry.npmjs.org/eslint-config-airbnb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The eslint-config-airbnb package.json manifest declares eslint-plugin-react as a peer dependency."
+    source_url: "https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-import for tech:eslint-config-airbnb: npm registry peerDependencies of eslint-config-airbnb@19.0.4: eslint-plugin-import@^2.25.3 (source: https://registry.npmjs.org/eslint-config-airbnb).'
-    source_url: https://registry.npmjs.org/eslint-config-airbnb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "The eslint-config-airbnb package.json manifest declares eslint-plugin-import as a peer dependency."
+    source_url: "https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsx-a11y for tech:eslint-config-airbnb: npm registry peerDependencies of eslint-config-airbnb@19.0.4: eslint-plugin-jsx-a11y@^6.5.1 (source: https://registry.npmjs.org/eslint-config-airbnb).'
-    source_url: https://registry.npmjs.org/eslint-config-airbnb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "The eslint-config-airbnb package.json manifest declares eslint-plugin-jsx-a11y as a peer dependency."
+    source_url: "https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/airbnb/javascript). README for airbnb/javascript describes “Airbnb''s ESLint config, following our styleguide.” (heading: Airbnb JavaScript Style Guide() {); instal…'
     source_url: https://github.com/airbnb/javascript

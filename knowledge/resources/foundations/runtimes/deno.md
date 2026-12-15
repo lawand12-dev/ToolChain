@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:deno
-record_revision: 2
+record_revision: 3
 kind: runtime_toolchain
 name: Deno
 aliases:
@@ -58,7 +58,7 @@ software_status:
   note: Deno v2.9.9 verified on 2026-12-11 from GitHub releases/latest; MIT confirmed via GitHub license endpoint (LICENSE.md).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -134,6 +134,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 2.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official denoland/deno release v2.9.9 confirms Deno version 2.9.9."
+  source_url: "https://github.com/denoland/deno/releases/tag/v2.9.9"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.9.9"
+  observed_at: "2026-12-15"
 unknowns:
 - Node-API/native-addon compatibility varies per package; test critical dependencies against the pinned Deno minor.
 spec:

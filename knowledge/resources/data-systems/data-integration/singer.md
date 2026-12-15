@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:singer
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Singer"
 summary: "Open specification and Python tooling for tap and target connectors that stream records between sources and destinations using a standard message format."
@@ -16,7 +16,7 @@ external_ids:
   github_repo: singer-io/singer-python
 links:
   official_site: "https://www.singer.io"
-  documentation: null
+  documentation: "https://github.com/singer-io/singer-python/blob/HEAD/README.md"
   repository: "https://github.com/singer-io/singer-python"
 license:
   spdx: "Apache-2.0"
@@ -35,13 +35,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "6.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a reusable connector that should run unchanged across multiple ELT orchestrators.", evidence_ids: ["ev-001"]}
@@ -66,7 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Official Singer site describes Singer as an open standard for writing data taps and targets.", source_url: "https://www.singer.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Singer Python repository provides utilities for writing taps and targets conforming to the Singer specification.", source_url: "https://github.com/singer-io/singer-python", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms singer-io/singer-python license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/singer-io/singer-python/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "The singer-io/singer-python LICENSE file states the Apache License 2.0 terms for the Singer Python tooling.", "source_url": "https://github.com/singer-io/singer-python/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 6.9.0 confirmed via PyPI JSON API: singer-python info.version = 6.9.0 (GitHub v6.9.0 tag agrees). (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/singer-python/json", "source_tier": "tier1_official_primary", "version_scope": "6.9.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."

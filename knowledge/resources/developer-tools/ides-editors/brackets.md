@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:brackets"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Brackets"
 aliases: ["Adobe Brackets"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "brackets-dev/brackets"
 links:
   official_site: "https://brackets.io/"
+  documentation: "https://brackets.io/docs"
   repository: "https://github.com/brackets-dev/brackets"
 license:
   spdx: "MIT"
@@ -34,12 +35,15 @@ software_status:
   note: "Adobe discontinued Brackets in 2021 and archived the original project; a community continuation exists under brackets-dev as a separate effort."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.2.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You maintain a legacy web project pinned to Brackets extensions or its inline-editing workflow.", evidence_ids: ["ev-002"]}
@@ -52,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are Electron-era extensible editors for web code; Brackets is archived (Adobe, 2021), VS Code is Microsoft's actively maintained editor.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sublime-text", relation: "alternative_to", conditions: "Both targeted fast front-end editing; Brackets is MIT-licensed and archived, Sublime Text is proprietary and still sold.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:atom", relation: "alternative_to", conditions: "Both are extensible open-source editors for web code; Brackets emphasizes live preview for front-end work while Atom emphasized hackable packages.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]

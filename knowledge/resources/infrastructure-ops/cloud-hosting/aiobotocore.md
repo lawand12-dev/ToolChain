@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiobotocore"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiobotocore"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "aiobotocore", github_repo: "aio-libs/aiobotocore"}
 links:
   official_site: "https://aiobotocore.aio-libs.org"
-  documentation: null
+  documentation: "https://github.com/aio-libs/aiobotocore/blob/HEAD/README.rst"
   repository: "https://github.com/aio-libs/aiobotocore"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.10.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.10.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2025-12-10"}]}
 fit:
   use_when:
@@ -60,46 +60,46 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiobotocore version 3.10.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiobotocore/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.10.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 515,612,857 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiobotocore", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiobotocore/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms aiobotocore module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiobotocore/json","source_tier":"tier2_registry_advisory","version_scope":"3.10.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:aiobotocore: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/aio-libs/aiobotocore).'
-    source_url: https://github.com/aio-libs/aiobotocore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official aio-libs/aiobotocore LICENSE file states Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aio-libs/aiobotocore repository is the project repository presenting the aiobotocore source.", source_url: "https://github.com/aio-libs/aiobotocore", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aio-libs/aiobotocore releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/aio-libs/aiobotocore/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official aio-libs/aiobotocore release 3.10.0 publishes version 3.10.0 of the project.", source_url: "https://github.com/aio-libs/aiobotocore/releases/tag/3.10.0", source_tier: "tier1_official_primary", version_scope: "3.10.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aio-libs/aiobotocore repository presents the aiobotocore project maintained in that repository."
+    source_url: "https://github.com/aio-libs/aiobotocore"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:aiobotocore: PyPI requires_dist of aiobotocore@3.10.0: aiohttp<4.0.0,>=3.14.0 (source: https://pypi.org/pypi/aiobotocore/json).'
-    source_url: https://pypi.org/pypi/aiobotocore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aio-libs/aiobotocore pyproject.toml manifest at HEAD lists aiohttp in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:aiobotocore: PyPI requires_dist of aiobotocore@3.10.0: jmespath<2.0.0,>=0.7.1 (source: https://pypi.org/pypi/aiobotocore/json).'
-    source_url: https://pypi.org/pypi/aiobotocore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aio-libs/aiobotocore pyproject.toml manifest at HEAD lists jmespath in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:aiobotocore: PyPI requires_dist of aiobotocore@3.10.0: python-dateutil<3.0.0,>=2.1 (source: https://pypi.org/pypi/aiobotocore/json).'
-    source_url: https://pypi.org/pypi/aiobotocore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official aio-libs/aiobotocore pyproject.toml manifest at HEAD lists python-dateutil in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:aiobotocore: PyPI requires_dist of aiobotocore@3.10.0: anyio<5,>=4.11.0; extra == "httpx" (source: https://pypi.org/pypi/aiobotocore/json).'
-    source_url: https://pypi.org/pypi/aiobotocore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official aio-libs/aiobotocore pyproject.toml manifest at HEAD lists anyio in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:aiobotocore: PyPI requires_dist of aiobotocore@3.10.0: httpx<0.29,>=0.25.1; extra == "httpx" (source: https://pypi.org/pypi/aiobotocore/json).'
-    source_url: https://pypi.org/pypi/aiobotocore/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official aio-libs/aiobotocore pyproject.toml manifest at HEAD lists httpx in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

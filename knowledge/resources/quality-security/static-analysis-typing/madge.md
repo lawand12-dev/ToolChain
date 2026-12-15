@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:madge"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "madge"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "madge", github_repo: "pahen/madge"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pahen/madge/blob/HEAD/README.md"
   repository: "https://github.com/pahen/madge"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.0.0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "8.0.0", lts: null, tracked_majors: [{"major": "8", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Create graphs from module dependencies."
@@ -56,38 +56,38 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists madge version 8.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/madge", "source_tier": "tier2_registry_advisory", "version_scope": "8.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,210,035 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/madge", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:madge: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pahen/madge).'
-    source_url: https://github.com/pahen/madge
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "The pahen/madge LICENSE file states the MIT License terms for Madge.", "source_url": "https://github.com/pahen/madge/blob/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "8.0.0", "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "The pahen/madge README presents Madge as a tool for generating graphs from module dependencies and finding circular dependencies.", "source_url": "https://github.com/pahen/madge/blob/HEAD/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
+  - id: "ev-003"
+    claim: "The pahen/madge repository presents Madge, a developer tool for graphs of module dependencies."
+    source_url: "https://github.com/pahen/madge"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:madge: npm registry dependencies of madge@8.0.0: chalk ^4.1.2 (source: https://registry.npmjs.org/madge).'
-    source_url: https://registry.npmjs.org/madge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "The madge package.json manifest declares chalk as a dependency."
+    source_url: "https://github.com/pahen/madge/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:madge: npm registry dependencies of madge@8.0.0: commander ^7.2.0 (source: https://registry.npmjs.org/madge).'
-    source_url: https://registry.npmjs.org/madge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The madge package.json manifest declares commander as a dependency."
+    source_url: "https://github.com/pahen/madge/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:madge: npm registry dependencies of madge@8.0.0: debug ^4.3.4 (source: https://registry.npmjs.org/madge).'
-    source_url: https://registry.npmjs.org/madge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "The madge package.json manifest declares debug as a dependency."
+    source_url: "https://github.com/pahen/madge/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:madge: npm registry dependencies of madge@8.0.0: ora ^5.4.1 (source: https://registry.npmjs.org/madge).'
-    source_url: https://registry.npmjs.org/madge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "The madge package.json manifest declares ora as a dependency."
+    source_url: "https://github.com/pahen/madge/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pahen/madge). README for pahen/madge describes “Create graphs from module dependencies.” (heading: Examples); install tokens seen: npm, homebrew, apt.'
     source_url: https://github.com/pahen/madge

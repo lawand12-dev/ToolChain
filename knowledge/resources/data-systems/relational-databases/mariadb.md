@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mariadb
-record_revision: 3
+record_revision: 4
 kind: database_engine
 name: MariaDB
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: MariaDB 13.1.2 verified on 2026-12-11 from GitHub releases/latest (tag mariadb-13.1.2); server GPLv2 confirmed via COPYING/license endpoint (GPL-2.0). Docker tag mariadb:13.1.2 verified on Docker Hub.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -139,6 +139,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 13.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official MariaDB/server release mariadb-13.1.2 confirms MariaDB Server version 13.1.2."
+  source_url: "https://github.com/MariaDB/server/releases/tag/mariadb-13.1.2"
+  source_tier: "tier1_official_primary"
+  version_scope: "13.1.2"
+  observed_at: "2026-12-15"
 unknowns:
 - MariaDB Enterprise (SkySQL/Enterprise Platform) feature and support terms are commercial and versioned separately from community 13.1.
 spec:

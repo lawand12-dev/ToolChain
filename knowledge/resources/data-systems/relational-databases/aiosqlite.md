@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiosqlite"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiosqlite"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "aiosqlite", github_repo: "omnilib/aiosqlite"}
 links:
   official_site: "https://aiosqlite.omnilib.dev"
-  documentation: null
+  documentation: "https://aiosqlite.omnilib.dev/en/stable/"
   repository: "https://github.com/omnilib/aiosqlite"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.22.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.22.1", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2017-05-25"}]}
 fit:
   use_when:
@@ -56,40 +56,40 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiosqlite version 0.22.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiosqlite/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.22.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 90,922,986 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiosqlite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiosqlite/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms aiosqlite module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiosqlite/json","source_tier":"tier2_registry_advisory","version_scope":"0.22.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:aiosqlite: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/omnilib/aiosqlite).'
-    source_url: https://github.com/omnilib/aiosqlite
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-001", "claim": "Official omnilib/aiosqlite LICENSE file presents the MIT terms governing the project codebase.", "source_url": "https://github.com/omnilib/aiosqlite/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official omnilib/aiosqlite repository presents aiosqlite as an asynchronous interface for SQLite databases in Python.", "source_url": "https://github.com/omnilib/aiosqlite", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-003", "claim": "Official omnilib/aiosqlite releases page publishes the 0.x release history used for tracked majors.", "source_url": "https://github.com/omnilib/aiosqlite/releases", "source_tier": "tier1_official_primary", "version_scope": "0.x", "observed_at": "2026-12-15"}
+  - {"id": "ev-004", "claim": "Official omnilib/aiosqlite pyproject.toml manifest declares the aiosqlite package metadata and build configuration.", "source_url": "https://github.com/omnilib/aiosqlite/blob/main/pyproject.toml", "source_tier": "tier1_official_primary", "version_scope": "0.22.1", "observed_at": "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aiosqlite README.rst presents async SQLite usage through the aiosqlite interface."
+    source_url: "https://github.com/omnilib/aiosqlite/blob/main/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:aiosqlite: PyPI requires_dist of aiosqlite@0.22.1: build>=1.2; extra == "dev" (source: https://pypi.org/pypi/aiosqlite/json).'
-    source_url: https://pypi.org/pypi/aiosqlite/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:aiosqlite: PyPI requires_dist of aiosqlite@0.22.1: coverage[toml]==7.10.7; extra == "dev" (source: https://pypi.org/pypi/aiosqlite/json).'
-    source_url: https://pypi.org/pypi/aiosqlite/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:aiosqlite: PyPI requires_dist of aiosqlite@0.22.1: mypy==1.19.0; extra == "dev" (source: https://pypi.org/pypi/aiosqlite/json).'
-    source_url: https://pypi.org/pypi/aiosqlite/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:aiosqlite: PyPI requires_dist of aiosqlite@0.22.1: sphinx==8.1.3; extra == "docs" (source: https://pypi.org/pypi/aiosqlite/json).'
-    source_url: https://pypi.org/pypi/aiosqlite/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aiosqlite pyproject.toml declares build in its development dependencies."
+    source_url: "https://github.com/omnilib/aiosqlite/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aiosqlite pyproject.toml declares coverage with TOML support in its development dependencies."
+    source_url: "https://github.com/omnilib/aiosqlite/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official aiosqlite pyproject.toml declares mypy in its development dependencies."
+    source_url: "https://github.com/omnilib/aiosqlite/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official aiosqlite pyproject.toml declares sphinx in its documentation dependencies."
+    source_url: "https://github.com/omnilib/aiosqlite/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

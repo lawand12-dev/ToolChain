@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swiftpm"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Swift Package Manager"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "Swift.org", type: "foundation", url: "https://www.swift.org/
 external_ids: {github_repo: "swiftlang/swift-package-manager"}
 links:
   official_site: "https://www.swift.org/package-manager/"
-  documentation: null
+  documentation: "https://www.swift.org/documentation/package-manager/"
   repository: "https://github.com/swiftlang/swift-package-manager"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "SwiftPM ships with the Swift toolchain and is the standard Swift package and build tool."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "6.4.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-11-30"}]}
 fit:
   use_when:
@@ -40,18 +40,19 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:swift", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SwiftPM is integrated with the Swift toolchain for building and packaging Swift code.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:xcode", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Xcode integrates Swift Package Manager for resolving and building package dependencies.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:cargo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "SwiftPM plays the Cargo-like role of manifest-driven build and package tool for Swift.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "SwiftPM resolves and builds dependency code locally; audit Package.swift dependencies and pin versions in Package.resolved."}
 evidence:
   - {"id": "ev-001", "claim": "The swiftlang/swift-package-manager repository LICENSE states SwiftPM is distributed under the Apache License 2.0.", "source_url": "https://github.com/swiftlang/swift-package-manager/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "swift.org describes Swift Package Manager as the tool integrated with Swift for managing packages and builds.", "source_url": "https://www.swift.org/package-manager/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 6.4.3 confirmed via Official Swift Package Manager GitHub releases: 'Swift 6.4.3 Release' marked Latest (tag swift-6.4.3-RELEASE). (accessed 2026-12-12).", "source_url": "https://github.com/swiftlang/swift-package-manager/releases", "source_tier": "tier1_official_primary", "version_scope": "6.4.3", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:swiftpm: versions.tracked_majors (source: https://github.com/swiftlang/swift-package-manager/releases).'
-    source_url: https://github.com/swiftlang/swift-package-manager/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official swiftlang/swift-package-manager releases page publishes the SwiftPM release history used for tracked majors."
+    source_url: "https://github.com/swiftlang/swift-package-manager/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact SwiftPM version shipped with your Swift toolchain was not recorded; check swift.org for your Swift release."
   - "Which external Swift package dependencies your project requires was not recorded."

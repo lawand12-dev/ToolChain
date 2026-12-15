@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:luigi"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "luigi"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "luigi", github_repo: "spotify/luigi"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/spotify/luigi/blob/HEAD/README.rst"
   repository: "https://github.com/spotify/luigi"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.8.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.8.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2012-10-21"},{"major":"2","status":"unknown","released_at":"2015-10-23"},{"major":"3","status":"current","released_at":"2020-06-02"}]}
 fit:
   use_when:
@@ -64,62 +64,62 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists luigi version 3.8.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/luigi/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 742,180 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/luigi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:luigi: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official spotify/luigi LICENSE file states Apache-2.0 license terms for luigi.", source_url: "https://github.com/spotify/luigi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official spotify/luigi README presents luigi: Workflow mgmgt + task scheduling + dependency resolution.", source_url: "https://github.com/spotify/luigi/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official spotify/luigi releases page publishes the release history used for tracked majors of luigi."
+    source_url: "https://github.com/spotify/luigi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:luigi: PyPI requires_dist of luigi@3.8.1: python-dateutil<3,>=2.7.5 (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official spotify/luigi pyproject.toml lists python-dateutil among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:luigi: PyPI requires_dist of luigi@3.8.1: tenacity>=9 (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official spotify/luigi pyproject.toml lists tenacity among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tornado for tech:luigi: PyPI requires_dist of luigi@3.8.1: tornado<7,>=5.0 (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official spotify/luigi pyproject.toml lists tornado among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:luigi: PyPI requires_dist of luigi@3.8.1: jsonschema; extra == "jsonschema" (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official spotify/luigi pyproject.toml lists jsonschema among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:luigi: PyPI requires_dist of luigi@3.8.1: prometheus-client<0.25,>=0.5; extra == "prometheus" (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official spotify/luigi pyproject.toml lists prometheus-client among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:toml for tech:luigi: PyPI requires_dist of luigi@3.8.1: toml<2.0.0; extra == "toml" (source: https://pypi.org/pypi/luigi/json).'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official spotify/luigi pyproject.toml lists toml among the dependencies of luigi."
+    source_url: "https://github.com/spotify/luigi/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/spotify/luigi). README for spotify/luigi describes “Workflow mgmgt + task scheduling + dependency resolution.”; model/capabilities taken from README feature descri…'
     source_url: https://github.com/spotify/luigi
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/luigi/json). pypi releases: major 1 last published 2015-06-26; major 3 first published 2019-12-30; zero publishes since'
-    source_url: https://pypi.org/pypi/luigi/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-011"
+    claim: "Official spotify/luigi releases page lists published releases and their dates for luigi."
+    source_url: "https://github.com/spotify/luigi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

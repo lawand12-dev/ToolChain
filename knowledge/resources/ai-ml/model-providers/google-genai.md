@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:google-genai"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@google/genai"
 aliases: []
@@ -44,7 +44,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official googleapis/js-genai package.json lists @google/genai version 3.9.0 under the Apache-2.0 license.", source_url: "https://github.com/googleapis/js-genai/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.9.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,694,818 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@google/genai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official googleapis/js-genai release v3.9.0 confirms @google/genai version 3.9.0.", source_url: "https://github.com/googleapis/js-genai/releases/tag/v3.9.0", source_tier: "tier1_official_primary", version_scope: "3.9.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:gemini-api documented: The Google Gen AI JavaScript SDK is designed for building applications powered by Gemini through the Gemini Developer API.", "source_url": "https://github.com/googleapis/js-genai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official googleapis/js-genai package.json defines ESM entry points for @google/genai through its type module setting and main dist/node/index.mjs and module dist/web/index.mjs fields.", source_url: "https://github.com/googleapis/js-genai/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.9.0", observed_at: "2026-12-15"}
   - id: "ev-005"

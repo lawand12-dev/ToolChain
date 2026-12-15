@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsonschema"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "jsonschema"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "jsonschema", github_repo: "python-jsonschema/jsonschema"}
 links:
   official_site: "https://python-jsonschema.readthedocs.io/"
-  documentation: null
+  documentation: "https://github.com/python-jsonschema/jsonschema/blob/HEAD/README.rst"
   repository: "https://github.com/python-jsonschema/jsonschema"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.26.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.26.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-16"},{"major":"1","status":"eol","released_at":"2013-02-25","snapshot_path":"knowledge/versions/tech-jsonschema/1.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"2","status":"eol","released_at":"2013-05-21","snapshot_path":"knowledge/versions/tech-jsonschema/2.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"3","status":"eol","released_at":"2019-02-24","snapshot_path":"knowledge/versions/tech-jsonschema/3.md","migration_url":"https://pypi.org/pypi/jsonschema/json"},{"major":"4","status":"current","released_at":"2021-09-29"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists jsonschema version 4.26.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jsonschema/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.26.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 732,368,435 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/jsonschema", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms jsonschema module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jsonschema/json","source_tier":"tier2_registry_advisory","version_scope":"4.26.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jsonschema: versions.tracked_majors (source: https://pypi.org/pypi/jsonschema/json).'
-    source_url: https://pypi.org/pypi/jsonschema/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python-jsonschema/jsonschema COPYING file states MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/python-jsonschema/jsonschema/HEAD/COPYING", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-jsonschema/jsonschema repository is the project repository presenting the jsonschema source.", source_url: "https://github.com/python-jsonschema/jsonschema", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official python-jsonschema/jsonschema release v4.26.0 publishes version 4.26.0 of the project.", source_url: "https://github.com/python-jsonschema/jsonschema/releases/tag/v4.26.0", source_tier: "tier1_official_primary", version_scope: "4.26.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-jsonschema/jsonschema releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/python-jsonschema/jsonschema/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-jsonschema/jsonschema repository presents the jsonschema project maintained in that repository."
+    source_url: "https://github.com/python-jsonschema/jsonschema"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:jsonschema: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-jsonschema/jsonschema).'
-    source_url: https://github.com/python-jsonschema/jsonschema
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-jsonschema/jsonschema pyproject.toml manifest at HEAD lists attrs in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-jsonschema/jsonschema/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:jsonschema: PyPI requires_dist of jsonschema@4.26.0: attrs>=22.2.0 (source: https://pypi.org/pypi/jsonschema/json).'
-    source_url: https://pypi.org/pypi/jsonschema/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official python-jsonschema/jsonschema pyproject.toml manifest at HEAD lists jsonpointer in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-jsonschema/jsonschema/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonpointer for tech:jsonschema: PyPI requires_dist of jsonschema@4.26.0: jsonpointer>1.13; extra == "format" (source: https://pypi.org/pypi/jsonschema/json).'
-    source_url: https://pypi.org/pypi/jsonschema/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python-jsonschema/jsonschema pyproject.toml manifest at HEAD lists rfc3339-validator in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-jsonschema/jsonschema/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:rfc3339-validator for tech:jsonschema: PyPI requires_dist of jsonschema@4.26.0: rfc3339-validator; extra == "format" (source: https://pypi.org/pypi/jsonschema/json).'
-    source_url: https://pypi.org/pypi/jsonschema/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official python-jsonschema/jsonschema releases page lists versioned releases of the jsonschema project."
+    source_url: "https://github.com/python-jsonschema/jsonschema/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/jsonschema/json). pypi releases: major 0 last published 2013-01-14; major 3 first published 2018-07-17; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/jsonschema/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

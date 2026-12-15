@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:claude-scientific-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Scientific Agent Skills (K-Dense AI)
 aliases:
@@ -50,13 +50,16 @@ software_status:
   note: Actively maintained library (README badge showed v2.72.0 at check time); repository renamed to scientific-agent-skills.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: 2.72.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: Your agent does scientific data analysis, literature/database lookup, or lab workflows.
@@ -87,6 +90,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -106,6 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official K-Dense-AI/claude-scientific-skills LICENSE.md file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/K-Dense-AI/claude-scientific-skills/blob/main/LICENSE.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Repository renamed upstream to K-Dense-AI/scientific-agent-skills; the recorded candidate name redirects.
 - Per-skill external database/API dependencies apply; not every skill works offline.

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:opensearch
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: OpenSearch
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: OpenSearch 3.10.1 verified on 2026-12-11 from GitHub releases/latest; Apache-2.0 confirmed via GitHub license endpoint; Docker tag opensearchproject/opensearch:3.10.1 verified on Docker Hub.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -131,6 +131,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 3.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official opensearch-project/OpenSearch LICENSE.txt file presents the Apache-2.0 terms governing the project codebase."
+  source_url: "https://github.com/opensearch-project/OpenSearch/blob/main/LICENSE.txt"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Managed Amazon OpenSearch Service version lag and feature parity with self-hosted 3.10 should be checked before assuming upgrade equivalence.
 spec:

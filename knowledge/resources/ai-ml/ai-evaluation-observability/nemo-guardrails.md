@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nemo-guardrails"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NeMo Guardrails"
 aliases: ["NVIDIA NeMo Guardrails", "NeMo-Guardrails"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/nemoguardrails"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.nvidia.com/nemo/guardrails/"
   repository: "https://github.com/NVIDIA/NeMo-Guardrails"
   changelog: "https://github.com/NVIDIA/NeMo-Guardrails/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Programmable guardrails runtime (Colang dialog/modeling plus input, dialog, and output rails) from NVIDIA's NeMo family."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -169,158 +169,158 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "NVIDIA NeMo Guardrails repository is Apache-2.0 licensed and describes programmable guardrails for LLM chatbots using Colang.", "source_url": "https://github.com/NVIDIA/NeMo-Guardrails", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NeMo Guardrails releases page lists versioned toolkit releases for LLM guardrail runtimes.", "source_url": "https://github.com/NVIDIA/NeMo-Guardrails/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms nemoguardrails latest stable version 0.25.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemoguardrails/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nemoguardrails/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiohttp>=3.14.4 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official NVIDIA/NeMo-Guardrails release v0.25.0 confirms NeMo Guardrails latest stable version 0.25.0.", source_url: "https://github.com/NVIDIA/NeMo-Guardrails/releases/tag/v0.25.0", source_tier: "tier1_official_primary", version_scope: "0.25.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official NVIDIA/NeMo-Guardrails repository presents the NeMo Guardrails source code, documentation, and project history.", source_url: "https://github.com/NVIDIA/NeMo-Guardrails", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists aiohttp as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp-retry for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiohttp-retry>=2.9.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NVIDIA/NeMo-Guardrails releases page publishes the 0.x release history for NeMo Guardrails."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists onnxruntime as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: onnxruntime>=1.17.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists httpx as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: httpx>=0.24.1 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists jinja2 as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: jinja2>=3.1.6 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists jsonschema as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: jsonschema<5.0.0,>=4.26.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists lark as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: lark>=1.1.7 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists numpy as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: numpy>=1.21; python_full_version < "3.12" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists prompt-toolkit as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:prompt-toolkit for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: prompt-toolkit>=3.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists protobuf as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: protobuf>=5.29.5 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists pydantic as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pydantic<3.0,>=2.5 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists pyyaml as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pyyaml>=6.0 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists rich as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: rich>=13.5.2 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists typer as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: typer>=0.8 (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists tqdm as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: tqdm<5.0,>=4.65; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists streamlit as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:streamlit for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: streamlit<2.0.0,>=1.37.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists tornado as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:tornado for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: tornado>=6.6; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists pandas as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: pandas<3.0.0,>=1.4.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists openai as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: openai<3.0.0,>=1.0.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists aiofiles as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: aiofiles>=24.1.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists fastapi as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: fastapi>=0.103.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists uvicorn as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: uvicorn>=0.23; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists watchdog as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: watchdog>=3.0.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists prometheus-client as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: prometheus-client<2.0.0,>=0.20.0; extra == "all" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official pyproject.toml manifest in the NVIDIA/NeMo-Guardrails repository lists nest-asyncio as a NeMo Guardrails dependency."
+    source_url: "https://github.com/NVIDIA/NeMo-Guardrails/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:nemo-guardrails: PyPI requires_dist of nemoguardrails@0.25.0: nest-asyncio>=1.5.6; extra == "nest-asyncio" (source: https://pypi.org/pypi/nemoguardrails/json).'
-    source_url: https://pypi.org/pypi/nemoguardrails/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact config/Colang APIs and supported LLM integrations change per release; pin nemoguardrails and test rail flows."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

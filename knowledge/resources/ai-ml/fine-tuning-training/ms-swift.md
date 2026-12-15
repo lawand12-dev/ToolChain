@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ms-swift"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MS-SWIFT"
 aliases: ["SWIFT", "ModelScope SWIFT"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/ms-swift"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/modelscope/ms-swift/blob/HEAD/README.md"
   repository: "https://github.com/modelscope/ms-swift"
   changelog: "https://github.com/modelscope/ms-swift/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "CLI-first training framework spanning LLM and multimodal fine-tuning, inference, and deployment helpers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -182,163 +182,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MS-SWIFT repository is Apache-2.0 licensed and describes a ModelScope fine-tuning framework for LLMs and multimodal models.", "source_url": "https://github.com/modelscope/ms-swift", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MS-SWIFT releases page lists versioned framework releases covering training and deployment workflows.", "source_url": "https://github.com/modelscope/ms-swift/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ms-swift latest stable version 4.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ms-swift/json","source_tier":"tier2_registry_advisory","version_scope":"4.6.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ms-swift: versions.tracked_majors (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official modelscope/ms-swift release v4.6.2 confirms MS-SWIFT latest stable version 4.6.2.", source_url: "https://github.com/modelscope/ms-swift/releases/tag/v4.6.2", source_tier: "tier1_official_primary", version_scope: "4.6.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official modelscope/ms-swift releases page publishes the 4.x release history used for tracked majors of MS-SWIFT."
+    source_url: "https://github.com/modelscope/ms-swift/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists accelerate as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: accelerate (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists aiohttp as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: aiohttp (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists dacite as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dacite for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: dacite (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists datasets as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: datasets<4.8.5,>=4.0 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists fastapi as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: fastapi (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official modelscope/ms-swift repository presents the MS-SWIFT source code, documentation, and project history."
+    source_url: "https://github.com/modelscope/ms-swift"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: importlib-metadata (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official modelscope/ms-swift releases page publishes the 4.x release history for MS-SWIFT."
+    source_url: "https://github.com/modelscope/ms-swift/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists matplotlib as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: librosa (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists nltk as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: matplotlib (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists numpy as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: nltk (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists openai as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: numpy (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists pandas as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: openai (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists peft as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: pandas (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists pillow as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: peft<0.23,>=0.11 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists PyYAML as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: pillow (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists requests as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: PyYAML>=5.4 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists safetensors as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: requests (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists scipy as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: safetensors (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official LICENSE file in the modelscope/ms-swift repository states the license terms governing MS-SWIFT."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: scipy (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists tiktoken as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: sortedcontainers>=1.5.9 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists tqdm as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: tiktoken (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists transformers as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: tqdm (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists trl as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: transformers<5.27.0,>=4.33 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pyproject.toml manifest in the modelscope/ms-swift repository lists uvicorn as a MS-SWIFT dependency."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:trl for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: trl<1.0,>=0.15 (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official modelscope/ms-swift README documents MS-SWIFT installation, usage, and project features."
+    source_url: "https://github.com/modelscope/ms-swift/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: uvicorn (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:ms-swift: PyPI requires_dist of ms-swift@4.6.2: zstandard (source: https://pypi.org/pypi/ms-swift/json).'
-    source_url: https://pypi.org/pypi/ms-swift/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "CLI flags, supported model lists, and dataset formats change rapidly between releases and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

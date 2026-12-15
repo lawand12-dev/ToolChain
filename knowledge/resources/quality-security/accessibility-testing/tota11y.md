@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:tota11y
-record_revision: 1
+record_revision: 2
 kind: library
 name: tota11y
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   npm_package: "@khanacademy/tota11y"
 links:
   official_site: https://khan.github.io/tota11y/
-  documentation: null
+  documentation: https://github.com/jdan/tota11y/blob/HEAD/README.md
   repository: https://github.com/jdan/tota11y
   changelog: https://github.com/jdan/tota11y/blob/master/CHANGELOG.md
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: "README deprecation notice: no longer actively developed or maintained and the repository was archived in favour of axe and browser tooling."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,6 +71,13 @@ relationships:
   target_version_range: null
   conditions: Compare tota11y's visual browser overlay with axe-core's programmatic rules engine embedded in tests and browsers.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:pa11y"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "tota11y annotates accessibility issues in the page, while Pa11y runs automated accessibility tests in CI."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 - target_id: tech:wave
   relation: alternative_to
@@ -104,12 +111,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "0.2.0"
   observed_at: '2026-12-12'
-- id: ev-004
-  claim: "npm registry lists @khanacademy/tota11y latest version 0.2.0 under MIT (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/%40khanacademy%2Ftota11y
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "The jdan/tota11y package.json manifest names @khanacademy/tota11y version 0.2.0 under the MIT license."
+  source_url: "https://raw.githubusercontent.com/jdan/tota11y/master/package.json"
+  source_tier: "tier1_official_primary"
   version_scope: "0.2.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - The khan.github.io/tota11y demo site returned 404 during verification; the repository README is the surviving primary source.
 - An unscoped npm package named tota11y (0.1.6) also exists; the repository package.json identifies @khanacademy/tota11y 0.2.0 as the project package.

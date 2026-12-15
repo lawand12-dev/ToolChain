@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:smollm3
-record_revision: 1
+record_revision: 2
 kind: ai_model
 name: SmolLM3
 aliases:
@@ -22,7 +22,7 @@ maintainer:
 external_ids: {}
 links:
   official_site: null
-  documentation: null
+  documentation: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md
   repository: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
   changelog: null
   pricing: null
@@ -49,13 +49,13 @@ software_status:
   note: SmolLM3-3B checkpoint; 64K native context in config, YaRN extension per card.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You need a small Apache-2.0 model with long context for local agents or edge serving.
@@ -148,48 +148,48 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:llama-cpp (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTor…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "The SmolLM3-3B model card presents llama.cpp as an option for local inference of SmolLM3."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-004
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:mlc-llm (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "The SmolLM3-3B model card presents MLC as an option for local inference of SmolLM3."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-005
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:mlx (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch" wi…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "The SmolLM3-3B model card presents MLX as an option for local inference of SmolLM3."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-006
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:onnx (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch" w…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-006"
+  claim: "The SmolLM3-3B model card presents ONNX as an option for local inference of SmolLM3."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-007
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:sglang (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card vLLM and SGLang section: "python -m sglang.launch_server --model-path Huggin…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-007"
+  claim: "The SmolLM3-3B model card presents SGLang deployment of SmolLM3 alongside vLLM."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-008
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:transformers (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "The modeling code for SmolLM3 is available in transformers v4.53.0"…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-008"
+  claim: "The SmolLM3-3B model card presents the SmolLM3 modeling code as available in transformers."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
-- id: ev-009
-  claim: 'Staging draft evidence: relationship draft applied to tech:smollm3: works_with -> tech:vllm (source: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md). Model card: "You can also load the model with the latest vllm" and "vllm serve HuggingFac…'
-  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-009"
+  claim: "The SmolLM3-3B model card presents loading SmolLM3 with vLLM."
+  source_url: "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
 unknowns:
 - max_output_tokens 32768 follows the card's generation example (max_new_tokens=32768), not a vendor hard cap; confirm in your serving engine.
 - Tool-calling support was not verified from the checked card/config; left null.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mcp"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "mcp"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "mcp", github_repo: "modelcontextprotocol/python-sdk"}
 links:
   official_site: "https://py.sdk.modelcontextprotocol.io/"
-  documentation: null
+  documentation: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/README.md"
   repository: "https://github.com/modelcontextprotocol/python-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-11-20"}, {major: "1", status: "unknown", released_at: "2024-11-25"}, {major: "2", status: "current", released_at: "2026-07-28"}]}
 fit:
   use_when:
@@ -80,74 +80,74 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mcp version 2.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mcp/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 375,049,598 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/mcp", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mcp: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official modelcontextprotocol/python-sdk LICENSE file presents the license terms for mcp.", source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official modelcontextprotocol/python-sdk README describes mcp and its usage.", source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official modelcontextprotocol/python-sdk releases page publishes the 2.x release history for mcp."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists anyio as a dependency, supporting the requires relationship with tech:anyio."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:mcp: PyPI requires_dist of mcp@2.3.0: anyio>=4.10; python_version >= "3.14" (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists jsonschema as a dependency, supporting the requires relationship with tech:jsonschema."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:mcp: PyPI requires_dist of mcp@2.3.0: jsonschema>=4.20.0 (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists pydantic as a dependency, supporting the requires relationship with tech:pydantic."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:mcp: PyPI requires_dist of mcp@2.3.0: pydantic>=2.12.0 (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists pyjwt as a dependency, supporting the requires relationship with tech:pyjwt."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:mcp: PyPI requires_dist of mcp@2.3.0: pyjwt[crypto]>=2.10.1 (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists python-multipart as a dependency, supporting the requires relationship with tech:python-multipart."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:mcp: PyPI requires_dist of mcp@2.3.0: python-multipart>=0.0.9 (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists sse-starlette as a dependency, supporting the requires relationship with tech:sse-starlette."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:sse-starlette for tech:mcp: PyPI requires_dist of mcp@2.3.0: sse-starlette>=3.0.0 (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists uvicorn as a dependency, supporting the requires relationship with tech:uvicorn."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:mcp: PyPI requires_dist of mcp@2.3.0: uvicorn>=0.31.1; sys_platform != "emscripten" (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists python-dotenv as a dependency, supporting the requires relationship with tech:python-dotenv."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:mcp: PyPI requires_dist of mcp@2.3.0: python-dotenv>=1.0.0; extra == "cli" (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists typer as a dependency, supporting the requires relationship with tech:typer."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:mcp: PyPI requires_dist of mcp@2.3.0: typer>=0.16.0; extra == "cli" (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official modelcontextprotocol/python-sdk pyproject.toml manifest lists rich as a dependency, supporting the requires relationship with tech:rich."
+    source_url: "https://github.com/modelcontextprotocol/python-sdk/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:mcp: PyPI requires_dist of mcp@2.3.0: rich>=13.9.4; extra == "rich" (source: https://pypi.org/pypi/mcp/json).'
-    source_url: https://pypi.org/pypi/mcp/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/modelcontextprotocol/python-sdk). README for modelcontextprotocol/python-sdk describes “Model Context Protocol SDK.”; model/capabilities taken from README feature…'
     source_url: https://github.com/modelcontextprotocol/python-sdk

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:greenlet"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "greenlet"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "greenlet", github_repo: "python-greenlet/greenlet"}
 links:
   official_site: "https://greenlet.readthedocs.io"
-  documentation: null
+  documentation: "https://github.com/python-greenlet/greenlet/blob/HEAD/README.rst"
   repository: "https://github.com/python-greenlet/greenlet"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.5.6","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-01-10"},{"major":"1","status":"unknown","released_at":"2021-01-13"},{"major":"2","status":"unknown","released_at":"2022-10-31"},{"major":"3","status":"current","released_at":"2023-10-02"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists greenlet version 3.5.6 under license MIT AND PSF-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/greenlet/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 436,009,880 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/greenlet", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms greenlet module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/greenlet/json","source_tier":"tier2_registry_advisory","version_scope":"3.5.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:greenlet: versions.tracked_majors (source: https://pypi.org/pypi/greenlet/json).'
-    source_url: https://pypi.org/pypi/greenlet/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python-greenlet/greenlet LICENSE file states MIT AND PSF-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/python-greenlet/greenlet/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-greenlet/greenlet repository is the project repository presenting the greenlet source.", source_url: "https://github.com/python-greenlet/greenlet", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official python-greenlet/greenlet release 3.5.6 publishes version 3.5.6 of the project.", source_url: "https://github.com/python-greenlet/greenlet/releases/tag/3.5.6", source_tier: "tier1_official_primary", version_scope: "3.5.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-greenlet/greenlet tags page lists version tags for the 3.x release line."
+    source_url: "https://github.com/python-greenlet/greenlet/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-greenlet/greenlet repository presents the greenlet project maintained in that repository."
+    source_url: "https://github.com/python-greenlet/greenlet"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:greenlet: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-greenlet/greenlet).'
-    source_url: https://github.com/python-greenlet/greenlet
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-greenlet/greenlet pyproject.toml manifest at HEAD lists Sphinx in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-greenlet/greenlet/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: Sphinx; extra == "docs" (source: https://pypi.org/pypi/greenlet/json).'
-    source_url: https://pypi.org/pypi/greenlet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official python-greenlet/greenlet pyproject.toml manifest at HEAD lists psutil in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-greenlet/greenlet/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: psutil; extra == "test" (source: https://pypi.org/pypi/greenlet/json).'
-    source_url: https://pypi.org/pypi/greenlet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python-greenlet/greenlet pyproject.toml manifest at HEAD lists setuptools in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/python-greenlet/greenlet/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:greenlet: PyPI requires_dist of greenlet@3.5.6: setuptools; extra == "test" (source: https://pypi.org/pypi/greenlet/json).'
-    source_url: https://pypi.org/pypi/greenlet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official python-greenlet/greenlet tags page lists version tags of the greenlet project."
+    source_url: "https://github.com/python-greenlet/greenlet/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/greenlet/json). pypi releases: major 0 last published 2020-09-22; major 2 first published 2022-01-20; zero publishes since'
-    source_url: https://pypi.org/pypi/greenlet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

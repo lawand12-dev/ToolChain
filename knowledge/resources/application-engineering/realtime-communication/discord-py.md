@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:discord-py"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "discord.py"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "discord.py", github_repo: "Rapptz/discord.py"}
 links:
   official_site: "https://discordpy.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://discordpy.readthedocs.io/en/latest/api.html"
   repository: "https://github.com/Rapptz/discord.py"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-23"},{"major":"1","status":"eol","released_at":"2019-04-08","snapshot_path":"knowledge/versions/tech-discord-py/1.md","migration_url":"https://pypi.org/pypi/discord.py/json"},{"major":"2","status":"current","released_at":"2022-08-18"}]}
 fit:
   use_when:
@@ -88,93 +88,93 @@ relationships:
     evidence_ids: ["ev-016"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists discord.py version 2.7.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/discord.py/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.7.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,430,400 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/discord-py", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms discord.py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/discord.py/json","source_tier":"tier2_registry_advisory","version_scope":"2.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:discord-py: maintainer.name, maintainer.type (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Rapptz/discord.py LICENSE file sets out the license terms for discord.py.", source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Rapptz/discord.py repository contains the discord.py source code and README documentation.", source_url: "https://github.com/Rapptz/discord.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Rapptz/discord.py pyproject.toml describes the discord.py package configuration.", source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Rapptz/discord.py pyproject.toml defines the discord.py package configuration."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: aiohttp<4,>=3.7.4 (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Rapptz/discord.py requirements.txt lists aiohttp in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pynacl for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: PyNaCl<1.6,>=1.5.0; extra == "voice" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Rapptz/discord.py pyproject.toml lists PyNaCl in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: sphinx==4.4.0; extra == "docs" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Rapptz/discord.py pyproject.toml lists sphinx in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: orjson>=3.5.4; extra == "speed" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Rapptz/discord.py pyproject.toml lists orjson in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: Brotli; extra == "speed" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Rapptz/discord.py pyproject.toml lists Brotli in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: zstandard>=0.23.0; python_version <= "3.13" and extra == "speed" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Rapptz/discord.py pyproject.toml lists zstandard in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official Rapptz/discord.py pyproject.toml lists coverage in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: pytest; extra == "test" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official Rapptz/discord.py pyproject.toml lists pytest in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: pytest-asyncio; extra == "test" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official Rapptz/discord.py pyproject.toml lists pytest-asyncio in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official Rapptz/discord.py pyproject.toml lists pytest-cov in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: pytest-mock; extra == "test" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official Rapptz/discord.py pyproject.toml lists pytest-mock in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:discord-py: PyPI requires_dist of discord.py@2.7.1: ruff==0.12; extra == "dev" (source: https://pypi.org/pypi/discord.py/json).'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official Rapptz/discord.py pyproject.toml lists ruff in its dependency declarations for discord.py."
+    source_url: "https://github.com/Rapptz/discord.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/discord.py/json). pypi releases: major 0 last published 2017-10-01; major 1 first published 2019-04-08; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/discord.py/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official Rapptz/discord.py releases page lists versioned discord.py releases across its release history."
+    source_url: "https://github.com/Rapptz/discord.py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-018
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Rapptz/discord.py). README.rst: ''A modern, easy to use, feature-rich, and async ready API wrapper for Discord written in Python.'''
     source_url: https://github.com/Rapptz/discord.py

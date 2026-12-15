@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:alirezarezvani-claude-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Claude Skills (alirezarezvani)
 aliases:
@@ -49,13 +49,16 @@ software_status:
   note: Community mega-collection; no version recorded during verification.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: 2.14.20
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You want broad skill coverage (engineering plus business domains) in one marketplace.
@@ -86,6 +89,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -105,6 +115,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official alirezarezvani/claude-skills LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/alirezarezvani/claude-skills/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - No release version was recorded during verification; pin a commit hash for reproducible installs.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nitropack"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "nitro (nitropack)"
 aliases: []
@@ -105,7 +105,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official nitrojs/nitro-v2 LICENSE at tag v2.14.0 states nitro (nitropack) is distributed under MIT terms.", source_url: "https://github.com/nitrojs/nitro-v2/blob/v2.14.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.14.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,161,490 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/nitropack", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official nitrojs/nitro-v2 release v2.14.0 confirms nitropack version 2.14.0.", source_url: "https://github.com/nitrojs/nitro-v2/releases/tag/v2.14.0", source_tier: "tier1_official_primary", version_scope: "2.14.0", observed_at: "2026-12-15"}
   - id: "ev-003"
     claim: "Official nitrojs/nitro-v2 repository contains the nitro (nitropack) source code."
     source_url: "https://github.com/nitrojs/nitro-v2"

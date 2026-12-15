@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:networkx"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "networkx"
 aliases: []
@@ -109,7 +109,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official networkx/networkx LICENSE.txt states NetworkX is distributed with the 3-clause BSD license.", source_url: "https://raw.githubusercontent.com/networkx/networkx/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "3.7", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 309,907,225 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/networkx", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official networkx/networkx README presents NetworkX as a Python package for the creation, manipulation, and study of complex networks.", source_url: "https://github.com/networkx/networkx/blob/main/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official networkx/networkx release networkx-3.7 confirms version 3.7.", source_url: "https://github.com/networkx/networkx/releases/tag/networkx-3.7", source_tier: "tier1_official_primary", version_scope: "3.7", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official networkx/networkx releases page publishes the 0.x release history used for tracked majors."

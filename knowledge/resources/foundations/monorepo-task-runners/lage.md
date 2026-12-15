@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lage"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Lage"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Microsoft", "type": "company", "url": "https://github.com/
 external_ids: {"github_repo": "microsoft/lage"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/microsoft/lage/blob/HEAD/README.md"
   repository: "https://github.com/microsoft/lage"
   changelog: "https://github.com/microsoft/lage/releases"
   pricing: null
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Originated in Microsoft's Office monorepo tooling; config targets pipeline tasks over existing package scripts (v2 JSON config)."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.17.1", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "2.17.1", "lts": null, "tracked_majors": [{"major": "2", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "Your JS monorepo runs ordered build/test pipelines across workspaces and benefits from affected-only caching runs."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:turborepo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Turborepo offers content-hashed caching plus remote cache; Lage offers pipeline runs and affected filtering with simpler config.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:lerna", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lerna focuses on versioning/publishing monorepo packages; Lage focuses on running task pipelines across them.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:nx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both orchestrate monorepo tasks with caching; Nx adds generators and plugins while Lage focuses on workspace task pipelines.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Lage executes package scripts in dependency order; review pipeline commands and cache outputs like other build definitions."}
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/lage repository LICENSE states Lage is distributed under the MIT License.", "source_url": "https://github.com/microsoft/lage/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

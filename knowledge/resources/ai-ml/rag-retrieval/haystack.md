@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:haystack
-record_revision: 2
+record_revision: 3
 kind: library
 name: Haystack
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: Haystack v3.6.0 verified on 2026-12-11 from GitHub releases/latest; Apache-2.0 confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -130,6 +130,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 3.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official deepset-ai/haystack release v3.6.0 confirms Haystack version 3.6.0."
+  source_url: "https://github.com/deepset-ai/haystack/releases/tag/v3.6.0"
+  source_tier: "tier1_official_primary"
+  version_scope: "3.6.0"
+  observed_at: "2026-12-15"
 unknowns:
 - Integration package versions (haystack-integrations) track their own releases; pin framework + integrations together.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:outlines"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "outlines"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "outlines", github_repo: "dottxt-ai/outlines"}
 links:
   official_site: "https://dottxt-ai.github.io/outlines/"
-  documentation: null
+  documentation: "https://github.com/dottxt-ai/outlines/blob/HEAD/README.md"
   repository: "https://github.com/dottxt-ai/outlines"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.3.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-05-25"}, {major: "1", status: "current", released_at: "2025-06-18"}]}
 fit:
   use_when:
@@ -158,185 +158,185 @@ relationships:
     evidence_ids: ["ev-034"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists outlines version 1.3.3 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/outlines/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.3.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,256,445 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/outlines", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/dottxt-ai/outlines/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in the dottxt-ai/outlines repository states the license terms governing outlines.", source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.3.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dottxt-ai/outlines README documents outlines installation, usage, and project features.", source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official dottxt-ai/outlines repository presents the outlines source code, documentation, and project history.", source_url: "https://github.com/dottxt-ai/outlines", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states Apache-2.0 license; About also mentions enterprise-grade libraries can be licensed (no price in highlights). (accessed 2026-12-12).", "source_url": "https://github.com/dottxt-ai/outlines", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms outlines module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/outlines/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.3","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:outlines: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository defines the outlines package build and metadata for version 1.3.3.", source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.3.3", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official dottxt-ai/outlines releases page publishes the 1.x release history used for tracked majors of outlines."
+    source_url: "https://github.com/dottxt-ai/outlines/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists jinja2 as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:outlines: PyPI requires_dist of outlines@1.3.3: jinja2 (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists cloudpickle as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:outlines: PyPI requires_dist of outlines@1.3.3: cloudpickle (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pydantic as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:outlines: PyPI requires_dist of outlines@1.3.3: pydantic>=2.0 (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists jsonschema as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:outlines: PyPI requires_dist of outlines@1.3.3: jsonschema (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pillow as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:outlines: PyPI requires_dist of outlines@1.3.3: pillow (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists anthropic as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:outlines: PyPI requires_dist of outlines@1.3.3: anthropic; extra == "anthropic" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists google-genai as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:gemini-api for tech:outlines: PyPI requires_dist of outlines@1.3.3: google-genai; extra == "gemini" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists huggingface-hub as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:outlines: PyPI requires_dist of outlines@1.3.3: huggingface-hub; extra == "llamacpp" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists numba as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:outlines: PyPI requires_dist of outlines@1.3.3: numba; extra == "llamacpp" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists datasets as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:outlines: PyPI requires_dist of outlines@1.3.3: datasets; extra == "mlxlm" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists mlx as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:mlx for tech:outlines: PyPI requires_dist of outlines@1.3.3: mlx; extra == "mlxlm" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists openai as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:outlines: PyPI requires_dist of outlines@1.3.3: openai; extra == "openai" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists mistralai as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:mistralai for tech:outlines: PyPI requires_dist of outlines@1.3.3: mistralai; extra == "mistral" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists accelerate as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:outlines: PyPI requires_dist of outlines@1.3.3: accelerate; extra == "transformers" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists transformers as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:outlines: PyPI requires_dist of outlines@1.3.3: transformers; extra == "transformers" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists setuptools as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:outlines: PyPI requires_dist of outlines@1.3.3: setuptools; extra == "transformers" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pytest as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:outlines: PyPI requires_dist of outlines@1.3.3: pytest; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pytest-cov as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:outlines: PyPI requires_dist of outlines@1.3.3: pytest-cov; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pytest-mock as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:outlines: PyPI requires_dist of outlines@1.3.3: pytest-mock; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists pytest-asyncio as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:outlines: PyPI requires_dist of outlines@1.3.3: pytest-asyncio; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists coverage as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:outlines: PyPI requires_dist of outlines@1.3.3: coverage[toml]>=5.1; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists beartype as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:beartype for tech:outlines: PyPI requires_dist of outlines@1.3.3: beartype<0.16.0; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists responses as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:responses for tech:outlines: PyPI requires_dist of outlines@1.3.3: responses; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists jax as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:jax for tech:outlines: PyPI requires_dist of outlines@1.3.3: jax; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists numpy as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:outlines: PyPI requires_dist of outlines@1.3.3: numpy<2.2.0,>=2.0.0; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-032"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists torch as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-032
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:outlines: PyPI requires_dist of outlines@1.3.3: torch>2.3.0; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-033"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists tensorflow as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-033
-    claim: 'Staging draft evidence: relationship requires tech:tensorflow for tech:outlines: PyPI requires_dist of outlines@1.3.3: tensorflow; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-034"
+    claim: "Official pyproject.toml manifest in the dottxt-ai/outlines repository lists requests as a outlines dependency."
+    source_url: "https://github.com/dottxt-ai/outlines/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-034
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:outlines: PyPI requires_dist of outlines@1.3.3: requests; extra == "test" (source: https://pypi.org/pypi/outlines/json).'
-    source_url: https://pypi.org/pypi/outlines/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

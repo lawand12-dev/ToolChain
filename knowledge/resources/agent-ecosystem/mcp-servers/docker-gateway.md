@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:docker-gateway
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Docker MCP Gateway
 aliases:
@@ -50,13 +50,16 @@ software_status:
   note: Official Docker gateway for the Docker MCP Catalog; each catalog server runs in its own container.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You want one gateway fronting many catalog MCP servers with container isolation and profiles.
@@ -87,6 +90,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:docker-compose"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Catalog servers fronted by the gateway run as Docker containers, which Docker Compose can also manage."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: Go
@@ -108,6 +118,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official docker/mcp-gateway LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/docker/mcp-gateway/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - No version was recorded during verification; Docker Desktop bundles gateway releases on its own cadence.
 spec:

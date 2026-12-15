@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nushell
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Nushell
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: Nushell 0.117.0 verified on 2026-12-11 from GitHub releases/latest; MIT confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -131,6 +131,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 0.117.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official nushell/nushell LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/nushell/nushell/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Pre-1.0 (0.x) release cadence can change command behaviors; pin versions in shared scripts/CI images.
 spec:

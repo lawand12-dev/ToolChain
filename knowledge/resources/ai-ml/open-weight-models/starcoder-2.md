@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:starcoder-2"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "StarCoder2"
 aliases: ["StarCoder2-15B", "bigcode/starcoder2"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "bigcode-project/starcoder2"
 links:
   official_site: "https://www.bigcodeproject.org"
-  documentation: null
+  documentation: "https://github.com/bigcode-project/starcoder2/blob/HEAD/README.md"
   repository: "https://github.com/bigcode-project/starcoder2"
   changelog: null
   pricing: null
@@ -39,13 +39,13 @@ software_status:
   note: "Base completion models (not chat/instruct tuned); the 15B checkpoint is the flagship of the family."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want an open-weight code-completion base model with a documented 16384-token context for local or GPU inference.", "evidence_ids": ["ev-001"]}
@@ -66,7 +66,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "StarCoder2 checkpoints (3B, 7B, 15B) are open-weight code models with a 16384-token context length published by BigCode.", "source_url": "https://huggingface.co/bigcode/starcoder2-15b", "source_tier": "tier1_official_primary", "version_scope": "StarCoder2", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official StarCoder2 repository publishes training code and model details for the StarCoder2 family.", "source_url": "https://github.com/bigcode-project/starcoder2", "source_tier": "tier1_official_primary", "version_scope": "StarCoder2", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bigcode-project/starcoder2 license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/bigcode-project/starcoder2/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "The bigcode-project/starcoder2 LICENSE file states the Apache License 2.0 terms for the repository code.", "source_url": "https://github.com/bigcode-project/starcoder2/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
 unknowns: ["The model weights carry the BigCode Open RAIL-M licence while repository code is Apache-2.0; confirm the exact checkpoint licence before commercial redistribution.", "A conservative 4096-token maximum generation length is used here; the family is primarily evaluated as a completion model, so benchmark your own settings."]
 spec:
   modality_in: ["text", "code"]

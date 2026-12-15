@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:google-auth"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "google-auth"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "google-auth", github_repo: "googleapis/google-cloud-python"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://google-auth.readthedocs.io/en/stable/"
   repository: "https://github.com/googleapis/google-cloud-python"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.63.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.63.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-10-10"},{"major":"1","status":"unknown","released_at":"2017-04-17"},{"major":"2","status":"current","released_at":"2021-08-17"}]}
 fit:
   use_when:
@@ -89,94 +89,94 @@ relationships:
     evidence_ids: ["ev-017"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists google-auth version 2.63.5 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/google-auth/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.63.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~438M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official googleapis/google-auth-library-python LICENSE file sets out the license terms for google-auth.", source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official googleapis/google-auth-library-python repository contains the google-auth source code and README documentation.", source_url: "https://github.com/googleapis/google-auth-library-python", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:gcp documented: google-auth is the Google authentication library for Python providing Application Default Credentials and Google Compute Engine credentials to authenticate to Google APIs.", "source_url": "https://google-auth.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms google-auth module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/google-auth/json","source_tier":"tier2_registry_advisory","version_scope":"2.63.5","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:google-auth: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official googleapis/google-auth-library-python setup.py describes the google-auth package configuration.", source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official googleapis/google-auth-library-python releases page publishes the google-auth release history, including the 2.x line."
+    source_url: "https://github.com/googleapis/google-auth-library-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official googleapis/google-auth-library-python setup.py lists cryptography in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: cryptography>=38.0.3; python_version < "3.14" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official googleapis/google-auth-library-python setup.py lists aiohttp in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: aiohttp<4.0.0,>=3.8.0; python_version < "3.14" and extra == "aiohttp" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official googleapis/google-auth-library-python setup.py lists requests in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: requests<3.0.0,>=2.30.0; extra == "aiohttp" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official googleapis/google-auth-library-python setup.py lists pyjwt in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: pyjwt>=2.0; extra == "pyjwt" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official googleapis/google-auth-library-python setup.py lists grpcio in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: grpcio<2.0.0,>=1.59.0; python_version < "3.14" and extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official googleapis/google-auth-library-python setup.py lists flask in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: flask; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official googleapis/google-auth-library-python setup.py lists pytest in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: pytest; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official googleapis/google-auth-library-python setup.py lists pytest-cov in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official googleapis/google-auth-library-python setup.py lists responses in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:responses for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: responses; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official googleapis/google-auth-library-python setup.py lists urllib3 in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: urllib3<3.0.0,>=1.26.15; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official googleapis/google-auth-library-python setup.py lists packaging in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: packaging>=20.0; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official googleapis/google-auth-library-python setup.py lists pytest-asyncio in its dependency declarations for google-auth."
+    source_url: "https://github.com/googleapis/google-auth-library-python/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:google-auth: PyPI requires_dist of google-auth@2.63.5: pytest-asyncio; extra == "testing" (source: https://pypi.org/pypi/google-auth/json).'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/google-auth/json). pypi releases: major 0 last published 2017-03-29; major 2 first published 2021-08-03; zero publishes since'
-    source_url: https://pypi.org/pypi/google-auth/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official googleapis/google-auth-library-python releases page lists versioned google-auth releases across its release history."
+    source_url: "https://github.com/googleapis/google-auth-library-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

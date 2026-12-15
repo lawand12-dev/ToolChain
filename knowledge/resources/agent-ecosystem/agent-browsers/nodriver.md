@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:nodriver
-record_revision: 1
+record_revision: 2
 kind: library
 name: nodriver
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   pypi_package: nodriver
 links:
   official_site: null
-  documentation: null
+  documentation: https://ultrafunkamsterdam.github.io/nodriver/
   repository: https://github.com/ultrafunkamsterdam/nodriver
   changelog: https://github.com/ultrafunkamsterdam/nodriver/releases
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Upstream maintenance-mode project: repository was not archived at verification, but its maintained zendriver fork builds on it, so check release cadence before long-term reliance."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,6 +71,20 @@ relationships:
   conditions: Both target agent browser work from Python; nodriver is explicit CDP control, browser-use adds an LLM browsing loop over Playwright.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:selenium"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "nodriver drives Chrome directly over CDP without Selenium or a chromedriver binary."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:undetected-chromedriver"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "nodriver is the official successor of Undetected-Chromedriver, rewritten as an asynchronous framework."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -90,12 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms nodriver latest stable version 0.50.99 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/nodriver/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "The ultrafunkamsterdam/nodriver pyproject.toml manifest declares nodriver version 0.50.99."
+  source_url: "https://github.com/ultrafunkamsterdam/nodriver/blob/main/pyproject.toml"
+  source_tier: "tier1_official_primary"
   version_scope: "0.50.99"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Upstream release cadence and any future maintenance plans were not pinned beyond the repository state at verification.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:python-arcade"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Arcade (Python)"
 aliases: ["Arcade"]
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "python", "desktop", "cross-platform"]
 maintainer: {name: "Arcade contributors", type: "community", url: "https://api.arcade.academy"}
 external_ids: {context7_id: "/pythonarcade/arcade", pypi_package: "arcade", purl: "pkg:pypi/arcade", github_repo: "pythonarcade/arcade"}
-links: {official_site: "https://api.arcade.academy", documentation: null, repository: "https://github.com/pythonarcade/arcade", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://api.arcade.academy", documentation: "https://api.arcade.academy/en/latest/", repository: "https://github.com/pythonarcade/arcade", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -128,109 +128,109 @@ security:
 evidence:
   - {id: "ev-001", claim: "Arcade is distributed under the MIT License in the pythonarcade/arcade repository.", source_url: "https://github.com/pythonarcade/arcade", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Arcade documentation covers windows and events, drawing, sprites, animation, sound, cameras, physics engines, and GUI widgets.", source_url: "https://api.arcade.academy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms arcade latest stable version 3.3.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/arcade/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:python-arcade: versions.tracked_majors (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pythonarcade/arcade release 3.3.3 confirms latest stable version 3.3.3 of Arcade (Python).", source_url: "https://github.com/pythonarcade/arcade/releases/tag/3.3.3", source_tier: "tier1_official_primary", version_scope: "3.3.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pythonarcade/arcade releases page publishes the Arcade (Python) release history, including the 3.x line."
+    source_url: "https://github.com/pythonarcade/arcade/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pyglet in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pyglet for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pyglet~=2.1.5 (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pillow in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pillow~=11.3.0 (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pythonarcade/arcade pyproject.toml lists sphinx in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: sphinx==8.1.3; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pygments in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pygments==2.19.1; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pythonarcade/arcade pyproject.toml lists docutils in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: docutils==0.21.2; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pytest in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pytest-cov in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pytest-mock in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pythonarcade/arcade pyproject.toml lists coverage in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: coverage; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pythonarcade/arcade pyproject.toml lists ruff in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: ruff; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pythonarcade/arcade pyproject.toml lists mypy in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: mypy; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pythonarcade/arcade pyproject.toml lists click in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: click==8.1.7; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pythonarcade/arcade pyproject.toml lists typer in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: typer==0.12.5; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pythonarcade/arcade pyproject.toml lists wheel in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: wheel; extra == "dev" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pythonarcade/arcade pyproject.toml lists pyyaml in its dependency declarations for Arcade (Python)."
+    source_url: "https://github.com/pythonarcade/arcade/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:python-arcade: PyPI requires_dist of arcade@3.3.3: pyyaml==6.0.1; extra == "testing-libraries" (source: https://pypi.org/pypi/arcade/json).'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/arcade/json). pypi releases: major 1 last published 2019-11-03; major 3 first published 2025-01-24; zero publishes since || pypi releases: major 2 las…'
-    source_url: https://pypi.org/pypi/arcade/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pythonarcade/arcade releases page lists versioned Arcade (Python) releases across its release history."
+    source_url: "https://github.com/pythonarcade/arcade/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Arcade releases."
   - "Arcade major-version API migration specifics were not pinned in this revision."

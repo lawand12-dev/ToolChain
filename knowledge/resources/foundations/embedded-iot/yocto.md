@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yocto"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Yocto Project"
 aliases: ["Yocto"]
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Supports LTS codename releases; the Poky reference distribution anchors the ecosystem."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: unversioned, latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: unversioned, latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build a custom embedded Linux distribution with tailored kernel, packages, and images for a product line."
@@ -40,10 +40,12 @@ fit:
 relationships:
   - {"target_id": "tech:cmake", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "OE recipes commonly build CMake-based components into Yocto images.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr targets constrained RTOS firmware; Yocto builds full custom Linux distributions.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:buildroot", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Yocto and Buildroot both build custom embedded Linux systems; Yocto uses layers and recipes while Buildroot uses a single build configuration.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Recipes fetch source and execute shell during builds; audit layers, pin revisions, and mirror only trusted sources."}
 evidence:
   - {"id": "ev-001", "claim": "Yocto Project documentation presents the Poky reference distribution and its metadata under the MIT License.", "source_url": "https://git.yoctoproject.org/poky", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Yocto documentation describes the Yocto Project as an open source collaboration framework for creating custom Linux-based systems for embedded products.", "source_url": "https://docs.yoctoproject.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official Yocto Project reference manual documents BitBake, recipes, layers, and image creation for custom embedded Linux systems.", "source_url": "https://docs.yoctoproject.org/ref-manual/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
 unknowns:
   - "The exact latest stable Yocto LTS codename and minor was not recorded; check docs.yoctoproject.org releases before pinning."
   - "Layer compatibility for your board support package was not recorded."

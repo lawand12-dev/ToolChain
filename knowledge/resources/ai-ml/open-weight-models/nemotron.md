@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nemotron"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "NVIDIA Nemotron"
 aliases: ["Nemotron 3", "NVIDIA Nemotron 3 Super", "Nemotron-3-8B"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.nvidia.com"
 links:
   official_site: "https://research.nvidia.com/labs/nemotron/Nemotron-3/"
-  documentation: null
+  documentation: "https://huggingface.co/nvidia/nemotron-3-8b-base-4k/blob/main/README.md"
   repository: "https://huggingface.co/nvidia/nemotron-3-8b-base-4k"
   changelog: null
   pricing: null
@@ -37,13 +37,13 @@ software_status:
   note: "Family spans small dense bases (4K context) through hybrid MoE Super/Ultra checkpoints with up to 1M context; pin one checkpoint."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want NVIDIA's hybrid Mamba-Transformer MoE checkpoints for agentic, reasoning, or coding workloads you can self-host.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -67,12 +67,12 @@ evidence:
   - {"id": "ev-001", "claim": "NVIDIA's Nemotron 3 research page describes the Nano/Super/Ultra hybrid MoE family with context length up to 1M tokens.", "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Amazon Bedrock's Nemotron 3 Super 120B model card lists a 256K context window and 32K max output tokens for that deployment.", "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-super-3-120b.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "The Nemotron-3-8B-Base-4k Hugging Face card describes an 8B base checkpoint with a 4096-token context length.", "source_url": "https://huggingface.co/nvidia/nemotron-3-8b-base-4k", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nemotron: license.spdx (source: https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Instruct/raw/main/README.md).'
-    source_url: https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Instruct/raw/main/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "NVIDIA's Nemotron lab page presents the Nemotron model family and its hybrid Mamba-Transformer research programme."
+    source_url: "https://research.nvidia.com/labs/nemotron/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "context_window_tokens is recorded as 262144, matching the documented Nemotron 3 Super hosted deployment; other checkpoints range from 4096 (8B base) to 1M (Ultra), so confirm per checkpoint."
   - "Licence terms vary by checkpoint (for example NVIDIA community terms on some bases); the exact SPDX identifier was not pinned for the family."

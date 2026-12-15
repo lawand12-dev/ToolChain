@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:openmanus
-record_revision: 1
+record_revision: 2
 kind: framework
 name: OpenManus
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: FoundationAgents/OpenManus
 links:
   official_site: https://openmanus.github.io
-  documentation: null
+  documentation: https://github.com/FoundationAgents/OpenManus/blob/HEAD/README.md
   repository: https://github.com/FoundationAgents/OpenManus
   changelog: https://github.com/FoundationAgents/OpenManus/releases
   pricing: null
@@ -38,7 +38,7 @@ software_status:
   note: "Open-source autonomous-agent project from FoundationAgents; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -70,6 +70,20 @@ relationships:
   conditions: Both are open-source autonomous agents; OpenManus targets general tasks, OpenHands targets software-development tasks in repositories.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:autogen"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are open-source autonomous agent frameworks; OpenManus pursues Manus-style multi-step task automation."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:crewai"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are open-source multi-agent frameworks for automating multi-step tasks."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -89,12 +103,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms FoundationAgents/OpenManus latest stable version 0.3.0 (accessed 2026-12-12)."
-  source_url: https://github.com/FoundationAgents/OpenManus/releases/tag/v0.3.0
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official FoundationAgents/OpenManus release v0.3.0 publishes OpenManus version 0.3.0."
+  source_url: "https://github.com/FoundationAgents/OpenManus/releases/tag/v0.3.0"
+  source_tier: "tier1_official_primary"
   version_scope: "0.3.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

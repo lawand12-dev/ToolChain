@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:plotly"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Plotly.py"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "plotly", github_repo: "plotly/plotly.py"}
 links:
   official_site: "https://plotly.com/python/"
-  documentation: null
+  documentation: "https://plotly.com/python/getting-started/"
   repository: "https://github.com/plotly/plotly.py"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-06-12"},{"major":"1","status":"eol","released_at":"2014-05-03","snapshot_path":"knowledge/versions/tech-plotly/1.md","migration_url":"https://pypi.org/pypi/plotly/json"},{"major":"2","status":"eol","released_at":"2017-01-25","snapshot_path":"knowledge/versions/tech-plotly/2.md","migration_url":"https://pypi.org/pypi/plotly/json"},{"major":"3","status":"eol","released_at":"2018-07-05","snapshot_path":"knowledge/versions/tech-plotly/3.md","migration_url":"https://pypi.org/pypi/plotly/json"},{"major":"4","status":"eol","released_at":"2019-07-16","snapshot_path":"knowledge/versions/tech-plotly/4.md","migration_url":"https://pypi.org/pypi/plotly/json"},{"major":"5","status":"unknown","released_at":"2021-06-21"},{"major":"6","status":"unknown","released_at":"2025-01-28"},{"major":"7","status":"current","released_at":"2026-08-25"}]}
 fit:
   use_when:
@@ -116,141 +116,141 @@ relationships:
     evidence_ids: ["ev-024"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists plotly version 7.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/plotly/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 63,722,234 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/plotly", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms plotly module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/plotly/json","source_tier":"tier2_registry_advisory","version_scope":"7.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:plotly: versions.tracked_majors (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the plotly/plotly.py repository states the license terms governing Plotly.py.", source_url: "https://github.com/plotly/plotly.py/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "7.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official plotly/plotly.py README documents Plotly.py installation, usage, and project features.", source_url: "https://github.com/plotly/plotly.py/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml manifest in the plotly/plotly.py repository defines the Plotly.py package build and metadata for version 7.2.0.", source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "7.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official plotly/plotly.py releases page publishes the 7.x release history used for tracked majors of Plotly.py."
+    source_url: "https://github.com/plotly/plotly.py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official plotly/plotly.py repository presents the Plotly.py source code, documentation, and project history."
+    source_url: "https://github.com/plotly/plotly.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:plotly: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/plotly/plotly.py).'
-    source_url: https://github.com/plotly/plotly.py
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists narwhals as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:plotly: PyPI requires_dist of plotly@7.2.0: narwhals>=1.15.1 (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists packaging as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:plotly: PyPI requires_dist of plotly@7.2.0: packaging (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists build as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:plotly: PyPI requires_dist of plotly@7.2.0: build; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists geopandas as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:geopandas for tech:plotly: PyPI requires_dist of plotly@7.2.0: geopandas; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists numpy as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:plotly: PyPI requires_dist of plotly@7.2.0: numpy>=1.22; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists orjson as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:plotly: PyPI requires_dist of plotly@7.2.0: orjson; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists pandas as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:plotly: PyPI requires_dist of plotly@7.2.0: pandas; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists pillow as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:plotly: PyPI requires_dist of plotly@7.2.0: pillow; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists polars as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:plotly: PyPI requires_dist of plotly@7.2.0: polars[timezone]; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists pyarrow as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:plotly: PyPI requires_dist of plotly@7.2.0: pyarrow; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists pytest as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:plotly: PyPI requires_dist of plotly@7.2.0: pytest; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists pytz as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:plotly: PyPI requires_dist of plotly@7.2.0: pytz; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists requests as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:plotly: PyPI requires_dist of plotly@7.2.0: requests; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists ruff as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:plotly: PyPI requires_dist of plotly@7.2.0: ruff==0.11.12; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists scipy as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:plotly: PyPI requires_dist of plotly@7.2.0: scipy; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists statsmodels as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:plotly: PyPI requires_dist of plotly@7.2.0: statsmodels; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists xarray as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:plotly: PyPI requires_dist of plotly@7.2.0: xarray; extra == "dev" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists matplotlib as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:plotly: PyPI requires_dist of plotly@7.2.0: matplotlib; extra == "dev-matplotlib" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the plotly/plotly.py repository lists setuptools as a Plotly.py dependency."
+    source_url: "https://github.com/plotly/plotly.py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:plotly: PyPI requires_dist of plotly@7.2.0: setuptools<82; extra == "dev-pandas1" (source: https://pypi.org/pypi/plotly/json).'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/plotly/json). pypi releases: major 0 last published 2014-03-16; major 2 first published 2017-01-25; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/plotly/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official plotly/plotly.py releases page publishes the 7.x release history used for tracked majors of Plotly.py."
+    source_url: "https://github.com/plotly/plotly.py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

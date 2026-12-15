@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aphrodite"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Aphrodite Engine"
 aliases: ["Aphrodite", "aphrodite-engine"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/aphrodite-engine"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://pypi.org/project/aphrodite-engine/"
   repository: "https://github.com/Predibase/Aphrodite-Engine"
   changelog: "https://github.com/Predibase/Aphrodite-Engine/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Fork of the vLLM serving lineage; verify current upstream activity and release cadence before adopting for new production systems."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Aphrodite forked the vLLM serving lineage; vLLM is the upstream actively developed alternative.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:sglang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Alternative GPU serving engine for open-weight models with a different runtime and feature focus.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:huggingface", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Aphrodite serves open-weight models distributed through Hugging Face Hub.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null

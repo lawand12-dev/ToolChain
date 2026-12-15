@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:modelcontextprotocol-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "MCP TypeScript Client SDK (v2)"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@modelcontextprotocol/client", github_repo: "modelcontextprotocol/typescript-sdk"}
 links:
   official_site: "https://modelcontextprotocol.io"
-  documentation: null
+  documentation: "https://github.com/modelcontextprotocol/typescript-sdk/blob/HEAD/README.md"
   repository: https://github.com/modelcontextprotocol/typescript-sdk
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2026-07-27"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @modelcontextprotocol/client version 2.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@modelcontextprotocol%2fclient", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 25,331,099 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@modelcontextprotocol%2Fclient", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @modelcontextprotocol/client module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40modelcontextprotocol%2Fclient","source_tier":"tier2_registry_advisory","version_scope":"2.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:modelcontextprotocol-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official modelcontextprotocol/typescript-sdk LICENSE file states Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official modelcontextprotocol/typescript-sdk repository is the project repository presenting the modelcontextprotocol-client source.", source_url: "https://github.com/modelcontextprotocol/typescript-sdk", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official modelcontextprotocol/typescript-sdk release v2.5.0 publishes version 2.5.0 of the project.", source_url: "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0", source_tier: "tier1_official_primary", version_scope: "2.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official modelcontextprotocol/typescript-sdk repository presents the modelcontextprotocol-client project maintained in that repository."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:modelcontextprotocol-client: links.repository (source: https://github.com/modelcontextprotocol/typescript-sdk).'
-    source_url: https://github.com/modelcontextprotocol/typescript-sdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official modelcontextprotocol/typescript-sdk repository is the repository presented for the modelcontextprotocol-client project."
+    source_url: "https://github.com/modelcontextprotocol/typescript-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:modelcontextprotocol-client: npm registry dependencies of @modelcontextprotocol/client@2.5.0: ~1.9.0 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest at HEAD lists @opentelemetry/api in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:modelcontextprotocol-client: npm registry dependencies of @modelcontextprotocol/client@2.5.0: ^7.0.5 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest at HEAD lists cross-spawn in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:modelcontextprotocol-client: npm registry dependencies of @modelcontextprotocol/client@2.5.0: ^6.1.3 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest at HEAD lists jose in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:modelcontextprotocol-client: npm registry dependencies of @modelcontextprotocol/client@2.5.0: ^4.2.0 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fclient
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official modelcontextprotocol/typescript-sdk packages/client/package.json manifest at HEAD lists zod in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/packages/client/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyiceberg"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pyiceberg"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pyiceberg", github_repo: "apache/iceberg-python"}
 links:
   official_site: "https://py.iceberg.apache.org/"
-  documentation: null
+  documentation: "https://py.iceberg.apache.org/api/"
   repository: "https://github.com/apache/iceberg-python"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.12.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-05-23"}]}
 fit:
   use_when:
@@ -128,153 +128,153 @@ relationships:
     evidence_ids: ["ev-027"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyiceberg version 0.12.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyiceberg/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 24,400,281 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/pyiceberg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyiceberg module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyiceberg/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyiceberg: versions.tracked_majors (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the apache/iceberg-python repository states the license terms governing pyiceberg.", source_url: "https://github.com/apache/iceberg-python/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.12.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official apache/iceberg-python README documents pyiceberg installation, usage, and project features.", source_url: "https://github.com/apache/iceberg-python/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml manifest in the apache/iceberg-python repository defines the pyiceberg package build and metadata for version 0.12.0.", source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.12.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/iceberg-python releases page publishes the 0.x release history used for tracked majors of pyiceberg."
+    source_url: "https://github.com/apache/iceberg-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/iceberg-python repository presents the pyiceberg source code, documentation, and project history."
+    source_url: "https://github.com/apache/iceberg-python"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pyiceberg: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/apache/iceberg-python).'
-    source_url: https://github.com/apache/iceberg-python
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists mmh3 as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:mmh3 for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: mmh3>=4.0.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists requests as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: requests>=2.20.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists click as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: click>=7.1.1 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists rich as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: rich>=10.11.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists pydantic as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: pydantic!=2.12.0,!=2.12.1,!=2.4.0,!=2.4.1,<3.0,>=2.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists fsspec as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: fsspec>=2023.1.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists pyparsing as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: pyparsing>=3.1.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists tenacity as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: tenacity>=8.2.3 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists cachetools as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: cachetools>=5.5 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists zstandard as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: zstandard>=0.13.0 (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists pyarrow as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: pyarrow>=18.0.0; extra == "pyarrow" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists pandas as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: pandas>=1.0.0; extra == "pandas" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists duckdb as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: duckdb>=0.5.0; extra == "duckdb" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists ray as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:ray for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: ray>=2.10.0; extra == "ray" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists daft as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:daft for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: daft>=0.7.10; extra == "daft" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists polars as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: polars>=1.21.0; extra == "polars" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists s3fs as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: s3fs>=2023.1.0; extra == "s3fs" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists boto3 as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: boto3>=1.24.59; extra == "glue" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists sqlalchemy as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: sqlalchemy<3,>=2.0.18; extra == "sql-postgres" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists psycopg2-binary as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: psycopg2-binary>=2.9.6; extra == "sql-postgres" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists huggingface-hub as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: huggingface-hub>=0.24.0; extra == "hf" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the apache/iceberg-python repository lists google-auth as a pyiceberg dependency."
+    source_url: "https://github.com/apache/iceberg-python/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:pyiceberg: PyPI requires_dist of pyiceberg@0.12.0: google-auth>=2.4.0; extra == "gcp-auth" (source: https://pypi.org/pypi/pyiceberg/json).'
-    source_url: https://pypi.org/pypi/pyiceberg/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

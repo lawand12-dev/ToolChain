@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tig"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "tig"
 aliases: ["tig git browser"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "jonas/tig"
 links:
   official_site: "https://jonas.github.io/tig/"
+  documentation: "https://github.com/jonas/tig/blob/master/README.adoc"
   repository: "https://github.com/jonas/tig"
 license:
   spdx: "GPL-2.0-only"
@@ -33,12 +34,15 @@ software_status:
   note: "Long-lived curses Git browser by Jonas Fonseca; mature and stable, with a slower release cadence than Rust TUIs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.6.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You want a fast read-only browser for Git history, blame, and refs without learning a staging-oriented TUI.", evidence_ids: ["ev-002"]}
@@ -51,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:lazygit", relation: "alternative_to", conditions: "Both are Git TUIs; tig focuses on browsing history/blame, lazygit focuses on staging and everyday write operations.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:git", relation: "works_with", conditions: "tig is a front-end over the git plumbing commands (log, blame, show) and respects repository configuration.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gitui", relation: "alternative_to", conditions: "Both are terminal Git interfaces; tig focuses on browsing history and blame while gitui focuses on staging and everyday write operations.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]

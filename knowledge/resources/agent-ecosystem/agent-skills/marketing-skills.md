@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:marketing-skills
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Marketing Skills
 aliases:
@@ -48,13 +48,16 @@ software_status:
   note: Community collection by Corey Haines; no version recorded during verification.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: 2.14.59
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: Your agent needs marketing CRO, copywriting, SEO, or analytics workflows.
@@ -85,6 +88,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -104,6 +114,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official coreyhaines31/marketingskills LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Skills that connect marketing accounts use scoped credentials per the repo's tool-connection workflow; audit before granting access.
 spec:

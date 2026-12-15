@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jedi"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "jedi"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "jedi", github_repo: "davidhalter/jedi"}
 links:
   official_site: "https://jedi.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/davidhalter/jedi/blob/HEAD/README.rst"
   repository: "https://github.com/davidhalter/jedi"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.20.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.20.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-05-14"}]}
 fit:
   use_when:
@@ -96,99 +96,99 @@ relationships:
     evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists jedi version 0.20.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jedi/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.20.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 122,339,591 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/jedi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms jedi module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jedi/json","source_tier":"tier2_registry_advisory","version_scope":"0.20.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jedi: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official davidhalter/jedi LICENSE.txt file sets out the license terms for jedi.", source_url: "https://github.com/davidhalter/jedi/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official davidhalter/jedi repository contains the jedi source code and README documentation.", source_url: "https://github.com/davidhalter/jedi", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official davidhalter/jedi pyproject.toml describes the jedi package configuration.", source_url: "https://github.com/davidhalter/jedi/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official davidhalter/jedi releases page publishes the jedi release history, including the 0.x line."
+    source_url: "https://github.com/davidhalter/jedi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official davidhalter/jedi setup.py lists parso in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:parso for tech:jedi: PyPI requires_dist of jedi@0.20.2: parso<0.9.0,>=0.8.7 (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official davidhalter/jedi setup.py lists pytest in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:jedi: PyPI requires_dist of jedi@0.20.2: pytest<9.0.0; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official davidhalter/jedi setup.py lists docopt in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:docopt for tech:jedi: PyPI requires_dist of jedi@0.20.2: docopt; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official davidhalter/jedi setup.py lists colorama in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:jedi: PyPI requires_dist of jedi@0.20.2: colorama; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official davidhalter/jedi setup.py lists Django in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:jedi: PyPI requires_dist of jedi@0.20.2: Django; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official davidhalter/jedi setup.py lists attrs in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:jedi: PyPI requires_dist of jedi@0.20.2: attrs; extra == "dev" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official davidhalter/jedi setup.py lists docutils in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:jedi: PyPI requires_dist of jedi@0.20.2: docutils==0.22.4; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official davidhalter/jedi setup.py lists Jinja2 in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:jedi: PyPI requires_dist of jedi@0.20.2: Jinja2==3.1.6; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official davidhalter/jedi setup.py lists MarkupSafe in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:jedi: PyPI requires_dist of jedi@0.20.2: MarkupSafe==3.0.3; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official davidhalter/jedi setup.py lists packaging in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:jedi: PyPI requires_dist of jedi@0.20.2: packaging==26.2; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official davidhalter/jedi setup.py lists Pygments in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:jedi: PyPI requires_dist of jedi@0.20.2: Pygments==2.20.0; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official davidhalter/jedi setup.py lists requests in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:jedi: PyPI requires_dist of jedi@0.20.2: requests==2.33.1; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official davidhalter/jedi setup.py lists Sphinx in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:jedi: PyPI requires_dist of jedi@0.20.2: Sphinx==9.1.0; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official davidhalter/jedi setup.py lists urllib3 in its dependency declarations for jedi."
+    source_url: "https://github.com/davidhalter/jedi/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:jedi: PyPI requires_dist of jedi@0.20.2: urllib3==2.6.3; extra == "docs" (source: https://pypi.org/pypi/jedi/json).'
-    source_url: https://pypi.org/pypi/jedi/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

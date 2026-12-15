@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:instructor"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "instructor"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "instructor", github_repo: "567-labs/instructor"}
 links:
   official_site: "https://python.useinstructor.com/"
-  documentation: null
+  documentation: "https://python.useinstructor.com/concepts/"
   repository: "https://github.com/567-labs/instructor"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.18.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-07-28"}, {major: "1", status: "current", released_at: "2024-04-01"}]}
 fit:
   use_when:
@@ -147,167 +147,167 @@ relationships:
     evidence_ids: ["ev-031"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists instructor version 1.18.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/instructor/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.18.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,357,846 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/instructor", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/567-labs/instructor/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in the 567-labs/instructor repository states the license terms governing instructor.", source_url: "https://github.com/567-labs/instructor/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.18.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official 567-labs/instructor README documents instructor installation, usage, and project features.", source_url: "https://github.com/567-labs/instructor/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official 567-labs/instructor repository presents the instructor source code, documentation, and project history.", source_url: "https://github.com/567-labs/instructor", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: 'MIT License - see LICENSE for details'; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/567-labs/instructor", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms instructor module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/instructor/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:instructor: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official pyproject.toml manifest in the 567-labs/instructor repository defines the instructor package build and metadata for version 1.18.0.", source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.18.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official 567-labs/instructor releases page publishes the 1.x release history used for tracked majors of instructor."
+    source_url: "https://github.com/567-labs/instructor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists aiohttp as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:instructor: PyPI requires_dist of instructor@1.18.0: aiohttp<4.0.0,>=3.14.5 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists click as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:instructor: PyPI requires_dist of instructor@1.18.0: click>=8.3.3 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists docstring-parser as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:instructor: PyPI requires_dist of instructor@1.18.0: docstring-parser<1.0,>=0.16 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists httpx as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:instructor: PyPI requires_dist of instructor@1.18.0: httpx<1.0.0,>=0.23.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists jinja2 as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:instructor: PyPI requires_dist of instructor@1.18.0: jinja2<4.0.0,>=3.1.4 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists openai as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:instructor: PyPI requires_dist of instructor@1.18.0: openai<4.0.0,>=2.0.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists pydantic as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:instructor: PyPI requires_dist of instructor@1.18.0: pydantic<3.0.0,>=2.8.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists regex as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:instructor: PyPI requires_dist of instructor@1.18.0: regex<2027.0.0,>=2023.0.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists requests as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:instructor: PyPI requires_dist of instructor@1.18.0: requests<3.0.0,>=2.34.2 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists rich as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:instructor: PyPI requires_dist of instructor@1.18.0: rich<16.0.0,>=13.7.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists tenacity as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:instructor: PyPI requires_dist of instructor@1.18.0: tenacity<10.0.0,>=8.2.3 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists tqdm as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:instructor: PyPI requires_dist of instructor@1.18.0: tqdm<5.0.0,>=4.27.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists typer as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:instructor: PyPI requires_dist of instructor@1.18.0: typer<1.0.0,>=0.9.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists urllib3 as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:instructor: PyPI requires_dist of instructor@1.18.0: urllib3<3.0.0,>=2.8.0 (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists anthropic as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:instructor: PyPI requires_dist of instructor@1.18.0: anthropic==2.3.0; extra == "anthropic" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists xmltodict as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:xmltodict for tech:instructor: PyPI requires_dist of instructor@1.18.0: xmltodict<1.1,>=0.13; extra == "anthropic" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists boto3 as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:instructor: PyPI requires_dist of instructor@1.18.0: boto3<2.0.0,>=1.42.42; extra == "bedrock" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists cohere as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:cohere-api for tech:instructor: PyPI requires_dist of instructor@1.18.0: cohere<8.0.0,>=5.1.8; extra == "cohere" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists datasets as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:instructor: PyPI requires_dist of instructor@1.18.0: datasets<6.0.0,>=3.0.1; extra == "datasets" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists coverage as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:instructor: PyPI requires_dist of instructor@1.18.0: coverage<8.0.0,>=7.3.2; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists jsonref as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:jsonref for tech:instructor: PyPI requires_dist of instructor@1.18.0: jsonref<2.0.0,>=1.1.0; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists pytest-asyncio as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:instructor: PyPI requires_dist of instructor@1.18.0: pytest-asyncio<2.0.0,>=0.24.0; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists pytest-xdist as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:instructor: PyPI requires_dist of instructor@1.18.0: pytest-xdist>=3.8.0; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists pytest as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:instructor: PyPI requires_dist of instructor@1.18.0: pytest<10.0.0,>=8.3.3; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official pyproject.toml manifest in the 567-labs/instructor repository lists python-dotenv as a instructor dependency."
+    source_url: "https://github.com/567-labs/instructor/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:instructor: PyPI requires_dist of instructor@1.18.0: python-dotenv>=1.0.1; extra == "dev" (source: https://pypi.org/pypi/instructor/json).'
-    source_url: https://pypi.org/pypi/instructor/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:build"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "build"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "build", github_repo: "pypa/build"}
 links:
   official_site: "https://build.pypa.io"
-  documentation: null
+  documentation: "https://github.com/pypa/build/blob/HEAD/README.md"
   repository: "https://github.com/pypa/build"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.6.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-05-25"}, {major: "1", status: "current", released_at: "2023-09-01"}]}
 fit:
   use_when:
@@ -72,68 +72,68 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists build version 1.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/build/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 103,723,071 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/build", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:build: versions.tracked_majors (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pypa/build LICENSE file states MIT license terms for build.", source_url: "https://github.com/pypa/build/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pypa/build README presents build: A simple, correct Python build frontend.", source_url: "https://github.com/pypa/build/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pypa/build releases page publishes the release history used for tracked majors of build."
+    source_url: "https://github.com/pypa/build/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:build: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/build).'
-    source_url: https://github.com/pypa/build
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pypa/build repository presents build under the pypa account."
+    source_url: "https://github.com/pypa/build"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:build: PyPI requires_dist of build@1.6.1: packaging>=24.0 (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pyproject-hooks for tech:build: PyPI requires_dist of build@1.6.1: pyproject_hooks (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:build: PyPI requires_dist of build@1.6.1: colorama; os_name == "nt" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:build: PyPI requires_dist of build@1.6.1: importlib-metadata>=4.6; python_full_version < "3.10.2" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:build: PyPI requires_dist of build@1.6.1: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:keyring for tech:build: PyPI requires_dist of build@1.6.1: keyring; extra == "keyring" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:uv for tech:build: PyPI requires_dist of build@1.6.1: uv>=0.1.18; extra == "uv" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:build: PyPI requires_dist of build@1.6.1: virtualenv>=20.36.1; extra == "virtualenv" (source: https://pypi.org/pypi/build/json).'
-    source_url: https://pypi.org/pypi/build/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists packaging among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists pyproject-hooks among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists colorama among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists importlib-metadata among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists tomli among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists keyring among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists uv among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pypa/build pyproject.toml at release 1.6.1 lists virtualenv among the dependencies of build."
+    source_url: "https://github.com/pypa/build/blob/1.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.1"
+    observed_at: "2026-12-15"
   - id: ev-013
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pypa/build). README for pypa/build describes “A simple, correct Python build frontend.” (heading: build); install tokens seen: pip.'
     source_url: https://github.com/pypa/build

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scrapling"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "scrapling"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "scrapling", github_repo: "D4Vinci/Scrapling"}
 links:
   official_site: "https://scrapling.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/D4Vinci/Scrapling/blob/HEAD/README.md"
   repository: "https://github.com/D4Vinci/Scrapling"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.5.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.5.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2024-10-13"}]}
 fit:
   use_when:
@@ -72,63 +72,63 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists scrapling version 0.5.3 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/scrapling/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.5.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,524,465 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/scrapling", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms scrapling module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scrapling/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:scrapling: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official D4Vinci/Scrapling LICENSE file presents the license terms for scrapling.", source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official D4Vinci/Scrapling README describes scrapling and its usage.", source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official D4Vinci/Scrapling release v0.5.3 confirms version 0.5.3 of scrapling.", source_url: "https://github.com/D4Vinci/Scrapling/releases/tag/v0.5.3", source_tier: "tier1_official_primary", version_scope: "0.5.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official D4Vinci/Scrapling releases page publishes the 0.x release history for scrapling."
+    source_url: "https://github.com/D4Vinci/Scrapling/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists lxml as a dependency, supporting the requires relationship with tech:lxml."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:scrapling: PyPI requires_dist of scrapling@0.5.4: lxml>=6.2.0 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists w3lib as a dependency, supporting the requires relationship with tech:w3lib."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:w3lib for tech:scrapling: PyPI requires_dist of scrapling@0.5.4: w3lib>=2.5.0 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists click as a dependency, supporting the integrates_with relationship with tech:click."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:click for tech:scrapling: PyPI extra "fetchers" of scrapling@0.5.4 optionally pulls in click>=8.3.0 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists curl_cffi as a dependency, supporting the integrates_with relationship with tech:curl-cffi."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:curl-cffi for tech:scrapling: PyPI extra "fetchers" of scrapling@0.5.4 optionally pulls in curl_cffi>=0.17.1 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists anyio as a dependency, supporting the integrates_with relationship with tech:anyio."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:anyio for tech:scrapling: PyPI extra "fetchers" of scrapling@0.5.4 optionally pulls in anyio>=4.14.0 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists markdownify as a dependency, supporting the integrates_with relationship with tech:markdownify."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:markdownify for tech:scrapling: PyPI extra "rag" of scrapling@0.5.4 optionally pulls in markdownify>=1.2.4 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists mcp as a dependency, supporting the integrates_with relationship with tech:mcp."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:mcp for tech:scrapling: PyPI extra "ai" of scrapling@0.5.4 optionally pulls in mcp>=2.0.0 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official D4Vinci/Scrapling pyproject.toml manifest lists ipython as a dependency, supporting the integrates_with relationship with tech:ipython."
+    source_url: "https://github.com/D4Vinci/Scrapling/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:ipython for tech:scrapling: PyPI extra "shell" of scrapling@0.5.4 optionally pulls in IPython>=8.37 (source: https://pypi.org/pypi/scrapling/json).'
-    source_url: https://pypi.org/pypi/scrapling/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

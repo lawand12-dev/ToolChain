@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pint"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pint"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "Pint", github_repo: "hgrecco/pint"}
 links:
   official_site: "https://pint.readthedocs.io/"
-  documentation: null
+  documentation: "https://pint.readthedocs.io/en/stable/"
   repository: "https://github.com/hgrecco/pint"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.26.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.26.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2012-07-26"}]}
 fit:
   use_when:
@@ -92,99 +92,99 @@ relationships:
     evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists Pint version 0.26.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/Pint/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.26.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,412,795 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/pint", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms Pint module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Pint/json","source_tier":"tier2_registry_advisory","version_scope":"0.26.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pint: versions.tracked_majors (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official hgrecco/pint LICENSE file sets out the license terms for Pint.", source_url: "https://github.com/hgrecco/pint/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official hgrecco/pint repository contains the Pint source code and README documentation.", source_url: "https://github.com/hgrecco/pint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official hgrecco/pint pyproject.toml describes the Pint package configuration.", source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hgrecco/pint releases page publishes the Pint release history, including the 0.x line."
+    source_url: "https://github.com/hgrecco/pint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hgrecco/pint pyproject.toml defines the Pint package configuration."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/hgrecco/pint).'
-    source_url: https://github.com/hgrecco/pint
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official hgrecco/pint pyproject.toml lists platformdirs in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:pint: PyPI requires_dist of Pint@0.26.2: platformdirs>=2.1.0 (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official hgrecco/pint pyproject.toml lists dask in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:pint: PyPI requires_dist of Pint@0.26.2: dask<2025.3.0; extra == "all" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official hgrecco/pint pyproject.toml lists matplotlib in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:pint: PyPI requires_dist of Pint@0.26.2: matplotlib; extra == "all" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official hgrecco/pint pyproject.toml lists numpy in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pint: PyPI requires_dist of Pint@0.26.2: numpy>=2.0.0; extra == "all" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official hgrecco/pint pyproject.toml lists scipy in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:pint: PyPI requires_dist of Pint@0.26.2: scipy; extra == "all" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official hgrecco/pint pyproject.toml lists xarray in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:pint: PyPI requires_dist of Pint@0.26.2: xarray; extra == "all" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official hgrecco/pint pyproject.toml lists pytest in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pint: PyPI requires_dist of Pint@0.26.2: pytest; extra == "codspeed" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official hgrecco/pint pyproject.toml lists pytest-cov in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:pint: PyPI requires_dist of Pint@0.26.2: pytest-cov; extra == "codspeed" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official hgrecco/pint pyproject.toml lists docutils in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:pint: PyPI requires_dist of Pint@0.26.2: docutils; extra == "docs" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official hgrecco/pint pyproject.toml lists ipython in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:pint: PyPI requires_dist of Pint@0.26.2: ipython<=8.12; extra == "docs" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official hgrecco/pint pyproject.toml lists numba in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:pint: PyPI requires_dist of Pint@0.26.2: numba>=0.59; extra == "docs" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official hgrecco/pint pyproject.toml lists pygments in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:pint: PyPI requires_dist of Pint@0.26.2: pygments>=2.4; extra == "docs" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official hgrecco/pint pyproject.toml lists sphinx in its dependency declarations for Pint."
+    source_url: "https://github.com/hgrecco/pint/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:pint: PyPI requires_dist of Pint@0.26.2: sphinx<8.2,>=6; extra == "docs" (source: https://pypi.org/pypi/Pint/json).'
-    source_url: https://pypi.org/pypi/Pint/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hgrecco/pint). README.rst: ''Pint is a Python package to define, operate and manipulate physical quantities: the product of a numerical value and a unit of measurement. I…'
     source_url: https://github.com/hgrecco/pint

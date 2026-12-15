@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:petals"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Petals"
 aliases: ["Petals.dev"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/petals"
 links:
   official_site: "https://petals.dev"
-  documentation: null
+  documentation: "https://github.com/bigscience-workshop/petals/blob/HEAD/README.md"
   repository: "https://github.com/bigscience-workshop/petals"
   changelog: "https://github.com/bigscience-workshop/petals/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Collaborative inference/fine-tuning swarm (DHT layer pipeline over public peers); pin model and peer configuration."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -130,97 +130,97 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The bigscience-workshop/petals repository is MIT licensed and presents collaborative LLM inference.", "source_url": "https://github.com/bigscience-workshop/petals", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Petals presents running large models collaboratively over the internet on its official site.", "source_url": "https://petals.dev", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms petals latest stable version 2.2.0.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/petals/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0.post1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:petals: versions.tracked_majors (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bigscience-workshop/petals pyproject.toml describes the Petals package configuration.", source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bigscience-workshop/petals releases page publishes the Petals release history, including the 2.x line."
+    source_url: "https://github.com/bigscience-workshop/petals/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bigscience-workshop/petals setup.cfg lists torch in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:petals: PyPI requires_dist of petals@2.2.0.post1: torch >=1.12 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bigscience-workshop/petals setup.cfg lists accelerate in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:petals: PyPI requires_dist of petals@2.2.0.post1: accelerate >=0.22.0 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bigscience-workshop/petals setup.cfg lists huggingface-hub in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:petals: PyPI requires_dist of petals@2.2.0.post1: huggingface-hub <1.0.0,>=0.11.1 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official bigscience-workshop/petals setup.cfg lists tokenizers in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:petals: PyPI requires_dist of petals@2.2.0.post1: tokenizers >=0.13.3 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official bigscience-workshop/petals setup.cfg lists transformers in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:petals: PyPI requires_dist of petals@2.2.0.post1: transformers <4.35.0,>=4.32.0 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official bigscience-workshop/petals setup.cfg at v2.2.0 lists pydantic in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/v2.2.0/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.2.0.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official bigscience-workshop/petals setup.cfg lists async-timeout in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pydantic <2.0,>=1.10 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official bigscience-workshop/petals setup.cfg lists packaging in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:petals: PyPI requires_dist of petals@2.2.0.post1: async-timeout >=4.0.2 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official bigscience-workshop/petals setup.cfg lists peft in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:petals: PyPI requires_dist of petals@2.2.0.post1: packaging >=20.9 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official bigscience-workshop/petals setup.cfg lists safetensors in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:petals: PyPI requires_dist of petals@2.2.0.post1: peft ==0.5.0 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official bigscience-workshop/petals setup.cfg lists pytest in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:petals: PyPI requires_dist of petals@2.2.0.post1: safetensors >=0.3.1 (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official bigscience-workshop/petals setup.cfg lists pytest-asyncio in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pytest ==6.2.5 ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official bigscience-workshop/petals setup.cfg lists psutil in its dependency declarations for Petals."
+    source_url: "https://github.com/bigscience-workshop/petals/blob/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:petals: PyPI requires_dist of petals@2.2.0.post1: pytest-asyncio ==0.16.0 ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:petals: PyPI requires_dist of petals@2.2.0.post1: psutil ; extra == ''dev'' (source: https://pypi.org/pypi/petals/json).'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/petals/json). pypi info.version=2.2.0.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-curren…'
-    source_url: https://pypi.org/pypi/petals/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official bigscience-workshop/petals releases page lists versioned Petals releases across its release history."
+    source_url: "https://github.com/bigscience-workshop/petals/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported models, swarm availability, and latency vary by peer population; benchmark your exact model before relying on it."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

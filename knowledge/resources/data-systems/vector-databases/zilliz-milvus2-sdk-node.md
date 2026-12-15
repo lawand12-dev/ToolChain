@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zilliz-milvus2-sdk-node"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@zilliz/milvus2-sdk-node"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@zilliz/milvus2-sdk-node", github_repo: "milvus-io/milvus-sdk-node"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/README.md"
   repository: "https://github.com/milvus-io/milvus-sdk-node"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.11 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.0.11","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-06-28"},{"major":"1","status":"eol","released_at":"2021-07-12","snapshot_path":"knowledge/versions/tech-zilliz-milvus2-sdk-node/1.md","migration_url":"https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node"},{"major":"2","status":"unknown","released_at":"2022-01-25"},{"major":"3","status":"current","released_at":"2026-05-08"}]}
 fit:
   use_when:
@@ -68,63 +68,63 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @zilliz/milvus2-sdk-node version 3.0.11 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@zilliz%2fmilvus2-sdk-node", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.11", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 334,178 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@zilliz%2Fmilvus2-sdk-node", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @zilliz/milvus2-sdk-node module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node","source_tier":"tier2_registry_advisory","version_scope":"3.0.11","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zilliz-milvus2-sdk-node: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official milvus-io/milvus-sdk-node LICENSE file presents the license terms for @zilliz/milvus2-sdk-node.", source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official milvus-io/milvus-sdk-node README describes @zilliz/milvus2-sdk-node and its usage.", source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official milvus-io/milvus-sdk-node release v3.0.11 confirms version 3.0.11 of @zilliz/milvus2-sdk-node.", source_url: "https://github.com/milvus-io/milvus-sdk-node/releases/tag/v3.0.11", source_tier: "tier1_official_primary", version_scope: "3.0.11", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official milvus-io/milvus-sdk-node repository presents the source code and project information for @zilliz/milvus2-sdk-node."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:grpc-grpc-js for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^1.14.5 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists grpc/grpc-js as a dependency, supporting the requires relationship with tech:grpc-grpc-js."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:grpc-proto-loader for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^0.8.0 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists grpc/proto-loader as a dependency, supporting the requires relationship with tech:grpc-proto-loader."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^1.9.0 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists opentelemetry/api as a dependency, supporting the requires relationship with tech:opentelemetry-api."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^1.11.7 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists dayjs as a dependency, supporting the requires relationship with tech:dayjs."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^9.1.2 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists lru-cache as a dependency, supporting the requires relationship with tech:lru-cache."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:protobufjs for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^7.6.3 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists protobufjs as a dependency, supporting the requires relationship with tech:protobufjs."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:winston for tech:zilliz-milvus2-sdk-node: npm registry dependencies of @zilliz/milvus2-sdk-node@3.0.11: ^3.9.0 (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node).'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official milvus-io/milvus-sdk-node package.json manifest lists winston as a dependency, supporting the requires relationship with tech:winston."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node). npm time: major 0 last published 2021-06-30; major 3 first published 2026-05-08; zero publishes since || npm time:…'
-    source_url: https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official milvus-io/milvus-sdk-node releases page lists versioned @zilliz/milvus2-sdk-node releases across its history."
+    source_url: "https://github.com/milvus-io/milvus-sdk-node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

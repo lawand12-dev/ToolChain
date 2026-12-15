@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trafilatura"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "trafilatura"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "trafilatura", github_repo: "adbar/trafilatura"}
 links:
   official_site: "https://trafilatura.readthedocs.io"
-  documentation: null
+  documentation: "https://github.com/adbar/trafilatura/blob/HEAD/README.md"
   repository: "https://github.com/adbar/trafilatura"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-07-17"},{"major":"1","status":"unknown","released_at":"2021-11-30"},{"major":"2","status":"current","released_at":"2024-12-03"}]}
 fit:
   use_when:
@@ -76,75 +76,75 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists trafilatura version 2.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/trafilatura/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 19,021,141 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/trafilatura", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms trafilatura module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/trafilatura/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:trafilatura: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official adbar/trafilatura LICENSE file presents the license terms for trafilatura.", source_url: "https://github.com/adbar/trafilatura/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official adbar/trafilatura README describes trafilatura and its usage.", source_url: "https://github.com/adbar/trafilatura/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official adbar/trafilatura release v2.4.0 confirms version 2.4.0 of trafilatura.", source_url: "https://github.com/adbar/trafilatura/releases/tag/v2.4.0", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official adbar/trafilatura releases page publishes the 2.x release history for trafilatura."
+    source_url: "https://github.com/adbar/trafilatura/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists lxml as a dependency, supporting the requires relationship with tech:lxml."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:trafilatura: PyPI requires_dist of trafilatura@2.4.0: lxml>=6.1.3 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists urllib3 as a dependency, supporting the requires relationship with tech:urllib3."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:trafilatura: PyPI requires_dist of trafilatura@2.4.0: urllib3<3,>=2.8.0 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists brotli as a dependency, supporting the integrates_with relationship with tech:brotli."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:brotli for tech:trafilatura: PyPI extra "all" of trafilatura@2.4.0 optionally pulls in brotli>=1.2.0 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists tqdm as a dependency, supporting the integrates_with relationship with tech:tqdm."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:tqdm for tech:trafilatura: PyPI extra "all" of trafilatura@2.4.0 optionally pulls in tqdm>=4.67.1 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists pandas as a dependency, supporting the integrates_with relationship with tech:pandas."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:pandas for tech:trafilatura: PyPI extra "eval" of trafilatura@2.4.0 optionally pulls in pandas==3.0.6 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists tabulate as a dependency, supporting the integrates_with relationship with tech:tabulate."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:tabulate for tech:trafilatura: PyPI extra "eval" of trafilatura@2.4.0 optionally pulls in tabulate==0.10.0 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists beautifulsoup4 as a dependency, supporting the integrates_with relationship with tech:beautifulsoup4."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:beautifulsoup4 for tech:trafilatura: PyPI extra "eval" of trafilatura@2.4.0 optionally pulls in beautifulsoup4==4.15.0 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists nltk as a dependency, supporting the integrates_with relationship with tech:nltk."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:nltk for tech:trafilatura: PyPI extra "eval" of trafilatura@2.4.0 optionally pulls in nltk==3.10.3 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official adbar/trafilatura pyproject.toml manifest lists readability-lxml as a dependency, supporting the integrates_with relationship with tech:readability-lxml."
+    source_url: "https://github.com/adbar/trafilatura/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship integrates_with tech:readability-lxml for tech:trafilatura: PyPI extra "eval" of trafilatura@2.4.0 optionally pulls in readability-lxml==0.9 (source: https://pypi.org/pypi/trafilatura/json).'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official adbar/trafilatura releases page lists versioned trafilatura releases across its history."
+    source_url: "https://github.com/adbar/trafilatura/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/trafilatura/json). pypi releases: major 0 last published 2021-10-21; major 2 first published 2024-12-03; zero publishes since'
-    source_url: https://pypi.org/pypi/trafilatura/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

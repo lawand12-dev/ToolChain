@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlmesh"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "sqlmesh"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "sqlmesh", github_repo: "SQLMesh/sqlmesh"}
 links:
   official_site: "https://sqlmesh.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/README.md"
   repository: "https://github.com/SQLMesh/sqlmesh"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.237.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.237.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-09-23"}]}
 fit:
   use_when:
@@ -156,188 +156,188 @@ relationships:
     evidence_ids: ["ev-032"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists sqlmesh version 0.237.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sqlmesh/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.237.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 713,285 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/sqlmesh", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlmesh: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the SQLMesh/sqlmesh repository states the license terms governing sqlmesh.", source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.237.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official SQLMesh/sqlmesh README documents sqlmesh installation, usage, and project features.", source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official SQLMesh/sqlmesh releases page publishes the 0.x release history used for tracked majors of sqlmesh."
+    source_url: "https://github.com/SQLMesh/sqlmesh/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists click as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: click (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists croniter as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: croniter (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists duckdb as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: duckdb!=0.10.3,<2,>=0.10.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists importlib-metadata as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: importlib-metadata (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists jinja2 as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: jinja2 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists packaging as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: packaging (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists pandas as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: pandas<3.0.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists pydantic as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: pydantic>=2.0.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists python-dotenv as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: python-dotenv (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists requests as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: requests (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists rich as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: rich[jupyter] (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists ruamel.yaml as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ruamel-yaml for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: ruamel.yaml (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists sqlglot as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:sqlglot for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: sqlglot~=30.8.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists tenacity as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:sqlmesh: PyPI requires_dist of sqlmesh@0.237.0: tenacity (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists pymssql as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship integrates_with tech:pymssql for tech:sqlmesh: PyPI extra "azuresql" of sqlmesh@0.237.0 optionally pulls in pymssql (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists clickhouse-connect as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship integrates_with tech:clickhouse-connect for tech:sqlmesh: PyPI extra "clickhouse" of sqlmesh@0.237.0 optionally pulls in clickhouse-connect (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists dbt-core as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship integrates_with tech:dbt for tech:sqlmesh: PyPI extra "dbt" of sqlmesh@0.237.0 optionally pulls in dbt-core<2 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists dlt as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship integrates_with tech:dlt for tech:sqlmesh: PyPI extra "dlt" of sqlmesh@0.237.0 optionally pulls in dlt (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists pymysql as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship integrates_with tech:pymysql for tech:sqlmesh: PyPI extra "doris" of sqlmesh@0.237.0 optionally pulls in pymysql (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists boto3 as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship integrates_with tech:boto3 for tech:sqlmesh: PyPI extra "mwaa" of sqlmesh@0.237.0 optionally pulls in boto3 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists redshift_connector as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship integrates_with tech:redshift-connector for tech:sqlmesh: PyPI extra "redshift" of sqlmesh@0.237.0 optionally pulls in redshift_connector (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists slack_sdk as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship integrates_with tech:slack-sdk for tech:sqlmesh: PyPI extra "slack" of sqlmesh@0.237.0 optionally pulls in slack_sdk (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists cryptography as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship integrates_with tech:cryptography for tech:sqlmesh: PyPI extra "snowflake" of sqlmesh@0.237.0 optionally pulls in cryptography (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists snowflake-connector-python as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship integrates_with tech:snowflake-connector-python for tech:sqlmesh: PyPI extra "snowflake" of sqlmesh@0.237.0 optionally pulls in snowflake-connector-python[pandas,secure-local-storage] (source:…'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists fastapi as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship integrates_with tech:fastapi for tech:sqlmesh: PyPI extra "web" of sqlmesh@0.237.0 optionally pulls in fastapi>=0.136.3 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists watchfiles as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship integrates_with tech:watchfiles for tech:sqlmesh: PyPI extra "web" of sqlmesh@0.237.0 optionally pulls in watchfiles>=0.19.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists uvicorn as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship integrates_with tech:uvicorn for tech:sqlmesh: PyPI extra "web" of sqlmesh@0.237.0 optionally pulls in uvicorn[standard]==0.22.0 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists sse-starlette as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship integrates_with tech:sse-starlette for tech:sqlmesh: PyPI extra "web" of sqlmesh@0.237.0 optionally pulls in sse-starlette>=0.2.2 (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-032"
+    claim: "Official pyproject.toml manifest in the SQLMesh/sqlmesh repository lists pyarrow as a sqlmesh dependency."
+    source_url: "https://github.com/SQLMesh/sqlmesh/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-032
-    claim: 'Staging draft evidence: relationship integrates_with tech:arrow for tech:sqlmesh: PyPI extra "web" of sqlmesh@0.237.0 optionally pulls in pyarrow (source: https://pypi.org/pypi/sqlmesh/json).'
-    source_url: https://pypi.org/pypi/sqlmesh/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-033
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/SQLMesh/sqlmesh). README for SQLMesh/sqlmesh describes “Next-generation data transformation framework.” (heading: Core Features); install tokens seen: pip; config…'
     source_url: https://github.com/SQLMesh/sqlmesh

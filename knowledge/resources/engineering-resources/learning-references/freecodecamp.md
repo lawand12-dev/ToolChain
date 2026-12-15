@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:freecodecamp"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "freeCodeCamp"
 aliases: ["freecodecamp", "free code camp"]
@@ -35,12 +35,15 @@ software_status:
   note: "Large open-source curriculum platform (lessons, projects, certifications) maintained by the freeCodeCamp organisation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You learn front-end/JavaScript fundamentals through interactive lessons and project certifications at no cost.", evidence_ids: ["ev-002"]}
@@ -53,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", conditions: "freeCodeCamp's front-end libraries curriculum includes React among its project-based sections.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "freeCodeCamp curriculum includes Python/data-science certifications alongside web development tracks.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nodejs", relation: "works_with", conditions: "freeCodeCamp's curriculum includes Node.js and backend API tracks alongside its front-end tracks.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -60,6 +64,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official freeCodeCamp/freeCodeCamp repository publishes the freeCodeCamp learning platform codebase under the BSD-3-Clause licence.", source_url: "https://github.com/freeCodeCamp/freeCodeCamp", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official freeCodeCamp learn page presents its interactive curriculum and certifications across web development topics.", source_url: "https://www.freecodecamp.org/learn/", source_tier: "tier1_official_primary", version_scope: "current curriculum", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The official freeCodeCamp/freeCodeCamp LICENSE.md file presents the BSD-3-Clause terms governing the learning platform codebase.", source_url: "https://github.com/freeCodeCamp/freeCodeCamp/blob/main/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact curriculum/certification catalogue changes over time and was not pinned for this record on 2026-12-11; check the learn page for current tracks."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hey-api-openapi-ts"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "@hey-api/openapi-ts"
 aliases: []
@@ -44,7 +44,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official hey-api/hey-api packages/openapi-ts/package.json lists @hey-api/openapi-ts version 0.99.0 under the MIT license.", source_url: "https://github.com/hey-api/hey-api/blob/HEAD/packages/openapi-ts/package.json", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,781,125 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hey-api%2Fopenapi-ts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official hey-api/hey-api release @hey-api/openapi-ts@0.99.0 confirms @hey-api/openapi-ts version 0.99.0.", source_url: "https://github.com/hey-api/hey-api/releases/tag/@hey-api/openapi-ts@0.99.0", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to resource:openapi-specification documented: The hey-api README states that openapi-ts accepts any OpenAPI specification and generates TypeScript clients from it.", "source_url": "https://github.com/hey-api/hey-api", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official hey-api/hey-api packages/openapi-ts/package.json defines an ESM entry point for @hey-api/openapi-ts through its type module setting and main ./dist/index.mjs field.", source_url: "https://github.com/hey-api/hey-api/blob/HEAD/packages/openapi-ts/package.json", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
   - id: "ev-005"

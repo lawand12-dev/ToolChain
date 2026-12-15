@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rioxarray"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "rioxarray"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "rioxarray", github_repo: "vylor/rioxarray"}
 links:
   official_site: "https://vylor.github.io/rioxarray/"
-  documentation: null
+  documentation: "https://github.com/vylor/rioxarray/blob/HEAD/README.rst"
   repository: "https://github.com/vylor/rioxarray"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.25.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.25.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-04-16"}]}
 fit:
   use_when:
@@ -60,45 +60,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists rioxarray version 0.25.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rioxarray/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.25.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 963,475 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/rioxarray", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms rioxarray module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rioxarray/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rioxarray: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official vylor/rioxarray LICENSE file states Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official vylor/rioxarray repository is the project repository presenting the rioxarray source.", source_url: "https://github.com/vylor/rioxarray", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official vylor/rioxarray release 0.25.2 publishes version 0.25.2 of the project.", source_url: "https://github.com/vylor/rioxarray/releases/tag/0.25.2", source_tier: "tier1_official_primary", version_scope: "0.25.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vylor/rioxarray releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/vylor/rioxarray/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vylor/rioxarray pyproject.toml manifest at HEAD lists rasterio in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:rasterio for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: rasterio>=1.5.1 (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vylor/rioxarray pyproject.toml manifest at HEAD lists xarray in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: xarray>=2026.2 (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official vylor/rioxarray pyproject.toml manifest at HEAD lists pyproj in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyproj for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: pyproj>=3.7 (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official vylor/rioxarray pyproject.toml manifest at HEAD lists numpy in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: numpy>=2.1 (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official vylor/rioxarray pyproject.toml manifest at HEAD lists scipy in its dependency metadata."
+    source_url: "https://raw.githubusercontent.com/vylor/rioxarray/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:scipy for tech:rioxarray: PyPI extra "interp" of rioxarray@0.25.2 optionally pulls in scipy (source: https://pypi.org/pypi/rioxarray/json).'
-    source_url: https://pypi.org/pypi/rioxarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

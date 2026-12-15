@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moonshine"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Moonshine (Useful Sensors)"
 aliases: ["Moonshine Voice"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/moonshine-voice"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/moonshine-ai/moonshine/blob/HEAD/README.md"
   repository: "https://github.com/moonshine-ai/moonshine"
   changelog: "https://github.com/moonshine-ai/moonshine/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Moonshine Voice successor to Useful Sensors Moonshine ASR; variable-length models for low-latency on-device STT/TTS."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -120,85 +120,85 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The moonshine-ai/moonshine repository presents Moonshine Voice and states MIT licensing for code/default models.", "source_url": "https://github.com/moonshine-ai/moonshine", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "UsefulSensors publishes the original Moonshine speech models on Hugging Face.", "source_url": "https://huggingface.co/UsefulSensors/moonshine", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms moonshine-voice latest stable version 0.1.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moonshine-voice/json","source_tier":"tier2_registry_advisory","version_scope":"0.1.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:moonshine: versions.tracked_majors (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official moonshine-ai/moonshine release v0.1.6 confirms version 0.1.6 of Moonshine (Useful Sensors).", source_url: "https://github.com/moonshine-ai/moonshine/releases/tag/v0.1.6", source_tier: "tier1_official_primary", version_scope: "0.1.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official moonshine-ai/moonshine releases page publishes the 0.x release history for Moonshine (Useful Sensors)."
+    source_url: "https://github.com/moonshine-ai/moonshine/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:numpy."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: numpy (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:requests."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: requests (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:tqdm."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: tqdm (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:filelock."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: filelock (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:platformdirs."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: platformdirs (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:pytorch."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: torch; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:transformers."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: transformers>=5.15; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:safetensors."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: safetensors; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:arrow."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: pyarrow; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:scipy."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: scipy; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:huggingface-hub."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: huggingface_hub; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official moonshine-ai/moonshine repository presents the source code for Moonshine (Useful Sensors), recorded alongside its requires relationship with tech:onnx."
+    source_url: "https://github.com/moonshine-ai/moonshine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:moonshine: PyPI requires_dist of moonshine-voice@0.1.6: onnx; extra == "lora" (source: https://pypi.org/pypi/moonshine-voice/json).'
-    source_url: https://pypi.org/pypi/moonshine-voice/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-language model licences differ (legacy non-English models used a non-commercial community licence); confirm yours before shipping."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

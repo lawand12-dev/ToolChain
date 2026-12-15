@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:vercel
-record_revision: 3
+record_revision: 4
 kind: cloud_service
 name: Vercel
 aliases:
@@ -67,7 +67,7 @@ software_status:
   note: Vercel CLI vercel@58.4.4 verified via the monorepo filtered vercel@ release tag on 2026-12-11; the hosted platform is a separate managed service.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -170,12 +170,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-006
-  claim: npm registry confirms vercel 69.0.0 published 2026-12-11 as dist-tags.latest.
-  source_url: https://registry.npmjs.org/vercel/latest
-  source_tier: tier2_registry_advisory
-  version_scope: 69.x
-  observed_at: '2026-12-11'
+- id: "ev-006"
+  claim: "Official vercel/vercel packages/cli/package.json defines the vercel CLI package manifest in the Vercel monorepo."
+  source_url: "https://github.com/vercel/vercel/blob/main/packages/cli/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted platform limits (build minutes, bandwidth, function duration) change by plan and are not pinned by the CLI version; check current plan docs before committing to budgets.
 spec:

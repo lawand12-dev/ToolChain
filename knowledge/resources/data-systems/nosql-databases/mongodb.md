@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mongodb
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: MongoDB
 aliases:
@@ -57,7 +57,7 @@ software_status:
   note: MongoDB 9.0 series is the current stable release line with 9.0.9 tarballs published (verified on mongodb.com 2026-12-11); the GitHub repo publishes no GitHub Releases, and its LICENSE-Community.txt is SSPL-1.0 (GitHub license endpoint...
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -140,6 +140,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 9.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official MongoDB manual administration section documents deployment operations and management tasks for MongoDB servers."
+  source_url: "https://www.mongodb.com/docs/manual/administration/"
+  source_tier: "tier1_official_primary"
+  version_scope: "9.x"
+  observed_at: "2026-12-15"
 unknowns:
 - Exact SSPL obligations for a specific hosted/embedded offering require legal review against the LICENSE-Community.txt text.
 spec:

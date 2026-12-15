@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:photino"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Photino"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "desktop-frameworks"
 tags: ["desktop", "cross-platform", "frontend", "open-source"]
 maintainer: {name: "Photino contributors", type: "community", url: "https://www.photino.io"}
 external_ids: {github_repo: "Photino/Photino"}
-links: {official_site: "https://www.photino.io", documentation: null, repository: "https://github.com/Photino/Photino", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.photino.io", documentation: "https://github.com/Photino/Photino/blob/HEAD/README.md", repository: "https://github.com/Photino/Photino", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: "Photino publishes Blazor and vanilla variants; pin the Photino package matching your UI model."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.0.16
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You write .NET and want a lightweight desktop window hosting your existing web UI.", evidence_ids: ["ev-002"]}
@@ -58,12 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Photino/Photino repository distributes Photino under the MIT License.", source_url: "https://github.com/Photino/Photino", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Photino site presents Photino as a lightweight .NET framework for desktop apps with web UIs.", source_url: "https://www.photino.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:photino: versions.latest_stable (source: https://github.com/tryphotino/photino.NET/releases).'
-    source_url: https://github.com/tryphotino/photino.NET/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official tryphotino/photino.NET release v4.0.16 publishes Photino .NET version 4.0.16."
+    source_url: "https://github.com/tryphotino/photino.NET/releases/tag/v4.0.16"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.16"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Photino version was not verified in this revision; check official Photino releases."
   - "Exact current Photino.Blazor versus Photino.NET package guidance was not pinned; follow the current Photino documentation."

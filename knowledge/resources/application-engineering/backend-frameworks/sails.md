@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sails"
-record_revision: 1
+record_revision: 3
 kind: "framework"
 name: "Sails.js"
 aliases: ["Sails"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "javascript", "nodejs", "http-framework", "fullstack", "api-first"]
 maintainer: {name: "Sails.js community", type: "community", url: "https://sailsjs.com"}
 external_ids: {npm_package: "sails", purl: "pkg:npm/sails", github_repo: "sailsjs/sails"}
-links: {official_site: "https://sailsjs.com", documentation: null, repository: "https://github.com/sailsjs/sails", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://sailsjs.com", documentation: "https://sailsjs.com/documentation", repository: "https://github.com/balderdashy/sails", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,82 +103,82 @@ security:
   permissions_required: []
   trust_notes: "Waterline models and policies are the trust boundary; validate inputs in actions/models and keep sails patched via npm audit."
 evidence:
-  - {id: "ev-001", claim: "Sails.js is distributed under the MIT License in the sailsjs/sails repository on GitHub.", source_url: "https://github.com/sailsjs/sails/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-001", claim: "Official balderdashy/sails LICENSE.md file presents the MIT license terms for Sails.js.", source_url: "https://github.com/balderdashy/sails/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-002", claim: "Official Sails.js documentation covers MVC structure, Waterline models, routes, policies, and automatic API endpoints.", source_url: "https://sailsjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms sails latest stable version 1.5.18 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sails","source_tier":"tier2_registry_advisory","version_scope":"1.5.18","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/sails", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:sails: npm registry dependencies of sails@1.5.18: chalk 2.3.0 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official balderdashy/sails release v1.5.18 confirms version 1.5.18 of Sails.js.", source_url: "https://github.com/balderdashy/sails/releases/tag/v1.5.18", source_tier: "tier1_official_primary", version_scope: "1.5.18", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official balderdashy/sails releases page publishes the 1.x release history for Sails.js.", source_url: "https://github.com/balderdashy/sails/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official balderdashy/sails package.json manifest lists chalk as a dependency, supporting the requires relationship with tech:chalk."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:sails: npm registry dependencies of sails@1.5.18: commander 2.11.0 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official balderdashy/sails package.json manifest lists commander as a dependency, supporting the requires relationship with tech:commander."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:compression for tech:sails: npm registry dependencies of sails@1.5.18: compression 1.8.1 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official balderdashy/sails package.json manifest lists compression as a dependency, supporting the requires relationship with tech:compression."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:sails: npm registry dependencies of sails@1.5.18: cookie 0.7.2 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official balderdashy/sails package.json manifest lists cookie as a dependency, supporting the requires relationship with tech:cookie."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:cookie-parser for tech:sails: npm registry dependencies of sails@1.5.18: cookie-parser 1.4.7 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official balderdashy/sails package.json manifest lists cookie-parser as a dependency, supporting the requires relationship with tech:cookie-parser."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:ejs for tech:sails: npm registry dependencies of sails@1.5.18: ejs 3.1.10 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official balderdashy/sails package.json manifest lists ejs as a dependency, supporting the requires relationship with tech:ejs."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:express-session for tech:sails: npm registry dependencies of sails@1.5.18: express-session 1.18.2 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official balderdashy/sails package.json manifest lists express-session as a dependency, supporting the requires relationship with tech:express-session."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:sails: npm registry dependencies of sails@1.5.18: glob 7.1.2 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official balderdashy/sails package.json manifest lists glob as a dependency, supporting the requires relationship with tech:glob."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:sails: npm registry dependencies of sails@1.5.18: minimist 1.2.6 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official balderdashy/sails package.json manifest lists minimist as a dependency, supporting the requires relationship with tech:minimist."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:sails: npm registry dependencies of sails@1.5.18: path-to-regexp 1.9.0 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official balderdashy/sails package.json manifest lists path-to-regexp as a dependency, supporting the requires relationship with tech:path-to-regexp."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:sails: npm registry dependencies of sails@1.5.18: semver 7.5.2 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official balderdashy/sails package.json manifest lists semver as a dependency, supporting the requires relationship with tech:semver."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:sails: npm registry dependencies of sails@1.5.18: serve-static 1.16.2 (source: https://registry.npmjs.org/sails).'
-    source_url: https://registry.npmjs.org/sails
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official balderdashy/sails package.json manifest lists serve-static as a dependency, supporting the requires relationship with tech:serve-static."
+    source_url: "https://github.com/balderdashy/sails/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Sails.js releases."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:markdown-it-py"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "markdown-it-py"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "markdown-it-py", github_repo: "executablebooks/markdown-it-py"}
 links:
   official_site: "https://markdown-it-py.readthedocs.io"
-  documentation: null
+  documentation: "https://markdown-it-py.readthedocs.io/en/stable/"
   repository: "https://github.com/executablebooks/markdown-it-py"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-03-25"},{"major":"1","status":"eol","released_at":"2021-05-02","snapshot_path":"knowledge/versions/tech-markdown-it-py/1.md","migration_url":"https://pypi.org/pypi/markdown-it-py/json"},{"major":"2","status":"eol","released_at":"2021-12-03","snapshot_path":"knowledge/versions/tech-markdown-it-py/2.md","migration_url":"https://pypi.org/pypi/markdown-it-py/json"},{"major":"3","status":"eol","released_at":"2023-06-03","snapshot_path":"knowledge/versions/tech-markdown-it-py/3.md","migration_url":"https://pypi.org/pypi/markdown-it-py/json"},{"major":"4","status":"current","released_at":"2025-08-11"}]}
 fit:
   use_when:
@@ -88,99 +88,99 @@ relationships:
     evidence_ids: ["ev-017"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists markdown-it-py version 4.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/markdown-it-py/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 661,635,752 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/markdown-it-py", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms markdown-it-py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/markdown-it-py/json","source_tier":"tier2_registry_advisory","version_scope":"4.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:markdown-it-py: versions.tracked_majors (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official executablebooks/markdown-it-py LICENSE file sets out the license terms for markdown-it-py.", source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official executablebooks/markdown-it-py repository contains the markdown-it-py source code and README documentation.", source_url: "https://github.com/executablebooks/markdown-it-py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official executablebooks/markdown-it-py pyproject.toml describes the markdown-it-py package configuration.", source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official executablebooks/markdown-it-py releases page publishes the markdown-it-py release history, including the 4.x line."
+    source_url: "https://github.com/executablebooks/markdown-it-py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml defines the markdown-it-py package configuration."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:markdown-it-py: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/executablebooks/markdown-it-py).'
-    source_url: https://github.com/executablebooks/markdown-it-py
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists psutil in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: psutil; extra == "benchmarking" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists pytest in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: pytest; extra == "benchmarking" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists markdown in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: markdown~=3.4; extra == "compare" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists mistune in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:mistune for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: mistune~=3.0; extra == "compare" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists coverage in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: coverage; extra == "coverage" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists pytest-cov in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: pytest-cov; extra == "coverage" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists linkify-it-py in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:linkify-it-py for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: linkify-it-py<3,>=1; extra == "linkify" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists mdit-py-plugins in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:mdit-py-plugins for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: mdit-py-plugins>=0.5.0; extra == "plugins" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists pyyaml in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: pyyaml; extra == "rtd" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists sphinx in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: sphinx; extra == "rtd" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists pytest-timeout in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: pytest-timeout; extra == "testing" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official executablebooks/markdown-it-py pyproject.toml lists requests in its dependency declarations for markdown-it-py."
+    source_url: "https://github.com/executablebooks/markdown-it-py/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:markdown-it-py: PyPI requires_dist of markdown-it-py@4.3.0: requests; extra == "testing" (source: https://pypi.org/pypi/markdown-it-py/json).'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/markdown-it-py/json). pypi releases: major 0 last published 2021-02-06; major 3 first published 2023-06-03; zero publishes since || pypi releases: maj…'
-    source_url: https://pypi.org/pypi/markdown-it-py/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official executablebooks/markdown-it-py releases page lists versioned markdown-it-py releases across its release history."
+    source_url: "https://github.com/executablebooks/markdown-it-py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: 'Staging draft evidence: summary enriched from official page (source: https://markdown-it-py.readthedocs.io). Official docs: ''This is a Python port of the well used markdown-it, and some of its associated plugins.'''
     source_url: https://markdown-it-py.readthedocs.io

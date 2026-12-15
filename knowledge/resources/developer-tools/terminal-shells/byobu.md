@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:byobu"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Byobu"
 aliases: ["Byobu terminal multiplexer", "byobu"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "dustinkirkland/byobu"
 links:
   official_site: "https://byobu.org/"
-  documentation: null
+  documentation: "https://github.com/dustinkirkland/byobu/blob/HEAD/README.md"
   repository: "https://github.com/dustinkirkland/byobu"
 license:
   spdx: "GPL-3.0-only"
@@ -34,7 +34,7 @@ software_status:
   note: "Long-running enhancement layer over tmux and GNU Screen, originally designed for Ubuntu servers and now distro-agnostic."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ fit:
     - {statement: "Opinionated, ready-made multiplexer profiles and status indicators, traded against Byobu keybindings and profiles diverging from stock tmux.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:tmux", relation: "works_with", conditions: "Byobu runs its window manager and status profiles on top of tmux (or GNU Screen); tmux provides the underlying multiplexer.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:zellij", relation: "alternative_to", conditions: "Both are terminal multiplexers; Byobu profiles tmux or Screen while Zellij is a standalone multiplexer.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:screen", relation: "alternative_to", conditions: "Both keep terminal sessions alive past disconnects; Screen is the classic bare multiplexer, Byobu adds profiles and status tooling over Screen or tmux.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
@@ -65,13 +66,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dustinkirkland/byobu repository describes Byobu as a GPLv3 open-source text-based window manager and terminal multiplexer.", source_url: "https://github.com/dustinkirkland/byobu", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Byobu site documents Byobu's enhancements over GNU Screen and tmux, including profiles, keybindings, and status notifications.", source_url: "https://byobu.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dustinkirkland/byobu latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/dustinkirkland/byobu/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:byobu: versions.tracked_majors (source: https://github.com/dustinkirkland/byobu/releases).'
-    source_url: https://github.com/dustinkirkland/byobu/releases
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official dustinkirkland/byobu release 7.24 publishes Byobu version 7.24.", "source_url": "https://github.com/dustinkirkland/byobu/releases/tag/7.24", "source_tier": "tier1_official_primary", "version_scope": "7.24", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dustinkirkland/byobu releases page publishes the Byobu release history used for tracked majors."
+    source_url: "https://github.com/dustinkirkland/byobu/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check byobu.org before citing one."
   - "Byobu keybindings replace tmux or Screen defaults; confirm muscle-memory conflicts before standardising it for a team."

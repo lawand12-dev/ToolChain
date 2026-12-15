@@ -457,6 +457,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:docker-compose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Catalog servers fronted by the gateway run as Docker containers, which Docker Compose can also manage.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -5117,6 +5128,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "conditions": "freeCodeCamp's curriculum includes Node.js and backend API tracks alongside its front-end tracks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -9170,6 +9190,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -9193,6 +9224,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -9467,6 +9509,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -9545,6 +9598,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -9569,6 +9633,17 @@
         "target_version_range": null,
         "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -9637,6 +9712,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -9664,6 +9750,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -9687,6 +9784,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -10044,6 +10152,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -10813,6 +10932,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "actionlint delegates shell-script checking in `run:` steps to ShellCheck when available.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:yamllint",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "actionlint checks GitHub Actions workflow semantics beyond generic YAML linting.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -16851,6 +16981,17 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Aphrodite serves open-weight models distributed through Hugging Face Hub.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": []
@@ -20936,6 +21077,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:brackets",
+        "target_id": "tech:atom",
+        "relation": "alternative_to",
+        "conditions": "Both are extensible open-source editors for web code; Brackets emphasizes live preview for front-end work while Atom emphasized hackable packages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pulsar-edit",
         "target_id": "tech:atom",
         "relation": "alternative_to",
@@ -22087,6 +22238,18 @@
         ]
       },
       {
+        "source_id": "tech:babyagi",
+        "target_id": "tech:autogen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BabyAGI is a minimal archived agent loop, while AutoGen is a maintained multi-agent framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:camel-ai",
         "target_id": "tech:autogen",
         "relation": "alternative_to",
@@ -22117,6 +22280,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both support multi-agent Python systems; Langroid emphasizes typed agents/tasks, AutoGen emphasizes conversational agent teams.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openmanus",
+        "target_id": "tech:autogen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source autonomous agent frameworks; OpenManus pursues Manus-style multi-step task automation.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -25277,6 +25452,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:langchain",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BabyAGI is an archived autonomous-agent loop experiment, while LangChain is a maintained framework for building LLM applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:autogen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BabyAGI is a minimal archived agent loop, while AutoGen is a maintained multi-agent framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -27027,6 +27224,15 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Gin focuses on routing and middleware; Beego adds MVC controllers, ORM, caching, and sessions.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:echo",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are Go web frameworks; Beego adds MVC controllers, ORM, caching, and sessions beyond routing.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -30068,6 +30274,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:atom",
+        "relation": "alternative_to",
+        "conditions": "Both are extensible open-source editors for web code; Brackets emphasizes live preview for front-end work while Atom emphasized hackable packages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -30640,6 +30855,17 @@
         "target_version_range": null,
         "conditions": "Webpack bundles ESM and CommonJS with a large plugin ecosystem; Browserify wraps Node-style require for browsers.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:esbuild",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bundle JavaScript for the browser; Browserify uses the CommonJS require graph while esbuild targets ESM and speed.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -31678,6 +31904,18 @@
           "ev-002",
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:yocto",
+        "target_id": "tech:buildroot",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yocto and Buildroot both build custom embedded Linux systems; Yocto uses layers and recipes while Buildroot uses a single build configuration.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -32254,6 +32492,15 @@
         "relation": "works_with",
         "conditions": "Byobu runs its window manager and status profiles on top of tmux (or GNU Screen); tmux provides the underlying multiplexer.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zellij",
+        "relation": "alternative_to",
+        "conditions": "Both are terminal multiplexers; Byobu profiles tmux or Screen while Zellij is a standalone multiplexer.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -33558,6 +33805,16 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:titanium",
+        "target_id": "tech:capacitor",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both let web developers ship mobile apps; archived Titanium compiled JavaScript against native APIs while Capacitor wraps web apps in native shells.",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -33682,6 +33939,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:llvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Carbon's README cites performance matching C++ using LLVM.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ],
     "incoming": []
@@ -33733,6 +34001,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:cargo-fuzz",
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz runs as a Cargo subcommand through cargo fuzz.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -33929,6 +34209,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz runs as a Cargo subcommand through cargo fuzz.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz builds and fuzzes Rust crates with the Rust toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ],
@@ -35562,6 +35864,17 @@
         "target_version_range": null,
         "conditions": "SpiderMonkey is Mozilla maintained embeddable engine alternative to the archived ChakraCore.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:javascriptcore",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "JavaScriptCore is the maintained WebKit embeddable engine alternative to the archived ChakraCore.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -38094,12 +38407,108 @@
         ]
       },
       {
+        "source_id": "skill:agent-skills-for-context-engineering",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:alirezarezvani-claude-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:antigravity-awesome-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "skill:awesome-claude-code",
         "target_id": "tech:claude-code",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "The collection curates Claude Code resources for Claude Code users.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-code-templates",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-scientific-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:everything-claude-code",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:jeffallan-claude-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:marketing-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -38127,6 +38536,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:voltagent-awesome-agent-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -41968,6 +42389,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:electron",
+        "relation": "alternative_to",
+        "conditions": "CodeEdit avoids the Electron footprint of cross-platform editors as a native macOS app.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -43899,6 +44329,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Use proxy/DAST discovery such as OWASP ZAP to map in-scope parameters, then Commix for focused authorised command-injection confirmation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nmap",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nmap host and port discovery can scope targets before authorised Commix command-injection testing.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -48290,6 +48731,18 @@
         ]
       },
       {
+        "source_id": "tech:openmanus",
+        "target_id": "tech:crewai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source multi-agent frameworks for automating multi-step tasks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:praisonai",
         "target_id": "tech:crewai",
         "relation": "alternative_to",
@@ -48399,6 +48852,17 @@
         "target_version_range": null,
         "conditions": "CRI container runtime alternative to containerd for Kubernetes nodes, chosen per node-OS/distribution rather than application embedding.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CRI-O and Podman both run OCI containers on Linux, with CRI-O serving Kubernetes nodes through the CRI.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -61206,6 +61670,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:docker-gateway",
+        "target_id": "tech:docker-compose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Catalog servers fronted by the gateway run as Docker containers, which Docker Compose can also manage.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:terminal-bench",
         "target_id": "tech:docker-compose",
         "relation": "works_with",
@@ -65447,6 +65923,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:beego",
+        "target_id": "tech:echo",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are Go web frameworks; Beego adds MVC controllers, ORM, caching, and sessions beyond routing.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:fiber",
         "target_id": "tech:echo",
         "relation": "alternative_to",
@@ -66272,6 +66758,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Electron bundles Chromium with Node.js desktop APIs; CEF embeds Chromium in native applications directly.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:codeedit",
+        "target_id": "tech:electron",
+        "relation": "alternative_to",
+        "conditions": "CodeEdit avoids the Electron footprint of cross-platform editors as a native macOS app.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -68031,6 +68527,18 @@
         ]
       },
       {
+        "source_id": "tech:browserify",
+        "target_id": "tech:esbuild",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bundle JavaScript for the browser; Browserify uses the CommonJS require graph while esbuild targets ESM and speed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:cloudflare-workers",
         "target_id": "tech:esbuild",
         "relation": "requires",
@@ -68086,6 +68594,18 @@
         "target_version_range": null,
         "conditions": "Both bundle JavaScript; Rollup is plugin-first and tree-shaking oriented, esbuild is speed-oriented with built-in transpilation.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:rspack",
+        "target_id": "tech:esbuild",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are fast bundlers for JavaScript; Rspack is Rust-based with a webpack-compatible API.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -68502,6 +69022,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Compare ktlint Kotlin style enforcement with ESLint-style linting in other ecosystems.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:markdownlint",
+        "target_id": "tech:eslint",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are configurable linters for CI; markdownlint checks Markdown files while ESLint checks JavaScript and TypeScript.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -82287,6 +82819,18 @@
         ]
       },
       {
+        "source_id": "tech:pass",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pass uses git to commit each store change so the encrypted password store can be pushed and pulled between machines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pathspec",
         "target_id": "tech:git",
         "relation": "works_with",
@@ -83874,6 +84418,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tig",
+        "target_id": "tech:gitui",
+        "relation": "alternative_to",
+        "conditions": "Both are terminal Git interfaces; tig focuses on browsing history and blame while gitui focuses on staging and everyday write operations.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       }
@@ -87143,6 +87697,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:v8",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run JavaScript; GraalVM embeds its JavaScript engine in a polyglot JDK while V8 is the standalone engine behind Chrome and Node.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:truffleruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby implements Ruby on the GraalVM runtime, bringing Ruby code to GraalVM polyglot execution.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -87192,6 +87768,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:rhino",
+        "target_id": "tech:graalvm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring JavaScript to the JVM; Rhino is a pure-Java maintenance-mode engine while GraalVM is a polyglot JDK with ahead-of-time compilation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -90262,6 +90850,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "FLTK and GTK are both GUI toolkits for native applications; FLTK draws its own lightweight widgets while GTK provides a fuller widget set.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tcl",
+        "target_id": "tech:gtk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tcl pairs with Tk for desktop GUIs, while GTK provides GNOME desktop interfaces.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -95863,6 +96463,18 @@
         ]
       },
       {
+        "source_id": "tech:aphrodite",
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Aphrodite serves open-weight models distributed through Hugging Face Hub.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:bloom",
         "target_id": "tech:huggingface",
         "relation": "works_with",
@@ -100644,6 +101256,17 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jan is a desktop GUI for local models, while vLLM is a headless engine for serving models at scale.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -101523,7 +102146,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chakracore",
+        "target_id": "tech:javascriptcore",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "JavaScriptCore is the maintained WebKit embeddable engine alternative to the archived ChakraCore.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:jax": {
     "outgoing": [
@@ -110206,6 +110842,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate monorepo tasks with caching; Nx adds generators and plugins while Lage focuses on workspace task pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -110403,6 +111050,18 @@
         ]
       },
       {
+        "source_id": "tech:babyagi",
+        "target_id": "tech:langchain",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "BabyAGI is an archived autonomous-agent loop experiment, while LangChain is a maintained framework for building LLM applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:beartype",
         "target_id": "tech:langchain",
         "relation": "requires",
@@ -110582,6 +111241,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-019"
+        ]
+      },
+      {
+        "source_id": "tech:rig",
+        "target_id": "tech:langchain",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are frameworks for building LLM applications with tools and RAG; Rig is Rust-native.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -112547,6 +113218,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:wireit",
+        "target_id": "tech:lerna",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both support monorepos; Lerna focuses on versioning and publishing packages while Wireit focuses on caching npm-script task graphs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ]
@@ -116434,6 +117117,18 @@
         ]
       },
       {
+        "source_id": "tech:carbon-lang",
+        "target_id": "tech:llvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Carbon's README cites performance matching C++ using LLVM.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:clang",
         "target_id": "tech:llvm",
         "relation": "works_with",
@@ -118559,6 +119254,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:luarocks",
+        "target_id": "tech:luajit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LuaRocks installs Lua modules and C extensions for LuaJIT interpreters as well as PUC Lua.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mruby",
         "target_id": "tech:luajit",
         "relation": "alternative_to",
@@ -118580,6 +119287,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "LuaRocks installs Lua modules and C extensions for Lua interpreters including LuaJIT.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:luajit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LuaRocks installs Lua modules and C extensions for LuaJIT interpreters as well as PUC Lua.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -120378,6 +121096,16 @@
         ]
       },
       {
+        "source_id": "tech:sequel-ace",
+        "target_id": "tech:mariadb",
+        "relation": "works_with",
+        "conditions": "Sequel Ace connects to MariaDB servers to browse schemas, edit data, and run queries.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tidb",
         "target_id": "tech:mariadb",
         "relation": "alternative_to",
@@ -120789,6 +121517,28 @@
         "target_version_range": null,
         "conditions": "Compare markdownlint checks with Prettier formatting for Markdown files.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:eslint",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are configurable linters for CI; markdownlint checks Markdown files while ESLint checks JavaScript and TypeScript.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "markdownlint-cli2 runs as a Node.js CLI installed through npm.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -135821,6 +136571,18 @@
         ]
       },
       {
+        "source_id": "tech:commix",
+        "target_id": "tech:nmap",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nmap host and port discovery can scope targets before authorised Commix command-injection testing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:dalfox",
         "target_id": "tech:nmap",
         "relation": "works_with",
@@ -135911,6 +136673,16 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Use Nmap after subfinder enumeration to verify live hosts/ports within the authorised scope.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tcpdump",
+        "target_id": "tech:nmap",
+        "relation": "works_with",
+        "conditions": "tcpdump captures the packets that Nmap probes generate, making the two tools complementary for network diagnosis.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -136333,6 +137105,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "resource:freecodecamp",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "conditions": "freeCodeCamp's curriculum includes Node.js and backend API tracks alongside its front-end tracks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -137523,6 +138305,18 @@
         ]
       },
       {
+        "source_id": "tech:markdownlint",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "markdownlint-cli2 runs as a Node.js CLI installed through npm.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:marked",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -138707,6 +139501,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:selenium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nodriver drives Chrome directly over CDP without Selenium or a chromedriver binary.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:undetected-chromedriver",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nodriver is the official successor of Undetected-Chromedriver, rewritten as an asynchronous framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -141927,6 +142743,18 @@
         "target_version_range": null,
         "conditions": "Nx is a monorepo task orchestrator with caching/graph analysis where just's single-repo recipes are not enough.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lage",
+        "target_id": "tech:nx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate monorepo tasks with caching; Nx adds generators and plugins while Lage focuses on workspace task pipelines.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -146486,6 +147314,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:autogen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source autonomous agent frameworks; OpenManus pursues Manus-style multi-step task automation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:crewai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source multi-agent frameworks for automating multi-step tasks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -150633,6 +151483,18 @@
         ]
       },
       {
+        "source_id": "tech:tota11y",
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tota11y annotates accessibility issues in the page, while Pa11y runs automated accessibility tests in CI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:wave",
         "target_id": "tech:pa11y",
         "relation": "alternative_to",
@@ -154209,6 +155071,17 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "pass uses git to commit each store change so the encrypted password store can be pushed and pulled between machines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -160437,6 +161310,18 @@
         "target_version_range": null,
         "conditions": "Podman is a daemonless direct alternative for local development where containerd's daemon model is unnecessary overhead.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:crio",
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CRI-O and Podman both run OCI containers on Linux, with CRI-O serving Kubernetes nodes through the CRI.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -191638,6 +192523,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:graalvm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring JavaScript to the JVM; Rhino is a pure-Java maintenance-mode engine while GraalVM is a polyglot JDK with ahead-of-time compilation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -192132,6 +193028,28 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both build tool-using LLM agents; Rig provides typed Rust primitives, the OpenAI Agents SDK provides a Python agent loop.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rig is a Rust framework for building LLM-powered applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:langchain",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are frameworks for building LLM applications with tools and RAG; Rig is Rust-native.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -192795,6 +193713,18 @@
         ]
       },
       {
+        "source_id": "tech:rspack",
+        "target_id": "tech:rollup",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bundle JavaScript for the web; Rspack is a fast Rust-based bundler with webpack compatibility.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:sentry-nextjs",
         "target_id": "tech:rollup",
         "relation": "requires",
@@ -193274,6 +194204,28 @@
         "target_version_range": null,
         "conditions": "Official Rspack material positions it as a fast Rust-based bundler with a modernized, webpack-compatible API.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rollup",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bundle JavaScript for the web; Rspack is a fast Rust-based bundler with webpack compatibility.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:esbuild",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are fast bundlers for JavaScript; Rspack is Rust-based with a webpack-compatible API.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -194971,6 +195923,18 @@
         ]
       },
       {
+        "source_id": "tech:cargo-fuzz",
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz builds and fuzzes Rust crates with the Rust toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:cargo-test",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -195268,6 +196232,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:rig",
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rig is a Rust framework for building LLM-powered applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -199596,6 +200572,18 @@
         ]
       },
       {
+        "source_id": "tech:nodriver",
+        "target_id": "tech:selenium",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nodriver drives Chrome directly over CDP without Selenium or a chromedriver binary.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:robotframework",
         "target_id": "tech:selenium",
         "relation": "works_with",
@@ -201148,6 +202136,15 @@
         "target_id": "tech:mysql",
         "relation": "works_with",
         "conditions": "Sequel Ace connects to MySQL and MariaDB servers to browse schemas, edit data, and run queries.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mariadb",
+        "relation": "works_with",
+        "conditions": "Sequel Ace connects to MariaDB servers to browse schemas, edit data, and run queries.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -211431,6 +212428,16 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:tcpdump",
+        "target_id": "tech:strace",
+        "relation": "works_with",
+        "conditions": "tcpdump shows packet-level traffic while strace shows the system calls of the process generating it, so the pair narrows network faults from both sides.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -214662,6 +215669,17 @@
         ]
       },
       {
+        "target_id": "tech:xcode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Xcode integrates Swift Package Manager for resolving and building package dependencies.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "target_id": "tech:cargo",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -216991,6 +218009,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gtk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tcl pairs with Tk for desktop GUIs, while GTK provides GNOME desktop interfaces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -217002,6 +218031,24 @@
         "relation": "alternative_to",
         "conditions": "Both analyse packets via libpcap captures; tcpdump is the CLI capture tool, Wireshark is the interactive GUI analyser.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nmap",
+        "relation": "works_with",
+        "conditions": "tcpdump captures the packets that Nmap probes generate, making the two tools complementary for network diagnosis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:strace",
+        "relation": "works_with",
+        "conditions": "tcpdump shows packet-level traffic while strace shows the system calls of the process generating it, so the pair narrows network faults from both sides.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -220712,6 +221759,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gitui",
+        "relation": "alternative_to",
+        "conditions": "Both are terminal Git interfaces; tig focuses on browsing history and blame while gitui focuses on staging and everyday write operations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -221236,6 +222292,15 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flutter targets mobile from Dart with its own rendering; archived Titanium targeted native APIs from JavaScript.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:capacitor",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both let web developers ship mobile apps; archived Titanium compiled JavaScript against native APIs while Capacitor wraps web apps in native shells.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -223103,6 +224168,17 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Compare tota11y's visual browser overlay with axe-core's programmatic rules engine embedded in tests and browsers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tota11y annotates accessibility issues in the page, while Pa11y runs automated accessibility tests in CI.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -226592,6 +227668,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:graalvm",
+        "target_id": "tech:truffleruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby implements Ruby on the GraalVM runtime, bringing Ruby code to GraalVM polyglot execution.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:jruby",
         "target_id": "tech:truffleruby",
@@ -231584,7 +232672,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:nodriver",
+        "target_id": "tech:undetected-chromedriver",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nodriver is the official successor of Undetected-Chromedriver, rewritten as an asynchronous framework.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:undici": {
     "outgoing": [
@@ -234406,6 +235507,18 @@
         "target_version_range": null,
         "conditions": "V8 is the full-speed browser/server engine; Duktape trades speed for embeddability and size.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:graalvm",
+        "target_id": "tech:v8",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run JavaScript; GraalVM embeds its JavaScript engine in a polyglot JDK while V8 is the standalone engine behind Chrome and Node.js.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -238226,6 +239339,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:jan",
+        "target_id": "tech:vllm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jan is a desktop GUI for local models, while vLLM is a headless engine for serving models at scale.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -243768,6 +244893,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:lerna",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both support monorepos; Lerna focuses on versioning and publishing packages while Wireit focuses on caching npm-script task graphs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -245110,6 +246246,18 @@
         ]
       },
       {
+        "source_id": "tech:swiftpm",
+        "target_id": "tech:xcode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Xcode integrates Swift Package Manager for resolving and building package dependencies.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:visual-studio",
         "target_id": "tech:xcode",
         "relation": "alternative_to",
@@ -246167,7 +247315,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:actionlint",
+        "target_id": "tech:yamllint",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "actionlint checks GitHub Actions workflow semantics beyond generic YAML linting.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:yargs": {
     "outgoing": [
@@ -246955,6 +248116,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:buildroot",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yocto and Buildroot both build custom embedded Linux systems; Yocto uses layers and recipes while Buildroot uses a single build configuration.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -247434,6 +248606,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:byobu",
+        "target_id": "tech:zellij",
+        "relation": "alternative_to",
+        "conditions": "Both are terminal multiplexers; Byobu profiles tmux or Screen while Zellij is a standalone multiplexer.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:screen",
         "target_id": "tech:zellij",

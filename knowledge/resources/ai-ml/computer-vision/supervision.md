@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:supervision"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Supervision"
 aliases: ["supervision (Roboflow)"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/supervision"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/roboflow/supervision/blob/HEAD/README.md"
   repository: "https://github.com/roboflow/supervision"
   changelog: "https://github.com/roboflow/supervision/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Reusable CV plumbing (Detections, trackers, annotators, metrics, dataset conversion) around detector outputs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -116,79 +116,79 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The roboflow/supervision repository is MIT licensed and presents Supervision computer-vision utilities.", "source_url": "https://github.com/roboflow/supervision", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Supervision README documents Detections, trackers, annotators, and dataset workflows.", "source_url": "https://github.com/roboflow/supervision#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms supervision latest stable version 0.33.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/supervision/json","source_tier":"tier2_registry_advisory","version_scope":"0.33.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:supervision: versions.tracked_majors (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official roboflow/supervision release 0.33.2 confirms version 0.33.2 of Supervision.", source_url: "https://github.com/roboflow/supervision/releases/tag/0.33.2", source_tier: "tier1_official_primary", version_scope: "0.33.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official roboflow/supervision releases page publishes the 0.x release history for Supervision."
+    source_url: "https://github.com/roboflow/supervision/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists av as a dependency, supporting the requires relationship with tech:av."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:av for tech:supervision: PyPI requires_dist of supervision@0.33.3: av>=15.1 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists defusedxml as a dependency, supporting the requires relationship with tech:defusedxml."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:supervision: PyPI requires_dist of supervision@0.33.3: defusedxml>=0.7.1 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists matplotlib as a dependency, supporting the requires relationship with tech:matplotlib."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:supervision: PyPI requires_dist of supervision@0.33.3: matplotlib>=3.6 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists numpy as a dependency, supporting the requires relationship with tech:numpy."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:supervision: PyPI requires_dist of supervision@0.33.3: numpy>=1.21.2 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists pillow as a dependency, supporting the requires relationship with tech:pillow."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:supervision: PyPI requires_dist of supervision@0.33.3: pillow>=10.4 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists pyyaml as a dependency, supporting the requires relationship with tech:pyyaml."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:supervision: PyPI requires_dist of supervision@0.33.3: pyyaml>=5.3 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists requests as a dependency, supporting the requires relationship with tech:requests."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:supervision: PyPI requires_dist of supervision@0.33.3: requests>=2.26 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists scipy as a dependency, supporting the requires relationship with tech:scipy."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:supervision: PyPI requires_dist of supervision@0.33.3: scipy>=1.10 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists tqdm as a dependency, supporting the requires relationship with tech:tqdm."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:supervision: PyPI requires_dist of supervision@0.33.3: tqdm>=4.62.3 (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists rasterio as a dependency, supporting the requires relationship with tech:rasterio."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:rasterio for tech:supervision: PyPI requires_dist of supervision@0.33.3: rasterio>=1.3; extra == "geotiff" (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official roboflow/supervision pyproject.toml manifest lists pandas as a dependency, supporting the requires relationship with tech:pandas."
+    source_url: "https://github.com/roboflow/supervision/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:supervision: PyPI requires_dist of supervision@0.33.3: pandas>=2; extra == "metrics" (source: https://pypi.org/pypi/supervision/json).'
-    source_url: https://pypi.org/pypi/supervision/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "API surface (Detections/trackers/annotators) evolves across releases; pin supervision with detector framework versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:claude-code-templates
-record_revision: 1
+record_revision: 2
 kind: agent_skill
 name: Claude Code Templates
 aliases:
@@ -50,13 +50,16 @@ software_status:
   note: Community registry/CLI (aitmpl.com); component entries come from many authors.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: 1.29.7
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You want a browsable Claude Code component catalog with one-command installs.
@@ -87,6 +90,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The skills in this collection are packaged for use with Claude Code and compatible agent harnesses."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -106,6 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official davila7/claude-code-templates LICENSE file presents the MIT terms governing the project codebase."
+  source_url: "https://github.com/davila7/claude-code-templates/blob/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Individual catalog components carry their own licences; the MIT licence covers the catalog/CLI repository.
 - No release version was recorded during verification; the CLI is consumed as @latest.

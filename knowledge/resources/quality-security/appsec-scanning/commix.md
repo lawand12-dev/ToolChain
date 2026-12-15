@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:commix"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Commix"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "commixproject/commix"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/commixproject/commix/blob/HEAD/README.md"
   repository: "https://github.com/commixproject/commix"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Automated OS command-injection tester: sends targeted payloads to in-scope parameters, detects execution via time/response and out-of-band behaviours, and reports exploitable parameters."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:sqlmap", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Commix's OS command-injection testing with SQLMap's SQL-injection testing for authorised assessments; they target different injection classes.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:owasp-zap", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Use proxy/DAST discovery such as OWASP ZAP to map in-scope parameters, then Commix for focused authorised command-injection confirmation.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nmap", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Nmap host and port discovery can scope targets before authorised Commix command-injection testing.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -64,13 +65,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Commix is released on GitHub under the GNU General Public License version 3 (LICENSE file in the official repository).", source_url: "https://github.com/commixproject/commix", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Commix repository describes an automated command-injection tester for web applications with CLI usage for testing in-scope parameters.", source_url: "https://github.com/commixproject/commix", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms commixproject/commix latest stable version 4.1 (accessed 2026-12-12).","source_url":"https://github.com/commixproject/commix/releases/tag/v4.1","source_tier":"tier2_registry_advisory","version_scope":"4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:commix: versions.tracked_majors (source: https://github.com/commixproject/commix/releases).'
-    source_url: https://github.com/commixproject/commix/releases
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official commixproject/commix release v4.1 publishes Commix version 4.1.", "source_url": "https://github.com/commixproject/commix/releases/tag/v4.1", "source_tier": "tier1_official_primary", "version_scope": "4.1", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official commixproject/commix releases page publishes the Commix release history used for tracked majors."
+    source_url: "https://github.com/commixproject/commix/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Commix version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Technique coverage (blind/time/out-of-band options) and flags change between releases; verify CLI options for the pinned version before an engagement."

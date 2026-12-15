@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jan"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Jan"
 aliases: ["Jan AI"]
@@ -39,13 +39,16 @@ software_status:
   note: "Desktop local-LLM app with offline chat and an OpenAI-compatible local server; pin app and model revisions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {"statement": "You want a graphical offline desktop app to browse, download, and chat with local LLMs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:lm-studio", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Desktop local-LLM GUI alternative with a different licence and workflow focus.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ollama", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "CLI-first local runtime alternative to Jan's graphical desktop workflow.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Jan is a desktop GUI for local models, while vLLM is a headless engine for serving models at scale.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,6 +71,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The jan-ai/jan repository is AGPL-3.0 licensed and presents Jan as an open-source local AI desktop application.", "source_url": "https://github.com/jan-ai/jan", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Jan documentation covers installing the desktop app and running local models offline.", "source_url": "https://jan.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official Jan desktop documentation covers installing the Jan desktop app and using local models offline.", "source_url": "https://jan.ai/docs/desktop", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
 unknowns:
   - "Supported model formats, local-server options, and GPU backends vary by app release; pin app and model revisions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

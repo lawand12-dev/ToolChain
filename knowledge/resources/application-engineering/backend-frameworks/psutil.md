@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:psutil"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "psutil"
 aliases: []
@@ -95,7 +95,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official giampaolo/psutil release v7.2.2 confirms latest stable version 7.2.2.", source_url: "https://github.com/giampaolo/psutil/releases/tag/v7.2.2", source_tier: "tier1_official_primary", version_scope: "7.2.2", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 423,581,468 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/psutil", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official giampaolo/psutil README at v7.2.2 presents psutil as a cross-platform library for system monitoring and profiling.", source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/README.rst", source_tier: "tier1_official_primary", version_scope: "7.2.2", observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official giampaolo/psutil LICENSE file states BSD-3-Clause terms for psutil.", source_url: "https://raw.githubusercontent.com/giampaolo/psutil/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/giampaolo/psutil", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-005", claim: "Official giampaolo/psutil release v7.2.2 confirms latest stable version 7.2.2.", source_url: "https://github.com/giampaolo/psutil/releases/tag/v7.2.2", source_tier: "tier1_official_primary", version_scope: "7.2.2", observed_at: "2026-12-15"}

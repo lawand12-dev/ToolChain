@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wireit"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Wireit"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Google", "type": "company", "url": "https://github.com/goo
 external_ids: {"github_repo": "google/wireit"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/google/wireit/blob/HEAD/README.md"
   repository: "https://github.com/google/wireit"
   changelog: "https://github.com/google/wireit/releases"
   pricing: null
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Configures via package.json `wireit` keys wrapping existing npm scripts; no lockfile replacement."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "0.15.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "0.15.0", "lts": null, "tracked_majors": [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "Your npm-workspace monorepo needs incremental caching and parallel task graphs without leaving package.json."
@@ -41,6 +41,7 @@ fit:
 relationships:
   - {"target_id": "tech:turborepo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Turborepo offers similar task caching plus remote cache; Wireit keeps config inside package.json scripts.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Nx adds generators/plugins and richer tooling; Wireit focuses only on npm-script graphs and caching.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:lerna", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both support monorepos; Lerna focuses on versioning and publishing packages while Wireit focuses on caching npm-script task graphs.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Wireit runs your npm scripts; review script commands and cache directories like any build definition in CI."}
 evidence:
   - {"id": "ev-001", "claim": "The google/wireit repository LICENSE states Wireit is distributed under the Apache License 2.0.", "source_url": "https://github.com/google/wireit/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
