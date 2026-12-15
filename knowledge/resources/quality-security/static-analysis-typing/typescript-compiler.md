@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typescript-compiler"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "TypeScript Compiler (tsc)"
 aliases: ["typescript-compiler-cli"]
@@ -39,13 +39,13 @@ software_status:
   note: "Ships with the typescript package; repository record lives at tech:typescript to keep one canonical repo entry. tsc --noEmit is the standard CI type gate when a bundler emits JS."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "7.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A TypeScript project needs authoritative type checking, declaration emit, or project-reference builds via tsconfig.json in CI."
@@ -71,6 +71,13 @@ relationships:
     conditions: "Pair tsc --noEmit type checking with Biome lint/format in the same CI gate."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:eslint"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ESLint with type-aware rules complements tsc type checking in the same lint and CI gate."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -90,12 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms typescript latest stable version 7.0.2 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/typescript
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official microsoft/TypeScript release v7.0.2 confirms TypeScript 7.0.2, the recorded latest stable version."
+    source_url: "https://github.com/microsoft/TypeScript/releases/tag/v7.0.2"
+    source_tier: "tier1_official_primary"
     version_scope: "7.0.2"
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable TypeScript version was not pinned here (see tech:typescript); pin the typescript package version per project."
   - "Native-port (tsgo/7.x) CLI flags versus classic tsc may differ; verify flags for the pinned major."
