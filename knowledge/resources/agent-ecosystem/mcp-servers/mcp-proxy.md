@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mcp-proxy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "mcp-proxy"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.11.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "6.11.8", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2024-12-29"}, {major: "2", status: "unknown", released_at: "2024-12-31"}, {major: "3", status: "unknown", released_at: "2025-05-21"}, {major: "4", status: "unknown", released_at: "2025-06-07"}, {major: "5", status: "unknown", released_at: "2025-06-10"}, {major: "6", status: "current", released_at: "2025-12-27"}]}
 fit:
   use_when:
@@ -46,34 +46,39 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: tech:modelcontextprotocol-sdk
+    relation: works_with
+    conditions: "mcp-proxy proxies Model Context Protocol traffic between SDK clients and stdio servers using HTTP and SSE transports."
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists mcp-proxy version 6.11.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mcp-proxy", "source_tier": "tier2_registry_advisory", "version_scope": "6.11.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 946,289 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/mcp-proxy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mcp-proxy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/punkpeye/mcp-proxy).'
-    source_url: https://github.com/punkpeye/mcp-proxy
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official punkpeye/mcp-proxy LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/punkpeye/mcp-proxy/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official punkpeye/mcp-proxy release v6.11.8 confirms version 6.11.8 of mcp-proxy is published.", source_url: "https://github.com/punkpeye/mcp-proxy/releases/tag/v6.11.8", source_tier: "tier1_official_primary", version_scope: "6.11.8", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official punkpeye/mcp-proxy README describes MCP Proxy as a TypeScript streamable HTTP and SSE proxy for MCP servers that use stdio transport."
+    source_url: "https://raw.githubusercontent.com/punkpeye/mcp-proxy/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-client for tech:mcp-proxy: npm registry dependencies of mcp-proxy@6.11.8: @modelcontextprotocol/client ^2.4.0 (source: https://registry.npmjs.org/mcp-proxy).'
-    source_url: https://registry.npmjs.org/mcp-proxy
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official punkpeye/mcp-proxy repository is the source repository for the mcp-proxy MCP server proxy."
+    source_url: "https://github.com/punkpeye/mcp-proxy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:mcp-proxy: npm registry dependencies of mcp-proxy@6.11.8: @modelcontextprotocol/server ^2.4.0 (source: https://registry.npmjs.org/mcp-proxy).'
-    source_url: https://registry.npmjs.org/mcp-proxy
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:mcp-proxy: versions.tracked_majors (source: https://github.com/punkpeye/mcp-proxy/releases).'
-    source_url: https://github.com/punkpeye/mcp-proxy/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official punkpeye/mcp-proxy releases page publishes the 6.x release history for mcp-proxy."
+    source_url: "https://github.com/punkpeye/mcp-proxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official punkpeye/mcp-proxy tags page lists the v6.11.8 tag for mcp-proxy."
+    source_url: "https://github.com/punkpeye/mcp-proxy/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.11.8"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/punkpeye/mcp-proxy). README for punkpeye/mcp-proxy describes “A TypeScript SSE proxy for MCP servers that use stdio transport.” (heading: MCP Proxy); install token…'
     source_url: https://github.com/punkpeye/mcp-proxy

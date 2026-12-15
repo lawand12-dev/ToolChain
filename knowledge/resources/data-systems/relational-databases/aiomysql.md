@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiomysql"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiomysql"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.3.2", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2015-02-17"}]}
 fit:
   use_when:
@@ -46,30 +46,37 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
+  - target_id: "tech:mysql"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiomysql provides access to MySQL databases from asyncio Python applications."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiomysql version 0.3.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiomysql/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.3.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,585,561 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/aiomysql", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiomysql/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms aiomysql module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiomysql/json","source_tier":"tier2_registry_advisory","version_scope":"0.3.2","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:aiomysql: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/aio-libs/aiomysql).'
-    source_url: https://github.com/aio-libs/aiomysql
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official aio-libs/aiomysql LICENSE file states MIT License terms for aiomysql.", source_url: "https://raw.githubusercontent.com/aio-libs/aiomysql/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aio-libs/aiomysql release v0.3.2 confirms aiomysql version 0.3.2.", source_url: "https://github.com/aio-libs/aiomysql/releases/tag/v0.3.2", source_tier: "tier1_official_primary", version_scope: "0.3.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aio-libs/aiomysql repository presents aiomysql: a driver for accessing a MySQL database from the asyncio framework.", source_url: "https://github.com/aio-libs/aiomysql", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official aiomysql documentation describes a driver for accessing a MySQL database from the asyncio framework.", source_url: "https://aiomysql.aio-libs.org", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aio-libs/aiomysql repository is the canonical source repository for aiomysql."
+    source_url: "https://github.com/aio-libs/aiomysql"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:aiomysql: PyPI requires_dist of aiomysql@0.3.2: PyMySQL>=1.0 (source: https://pypi.org/pypi/aiomysql/json).'
-    source_url: https://pypi.org/pypi/aiomysql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aiomysql repository describes aiomysql as a MySQL driver for asyncio that reuses most parts of PyMySQL."
+    source_url: "https://github.com/aio-libs/aiomysql"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:aiomysql: PyPI requires_dist of aiomysql@0.3.2: sqlalchemy<1.4,>=1.3; extra == "sa" (source: https://pypi.org/pypi/aiomysql/json).'
-    source_url: https://pypi.org/pypi/aiomysql/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aiomysql documentation describes accessing MySQL databases from asyncio applications."
+    source_url: "https://aiomysql.aio-libs.org"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/aio-libs/aiomysql). README.rst: ''aiomysql is a "driver" for accessing a MySQL database from the asyncio (PEP-3156/tulip) framework. It depends on and reuses most parts o…'
     source_url: https://github.com/aio-libs/aiomysql

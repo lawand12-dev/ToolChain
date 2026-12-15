@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langchain-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "LangChain Core (JS)"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.5.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.5.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-11-22"}, {major: "1", status: "current", released_at: "2025-10-17"}]}
 fit:
   use_when:
@@ -46,29 +46,34 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: tech:langchain
+    relation: works_with
+    conditions: "@langchain/core provides the core abstractions and schemas used by the LangChain.js framework."
+    status: verified
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @langchain/core version 1.5.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@langchain%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "1.5.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,538,138 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@langchain%2Fcore", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @langchain/core module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40langchain%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"1.5.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:langchain-core: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40langchain%2Fcore).'
-    source_url: https://registry.npmjs.org/%40langchain%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official langchain-ai/langchainjs LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/langchain-ai/langchainjs/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official langchain-ai/langchainjs release @langchain/core@1.5.4 confirms version 1.5.4 of @langchain/core is published.", source_url: "https://github.com/langchain-ai/langchainjs/releases/tag/%40langchain%2Fcore%401.5.4", source_tier: "tier1_official_primary", version_scope: "1.5.4", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official langchain-ai/langchainjs README presents LangChain.js, the JavaScript framework whose monorepo contains the @langchain/core package.", source_url: "https://raw.githubusercontent.com/langchain-ai/langchainjs/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official langchain-ai/langchainjs repository is the monorepo source repository containing the @langchain/core package."
+    source_url: "https://github.com/langchain-ai/langchainjs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:p-queue for tech:langchain-core: npm registry dependencies of @langchain/core@1.5.4: ^6.6.2 (source: https://registry.npmjs.org/%40langchain%2Fcore).'
-    source_url: https://registry.npmjs.org/%40langchain%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:langchain-core: npm registry dependencies of @langchain/core@1.5.4: ^4.6.6 (source: https://registry.npmjs.org/%40langchain%2Fcore).'
-    source_url: https://registry.npmjs.org/%40langchain%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official langchain-ai/langchainjs releases page publishes the 1.x release history for @langchain/core."
+    source_url: "https://github.com/langchain-ai/langchainjs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official langchain-ai/langchainjs tags page lists the @langchain/core@1.5.4 tag for @langchain/core."
+    source_url: "https://github.com/langchain-ai/langchainjs/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

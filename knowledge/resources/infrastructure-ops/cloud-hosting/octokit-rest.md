@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:octokit-rest"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@octokit/rest"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 22.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"22.0.1","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2018-01-17"},{"major":"15","status":"eol","released_at":"2018-02-17","snapshot_path":"knowledge/versions/tech-octokit-rest/15.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"16","status":"eol","released_at":"2018-11-17","snapshot_path":"knowledge/versions/tech-octokit-rest/16.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"17","status":"eol","released_at":"2020-02-19","snapshot_path":"knowledge/versions/tech-octokit-rest/17.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"18","status":"eol","released_at":"2020-06-11","snapshot_path":"knowledge/versions/tech-octokit-rest/18.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"19","status":"eol","released_at":"2022-07-07","snapshot_path":"knowledge/versions/tech-octokit-rest/19.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"20","status":"unknown","released_at":"2023-07-11"},{"major":"21","status":"unknown","released_at":"2024-06-20"},{"major":"22","status":"current","released_at":"2025-05-25"}]}
 fit:
   use_when:
@@ -40,36 +40,37 @@ fit:
 relationships:
   - {"target_id": "tech:octokit-core", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:octokit-plugin-paginate-rest", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Both are Octokit REST client packages, with @octokit/rest exposing octokit.rest endpoint methods per the evidence and the paginate plugin catalog record describing pagination of REST API endpoint responses on the same client.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@octokit/rest is a JavaScript and Node.js client for the GitHub REST API.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @octokit/rest version 22.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@octokit%2frest", "source_tier": "tier2_registry_advisory", "version_scope": "22.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 30,300,215 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@octokit/rest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official octokit/rest.js LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/octokit/rest.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official octokit/rest.js release v22.0.1 confirms version 22.0.1 of @octokit/rest is published.", source_url: "https://github.com/octokit/rest.js/releases/tag/v22.0.1", source_tier: "tier1_official_primary", version_scope: "22.0.1", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:octokit-core documented: @octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.", "source_url": "https://github.com/octokit/rest.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @octokit/rest module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40octokit%2Frest","source_tier":"tier2_registry_advisory","version_scope":"22.0.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:octokit-rest: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40octokit%2Frest).'
-    source_url: https://registry.npmjs.org/%40octokit%2Frest
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official octokit/rest.js README presents rest.js as a GitHub REST API client for JavaScript, published as @octokit/rest.", source_url: "https://raw.githubusercontent.com/octokit/rest.js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official Octokit REST.js documentation presents @octokit/rest as a GitHub REST API client for JavaScript."
+    source_url: "https://octokit.github.io/rest.js/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40octokit%2Frest). npm time: major 14 last published 2018-02-09; major 17 first published 2020-02-03; zero publishes since || npm time: major 15…'
-    source_url: https://registry.npmjs.org/%40octokit%2Frest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official octokit/rest.js releases page publishes the 22.x release history for @octokit/rest."
+    source_url: "https://github.com/octokit/rest.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@octokit/rest). Registry channel=registry (npm package page for @octokit/rest; spec.package_name matches): ''> GitHub REST API client for JavaScript''; usage ta…'
     source_url: https://www.npmjs.com/package/@octokit/rest
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://registry.npmjs.org/%40octokit%2Frest). (c) npm registry GET https://registry.npmjs.org/%40octokit%2Frest: dist-tags.latest=''22.0.1'' versions[''22.0.1''].r…'
-    source_url: https://registry.npmjs.org/%40octokit%2Frest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official octokit/rest.js tags page lists the v22.0.1 tag for @octokit/rest."
+    source_url: "https://github.com/octokit/rest.js/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.0.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

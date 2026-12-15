@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hono-node-server"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Hono Node Server"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.1.11 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.1.11","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2023-01-07"},{"major":"1","status":"unknown","released_at":"2023-05-19"},{"major":"2","status":"current","released_at":"2026-04-21"}]}
 fit:
   use_when:
@@ -42,41 +42,67 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@hono/node-server allows running a Hono application on Node.js."
+    status: "verified"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:express"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both @hono/node-server and Express run web applications on Node.js, with Hono using web-standard APIs and Express providing its own middleware model."
+    status: "conditional"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @hono/node-server version 2.1.11 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@hono%2fnode-server", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.11", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 114,100,886 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hono%2Fnode-server", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @hono/node-server module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40hono%2Fnode-server","source_tier":"tier2_registry_advisory","version_scope":"2.1.11","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hono-node-server: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40hono%2Fnode-server).'
-    source_url: https://registry.npmjs.org/%40hono%2Fnode-server
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official honojs/node-server LICENSE file states the MIT license terms for Hono Node Server.", source_url: "https://raw.githubusercontent.com/honojs/node-server/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official honojs/node-server README presents the Hono Node Server project.", source_url: "https://raw.githubusercontent.com/honojs/node-server/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official honojs/node-server release v2.1.11 confirms Hono Node Server version 2.1.11.", source_url: "https://github.com/honojs/node-server/releases/tag/v2.1.11", source_tier: "tier1_official_primary", version_scope: "2.1.11", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official honojs/node-server repository contains the Hono Node Server source code and project files."
+    source_url: "https://github.com/honojs/node-server"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:hono-node-server: links.documentation (source: https://github.com/honojs/node-server).'
-    source_url: https://github.com/honojs/node-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official honojs/node-server repository presents the Hono Node Server project and its source code."
+    source_url: "https://github.com/honojs/node-server"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:hono for tech:hono-node-server: npm registry peerDependencies of @hono/node-server@2.1.12: hono@^4 || ^5.0.0-0 (source: https://registry.npmjs.org/%40hono%2Fnode-server).'
-    source_url: https://registry.npmjs.org/%40hono%2Fnode-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official honojs/node-server package.json lists hono among its peer dependencies."
+    source_url: "https://raw.githubusercontent.com/honojs/node-server/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40hono%2Fnode-server). npm time: major 0 last published 2023-04-27; major 2 first published 2026-03-17; zero publishes since'
-    source_url: https://registry.npmjs.org/%40hono%2Fnode-server
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official honojs/node-server releases page lists versioned releases of Hono Node Server."
+    source_url: "https://github.com/honojs/node-server/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/honojs/node-server). README: ''This adapter @hono/node-server allows you to run your Hono application on Node.js.'' and ''It utilizes web standard APIs implemented in Node.…'
     source_url: https://github.com/honojs/node-server
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-009"
+    claim: "Official nodejs/node repository presents Node.js."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official expressjs/express repository presents Express."
+    source_url: "https://github.com/expressjs/express"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

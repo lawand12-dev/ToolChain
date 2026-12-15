@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:distro"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "distro"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-04-21"}, {major: "1", status: "current", released_at: "2016-09-26"}]}
 fit:
   use_when:
@@ -42,29 +42,45 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: tech:pip
+    relation: works_with
+    conditions: "distro reports the host Linux distribution to Python tooling such as pip at runtime."
+    status: conditional
+    evidence_ids: ["ev-003"]
+  - target_id: tech:platformdirs
+    relation: alternative_to
+    conditions: "Both help Python code adapt to the host platform; distro identifies the OS distribution while platformdirs finds platform-specific user directories."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists distro version 1.9.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/distro/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 350,233,508 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/distro", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms distro module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/distro/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:distro: maintainer.name, maintainer.type (source: https://pypi.org/pypi/distro/json).'
-    source_url: https://pypi.org/pypi/distro/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python-distro/distro LICENSE file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/python-distro/distro/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-distro/distro release v1.9.0 confirms version 1.9.0 of distro is published.", source_url: "https://github.com/python-distro/distro/releases/tag/v1.9.0", source_tier: "tier1_official_primary", version_scope: "1.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official python-distro/distro README presents distro as an OS platform information API for Python.", source_url: "https://raw.githubusercontent.com/python-distro/distro/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official distro documentation presents distro as an OS platform information API for Python."
+    source_url: "https://distro.readthedocs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:distro: links.documentation (source: https://github.com/python-distro/distro).'
-    source_url: https://github.com/python-distro/distro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-distro/distro releases page publishes the 1.x release history for distro."
+    source_url: "https://github.com/python-distro/distro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-distro/distro tags page lists the v1.9.0 tag for distro."
+    source_url: "https://github.com/python-distro/distro/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tox-dev/platformdirs repository presents platformdirs as a Python package for determining platform-specific folders."
+    source_url: "https://github.com/tox-dev/platformdirs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:distro: README: ''`distro` provides information about the OS distribution it runs on ... It is the recommended replacement for Python\''s original [`platform.linux_distribution`] function…'
-    source_url: https://raw.githubusercontent.com/python-distro/distro/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

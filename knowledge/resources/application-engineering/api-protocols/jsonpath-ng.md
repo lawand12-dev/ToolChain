@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsonpath-ng"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "jsonpath-ng"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.17.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2017-03-12"}]}
 fit:
   use_when:
@@ -42,29 +42,51 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: tech:jq
+    relation: alternative_to
+    conditions: "Both query JSON data; jsonpath-ng uses JSONPath expressions in Python while jq is a command-line JSON processor with its own filter language."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
+  - target_id: tech:orjson
+    relation: works_with
+    conditions: "jsonpath-ng queries JSON documents that Python applications commonly parse from JSON text with libraries such as orjson."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists jsonpath-ng version 1.17.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jsonpath-ng/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.17.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 68,738,655 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/jsonpath-ng", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms jsonpath-ng module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jsonpath-ng/json","source_tier":"tier2_registry_advisory","version_scope":"1.17.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jsonpath-ng: versions.tracked_majors (source: https://pypi.org/pypi/jsonpath-ng/json).'
-    source_url: https://pypi.org/pypi/jsonpath-ng/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jsonpath-ng/jsonpath-ng LICENSE file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/jsonpath-ng/jsonpath-ng/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jsonpath-ng/jsonpath-ng release v1.17.0 confirms version 1.17.0 of jsonpath-ng is published.", source_url: "https://github.com/jsonpath-ng/jsonpath-ng/releases/tag/v1.17.0", source_tier: "tier1_official_primary", version_scope: "1.17.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jsonpath-ng documentation presents jsonpath-ng as a JSONPath library for Python.", source_url: "https://jsonpath-ng.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jsonpath-ng/jsonpath-ng repository is the source repository for the jsonpath-ng Python library."
+    source_url: "https://github.com/jsonpath-ng/jsonpath-ng"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:jsonpath-ng: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jsonpath-ng/jsonpath-ng).'
-    source_url: https://github.com/jsonpath-ng/jsonpath-ng
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jsonpath-ng/jsonpath-ng releases page publishes the 1.x release history for jsonpath-ng."
+    source_url: "https://github.com/jsonpath-ng/jsonpath-ng/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jsonpath-ng/jsonpath-ng tags page lists the v1.17.0 tag for jsonpath-ng."
+    source_url: "https://github.com/jsonpath-ng/jsonpath-ng/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jqlang/jq repository presents jq as a command-line JSON processor for querying and transforming JSON."
+    source_url: "https://github.com/jqlang/jq"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:jsonpath-ng: README: ''jsonpath-ng is a JSONPath library for Python'' (source: https://raw.githubusercontent.com/jsonpath-ng/jsonpath-ng/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/jsonpath-ng/jsonpath-ng/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ijl/orjson repository presents orjson as a fast JSON parser and serializer for Python."
+    source_url: "https://github.com/ijl/orjson"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

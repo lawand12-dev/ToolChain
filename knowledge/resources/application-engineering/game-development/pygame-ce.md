@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pygame-ce"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pygame-ce"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.5.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.5.8", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2023-02-13"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: alternative_to
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pygame-ce is a Python multimedia library installed from PyPI."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:pyglet"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pygame-ce and pyglet are both Python libraries for multimedia and game development; pygame-ce is a pygame fork built on SDL."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pygame-ce version 2.5.8 under license GNU Library or Lesser General Public License (LGPL) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pygame-ce/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 881,609 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/pygame-ce", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pygame-ce module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pygame-ce/json","source_tier":"tier2_registry_advisory","version_scope":"2.5.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pygame-ce: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pygame-ce/json).'
-    source_url: https://pypi.org/pypi/pygame-ce/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pygame-ce docs/LGPL.txt file states GNU Lesser General Public License version 2.1 terms for pygame-ce.", source_url: "https://raw.githubusercontent.com/pygame-community/pygame-ce/HEAD/docs/LGPL.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pygame-community/pygame-ce release 2.5.8 confirms pygame-ce version 2.5.8.", source_url: "https://github.com/pygame-community/pygame-ce/releases/tag/2.5.8", source_tier: "tier1_official_primary", version_scope: "2.5.8", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pygame-community/pygame-ce repository presents pygame-ce: a free open-source Python library for multimedia applications built on SDL.", source_url: "https://github.com/pygame-community/pygame-ce", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pygame-ce documentation describes a free open-source Python library for multimedia applications built on SDL."
+    source_url: "https://pyga.me/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pygame-ce: links.documentation (source: https://github.com/pygame-community/pygame-ce).'
-    source_url: https://github.com/pygame-community/pygame-ce
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pygame-community/pygame-ce repository is the canonical source repository for pygame-ce."
+    source_url: "https://github.com/pygame-community/pygame-ce"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship alternative_to tech:pygame for tech:pygame-ce: README: "It is a fork of the upstream pygame project by its former core developers ... aims to offer more frequent releases, continuous bugfixes and enhancements" (source:…'
-    source_url: https://raw.githubusercontent.com/pygame-community/pygame-ce/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pygame-ce README describes pygame-ce as a fork of the upstream pygame project by its former core developers."
+    source_url: "https://raw.githubusercontent.com/pygame-community/pygame-ce/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://pyga.me/). Official pygame-ce site: ''pygame - Community Edition is a free open-source Python library for multimedia applications (like games). Built on top of the excellent SDL lib…'
     source_url: https://pyga.me/

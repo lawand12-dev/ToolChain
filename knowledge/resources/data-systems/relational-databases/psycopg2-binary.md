@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:psycopg2-binary"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "psycopg2-binary"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.9.13 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.9.13", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2018-01-29"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "psycopg2-binary is a Python PostgreSQL adapter installed from PyPI."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:psycopg"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "psycopg2-binary and psycopg are both Python PostgreSQL adapters; psycopg2-binary ships prebuilt wheels for psycopg2 while psycopg is the successor package."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists psycopg2-binary version 2.9.13 under license LGPL-2.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/psycopg2-binary/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.9.13", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 236,376,317 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/psycopg2-binary", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms psycopg2-binary module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psycopg2-binary/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.13","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:psycopg2-binary: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/psycopg2-binary/json).'
-    source_url: https://pypi.org/pypi/psycopg2-binary/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official psycopg/psycopg2 LICENSE file states GNU Lesser General Public License terms for psycopg2.", source_url: "https://raw.githubusercontent.com/psycopg/psycopg2/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official psycopg/psycopg2 release 2.9.13 confirms psycopg2-binary version 2.9.13.", source_url: "https://github.com/psycopg/psycopg2/releases/tag/2.9.13", source_tier: "tier1_official_primary", version_scope: "2.9.13", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official psycopg/psycopg2 repository presents psycopg2-binary: the psycopg2 Python-PostgreSQL database adapter.", source_url: "https://github.com/psycopg/psycopg2", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official psycopg2-binary documentation describes the psycopg2 Python-PostgreSQL database adapter."
+    source_url: "https://www.psycopg.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:psycopg2-binary: links.documentation (source: https://github.com/psycopg/psycopg2).'
-    source_url: https://github.com/psycopg/psycopg2
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official psycopg/psycopg2 repository is the canonical source repository for psycopg2-binary."
+    source_url: "https://github.com/psycopg/psycopg2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:postgresql for tech:psycopg2-binary: README title: "psycopg2 - Python-PostgreSQL Database Adapter"; "the most popular PostgreSQL database adapter for the Python programming language". (source:…'
-    source_url: https://raw.githubusercontent.com/psycopg/psycopg2/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official psycopg2 README describes psycopg2 as the most popular PostgreSQL database adapter for Python."
+    source_url: "https://raw.githubusercontent.com/psycopg/psycopg2/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jest-extended"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "jest-extended"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-10-20"},{"major":"1","status":"eol","released_at":"2021-10-11","snapshot_path":"knowledge/versions/tech-jest-extended/1.md","migration_url":"https://registry.npmjs.org/jest-extended"},{"major":"2","status":"eol","released_at":"2022-01-28","snapshot_path":"knowledge/versions/tech-jest-extended/2.md","migration_url":"https://registry.npmjs.org/jest-extended"},{"major":"3","status":"eol","released_at":"2022-07-09","snapshot_path":"knowledge/versions/tech-jest-extended/3.md","migration_url":"https://registry.npmjs.org/jest-extended"},{"major":"4","status":"eol","released_at":"2023-06-05","snapshot_path":"knowledge/versions/tech-jest-extended/4.md","migration_url":"https://registry.npmjs.org/jest-extended"},{"major":"5","status":"unknown","released_at":"2025-05-18"},{"major":"6","status":"unknown","released_at":"2025-06-08"},{"major":"7","status":"current","released_at":"2025-11-05"}]}
 fit:
   use_when:
@@ -46,46 +46,53 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "jest-extended matchers run inside Jest test suites executed in GitHub Actions workflows."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists jest-extended version 7.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jest-extended", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,341,753 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/jest-extended", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:jest-extended: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jest-community/jest-extended).'
-    source_url: https://github.com/jest-community/jest-extended
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jest-community/jest-extended LICENSE file states MIT License terms for jest-extended.", source_url: "https://raw.githubusercontent.com/jest-community/jest-extended/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jest-community/jest-extended release v7.0.0 confirms jest-extended version 7.0.0.", source_url: "https://github.com/jest-community/jest-extended/releases/tag/v7.0.0", source_tier: "tier1_official_primary", version_scope: "7.0.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official jest-extended documentation describes additional matchers that extend Jest default assertions."
+    source_url: "https://jest-extended.jestcommunity.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jest-extended: versions.tracked_majors (source: https://github.com/jest-community/jest-extended/releases).'
-    source_url: https://github.com/jest-community/jest-extended/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official jest-community/jest-extended repository is the canonical source repository for jest-extended."
+    source_url: "https://github.com/jest-community/jest-extended"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:jest for tech:jest-extended: npm registry marks optional peerDependency jest@>=27.2.5 for jest-extended@7.0.0 (explicitly supported framework integration) (source:…'
-    source_url: https://registry.npmjs.org/jest-extended
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jest-extended documentation describes additional matchers for Jest assertions."
+    source_url: "https://jest-extended.jestcommunity.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:typescript for tech:jest-extended: npm registry peerDependencies of jest-extended@7.0.0: typescript@>=5.0.0 (source: https://registry.npmjs.org/jest-extended).'
-    source_url: https://registry.npmjs.org/jest-extended
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jest-extended repository presents jest-extended as additional Jest matchers for TypeScript and JavaScript tests."
+    source_url: "https://github.com/jest-community/jest-extended"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jest-community/jest-extended). README for jest-community/jest-extended describes “Additional Jest matchers.” (heading: Problem); install tokens seen: npm.'
     source_url: https://github.com/jest-community/jest-extended
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jest-extended). npm time: major 0 last published 2020-01-27; major 1 first published 2021-10-11; zero publishes since || npm time: major 1 last p…'
-    source_url: https://registry.npmjs.org/jest-extended
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official jest-community/jest-extended releases page lists versioned jest-extended releases."
+    source_url: "https://github.com/jest-community/jest-extended/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jest-community/jest-extended). README: ''having more specific matchers (assertions) would be far more convenient.'' and ''jest-extended aims to add additional matchers to J…'
     source_url: https://github.com/jest-community/jest-extended

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:msgpack"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "msgpack"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.2.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.2.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-01-06"}, {major: "1", status: "current", released_at: "2020-02-18"}]}
 fit:
   use_when:
@@ -42,35 +42,57 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: tech:ormsgpack
+    relation: alternative_to
+    conditions: "Both are Python MessagePack libraries for serializing data; msgpack provides CPython bindings while ormsgpack focuses on fast, correct serialization including dataclasses and datetimes."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-008"]
+  - target_id: tech:protobuf
+    relation: alternative_to
+    conditions: "Both are binary serialization formats for structured data; MessagePack is schemaless while Protocol Buffers uses .proto schema definitions."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists msgpack version 1.2.4 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/msgpack/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 242,156,664 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/msgpack", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms msgpack module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/msgpack/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:msgpack: versions.tracked_majors (source: https://pypi.org/pypi/msgpack/json).'
-    source_url: https://pypi.org/pypi/msgpack/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official msgpack/msgpack-python COPYING file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/msgpack/msgpack-python/HEAD/COPYING", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official msgpack/msgpack-python release v1.2.4 confirms version 1.2.4 of msgpack is published.", source_url: "https://github.com/msgpack/msgpack-python/releases/tag/v1.2.4", source_tier: "tier1_official_primary", version_scope: "1.2.4", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official msgpack/msgpack-python README presents MessagePack for Python, providing CPython bindings for reading and writing MessagePack data.", source_url: "https://raw.githubusercontent.com/msgpack/msgpack-python/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official msgpack-python documentation presents MessagePack for Python as an efficient format for data exchange between languages."
+    source_url: "https://msgpack-python.readthedocs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:msgpack: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/msgpack/msgpack-python).'
-    source_url: https://github.com/msgpack/msgpack-python
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:msgpack: README heading ''# MessagePack for Python'' + ''This package provides CPython bindings for reading and writing MessagePack data.'' (source:…'
-    source_url: https://raw.githubusercontent.com/msgpack/msgpack-python/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official msgpack/msgpack-python releases page publishes the 1.x release history for msgpack."
+    source_url: "https://github.com/msgpack/msgpack-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official msgpack/msgpack-python tags page lists the v1.2.4 tag for msgpack."
+    source_url: "https://github.com/msgpack/msgpack-python/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.4"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://msgpack-python.readthedocs.io/). Official msgpack-python docs: ''MessagePack is a efficient format for inter language data exchange.'''
     source_url: https://msgpack-python.readthedocs.io/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official ormsgpack/ormsgpack repository presents ormsgpack as a fast Python MessagePack library."
+    source_url: "https://github.com/ormsgpack/ormsgpack"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official protocolbuffers/protobuf repository presents Protocol Buffers as a language-neutral data serialization mechanism for structured data."
+    source_url: "https://github.com/protocolbuffers/protobuf"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

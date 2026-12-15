@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:validator"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "validator"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 13.15.35 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"13.15.35","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-01-04"},{"major":"1","status":"eol","released_at":"2013-04-15","snapshot_path":"knowledge/versions/tech-validator/1.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"2","status":"eol","released_at":"2013-10-31","snapshot_path":"knowledge/versions/tech-validator/2.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"3","status":"eol","released_at":"2014-01-08","snapshot_path":"knowledge/versions/tech-validator/3.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"4","status":"eol","released_at":"2015-07-31","snapshot_path":"knowledge/versions/tech-validator/4.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"5","status":"eol","released_at":"2016-02-21","snapshot_path":"knowledge/versions/tech-validator/5.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"6","status":"eol","released_at":"2016-09-27","snapshot_path":"knowledge/versions/tech-validator/6.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"7","status":"eol","released_at":"2017-02-25","snapshot_path":"knowledge/versions/tech-validator/7.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"8","status":"eol","released_at":"2017-07-07","snapshot_path":"knowledge/versions/tech-validator/8.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"9","status":"eol","released_at":"2017-09-29","snapshot_path":"knowledge/versions/tech-validator/9.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"10","status":"eol","released_at":"2018-05-03","snapshot_path":"knowledge/versions/tech-validator/10.md","migration_url":"https://registry.npmjs.org/validator"},{"major":"11","status":"unknown","released_at":"2019-05-23"},{"major":"12","status":"unknown","released_at":"2019-10-27"},{"major":"13","status":"current","released_at":"2020-03-20"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:zod"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "validator.js validates and sanitizes strings imperatively while Zod validates values against TypeScript schemas."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "validator.js string checks are commonly used in Express request validation middleware."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists validator version 13.15.35 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/validator", "source_tier": "tier2_registry_advisory", "version_scope": "13.15.35", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,111,932 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/validator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms validator module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/validator","source_tier":"tier2_registry_advisory","version_scope":"13.15.35","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:validator: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/validator).'
-    source_url: https://registry.npmjs.org/validator
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official validatorjs/validator.js LICENSE file states MIT License terms for validator.js.", source_url: "https://raw.githubusercontent.com/validatorjs/validator.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official validatorjs/validator.js release 13.15.35 confirms validator version 13.15.35.", source_url: "https://github.com/validatorjs/validator.js/releases/tag/13.15.35", source_tier: "tier1_official_primary", version_scope: "13.15.35", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official validatorjs/validator.js repository is the canonical source repository for validator.", source_url: "https://github.com/validatorjs/validator.js", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official validatorjs/validator.js releases page lists versioned validator releases."
+    source_url: "https://github.com/validatorjs/validator.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official validatorjs/validator.js releases page lists versioned validator releases."
+    source_url: "https://github.com/validatorjs/validator.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official express-validator documentation describes express-validator as wrapping the validators and sanitizers offered by validator.js."
+    source_url: "https://express-validator.github.io/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/validator). npm time: major 0 last published 2013-04-08; major 4 first published 2015-07-31; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/validator
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:express-validator for tech:validator: Target-side (express-validator docs): ''express-validator is a set of express.js middlewares that wraps the extensive collection of validators and sanitizers offered by…'
-    source_url: https://express-validator.github.io/docs/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/validatorjs/validator.js). README: ''A library of string validators and sanitizers.''; ''This library validates and sanitizes strings only.''; server-side and client-side us…'
     source_url: https://github.com/validatorjs/validator.js

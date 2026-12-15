@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:argon2"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Argon2"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.45.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.45.2", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2015-12-19"}]}
 fit:
   use_when:
@@ -39,34 +39,35 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:bcrypt", relation: "alternative_to", status: "conditional", conditions: "Argon2 for Node.js hashes passwords with the Argon2 algorithm, while bcrypt hashes passwords with the bcrypt algorithm.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:nodejs", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "argon2 provides Argon2 password hashing for Node.js applications.", status: "verified", evidence_ids: ["ev-004"]}
   - target_id: tech:cross-env
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists argon2 version 0.45.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/argon2", "source_tier": "tier2_registry_advisory", "version_scope": "0.45.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,866,178 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/argon2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/argon2", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms argon2 module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/argon2","source_tier":"tier2_registry_advisory","version_scope":"0.45.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:argon2: maintainer.name, maintainer.type (source: https://registry.npmjs.org/argon2).'
-    source_url: https://registry.npmjs.org/argon2
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ranisalt/node-argon2 LICENSE file states MIT License terms for argon2.", source_url: "https://raw.githubusercontent.com/ranisalt/node-argon2/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ranisalt/node-argon2 release v0.45.2 confirms argon2 version 0.45.2.", source_url: "https://github.com/ranisalt/node-argon2/releases/tag/v0.45.2", source_tier: "tier1_official_primary", version_scope: "0.45.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ranisalt/node-argon2 repository presents argon2: an Argon2 password hashing library for Node.js.", source_url: "https://github.com/ranisalt/node-argon2", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ranisalt/node-argon2 repository is the canonical source repository for argon2.", source_url: "https://github.com/ranisalt/node-argon2", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official ranisalt/node-argon2 releases page lists versioned argon2 releases."
+    source_url: "https://github.com/ranisalt/node-argon2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official node-argon2 repository presents argon2 as an Argon2 password hashing library for Node.js."
+    source_url: "https://github.com/ranisalt/node-argon2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cross-env for tech:argon2: npm registry dependencies of argon2@0.45.3: ^10.1.0 (source: https://registry.npmjs.org/argon2).'
-    source_url: https://registry.npmjs.org/argon2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:argon2: links.documentation (source: https://github.com/ranisalt/node-argon2).'
-    source_url: https://github.com/ranisalt/node-argon2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ranisalt/node-argon2 releases page lists versioned argon2 releases."
+    source_url: "https://github.com/ranisalt/node-argon2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

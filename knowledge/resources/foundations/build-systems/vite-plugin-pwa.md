@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vite-plugin-pwa"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "vite-plugin-pwa"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-10-27"}, {major: "1", status: "unknown", released_at: "2025-03-29"}, {major: "2", status: "current", released_at: "2026-10-03"}]}
 fit:
   use_when:
@@ -40,30 +40,45 @@ fit:
 relationships:
   - target_id: tech:debug
     relation: requires
+    conditions: "The vite-plugin-pwa package.json declares debug as a dependency."
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:vite"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "vite-plugin-pwa is a plugin for Vite that generates a service worker and web app manifest."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-008"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "vite-plugin-pwa runs as a Vite plugin in Node.js build processes."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists vite-plugin-pwa version 2.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vite-plugin-pwa", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,331,129 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vite-plugin-pwa", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:vite-plugin-pwa: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/vite-pwa/vite-plugin-pwa).'
-    source_url: https://github.com/vite-pwa/vite-plugin-pwa
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official vite-pwa/vite-plugin-pwa LICENSE file contains MIT License text for vite-plugin-pwa.", source_url: "https://github.com/vite-pwa/vite-plugin-pwa/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official vite-plugin-pwa repository presents a zero-config PWA plugin for Vite generating a service worker via Workbox.", source_url: "https://github.com/vite-pwa/vite-plugin-pwa", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official vite-pwa/vite-plugin-pwa repository contains the vite-plugin-pwa plugin source code."
+    source_url: "https://github.com/vite-pwa/vite-plugin-pwa"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:vite-plugin-pwa: npm registry dependencies of vite-plugin-pwa@2.0.0: debug ^4.3.6 (source: https://registry.npmjs.org/vite-plugin-pwa).'
-    source_url: https://registry.npmjs.org/vite-plugin-pwa
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official vite-plugin-pwa package.json declares debug ^4.3.6 as a dependency."
+    source_url: "https://github.com/vite-pwa/vite-plugin-pwa/blob/main/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:vite-plugin-pwa: versions.tracked_majors (source: https://github.com/vite-pwa/vite-plugin-pwa/releases).'
-    source_url: https://github.com/vite-pwa/vite-plugin-pwa/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vite-pwa/vite-plugin-pwa release v2.0.0 confirms vite-plugin-pwa version 2.0.0."
+    source_url: "https://github.com/vite-pwa/vite-plugin-pwa/releases/tag/v2.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.0"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vite-pwa/vite-plugin-pwa). README for vite-pwa/vite-plugin-pwa describes “Zero-config PWA for Vite.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/vite-pwa/vite-plugin-pwa
@@ -76,6 +91,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official Vite site presents Vite as next-generation frontend tooling and build tooling."
+    source_url: "https://vite.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

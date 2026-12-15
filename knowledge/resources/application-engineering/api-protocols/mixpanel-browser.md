@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mixpanel-browser"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Mixpanel Browser"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.87.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.87.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2015-10-02"}]}
 fit:
   use_when:
@@ -42,29 +42,51 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: tech:amplitude-analytics-browser
+    relation: alternative_to
+    conditions: "Both capture product analytics events in the browser; mixpanel-browser sends events to Mixpanel while Amplitude's browser SDK sends them to Amplitude."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
+  - target_id: tech:posthog
+    relation: alternative_to
+    conditions: "Both capture product analytics in the browser; mixpanel-browser targets Mixpanel hosted analytics while PostHog is an open-source all-in-one analytics suite."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists mixpanel-browser version 2.87.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mixpanel-browser", "source_tier": "tier2_registry_advisory", "version_scope": "2.87.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,384,901 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/mixpanel-browser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms mixpanel-browser module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mixpanel-browser","source_tier":"tier2_registry_advisory","version_scope":"2.87.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mixpanel-browser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/mixpanel-browser).'
-    source_url: https://registry.npmjs.org/mixpanel-browser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mixpanel/mixpanel-js LICENSE file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/mixpanel/mixpanel-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mixpanel/mixpanel-js release v2.87.0 confirms version 2.87.0 of mixpanel-browser is published.", source_url: "https://github.com/mixpanel/mixpanel-js/releases/tag/v2.87.0", source_tier: "tier1_official_primary", version_scope: "2.87.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official mixpanel/mixpanel-js README presents the Mixpanel JavaScript Library for capturing product analytics events in the browser.", source_url: "https://raw.githubusercontent.com/mixpanel/mixpanel-js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mixpanel/mixpanel-js repository is the source repository for the mixpanel-browser package."
+    source_url: "https://github.com/mixpanel/mixpanel-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mixpanel-browser: links.documentation (source: https://github.com/mixpanel/mixpanel-js).'
-    source_url: https://github.com/mixpanel/mixpanel-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mixpanel/mixpanel-js releases page publishes the 2.x release history for mixpanel-browser."
+    source_url: "https://github.com/mixpanel/mixpanel-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mixpanel/mixpanel-js tags page lists the v2.87.0 tag for mixpanel-browser."
+    source_url: "https://github.com/mixpanel/mixpanel-js/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.87.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official amplitude/amplitude-typescript repository presents the Amplitude browser analytics SDK for product analytics."
+    source_url: "https://github.com/amplitude/amplitude-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:mixpanel for tech:mixpanel-browser: README: ''The Mixpanel JavaScript Library is a set of methods attached to a global `mixpanel` object intended to be used by websites wishing to send data to Mixpanel…'
-    source_url: https://raw.githubusercontent.com/mixpanel/mixpanel-js/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official PostHog/posthog-js repository presents the PostHog JavaScript library, an open-source analytics suite client for the browser."
+    source_url: "https://github.com/PostHog/posthog-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

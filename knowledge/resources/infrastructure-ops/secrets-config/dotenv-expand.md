@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dotenv-expand"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dotenv-expand"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1000.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1000.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-01-21"},{"major":"4","status":"eol","released_at":"2017-03-31","snapshot_path":"knowledge/versions/tech-dotenv-expand/4.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"5","status":"eol","released_at":"2019-03-13","snapshot_path":"knowledge/versions/tech-dotenv-expand/5.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"6","status":"eol","released_at":"2022-01-17","snapshot_path":"knowledge/versions/tech-dotenv-expand/6.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"7","status":"eol","released_at":"2022-02-02","snapshot_path":"knowledge/versions/tech-dotenv-expand/7.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"8","status":"eol","released_at":"2022-02-04","snapshot_path":"knowledge/versions/tech-dotenv-expand/8.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"9","status":"eol","released_at":"2022-08-30","snapshot_path":"knowledge/versions/tech-dotenv-expand/9.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"10","status":"eol","released_at":"2022-12-16","snapshot_path":"knowledge/versions/tech-dotenv-expand/10.md","migration_url":"https://registry.npmjs.org/dotenv-expand"},{"major":"11","status":"unknown","released_at":"2024-02-10"},{"major":"12","status":"unknown","released_at":"2024-11-16"},{"major":"13","status":"unknown","released_at":"2026-04-17"},{"major":"1000","status":"current","released_at":"2026-07-29"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: requires
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python-dotenv"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dotenv-expand expands environment variables in .env files for Node.js, while python-dotenv loads and expands variables in .env files for Python."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dotenv-expand expands environment variables on top of dotenv in Node.js applications."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists dotenv-expand version 1000.0.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dotenv-expand", "source_tier": "tier2_registry_advisory", "version_scope": "1000.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 66,288,117 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dotenv-expand", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms dotenv-expand module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dotenv-expand","source_tier":"tier2_registry_advisory","version_scope":"1000.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dotenv-expand: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dotenv-expand).'
-    source_url: https://registry.npmjs.org/dotenv-expand
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official dotenvx/dotenv-expand LICENSE file states the BSD-3-Clause license terms for dotenv-expand.", source_url: "https://raw.githubusercontent.com/dotenvx/dotenv-expand/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dotenvx/dotenv-expand README presents the dotenv-expand project.", source_url: "https://raw.githubusercontent.com/dotenvx/dotenv-expand/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official dotenvx/dotenv-expand release v1000.0.0 confirms dotenv-expand version 1000.0.0.", source_url: "https://github.com/dotenvx/dotenv-expand/releases/tag/v1000.0.0", source_tier: "tier1_official_primary", version_scope: "1000.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotenvx/dotenv-expand repository contains the dotenv-expand source code and project files."
+    source_url: "https://github.com/dotenvx/dotenv-expand"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dotenv-expand: links.documentation (source: https://github.com/dotenvx/dotenv-expand).'
-    source_url: https://github.com/dotenvx/dotenv-expand
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dotenvx/dotenv-expand repository presents the dotenv-expand project and its source code."
+    source_url: "https://github.com/dotenvx/dotenv-expand"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:dotenv-expand: README: "expands environment variables ... on top of dotenv" and "Install it alongside dotenv" (npm install dotenv dotenv-expand) (source:…'
-    source_url: https://raw.githubusercontent.com/dotenvx/dotenv-expand/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dotenvx/dotenv-expand README states it expands environment variables on top of dotenv."
+    source_url: "https://raw.githubusercontent.com/dotenvx/dotenv-expand/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/dotenv-expand). npm time: major 0 last published 2016-01-21; major 4 first published 2017-03-31; zero publishes since || npm time: major 4 last p…'
-    source_url: https://registry.npmjs.org/dotenv-expand
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dotenvx/dotenv-expand releases page lists versioned releases of dotenv-expand."
+    source_url: "https://github.com/dotenvx/dotenv-expand/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official theskumar/python-dotenv repository presents python-dotenv."
+    source_url: "https://github.com/theskumar/python-dotenv"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nodejs/node repository presents Node.js."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

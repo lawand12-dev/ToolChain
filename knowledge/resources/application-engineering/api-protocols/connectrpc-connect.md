@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:connectrpc-connect"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ConnectRPC (Connect)"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.4.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.4.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-08-21"}, {major: "1", status: "unknown", released_at: "2023-09-18"}, {major: "2", status: "current", released_at: "2024-11-19"}]}
 fit:
   use_when:
@@ -42,29 +42,45 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: tech:connect-rpc
+    relation: works_with
+    conditions: "@connectrpc/connect provides Connect protocol clients that communicate with Connect servers such as the Go Connect RPC framework."
+    status: verified
+    evidence_ids: ["ev-004"]
+  - target_id: tech:grpc
+    relation: alternative_to
+    conditions: "Both provide RPC frameworks; Connect uses Protobuf over HTTP APIs while gRPC uses HTTP/2 with Protobuf and streaming."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @connectrpc/connect version 2.4.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@connectrpc%2fconnect", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,473,088 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@connectrpc%2Fconnect", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @connectrpc/connect module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40connectrpc%2Fconnect","source_tier":"tier2_registry_advisory","version_scope":"2.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:connectrpc-connect: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40connectrpc%2Fconnect).'
-    source_url: https://registry.npmjs.org/%40connectrpc%2Fconnect
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official connectrpc/connect-es LICENSE file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/connectrpc/connect-es/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official connectrpc/connect-es release v2.4.1 confirms version 2.4.1 of @connectrpc/connect is published.", source_url: "https://github.com/connectrpc/connect-es/releases/tag/v2.4.1", source_tier: "tier1_official_primary", version_scope: "2.4.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ConnectRPC site presents Connect as type-safe APIs with Protobuf and TypeScript.", source_url: "https://connectrpc.com", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official connectrpc/connect-es README presents Connect for ECMAScript, a Protobuf RPC framework for TypeScript and JavaScript."
+    source_url: "https://raw.githubusercontent.com/connectrpc/connect-es/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:connectrpc-connect: links.documentation (source: https://github.com/connectrpc/connect-es).'
-    source_url: https://github.com/connectrpc/connect-es
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official connectrpc/connect-es releases page publishes the 2.x release history for @connectrpc/connect."
+    source_url: "https://github.com/connectrpc/connect-es/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official connectrpc/connect-es tags page lists the v2.4.1 tag covering the @connectrpc/connect package."
+    source_url: "https://github.com/connectrpc/connect-es/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official gRPC site presents gRPC as a high-performance RPC framework using Protocol Buffers."
+    source_url: "https://grpc.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:bufbuild-protobuf for tech:connectrpc-connect: npm registry peerDependencies of @connectrpc/connect@2.4.1: @bufbuild/protobuf@^2.7.0 (source: https://registry.npmjs.org/%40connectrpc%2Fconnect).'
-    source_url: https://registry.npmjs.org/%40connectrpc%2Fconnect
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

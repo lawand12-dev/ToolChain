@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:h3-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "H3 JS"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.5.0","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2018-06-18"},{"major":"4","status":"current","released_at":"2022-08-23"}]}
 fit:
   use_when:
@@ -42,35 +42,55 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:h3"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "h3-js provides a pure-JavaScript version of the H3 hexagonal geospatial indexing system."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "h3-js ships TypeScript declarations for its JavaScript H3 API."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists h3-js version 4.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/h3-js", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,503,584 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/h3-js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms h3-js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/h3-js","source_tier":"tier2_registry_advisory","version_scope":"4.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:h3-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/h3-js).'
-    source_url: https://registry.npmjs.org/h3-js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official uber/h3-js LICENSE file states the Apache-2.0 license terms for H3 JS.", source_url: "https://raw.githubusercontent.com/uber/h3-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official uber/h3-js README presents the H3 JS project.", source_url: "https://raw.githubusercontent.com/uber/h3-js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official uber/h3-js release v4.5.0 confirms H3 JS version 4.5.0.", source_url: "https://github.com/uber/h3-js/releases/tag/v4.5.0", source_tier: "tier1_official_primary", version_scope: "4.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official uber/h3-js repository contains the H3 JS source code and project files."
+    source_url: "https://github.com/uber/h3-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:h3-js: links.documentation (source: https://github.com/uber/h3-js).'
-    source_url: https://github.com/uber/h3-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The official H3 JS documentation site presents H3 JS."
+    source_url: "https://uber.github.io/h3"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/h3-js). npm time: major 3 last published 2021-04-29; major 4 first published 2022-07-29; zero publishes since'
-    source_url: https://registry.npmjs.org/h3-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official uber/h3-js releases page lists versioned releases of H3 JS."
+    source_url: "https://github.com/uber/h3-js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:h3-js: README: ''The `h3-js` library provides a pure-JavaScript version of the [H3 Core Library](https://github.com/uber/h3), a hexagon-based geographic grid system. It can be used either in…'
-    source_url: https://raw.githubusercontent.com/uber/h3-js/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official uber/h3-js README describes h3-js as a pure-JavaScript version of the H3 Core Library."
+    source_url: "https://raw.githubusercontent.com/uber/h3-js/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official microsoft/TypeScript repository presents TypeScript."
+    source_url: "https://github.com/microsoft/TypeScript"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

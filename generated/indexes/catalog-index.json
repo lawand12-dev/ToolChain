@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T13:59:05.000Z",
+  "generated_at": "2026-12-15T14:22:15.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -4459,7 +4459,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:adonisjs-lucid",
@@ -4988,7 +4988,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:aiosqlite",
@@ -5084,7 +5084,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:akamai",
@@ -5242,7 +5242,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:alibaba",
@@ -5462,7 +5462,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:amplitude-analytics-node",
@@ -5530,7 +5530,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:analogjs",
@@ -6492,7 +6492,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:argcomplete",
@@ -6588,7 +6588,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:argon2-cffi",
@@ -7562,7 +7562,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:autosana",
@@ -7740,7 +7740,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:aws-amplify-ui-react",
@@ -7912,7 +7912,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:aws-sdk-s3-request-presigner",
@@ -8189,7 +8189,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:azure-keyvault",
@@ -8283,7 +8283,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:babel",
@@ -8741,7 +8741,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:beam",
@@ -9042,7 +9042,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:bignumber-js",
@@ -9059,7 +9059,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:bigquery",
@@ -9648,7 +9648,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:bottle",
@@ -9761,7 +9761,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:brackets",
@@ -9822,7 +9822,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:braintrust",
@@ -10128,7 +10128,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:build",
@@ -10542,7 +10542,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cachecontrol",
@@ -10738,7 +10738,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:candle",
@@ -11830,7 +11830,7 @@
       "license_spdx": "(BSD-3-Clause AND Apache-2.0)",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:chromatic",
@@ -11847,7 +11847,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:chrome-devtools",
@@ -12449,7 +12449,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cloud-sql",
@@ -12618,7 +12618,7 @@
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cloudflared",
@@ -13422,7 +13422,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:commitizen",
@@ -13891,7 +13891,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:connectrpc-connect-node",
@@ -14492,7 +14492,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cowboy",
@@ -14764,7 +14764,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cross-spawn",
@@ -14944,7 +14944,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cssselect2",
@@ -14978,7 +14978,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ctest",
@@ -15340,7 +15340,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:cytoscape",
@@ -16018,7 +16018,7 @@
       "license_spdx": "(Apache-2.0 OR BSD-3-Clause)",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:debounce",
@@ -16069,7 +16069,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:decimal-js",
@@ -16086,7 +16086,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:deck-gl-core",
@@ -16602,7 +16602,7 @@
       "license_spdx": "BSD License",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:deno",
@@ -16944,7 +16944,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:devcontainers",
@@ -17058,7 +17058,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dgraph",
@@ -17276,7 +17276,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dj-database-url",
@@ -17293,7 +17293,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:django",
@@ -17597,7 +17597,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:doctrine",
@@ -17887,7 +17887,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dotnet-maui",
@@ -17966,7 +17966,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:draco3d",
@@ -17983,7 +17983,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:draft-js",
@@ -18000,7 +18000,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dragonfly",
@@ -18781,7 +18781,7 @@
       "license_spdx": "AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:electric",
@@ -19689,7 +19689,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:eslint-plugin-unicorn",
@@ -19781,7 +19781,7 @@
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:esprima",
@@ -20461,7 +20461,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:faker",
@@ -20478,7 +20478,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:faker-js-faker",
@@ -20626,7 +20626,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fastapi",
@@ -20830,7 +20830,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fastq",
@@ -21062,7 +21062,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fiona",
@@ -22392,7 +22392,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fusionauth",
@@ -23930,7 +23930,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:google-cloud-aiplatform",
@@ -25256,7 +25256,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:h5py",
@@ -25513,7 +25513,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:hasura",
@@ -26396,7 +26396,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:hono-zod-validator",
@@ -26559,7 +26559,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:htmlhint",
@@ -26973,7 +26973,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:hydra",
@@ -27229,7 +27229,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:iar",
@@ -27345,7 +27345,7 @@
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:idb-keyval",
@@ -27749,7 +27749,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:insightface",
@@ -28593,7 +28593,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:jetpack-compose",
@@ -29074,7 +29074,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:jsonpath-ng",
@@ -29091,7 +29091,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:jsonpointer",
@@ -29108,7 +29108,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:jsonref",
@@ -30731,7 +30731,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:langchain-langgraph",
@@ -31416,7 +31416,7 @@
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:libsql-client",
@@ -31749,7 +31749,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:lisp",
@@ -32176,7 +32176,7 @@
       "license_spdx": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:lm-studio",
@@ -33158,7 +33158,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mamba",
@@ -33447,7 +33447,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:marker",
@@ -33666,7 +33666,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:matlab",
@@ -33814,7 +33814,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mcp-remote",
@@ -34343,7 +34343,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:meson",
@@ -34510,7 +34510,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:micromatch",
@@ -35001,7 +35001,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mixpanel",
@@ -35039,7 +35039,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mixtral",
@@ -35973,7 +35973,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:msgpackr",
@@ -36144,7 +36144,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:multiformats",
@@ -36316,7 +36316,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mysten-sui",
@@ -37529,7 +37529,7 @@
       "license_spdx": "BSD License",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:nodejs",
@@ -38380,7 +38380,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:octokit-plugin-paginate-rest",
@@ -38397,7 +38397,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:octokit-rest",
@@ -38414,7 +38414,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:odata",
@@ -39649,7 +39649,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:opentelemetry-auto-instrumentations-node",
@@ -39700,7 +39700,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:opentofu",
@@ -40061,7 +40061,7 @@
       "license_spdx": "Apache-2.0 OR MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:orval",
@@ -41067,7 +41067,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:particle",
@@ -42656,7 +42656,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:plug",
@@ -42839,7 +42839,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:polar",
@@ -43052,7 +43052,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:postcss-import",
@@ -43287,7 +43287,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pptxgenjs",
@@ -43558,7 +43558,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:primer",
@@ -44061,7 +44061,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:prowler",
@@ -44176,7 +44176,7 @@
       "license_spdx": "LGPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ptyprocess",
@@ -44193,7 +44193,7 @@
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pub",
@@ -44741,7 +44741,7 @@
       "license_spdx": "GNU Library or Lesser General Public License (LGPL)",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pyglet",
@@ -45054,7 +45054,7 @@
       "license_spdx": "BSD License",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pyproj",
@@ -45446,7 +45446,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:python-json-logger",
@@ -45480,7 +45480,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:python-pptx",
@@ -45565,7 +45565,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pytorch",
@@ -46148,7 +46148,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:radix-ui",
@@ -46664,7 +46664,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:react-final-form",
@@ -48156,7 +48156,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:rescript",
@@ -48835,7 +48835,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:routerplus",
@@ -50385,7 +50385,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:selenium",
@@ -51009,7 +51009,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:sharp",
@@ -55146,7 +55146,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:synthesia",
@@ -55223,7 +55223,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ta-lib",
@@ -55316,7 +55316,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:taiko",
@@ -55929,7 +55929,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:temporalio-worker",
@@ -56333,7 +56333,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:testify",
@@ -56727,7 +56727,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:three-stdlib",
@@ -57241,7 +57241,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:tokio",
@@ -57830,7 +57830,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:trilium",
@@ -58048,7 +58048,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ts-node",
@@ -58179,7 +58179,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:turbopack",
@@ -58335,7 +58335,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:tweetnacl",
@@ -58713,7 +58713,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:typescript-eslint-eslint-plugin",
@@ -59039,7 +59039,7 @@
       "license_spdx": "GNU General Public License v3 (GPLv3)",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:undici",
@@ -59306,7 +59306,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:uptimerobot",
@@ -59693,7 +59693,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:validators",
@@ -60525,7 +60525,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:vitejs-plugin-react",
@@ -61550,7 +61550,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:webpack-dev-server",
@@ -62494,7 +62494,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:xgboost",

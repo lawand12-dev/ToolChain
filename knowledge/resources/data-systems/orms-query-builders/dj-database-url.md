@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dj-database-url"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dj-database-url"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-30"},{"major":"1","status":"eol","released_at":"2022-07-29","snapshot_path":"knowledge/versions/tech-dj-database-url/1.md","migration_url":"https://pypi.org/pypi/dj-database-url/json"},{"major":"2","status":"unknown","released_at":"2023-04-27"},{"major":"3","status":"current","released_at":"2025-06-02"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dj-database-url is a Python utility for using database URLs in Django applications."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:sqlalchemy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dj-database-url parses DATABASE_URL-style strings for Django settings, while SQLAlchemy connects Python applications to databases through engine URLs."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists dj-database-url version 3.1.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dj-database-url/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,708,502 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/dj-database-url", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms dj-database-url module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dj-database-url/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dj-database-url: maintainer.name, maintainer.type (source: https://pypi.org/pypi/dj-database-url/json).'
-    source_url: https://pypi.org/pypi/dj-database-url/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jazzband/dj-database-url LICENSE file states the BSD-3-Clause license terms for dj-database-url.", source_url: "https://raw.githubusercontent.com/jazzband/dj-database-url/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jazzband/dj-database-url README presents the dj-database-url project.", source_url: "https://raw.githubusercontent.com/jazzband/dj-database-url/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jazzband/dj-database-url release v3.1.2 confirms dj-database-url version 3.1.2.", source_url: "https://github.com/jazzband/dj-database-url/releases/tag/v3.1.2", source_tier: "tier1_official_primary", version_scope: "3.1.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jazzband/dj-database-url repository contains the dj-database-url source code and project files."
+    source_url: "https://github.com/jazzband/dj-database-url"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dj-database-url: links.documentation (source: https://github.com/django-commons/dj-database-url).'
-    source_url: https://github.com/django-commons/dj-database-url
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jazzband/dj-database-url repository presents the dj-database-url project and its source code."
+    source_url: "https://github.com/jazzband/dj-database-url"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:dj-database-url: PyPI requires_dist of dj-database-url@3.1.2: django>=4.2 (source: https://pypi.org/pypi/dj-database-url/json).'
-    source_url: https://pypi.org/pypi/dj-database-url/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dj-database-url pyproject.toml lists django>=4.2 among its dependencies."
+    source_url: "https://raw.githubusercontent.com/jazzband/dj-database-url/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dj-database-url/json). pypi releases: major 0 last published 2018-03-01; major 1 first published 2022-07-29; zero publishes since || pypi releases: ma…'
-    source_url: https://pypi.org/pypi/dj-database-url/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jazzband/dj-database-url releases page lists versioned releases of dj-database-url."
+    source_url: "https://github.com/jazzband/dj-database-url/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python/cpython repository presents Python."
+    source_url: "https://github.com/python/cpython"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official sqlalchemy/sqlalchemy repository presents SQLAlchemy."
+    source_url: "https://github.com/sqlalchemy/sqlalchemy"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

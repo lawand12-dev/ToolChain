@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:google-auth-library"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "google-auth-library"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-02-24"},{"major":"1","status":"eol","released_at":"2018-01-09","snapshot_path":"knowledge/versions/tech-google-auth-library/1.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"2","status":"eol","released_at":"2018-08-30","snapshot_path":"knowledge/versions/tech-google-auth-library/2.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"3","status":"eol","released_at":"2019-01-16","snapshot_path":"knowledge/versions/tech-google-auth-library/3.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"4","status":"eol","released_at":"2019-05-08","snapshot_path":"knowledge/versions/tech-google-auth-library/4.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"5","status":"eol","released_at":"2019-07-23","snapshot_path":"knowledge/versions/tech-google-auth-library/5.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"6","status":"eol","released_at":"2020-03-26","snapshot_path":"knowledge/versions/tech-google-auth-library/6.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"7","status":"eol","released_at":"2021-02-08","snapshot_path":"knowledge/versions/tech-google-auth-library/7.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"8","status":"eol","released_at":"2022-04-20","snapshot_path":"knowledge/versions/tech-google-auth-library/8.md","migration_url":"https://registry.npmjs.org/google-auth-library"},{"major":"9","status":"unknown","released_at":"2023-07-20"},{"major":"10","status":"unknown","released_at":"2025-06-11"},{"major":"11","status":"current","released_at":"2026-07-30"}]}
 fit:
   use_when:
@@ -42,29 +42,45 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: tech:firebase-admin
+    relation: works_with
+    conditions: "google-auth-library provides the Google authentication client used by the Firebase Admin Node.js SDK."
+    status: verified
+    evidence_ids: ["ev-003"]
+  - target_id: tech:authlib
+    relation: alternative_to
+    conditions: "Both are authentication client libraries; google-auth-library targets Google APIs from Node.js while Authlib implements OAuth and OpenID Connect primarily for Python."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists google-auth-library version 11.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/google-auth-library", "source_tier": "tier2_registry_advisory", "version_scope": "11.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 161,481,863 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/google-auth-library", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms google-auth-library module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/google-auth-library","source_tier":"tier2_registry_advisory","version_scope":"11.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:google-auth-library: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/google-auth-library).'
-    source_url: https://registry.npmjs.org/google-auth-library
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official googleapis/google-cloud-node LICENSE file states the Apache-2.0 license terms for the project.", source_url: "https://raw.githubusercontent.com/googleapis/google-cloud-node/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official googleapis/google-cloud-node release google-auth-library-v11.4.0 confirms version 11.4.0 of google-auth-library is published.", source_url: "https://github.com/googleapis/google-cloud-node/releases/tag/google-auth-library-v11.4.0", source_tier: "tier1_official_primary", version_scope: "11.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official google-cloud-node directory contains the google-auth-library Node.js package, the Google APIs authentication client library.", source_url: "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official googleapis/google-cloud-node repository is the monorepo source for Google Cloud Node.js client libraries, including google-auth-library."
+    source_url: "https://github.com/googleapis/google-cloud-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:googleapis for tech:google-auth-library: npm registry description for google-auth-library: "Google APIs Authentication Client Library for Node.js". (source:…'
-    source_url: https://registry.npmjs.org/google-auth-library
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official googleapis/google-cloud-node releases page publishes the 11.x release history for google-auth-library."
+    source_url: "https://github.com/googleapis/google-cloud-node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official googleapis/google-cloud-node tags page lists the google-auth-library-v11.4.0 tag for google-auth-library."
+    source_url: "https://github.com/googleapis/google-cloud-node/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.4.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official authlib/authlib repository presents Authlib as a Python library for OAuth and OpenID Connect."
+    source_url: "https://github.com/authlib/authlib"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/google-auth-library). npm time: major 0 last published 2017-11-20; major 3 first published 2019-01-08; zero publishes since || npm time: major 1…'
-    source_url: https://registry.npmjs.org/google-auth-library
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

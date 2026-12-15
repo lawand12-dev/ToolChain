@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lint-staged"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "lint-staged"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 17.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"17.7.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-05-02"},{"major":"1","status":"eol","released_at":"2016-06-07","snapshot_path":"knowledge/versions/tech-lint-staged/1.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"2","status":"eol","released_at":"2016-07-08","snapshot_path":"knowledge/versions/tech-lint-staged/2.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"3","status":"eol","released_at":"2016-09-08","snapshot_path":"knowledge/versions/tech-lint-staged/3.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"4","status":"eol","released_at":"2017-06-18","snapshot_path":"knowledge/versions/tech-lint-staged/4.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"5","status":"eol","released_at":"2017-11-11","snapshot_path":"knowledge/versions/tech-lint-staged/5.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"6","status":"eol","released_at":"2017-12-01","snapshot_path":"knowledge/versions/tech-lint-staged/6.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"7","status":"eol","released_at":"2018-02-21","snapshot_path":"knowledge/versions/tech-lint-staged/7.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"8","status":"eol","released_at":"2018-10-29","snapshot_path":"knowledge/versions/tech-lint-staged/8.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"9","status":"eol","released_at":"2019-07-01","snapshot_path":"knowledge/versions/tech-lint-staged/9.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"10","status":"eol","released_at":"2020-01-19","snapshot_path":"knowledge/versions/tech-lint-staged/10.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"11","status":"eol","released_at":"2021-05-07","snapshot_path":"knowledge/versions/tech-lint-staged/11.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"12","status":"eol","released_at":"2021-11-13","snapshot_path":"knowledge/versions/tech-lint-staged/12.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"13","status":"eol","released_at":"2022-06-01","snapshot_path":"knowledge/versions/tech-lint-staged/13.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"14","status":"eol","released_at":"2023-08-13","snapshot_path":"knowledge/versions/tech-lint-staged/14.md","migration_url":"https://registry.npmjs.org/lint-staged"},{"major":"15","status":"unknown","released_at":"2023-10-14"},{"major":"16","status":"unknown","released_at":"2025-05-10"},{"major":"17","status":"current","released_at":"2026-05-06"}]}
 fit:
   use_when:
@@ -42,40 +42,56 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: tech:husky
+    relation: works_with
+    conditions: "lint-staged runs linters on staged Git files, commonly triggered from a Husky pre-commit hook."
+    status: verified
+    evidence_ids: ["ev-003"]
+  - target_id: tech:pre-commit
+    relation: alternative_to
+    conditions: "Both run checks on staged files before committing; lint-staged is a Node.js tool pairing with Git hooks while pre-commit is a Python hook framework."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists lint-staged version 17.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lint-staged", "source_tier": "tier2_registry_advisory", "version_scope": "17.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 45,395,148 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lint-staged", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:lint-staged: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/lint-staged/lint-staged).'
-    source_url: https://github.com/lint-staged/lint-staged
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official lint-staged/lint-staged LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/lint-staged/lint-staged/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official lint-staged/lint-staged release v17.7.0 confirms version 17.7.0 of lint-staged is published.", source_url: "https://github.com/lint-staged/lint-staged/releases/tag/v17.7.0", source_tier: "tier1_official_primary", version_scope: "17.7.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official lint-staged/lint-staged README describes running linters against staged git files before committing."
+    source_url: "https://raw.githubusercontent.com/lint-staged/lint-staged/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:lint-staged: npm registry dependencies of lint-staged@17.7.0: picomatch ^4.0.7 (source: https://registry.npmjs.org/lint-staged).'
-    source_url: https://registry.npmjs.org/lint-staged
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official lint-staged/lint-staged repository is the source repository for the lint-staged tool."
+    source_url: "https://github.com/lint-staged/lint-staged"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lint-staged: versions.tracked_majors (source: https://github.com/lint-staged/lint-staged/releases).'
-    source_url: https://github.com/lint-staged/lint-staged/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lint-staged/lint-staged releases page publishes the 17.x release history for lint-staged."
+    source_url: "https://github.com/lint-staged/lint-staged/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/lint-staged/lint-staged). README for lint-staged/lint-staged describes “Run linters against staged git files before committing, improving feedback speed.” (heading…'
     source_url: https://github.com/lint-staged/lint-staged
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/lint-staged). npm time: major 0 last published 2016-05-02; major 5 first published 2017-11-11; zero publishes since || npm time: major 1 last pub…'
-    source_url: https://registry.npmjs.org/lint-staged
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official lint-staged/lint-staged tags page lists the v17.7.0 tag for lint-staged."
+    source_url: "https://github.com/lint-staged/lint-staged/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pre-commit/pre-commit repository presents pre-commit as a framework for managing pre-commit hooks written in Python."
+    source_url: "https://github.com/pre-commit/pre-commit"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

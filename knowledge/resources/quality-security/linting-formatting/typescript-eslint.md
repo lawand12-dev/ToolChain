@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typescript-eslint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "typescript-eslint"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.75.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.75.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-04-12"},{"major":"5","status":"eol","released_at":"2021-10-11","snapshot_path":"knowledge/versions/tech-typescript-eslint/5.md","migration_url":"https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1"},{"major":"6","status":"unknown","released_at":"2023-07-10"},{"major":"7","status":"unknown","released_at":"2024-02-12"},{"major":"8","status":"current","released_at":"2024-07-31"}]}
 fit:
   use_when:
@@ -46,46 +46,53 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:eslint"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "typescript-eslint provides the tooling that enables TypeScript to be used with ESLint."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists typescript-eslint version 8.75.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/typescript-eslint", "source_tier": "tier2_registry_advisory", "version_scope": "8.75.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 127,283,263 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/typescript-eslint", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:typescript-eslint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/typescript-eslint/typescript-eslint).'
-    source_url: https://github.com/typescript-eslint/typescript-eslint
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official typescript-eslint/typescript-eslint LICENSE file states the MIT license terms for typescript-eslint.", source_url: "https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official typescript-eslint/typescript-eslint README presents the typescript-eslint project.", source_url: "https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official typescript-eslint/typescript-eslint repository contains the typescript-eslint source code and project files."
+    source_url: "https://github.com/typescript-eslint/typescript-eslint"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-eslint-plugin for tech:typescript-eslint: npm registry dependencies of typescript-eslint: @typescript-eslint/eslint-plugin8.75.0 (source: https://registry.npmjs.org/typescript-eslint).'
-    source_url: https://registry.npmjs.org/typescript-eslint
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official typescript-eslint package.json lists @typescript-eslint/eslint-plugin among the typescript-eslint dependencies."
+    source_url: "https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/HEAD/packages/typescript-eslint/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:typescript-eslint-parser for tech:typescript-eslint: npm registry dependencies of typescript-eslint@8.75.0: @typescript-eslint/parser 8.75.0 (source: https://registry.npmjs.org/typescript-eslint).'
-    source_url: https://registry.npmjs.org/typescript-eslint
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official typescript-eslint package.json lists @typescript-eslint/parser among the typescript-eslint dependencies."
+    source_url: "https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/HEAD/packages/typescript-eslint/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:typescript-eslint: versions.tracked_majors (source: https://github.com/typescript-eslint/typescript-eslint/releases).'
-    source_url: https://github.com/typescript-eslint/typescript-eslint/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official typescript-eslint/typescript-eslint releases page publishes the versioned release history for typescript-eslint."
+    source_url: "https://github.com/typescript-eslint/typescript-eslint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/typescript-eslint/typescript-eslint). README for typescript-eslint/typescript-eslint describes “Tooling which enables you to use TypeScript with ESLint.” (heading:…'
     source_url: https://github.com/typescript-eslint/typescript-eslint
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1). github releases typescript-eslint/typescript-eslint: major 4 last tag v4.33.…'
-    source_url: https://api.github.com/repos/typescript-eslint/typescript-eslint/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official typescript-eslint/typescript-eslint releases page lists versioned releases of typescript-eslint."
+    source_url: "https://github.com/typescript-eslint/typescript-eslint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

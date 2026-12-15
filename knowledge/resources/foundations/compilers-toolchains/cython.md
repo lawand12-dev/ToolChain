@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cython"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Cython"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2007-08-31"}, {major: "3", status: "current", released_at: "2023-07-17"}]}
 fit:
   use_when:
@@ -52,36 +52,43 @@ relationships:
     relation: works_with
     status: unknown
     evidence_ids: ["ev-008"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cython compiles Python-like code into C extensions for Python."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cython version 3.3.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/cython/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 93,107,001 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cython/cython/HEAD/LICENSE.txt", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official cython/cython releases page lists versioned cython releases.", source_url: "https://github.com/cython/cython/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official cython/cython release 3.3.2 confirms cython version 3.3.2.", source_url: "https://github.com/cython/cython/releases/tag/3.3.2", source_tier: "tier1_official_primary", version_scope: "3.3.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official cython/cython LICENSE.txt file states Apache License Version 2.0 terms for Cython.", source_url: "https://raw.githubusercontent.com/cython/cython/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states Apache-2.0; README says Cython itself is licensed under the permissive Apache License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/cython/cython", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cython: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/cython/json).'
-    source_url: https://pypi.org/pypi/cython/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official cython/cython repository presents cython: the Cython compiler for writing C extensions in the Python language."
+    source_url: "https://github.com/cython/cython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:cython: links.documentation (source: https://github.com/cython/cython).'
-    source_url: https://github.com/cython/cython
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cython documentation describes the Cython compiler for writing C extensions in the Python language."
+    source_url: "https://cython.org"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:cython: Official Cython documentation ''Working with NumPy'' tutorial (Context.dev highlight of the official readthedocs URL; the clean Craft landing capture contained only navigation/TOC…'
-    source_url: https://cython.readthedocs.io/en/latest/src/tutorial/numpy.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Cython Working with NumPy tutorial documents using Cython together with NumPy."
+    source_url: "https://cython.readthedocs.io/en/latest/src/tutorial/numpy.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:setuptools for tech:cython: Official Cython documentation ''Cython for NumPy users'' (Context.dev highlight of the official readthedocs URL, snippet truncated mid-word by compact mode): ''Cython supports…'
-    source_url: https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Cython compilation documentation covers building Cython modules, including setuptools integration through cythonize and setuptools."
+    source_url: "https://cython.readthedocs.io/en/latest/src/userguide/source_files_and_compilation.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/cython/cython). README for cython/cython describes “The Cython compiler for writing C extensions in the Python language.”; install tokens seen: pip.'
     source_url: https://github.com/cython/cython

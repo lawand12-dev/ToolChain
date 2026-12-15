@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dprint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "dprint"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.66.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.66.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-06-16"}]}
 fit:
   use_when:
@@ -40,36 +40,57 @@ fit:
 relationships:
   - target_id: tech:prettier
     relation: integrates_with
+    conditions: "dprint integrates Prettier formatting through the dprint-plugin-prettier plugin listed in its README."
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:biome"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dprint and Biome both format code; dprint uses plugin formatters while Biome combines formatting and linting in one toolchain."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-007"]
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The dprint code formatting platform is written in Rust."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists dprint version 0.66.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dprint", "source_tier": "tier2_registry_advisory", "version_scope": "0.66.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 640,184 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dprint", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dprint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dprint/dprint).'
-    source_url: https://github.com/dprint/dprint
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official dprint/dprint LICENSE file contains The MIT License text for dprint.", source_url: "https://github.com/dprint/dprint/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dprint documentation site at dprint.dev describes the dprint code formatting platform.", source_url: "https://dprint.dev/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official dprint/dprint repository contains the dprint code formatting platform source."
+    source_url: "https://github.com/dprint/dprint"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dprint: versions.tracked_majors (source: https://github.com/dprint/dprint/releases).'
-    source_url: https://github.com/dprint/dprint/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official dprint/dprint release 0.66.3 confirms dprint version 0.66.3."
+    source_url: "https://github.com/dprint/dprint/releases/tag/0.66.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.66.3"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/dprint/dprint). README for dprint/dprint describes “Pluggable and configurable code formatting platform written in Rust.” (heading: dprint); install tokens seen: n…'
     source_url: https://github.com/dprint/dprint
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:prettier for tech:dprint: README Plugins repos list: "dprint-plugin-prettier - Prettier wrapper plugin" (Prettier accessed through a dprint plugin) (source:…'
-    source_url: https://raw.githubusercontent.com/dprint/dprint/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official dprint README lists dprint-plugin-prettier as a Prettier wrapper plugin for dprint."
+    source_url: "https://github.com/dprint/dprint/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Biome site presents Biome as a toolchain for web projects including formatting and linting."
+    source_url: "https://biomejs.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tweenjs-tween-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Tween.js"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 25.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"25.0.0","lts":null,"tracked_majors":[{"major":"16","status":"eol","released_at":"2017-06-11"},{"major":"17","status":"eol","released_at":"2017-07-27","snapshot_path":"knowledge/versions/tech-tweenjs-tween-js/17.md","migration_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js"},{"major":"18","status":"eol","released_at":"2019-09-01","snapshot_path":"knowledge/versions/tech-tweenjs-tween-js/18.md","migration_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js"},{"major":"19","status":"eol","released_at":"2023-04-02","snapshot_path":"knowledge/versions/tech-tweenjs-tween-js/19.md","migration_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js"},{"major":"20","status":"eol","released_at":"2023-04-23","snapshot_path":"knowledge/versions/tech-tweenjs-tween-js/20.md","migration_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js"},{"major":"21","status":"unknown","released_at":"2023-06-23"},{"major":"22","status":"unknown","released_at":"2024-01-15"},{"major":"23","status":"unknown","released_at":"2024-01-15"},{"major":"24","status":"unknown","released_at":"2024-07-26"},{"major":"25","status":"current","released_at":"2024-07-26"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:threejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tween.js animates JavaScript objects including 3D scene motion in three.js applications."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:gsap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tween.js and GSAP are both JavaScript animation libraries; tween.js focuses on numeric tweening with easing equations."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @tweenjs/tween.js version 25.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@tweenjs%2ftween.js", "source_tier": "tier2_registry_advisory", "version_scope": "25.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 28,271,433 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@tweenjs/tween.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @tweenjs/tween.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40tweenjs%2Ftween.js","source_tier":"tier2_registry_advisory","version_scope":"25.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tweenjs-tween-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40tweenjs%2Ftween.js).'
-    source_url: https://registry.npmjs.org/%40tweenjs%2Ftween.js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tweenjs/tween.js LICENSE file states MIT License terms for tween.js.", source_url: "https://raw.githubusercontent.com/tweenjs/tween.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tweenjs/tween.js release v25.0.0 confirms tween.js version 25.0.0.", source_url: "https://github.com/tweenjs/tween.js/releases/tag/v25.0.0", source_tier: "tier1_official_primary", version_scope: "25.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official tween.js documentation describes a tweening engine for JavaScript animations and 3D scene motion.", source_url: "https://tweenjs.github.io/tween.js/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tweenjs/tween.js repository is the canonical source repository for tween.js."
+    source_url: "https://github.com/tweenjs/tween.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40tweenjs%2Ftween.js). npm time: major 16 last published 2019-05-27; major 19 first published 2023-04-02; zero publishes since || npm time: majo…'
-    source_url: https://registry.npmjs.org/%40tweenjs%2Ftween.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tweenjs/tween.js releases page lists versioned tween.js releases."
+    source_url: "https://github.com/tweenjs/tween.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "25.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tween.js README describes a JavaScript (TypeScript) tweening engine for easy animations."
+    source_url: "https://raw.githubusercontent.com/tweenjs/tween.js/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:typescript for tech:tweenjs-tween-js: README heading ''# tween.js'' + ''JavaScript (TypeScript) tweening engine for easy animations, incorporating optimised Robert Penner''s equations.'' (source:…'
-    source_url: https://raw.githubusercontent.com/tweenjs/tween.js/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

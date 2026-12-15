@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ormsgpack"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ormsgpack"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.13.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.13.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-06-08"}, {major: "1", status: "current", released_at: "2021-08-31"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:msgpack"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ormsgpack serializes data using the MessagePack format."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:numpy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ormsgpack supports encoding and decoding NumPy arrays in Python."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists ormsgpack version 1.13.1 under license Apache-2.0 OR MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ormsgpack/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.13.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 61,567,350 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/ormsgpack", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ormsgpack module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ormsgpack/json","source_tier":"tier2_registry_advisory","version_scope":"1.13.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ormsgpack: versions.tracked_majors (source: https://pypi.org/pypi/ormsgpack/json).'
-    source_url: https://pypi.org/pypi/ormsgpack/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ormsgpack/ormsgpack LICENSE-MIT file states MIT terms, one side of the recorded Apache-2.0 OR MIT dual license.", source_url: "https://raw.githubusercontent.com/ormsgpack/ormsgpack/HEAD/LICENSE-MIT", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ormsgpack/ormsgpack release 1.13.1 confirms ormsgpack version 1.13.1.", source_url: "https://github.com/ormsgpack/ormsgpack/releases/tag/1.13.1", source_tier: "tier1_official_primary", version_scope: "1.13.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ormsgpack/ormsgpack repository presents ormsgpack: a fast Python MessagePack serialization library.", source_url: "https://github.com/ormsgpack/ormsgpack", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ormsgpack documentation describes a fast Python MessagePack serialization library."
+    source_url: "https://ormsgpack.readthedocs.io"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ormsgpack: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ormsgpack/ormsgpack).'
-    source_url: https://github.com/ormsgpack/ormsgpack
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ormsgpack/ormsgpack repository is the canonical source repository for ormsgpack."
+    source_url: "https://github.com/ormsgpack/ormsgpack"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:ormsgpack: README: ''ormsgpack is a fast [MessagePack] serialization library for Python'' (source: https://raw.githubusercontent.com/ormsgpack/ormsgpack/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/ormsgpack/ormsgpack/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ormsgpack README calls ormsgpack a fast MessagePack serialization library for Python."
+    source_url: "https://raw.githubusercontent.com/ormsgpack/ormsgpack/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

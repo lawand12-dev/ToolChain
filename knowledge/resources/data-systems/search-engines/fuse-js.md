@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fuse-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Fuse.js"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-04-07"},{"major":"2","status":"eol","released_at":"2016-02-05","snapshot_path":"knowledge/versions/tech-fuse-js/2.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"3","status":"eol","released_at":"2017-04-27","snapshot_path":"knowledge/versions/tech-fuse-js/3.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"5","status":"eol","released_at":"2020-04-02","snapshot_path":"knowledge/versions/tech-fuse-js/5.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"6","status":"eol","released_at":"2020-05-14","snapshot_path":"knowledge/versions/tech-fuse-js/6.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"7","status":"current","released_at":"2023-10-25"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:minisearch"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fuse.js and MiniSearch both provide in-memory search over document collections in JavaScript, with Fuse.js focused on fuzzy matching."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fuse.js provides lightweight fuzzy search for JavaScript applications running in browsers and Node.js."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists fuse.js version 7.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fuse.js", "source_tier": "tier2_registry_advisory", "version_scope": "7.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 21,794,167 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fuse.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms fuse.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fuse.js","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fuse-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fuse.js).'
-    source_url: https://registry.npmjs.org/fuse.js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official krisk/Fuse LICENSE file states the Apache-2.0 license terms for Fuse.js.", source_url: "https://raw.githubusercontent.com/krisk/Fuse/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official krisk/Fuse README presents the Fuse.js project.", source_url: "https://raw.githubusercontent.com/krisk/Fuse/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official krisk/Fuse release v7.5.0 confirms Fuse.js version 7.5.0.", source_url: "https://github.com/krisk/Fuse/releases/tag/v7.5.0", source_tier: "tier1_official_primary", version_scope: "7.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official krisk/Fuse repository contains the Fuse.js source code and project files."
+    source_url: "https://github.com/krisk/Fuse"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fuse-js: links.documentation (source: https://github.com/krisk/Fuse).'
-    source_url: https://github.com/krisk/Fuse
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The official Fuse.js documentation site presents Fuse.js."
+    source_url: "https://fusejs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/fuse.js). npm time: major 1 last published 2015-11-28; major 3 first published 2017-04-27; zero publishes since || npm time: major 2 last publish…'
-    source_url: https://registry.npmjs.org/fuse.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official krisk/Fuse releases page lists versioned releases of Fuse.js."
+    source_url: "https://github.com/krisk/Fuse/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:typescript for tech:fuse-js: README: ''Fuse.js is a lightweight, zero-dependency fuzzy-search library written in TypeScript.'' (source: https://raw.githubusercontent.com/krisk/Fuse/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/krisk/Fuse/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official krisk/Fuse README describes Fuse.js as a lightweight fuzzy-search library written in TypeScript."
+    source_url: "https://raw.githubusercontent.com/krisk/Fuse/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official lucaong/minisearch repository presents Minisearch."
+    source_url: "https://github.com/lucaong/minisearch"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nodejs/node repository presents Node.js."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

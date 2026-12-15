@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shapely"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "shapely"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.2.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2008-01-18"}, {major: "2", status: "current", released_at: "2022-12-12"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:geopandas"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GeoPandas builds its vector geometry operations on Shapely geometries."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:matplotlib"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Shapely geometries are plotted alongside Matplotlib charts in Python geospatial workflows."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists shapely version 2.2.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/shapely/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 79,660,996 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/shapely", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms shapely module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/shapely/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:shapely: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/shapely/json).'
-    source_url: https://pypi.org/pypi/shapely/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official shapely/shapely LICENSE.txt file states BSD 3-Clause License terms for Shapely.", source_url: "https://raw.githubusercontent.com/shapely/shapely/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official shapely/shapely release 2.2.0 confirms shapely version 2.2.0.", source_url: "https://github.com/shapely/shapely/releases/tag/2.2.0", source_tier: "tier1_official_primary", version_scope: "2.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official shapely/shapely repository presents shapely: manipulation and analysis of geometric objects in Python.", source_url: "https://github.com/shapely/shapely", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official shapely documentation describes manipulation and analysis of geometric objects in Python."
+    source_url: "https://shapely.readthedocs.io/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:shapely: links.documentation (source: https://github.com/shapely/shapely).'
-    source_url: https://github.com/shapely/shapely
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official shapely/shapely repository is the canonical source repository for shapely."
+    source_url: "https://github.com/shapely/shapely"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:shapely: PyPI requires_dist of shapely@2.2.0: numpy>=1.26 (source: https://pypi.org/pypi/shapely/json).'
-    source_url: https://pypi.org/pypi/shapely/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Shapely documentation describes Shapely as a Python package for manipulation and analysis of geometric objects, built on NumPy."
+    source_url: "https://shapely.readthedocs.io/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

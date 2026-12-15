@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tsx"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "tsx"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.23.15 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.23.15","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2022-05-10"},{"major":"3","status":"unknown","released_at":"2022-05-17"},{"major":"4","status":"current","released_at":"2023-11-09"}]}
 fit:
   use_when:
@@ -40,41 +40,62 @@ fit:
 relationships:
   - target_id: tech:esbuild
     relation: requires
+    conditions: "The tsx package.json declares esbuild as a dependency for TypeScript execution."
     status: unknown
     evidence_ids: ["ev-003"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tsx runs TypeScript files directly in Node.js with native ESM and CJS support."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:ts-node"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tsx and ts-node both execute TypeScript directly in Node.js; tsx uses esbuild while ts-node uses TypeScript compilation."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists tsx version 4.23.15 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tsx", "source_tier": "tier2_registry_advisory", "version_scope": "4.23.15", "observed_at": "2026-12-12"}
-  - id: ev-002
-    claim: 'Staging draft evidence: registry draft applied to tech:tsx: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/privatenumber/tsx).'
-    source_url: https://github.com/privatenumber/tsx
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official privatenumber/tsx LICENSE file contains MIT License text for tsx.", source_url: "https://github.com/privatenumber/tsx/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-002"
+    claim: "Official privatenumber/tsx repository presents tsx for Node.js TypeScript execution with native ESM and CJS support."
+    source_url: "https://github.com/privatenumber/tsx"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:tsx: npm registry dependencies of tsx@4.23.16: esbuild ~0.28.0 (source: https://registry.npmjs.org/tsx).'
-    source_url: https://registry.npmjs.org/tsx
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-003"
+    claim: "Official tsx package.json declares esbuild ~0.28.0 and describes Node.js enhanced with esbuild to run TypeScript files."
+    source_url: "https://github.com/privatenumber/tsx/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tsx: versions.tracked_majors (source: https://github.com/privatenumber/tsx/releases).'
-    source_url: https://github.com/privatenumber/tsx/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official privatenumber/tsx release v4.23.15 confirms tsx version 4.23.15."
+    source_url: "https://github.com/privatenumber/tsx/releases/tag/v4.23.15"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.23.15"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/privatenumber/tsx). README for privatenumber/tsx describes “Node.js TypeScript execution with native ESM and CJS support for running TS files directly.”; install t…'
     source_url: https://github.com/privatenumber/tsx
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsx). npm time: major 2 last published 2022-05-13; major 4 first published 2023-11-09; zero publishes since'
-    source_url: https://registry.npmjs.org/tsx
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official tsx documentation site describes running TypeScript files directly with tsx."
+    source_url: "https://tsx.hirok.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ts-node repository presents ts-node as a TypeScript execution environment for Node.js."
+    source_url: "https://github.com/TypeStrong/ts-node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

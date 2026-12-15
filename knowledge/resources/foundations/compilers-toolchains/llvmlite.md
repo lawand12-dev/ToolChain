@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llvmlite"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "llvmlite"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.50.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.50.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-12-17"}]}
 fit:
   use_when:
@@ -42,29 +42,39 @@ relationships:
     relation: integrates_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: tech:numba
+    relation: works_with
+    conditions: "llvmlite provides the LLVM bindings that Numba uses to JIT-compile Python and NumPy code."
+    status: verified
+    evidence_ids: ["ev-004"]
+  - target_id: tech:python
+    relation: requires
+    conditions: "llvmlite is a Python package wrapping LLVM functionality through a ctypes Python interface."
+    status: verified
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists llvmlite version 0.50.0 under license BSD-2-Clause AND Apache-2.0 WITH LLVM-exception (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/llvmlite/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.50.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 78,213,206 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/llvmlite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms llvmlite module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/llvmlite/json","source_tier":"tier2_registry_advisory","version_scope":"0.50.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:llvmlite: versions.tracked_majors (source: https://pypi.org/pypi/llvmlite/json).'
-    source_url: https://pypi.org/pypi/llvmlite/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official numba/llvmlite LICENSE file states the BSD redistribution license terms for the project.", source_url: "https://raw.githubusercontent.com/numba/llvmlite/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official numba/llvmlite release v0.50.0 confirms version 0.50.0 of llvmlite is published.", source_url: "https://github.com/numba/llvmlite/releases/tag/v0.50.0", source_tier: "tier1_official_primary", version_scope: "0.50.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official llvmlite documentation presents llvmlite as a lightweight Python wrapper around LLVM functionality.", source_url: "https://llvmlite.pydata.org/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official numba/llvmlite README describes llvmlite as a small C wrapper around parts of the LLVM C++ API with a ctypes Python wrapper."
+    source_url: "https://raw.githubusercontent.com/numba/llvmlite/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:llvmlite: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/numba/llvmlite).'
-    source_url: https://github.com/numba/llvmlite
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:llvm for tech:llvmlite: README approach: "A small C wrapper around the parts of the LLVM C++ API ... A ctypes Python wrapper around the C API" (source:…'
-    source_url: https://raw.githubusercontent.com/numba/llvmlite/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official numba/llvmlite releases page publishes the 0.x release history for llvmlite."
+    source_url: "https://github.com/numba/llvmlite/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official numba/llvmlite tags page lists the v0.50.0 tag for llvmlite."
+    source_url: "https://github.com/numba/llvmlite/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.50.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

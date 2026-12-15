@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:elasticsearch
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Elasticsearch"
 summary: "Distributed search and analytics engine storing JSON documents with Lucene indexing, powering full-text search, observability, and vector retrieval."
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -76,6 +76,7 @@ fit:
 relationships:
   - {target_id: tech:opensearch, relation: alternative_to, status: conditional, conditions: "OpenSearch is the Apache-2.0 fork of the Elasticsearch 7.10 codebase; compare features and licensing.", evidence_ids: ["ev-002"]}
   - {target_id: tech:solr, relation: alternative_to, status: conditional, conditions: "Both are Lucene-based search engines; Elasticsearch combines search with a broader analytics platform.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kibana", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Kibana connects to Elasticsearch to search and visualise indexed data.", status: "verified", evidence_ids: ["ev-002", "ev-009"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -88,37 +89,43 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Elasticsearch GitHub repository is the primary source for the distributed search engine, whose components carry mixed Elastic and AGPL license terms.", source_url: "https://github.com/elastic/elasticsearch", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Elastic describes Elasticsearch as the distributed search and analytics engine powering search, observability, and AI applications.", source_url: "https://www.elastic.co/elasticsearch/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms elastic/elasticsearch latest stable version 9.6.0 (accessed 2026-12-12).","source_url":"https://github.com/elastic/elasticsearch/releases/tag/v9.6.0","source_tier":"tier2_registry_advisory","version_scope":"9.6.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: links.documentation (source: https://github.com/elastic/elasticsearch).'
-    source_url: https://github.com/elastic/elasticsearch
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official elastic/elasticsearch release v9.6.0 confirms Elasticsearch version 9.6.0.", source_url: "https://github.com/elastic/elasticsearch/releases/tag/v9.6.0", source_tier: "tier1_official_primary", version_scope: "9.6.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official elastic/elasticsearch repository contains the Elasticsearch distributed search and analytics engine source."
+    source_url: "https://github.com/elastic/elasticsearch"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: versions.tracked_majors (source: https://github.com/elastic/elasticsearch/releases).'
-    source_url: https://github.com/elastic/elasticsearch/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official elastic/elasticsearch releases page publishes the Elasticsearch release history."
+    source_url: "https://github.com/elastic/elasticsearch/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:elasticsearch: license.spdx (source: https://raw.githubusercontent.com/elastic/elasticsearch/HEAD/LICENSE.txt).'
-    source_url: https://raw.githubusercontent.com/elastic/elasticsearch/HEAD/LICENSE.txt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official elastic/elasticsearch LICENSE.txt states repository code defaults to a triple license of AGPL-3.0-only, SSPL-1.0 and Elastic-2.0."
+    source_url: "https://github.com/elastic/elasticsearch/blob/main/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/elasticsearch/releases/6). endoflife.date product ''elasticsearch'' (https://endoflife.date/api/v1/products/elasticsearch), latest cycl…'
-    source_url: https://endoflife.date/api/v1/products/elasticsearch/releases/6
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Elastic documentation hub provides Elasticsearch product documentation."
+    source_url: "https://www.elastic.co/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: context draft applied to tech:elasticsearch: pricing.tiers (source: https://www.elastic.co/pricing/self-managed).'
     source_url: https://www.elastic.co/pricing/self-managed
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-009"
+    claim: "Official Elastic Kibana page presents Kibana for exploring and visualising data in the Elastic Stack."
+    source_url: "https://www.elastic.co/kibana/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact license terms for the Elasticsearch edition and components being deployed were not verified in this record."

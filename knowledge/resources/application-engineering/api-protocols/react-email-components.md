@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-email-components"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Components"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.12 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.12", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-02-19"}, {major: "1", status: "current", released_at: "2025-11-07"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:nextjs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "React Email components render inside React applications such as Next.js email routes."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:resend"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Rendered React Email templates are sent through email sending APIs such as Resend."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-email/components version 1.0.12 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-email%2fcomponents", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.12", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 11,693,523 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-email/components", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @react-email/components module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40react-email%2Fcomponents","source_tier":"tier2_registry_advisory","version_scope":"1.0.12","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-email-components: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40react-email%2Fcomponents).'
-    source_url: https://registry.npmjs.org/%40react-email%2Fcomponents
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official resend/react-email LICENSE.md file states MIT License terms for React Email.", source_url: "https://raw.githubusercontent.com/resend/react-email/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official resend/react-email release @react-email/components@1.0.12 confirms @react-email/components version 1.0.12.", source_url: "https://github.com/resend/react-email/releases/tag/%40react-email%2Fcomponents%401.0.12", source_tier: "tier1_official_primary", version_scope: "1.0.12", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official resend/react-email repository presents @react-email/components: React components for building email templates.", source_url: "https://github.com/resend/react-email", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official @react-email/components documentation describes React components for building email templates."
+    source_url: "https://react.email"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:react-email-components: links.documentation (source: https://github.com/resend/react-email).'
-    source_url: https://github.com/resend/react-email
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official resend/react-email repository is the canonical source repository for @react-email/components."
+    source_url: "https://github.com/resend/react-email"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-email-components: npm registry peerDependencies of @react-email/components@1.0.12: react@^18.0 || ^19.0 || ^19.0.0-rc (source: https://registry.npmjs.org/%40react-email%2Fcomponents).'
-    source_url: https://registry.npmjs.org/%40react-email%2Fcomponents
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official resend/react-email repository presents React Email for building email templates with React components."
+    source_url: "https://github.com/resend/react-email"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

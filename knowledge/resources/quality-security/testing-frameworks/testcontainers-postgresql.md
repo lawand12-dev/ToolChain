@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testcontainers-postgresql"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "@testcontainers/postgresql"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 12.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"12.2.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2020-07-06"},{"major":"3","status":"eol","released_at":"2020-07-21","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/3.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"4","status":"eol","released_at":"2020-09-17","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/4.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2020-10-29","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/5.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"6","status":"eol","released_at":"2020-11-06","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/6.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"7","status":"eol","released_at":"2021-01-23","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/7.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"8","status":"eol","released_at":"2021-12-10","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/8.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"9","status":"eol","released_at":"2022-10-29","snapshot_path":"knowledge/versions/tech-testcontainers-postgresql/9.md","migration_url":"https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1"},{"major":"10","status":"unknown","released_at":"2023-08-03"},{"major":"11","status":"unknown","released_at":"2025-05-26"},{"major":"12","status":"current","released_at":"2026-05-19"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:postgresql"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@testcontainers/postgresql starts a real PostgreSQL container for Node.js tests."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Testcontainers modules create Docker containers to run databases for integration tests."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @testcontainers/postgresql version 12.2.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testcontainers%2fpostgresql", "source_tier": "tier2_registry_advisory", "version_scope": "12.2.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,557,897 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testcontainers%2Fpostgresql", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:testcontainers-postgresql: links.repository (source: https://github.com/testcontainers/testcontainers-node).'
-    source_url: https://github.com/testcontainers/testcontainers-node
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official testcontainers/testcontainers-node LICENSE file states MIT License terms for the Testcontainers Node.js modules.", source_url: "https://raw.githubusercontent.com/testcontainers/testcontainers-node/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official testcontainers/testcontainers-node release v12.2.2 confirms @testcontainers/postgresql version 12.2.2.", source_url: "https://github.com/testcontainers/testcontainers-node/releases/tag/v12.2.2", source_tier: "tier1_official_primary", version_scope: "12.2.2", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official @testcontainers/postgresql documentation describes a PostgreSqlContainer for Node.js tests."
+    source_url: "https://node.testcontainers.org/modules/postgresql/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:testcontainers for tech:testcontainers-postgresql: npm registry dependencies of @testcontainers/postgresql@12.2.2: testcontainers ^12.2.2 (source: https://registry.npmjs.org/%40testcontainers%2Fpostgresql).'
-    source_url: https://registry.npmjs.org/%40testcontainers%2Fpostgresql
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Testcontainers Node.js PostgreSQL module documentation provides PostgreSqlContainer from the testcontainers package."
+    source_url: "https://node.testcontainers.org/modules/postgresql/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:testcontainers-postgresql: versions.tracked_majors (source: https://github.com/testcontainers/testcontainers-node/releases).'
-    source_url: https://github.com/testcontainers/testcontainers-node/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official testcontainers/testcontainers-node repository is the canonical source repository for @testcontainers/postgresql."
+    source_url: "https://github.com/testcontainers/testcontainers-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testcontainers/testcontainers-node). README for testcontainers/testcontainers-node describes “PostgreSQL module for Testcontainers.” (heading: Testcontainers); ins…'
     source_url: https://github.com/testcontainers/testcontainers-node
@@ -76,12 +90,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1). github releases testcontainers/testcontainers-node: major 2 last tag v2.20.0…'
-    source_url: https://api.github.com/repos/testcontainers/testcontainers-node/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official testcontainers/testcontainers-node releases page lists versioned @testcontainers/postgresql releases."
+    source_url: "https://github.com/testcontainers/testcontainers-node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

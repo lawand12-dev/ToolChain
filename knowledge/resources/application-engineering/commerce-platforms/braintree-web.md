@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:braintree-web"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Braintree Web"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.148.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.148.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2014-11-14"},{"major":"3","status":"current","released_at":"2016-08-10"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:stripe-stripe-js"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Braintree Web and Stripe.js both provide client-side payment integration in browsers, with Braintree operated by PayPal and Stripe.js operated by Stripe."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:adyen-adyen-web"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Braintree Web and Adyen Web both provide client-side payment components for online checkout, from different payment providers."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists braintree-web version 3.148.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/braintree-web", "source_tier": "tier2_registry_advisory", "version_scope": "3.148.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,380,627 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/braintree-web", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms braintree-web module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/braintree-web","source_tier":"tier2_registry_advisory","version_scope":"3.148.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:braintree-web: maintainer.name, maintainer.type (source: https://registry.npmjs.org/braintree-web).'
-    source_url: https://registry.npmjs.org/braintree-web
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official braintree/braintree-web LICENSE file states the MIT license terms for Braintree Web.", source_url: "https://raw.githubusercontent.com/braintree/braintree-web/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official braintree/braintree-web README presents the Braintree Web project.", source_url: "https://raw.githubusercontent.com/braintree/braintree-web/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official braintree/braintree-web release v3.148.0 confirms Braintree Web version 3.148.0.", source_url: "https://github.com/braintree/braintree-web/releases/tag/v3.148.0", source_tier: "tier1_official_primary", version_scope: "3.148.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official braintree/braintree-web repository contains the Braintree Web source code and project files."
+    source_url: "https://github.com/braintree/braintree-web"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:braintree-web: links.documentation (source: https://github.com/braintree/braintree-web).'
-    source_url: https://github.com/braintree/braintree-web
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The official Braintree Web documentation site presents Braintree Web."
+    source_url: "https://developer.paypal.com/braintree/docs/start/hello-client/javascript/v3"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:braintree for tech:braintree-web: README describes braintree-web as the client-side component for integrating Braintree payments in browsers/mobile apps. (source:…'
-    source_url: https://raw.githubusercontent.com/braintree/braintree-web/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official braintree/braintree-web README describes braintree-web as the client-side component for integrating Braintree payments."
+    source_url: "https://raw.githubusercontent.com/braintree/braintree-web/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/braintree-web). npm time: major 2 last published 2017-05-23; major 4 first published 2026-09-14; zero publishes since'
-    source_url: https://registry.npmjs.org/braintree-web
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official braintree/braintree-web releases page lists versioned releases of Braintree Web."
+    source_url: "https://github.com/braintree/braintree-web/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official stripe/stripe-js repository presents Stripe.js."
+    source_url: "https://github.com/stripe/stripe-js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Adyen/adyen-web repository presents Adyen Web."
+    source_url: "https://github.com/Adyen/adyen-web"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:temporalio-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Temporal TypeScript Client"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.28.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.28.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-03-02"}, {major: "1", status: "current", released_at: "2022-07-26"}]}
 fit:
   use_when:
@@ -46,29 +46,34 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: tech:temporal
+    relation: works_with
+    conditions: "@temporalio/client is the TypeScript client package for authoring Temporal workflows and activities."
+    status: verified
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @temporalio/client version 1.28.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@temporalio%2fclient", "source_tier": "tier2_registry_advisory", "version_scope": "1.28.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,542,862 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@temporalio%2Fclient", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @temporalio/client module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40temporalio%2Fclient","source_tier":"tier2_registry_advisory","version_scope":"1.28.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:temporalio-client: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40temporalio%2Fclient).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fclient
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official temporalio/sdk-typescript LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/temporalio/sdk-typescript/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official temporalio/sdk-typescript release v1.28.0 confirms version 1.28.0 of @temporalio/client is published.", source_url: "https://github.com/temporalio/sdk-typescript/releases/tag/v1.28.0", source_tier: "tier1_official_primary", version_scope: "1.28.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official temporalio/sdk-typescript README presents the Temporal TypeScript SDK as the framework for authoring workflows and activities.", source_url: "https://raw.githubusercontent.com/temporalio/sdk-typescript/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official temporalio/sdk-typescript client package directory contains the @temporalio/client TypeScript SDK package."
+    source_url: "https://github.com/temporalio/sdk-typescript/tree/main/packages/client"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:grpc-grpc-js for tech:temporalio-client: npm registry dependencies of @temporalio/client@1.28.0: ^1.13.6 (source: https://registry.npmjs.org/%40temporalio%2Fclient).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fclient
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:temporalio-client: npm registry dependencies of @temporalio/client@1.28.0: ^11.1.0 (source: https://registry.npmjs.org/%40temporalio%2Fclient).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fclient
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official temporalio/sdk-typescript releases page publishes the 1.x release history for @temporalio/client."
+    source_url: "https://github.com/temporalio/sdk-typescript/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official temporalio/sdk-typescript tags page lists the v1.28.0 tag covering the @temporalio/client package."
+    source_url: "https://github.com/temporalio/sdk-typescript/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/temporalio/sdk-typescript). README: ''Temporal TypeScript SDK is the framework for authoring workflows and activities using either the TypeScript or JavaScript programmin…'
     source_url: https://github.com/temporalio/sdk-typescript

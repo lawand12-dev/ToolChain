@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dendropy"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "DendroPy"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.1.3","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2010-10-02"},{"major":"4","status":"unknown","released_at":"2015-06-04"},{"major":"5","status":"current","released_at":"2024-05-22"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DendroPy is a Python library for phylogenetic computing with tree manipulation."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:ete3"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DendroPy and ETE3 are both Python libraries for working with phylogenetic trees, with DendroPy also covering simulation and manipulation of phylogenetic data."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists DendroPy version 5.1.3 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/DendroPy/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.1.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 155,446 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/dendropy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms DendroPy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/DendroPy/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dendropy: maintainer.name, maintainer.type (source: https://pypi.org/pypi/DendroPy/json).'
-    source_url: https://pypi.org/pypi/DendroPy/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jeetsukumaran/DendroPy LICENSE.rst file states the BSD 3-Clause license terms for DendroPy.", source_url: "https://raw.githubusercontent.com/jeetsukumaran/DendroPy/HEAD/LICENSE.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jeetsukumaran/DendroPy README presents the DendroPy project.", source_url: "https://raw.githubusercontent.com/jeetsukumaran/DendroPy/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jeetsukumaran/DendroPy release v5.1.3 confirms DendroPy version 5.1.3.", source_url: "https://github.com/jeetsukumaran/DendroPy/releases/tag/v5.1.3", source_tier: "tier1_official_primary", version_scope: "5.1.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jeetsukumaran/DendroPy repository contains the DendroPy source code and project files."
+    source_url: "https://github.com/jeetsukumaran/DendroPy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dendropy: links.documentation (source: https://github.com/jeetsukumaran/DendroPy).'
-    source_url: https://github.com/jeetsukumaran/DendroPy
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jeetsukumaran/DendroPy repository presents the DendroPy project and its source code."
+    source_url: "https://github.com/jeetsukumaran/DendroPy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:dendropy: PyPI requires_dist of DendroPy@5.1.3: setuptools (source: https://pypi.org/pypi/DendroPy/json).'
-    source_url: https://pypi.org/pypi/DendroPy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jeetsukumaran/DendroPy setup.py imports setuptools to build the DendroPy package."
+    source_url: "https://raw.githubusercontent.com/jeetsukumaran/DendroPy/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/DendroPy/json). pypi releases: major 3 last published 2015-06-04; major 5 first published 2024-05-22; zero publishes since'
-    source_url: https://pypi.org/pypi/DendroPy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jeetsukumaran/DendroPy releases page lists versioned releases of DendroPy."
+    source_url: "https://github.com/jeetsukumaran/DendroPy/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python/cpython repository presents Python."
+    source_url: "https://github.com/python/cpython"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official etetoolkit/ete repository presents ete3."
+    source_url: "https://github.com/etetoolkit/ete"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

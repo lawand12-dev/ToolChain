@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ta"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ta"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.11.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-04-06"}]}
 fit:
   use_when:
@@ -46,41 +46,67 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:ta-lib"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ta and TA-Lib both provide technical-analysis indicators for financial time series, with ta implemented in pure Python on Pandas and NumPy."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ta is a Python technical-analysis library for feature engineering from financial time series datasets."
+    status: "verified"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists ta version 0.11.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ta/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.11.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 915,161 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ta", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ta module formats sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ta/json","source_tier":"tier2_registry_advisory","version_scope":"0.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ta: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ta/json).'
-    source_url: https://pypi.org/pypi/ta/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official bukosabino/ta LICENSE file states the MIT license terms for ta.", source_url: "https://raw.githubusercontent.com/bukosabino/ta/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official bukosabino/ta README presents the ta project.", source_url: "https://raw.githubusercontent.com/bukosabino/ta/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official bukosabino/ta release 0.11.0 confirms ta version 0.11.0.", source_url: "https://github.com/bukosabino/ta/releases/tag/0.11.0", source_tier: "tier1_official_primary", version_scope: "0.11.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bukosabino/ta releases page publishes the versioned release history for ta."
+    source_url: "https://github.com/bukosabino/ta/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ta: links.documentation (source: https://github.com/bukosabino/ta).'
-    source_url: https://github.com/bukosabino/ta
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The official ta documentation site presents ta."
+    source_url: "https://technical-analysis-library-in-python.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:pandas for tech:ta: README states the library "is built on Pandas and Numpy". (source: https://raw.githubusercontent.com/bukosabino/ta/master/README.md).'
-    source_url: https://raw.githubusercontent.com/bukosabino/ta/master/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bukosabino/ta README states the library is built on Pandas and Numpy."
+    source_url: "https://raw.githubusercontent.com/bukosabino/ta/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:ta: README states the library "is built on Pandas and Numpy". (source: https://raw.githubusercontent.com/bukosabino/ta/master/README.md).'
-    source_url: https://raw.githubusercontent.com/bukosabino/ta/master/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bukosabino/ta README states the library is built on NumPy for numerical feature engineering."
+    source_url: "https://raw.githubusercontent.com/bukosabino/ta/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/bukosabino/ta). README: ''It is a Technical Analysis library useful to do feature engineering from financial time series datasets (Open, Close, High, Low, Volume). It is…'
     source_url: https://github.com/bukosabino/ta
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-009"
+    claim: "Official TA-Lib/ta-lib repository presents TA-Lib."
+    source_url: "https://github.com/TA-Lib/ta-lib"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official python/cpython repository presents Python."
+    source_url: "https://github.com/python/cpython"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nodeenv"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "nodeenv"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.12.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-04-17"}, {major: "1", status: "current", released_at: "2016-09-09"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "nodeenv is a Python command-line tool installed with pip."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "nodeenv environments install Node.js together with its bundled npm package manager."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists nodeenv version 1.12.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/nodeenv/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.12.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 197,546,182 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/nodeenv", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms nodeenv module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nodeenv/json","source_tier":"tier2_registry_advisory","version_scope":"1.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nodeenv: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/nodeenv/json).'
-    source_url: https://pypi.org/pypi/nodeenv/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ekalinin/nodeenv LICENSE file states BSD license terms for nodeenv.", source_url: "https://raw.githubusercontent.com/ekalinin/nodeenv/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ekalinin/nodeenv release 1.12.0 confirms nodeenv version 1.12.0.", source_url: "https://github.com/ekalinin/nodeenv/releases/tag/1.12.0", source_tier: "tier1_official_primary", version_scope: "1.12.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ekalinin/nodeenv repository presents nodeenv: a tool to create isolated Node.js environments.", source_url: "https://github.com/ekalinin/nodeenv", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official nodeenv documentation describes a tool to create isolated Node.js environments."
+    source_url: "https://ekalinin.github.io/nodeenv/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:nodeenv: links.documentation (source: https://github.com/ekalinin/nodeenv).'
-    source_url: https://github.com/ekalinin/nodeenv
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ekalinin/nodeenv repository is the canonical source repository for nodeenv."
+    source_url: "https://github.com/ekalinin/nodeenv"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:nodeenv: README: ''``nodeenv`` (node.js virtual environment) is a tool to create isolated node.js environments.'' (source: https://raw.githubusercontent.com/ekalinin/nodeenv/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/ekalinin/nodeenv/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nodeenv README describes nodeenv as a tool to create isolated Node.js environments."
+    source_url: "https://raw.githubusercontent.com/ekalinin/nodeenv/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ekalinin/nodeenv). README.rst: ''nodeenv (node.js virtual environment) is a tool to create isolated node.js environments.'' and ''doesn''t share libraries with other node.js…'
     source_url: https://github.com/ekalinin/nodeenv

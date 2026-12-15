@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parso"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "parso"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.8.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.8.8", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-05-20"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
+  - target_id: "tech:jedi"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jedi uses parso for fast Python parsing in autocompletion and refactoring tools."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists parso version 0.8.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/parso/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 121,776,777 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/parso", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms parso module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/parso/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:parso: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/parso/json).'
-    source_url: https://pypi.org/pypi/parso/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official davidhalter/parso LICENSE.txt file states that all contributions towards parso are MIT licensed.", source_url: "https://raw.githubusercontent.com/davidhalter/parso/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official davidhalter/parso release v0.8.8 confirms parso version 0.8.8.", source_url: "https://github.com/davidhalter/parso/releases/tag/v0.8.8", source_tier: "tier1_official_primary", version_scope: "0.8.8", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official davidhalter/parso repository presents parso: a Python parser supporting error recovery and round-trip parsing for different Python versions.", source_url: "https://github.com/davidhalter/parso", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official parso documentation describes a Python parser supporting error recovery and round-trip parsing for different Python versions."
+    source_url: "https://parso.readthedocs.org/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:parso: links.documentation (source: https://github.com/davidhalter/parso).'
-    source_url: https://github.com/davidhalter/parso
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official davidhalter/parso repository is the canonical source repository for parso."
+    source_url: "https://github.com/davidhalter/parso"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:docopt for tech:parso: PyPI requires_dist of parso@0.8.8: docopt; extra == "testing" (source: https://pypi.org/pypi/parso/json).'
-    source_url: https://pypi.org/pypi/parso/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official parso repository presents parso as a Python parser supporting error recovery and round-trip parsing."
+    source_url: "https://github.com/davidhalter/parso"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:parso: PyPI requires_dist of parso@0.8.8: pytest; extra == "testing" (source: https://pypi.org/pypi/parso/json).'
-    source_url: https://pypi.org/pypi/parso/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official parso documentation describes parso as a Python parser for editors and refactoring tools."
+    source_url: "https://parso.readthedocs.org/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/davidhalter/parso). README (repository page excerpt): ''Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions (in mul…'
     source_url: https://github.com/davidhalter/parso

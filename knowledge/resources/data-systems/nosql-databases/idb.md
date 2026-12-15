@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:idb"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "idb"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.0.4","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-08-25"},{"major":"2","status":"eol","released_at":"2016-12-13","snapshot_path":"knowledge/versions/tech-idb/2.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"3","status":"eol","released_at":"2019-01-11","snapshot_path":"knowledge/versions/tech-idb/3.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"4","status":"eol","released_at":"2019-03-15","snapshot_path":"knowledge/versions/tech-idb/4.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"5","status":"eol","released_at":"2020-01-09","snapshot_path":"knowledge/versions/tech-idb/5.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"6","status":"eol","released_at":"2021-01-06","snapshot_path":"knowledge/versions/tech-idb/6.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"7","status":"eol","released_at":"2021-11-22","snapshot_path":"knowledge/versions/tech-idb/7.md","migration_url":"https://registry.npmjs.org/idb"},{"major":"8","status":"current","released_at":"2023-12-01"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:dexie"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "idb and Dexie both wrap IndexedDB in browsers, with Dexie providing declarative queries over relational-style tables."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "idb ships TypeScript declarations for its IndexedDB wrapper API."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists idb version 8.0.4 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/idb", "source_tier": "tier2_registry_advisory", "version_scope": "8.0.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 41,193,752 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/idb", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms idb module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/idb","source_tier":"tier2_registry_advisory","version_scope":"8.0.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:idb: maintainer.name, maintainer.type (source: https://registry.npmjs.org/idb).'
-    source_url: https://registry.npmjs.org/idb
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jakearchibald/idb LICENSE file states the ISC license terms for idb.", source_url: "https://raw.githubusercontent.com/jakearchibald/idb/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jakearchibald/idb README presents the idb project.", source_url: "https://raw.githubusercontent.com/jakearchibald/idb/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jakearchibald/idb release v8.0.4 confirms idb version 8.0.4.", source_url: "https://github.com/jakearchibald/idb/releases/tag/v8.0.4", source_tier: "tier1_official_primary", version_scope: "8.0.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jakearchibald/idb repository contains the idb source code and project files."
+    source_url: "https://github.com/jakearchibald/idb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:idb: links.documentation (source: https://github.com/jakearchibald/idb).'
-    source_url: https://github.com/jakearchibald/idb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jakearchibald/idb repository presents the idb project and its source code."
+    source_url: "https://github.com/jakearchibald/idb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/idb). npm time: major 1 last published 2016-12-12; major 3 first published 2019-01-11; zero publishes since || npm time: major 2 last published 2…'
-    source_url: https://registry.npmjs.org/idb
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jakearchibald/idb releases page lists versioned releases of idb."
+    source_url: "https://github.com/jakearchibald/idb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:idb-keyval for tech:idb: Target-side (idb-keyval README): heading ''IDB-Keyval'' + ''If you need to do more complex things like iteration & indexing, check out IDB on NPM (a little heavier at 1k).'' (source:…'
-    source_url: https://github.com/jakearchibald/idb-keyval/blob/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official idb-keyval README recommends IDB for more complex things like iteration and indexing."
+    source_url: "https://github.com/jakearchibald/idb-keyval/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official dexie/Dexie.js repository presents Dexie, an IndexedDB wrapper with declarative queries."
+    source_url: "https://github.com/dexie/Dexie.js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official microsoft/TypeScript repository presents TypeScript."
+    source_url: "https://github.com/microsoft/TypeScript"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

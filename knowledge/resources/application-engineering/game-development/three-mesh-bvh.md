@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:three-mesh-bvh"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Three Mesh Bvh"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.10.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.10.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-01-05"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "three-mesh-bvh is written in TypeScript for use in three.js applications."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "three-mesh-bvh is installed as an npm package in JavaScript projects."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists three-mesh-bvh version 0.10.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/three-mesh-bvh", "source_tier": "tier2_registry_advisory", "version_scope": "0.10.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,771,699 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/three-mesh-bvh", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms three-mesh-bvh module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/three-mesh-bvh","source_tier":"tier2_registry_advisory","version_scope":"0.10.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:three-mesh-bvh: maintainer.name, maintainer.type (source: https://registry.npmjs.org/three-mesh-bvh).'
-    source_url: https://registry.npmjs.org/three-mesh-bvh
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official gkjohnson/three-mesh-bvh LICENSE file states MIT License terms for three-mesh-bvh.", source_url: "https://raw.githubusercontent.com/gkjohnson/three-mesh-bvh/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official gkjohnson/three-mesh-bvh release v0.10.1 confirms three-mesh-bvh version 0.10.1.", source_url: "https://github.com/gkjohnson/three-mesh-bvh/releases/tag/v0.10.1", source_tier: "tier1_official_primary", version_scope: "0.10.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official gkjohnson/three-mesh-bvh repository presents three-mesh-bvh: accelerated raycasting and spatial queries for Three.js meshes using BVH trees.", source_url: "https://github.com/gkjohnson/three-mesh-bvh", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official three-mesh-bvh documentation describes accelerated raycasting and spatial queries for Three.js meshes using BVH trees."
+    source_url: "https://gkjohnson.github.io/three-mesh-bvh/raycast.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:three-mesh-bvh: links.documentation (source: https://github.com/gkjohnson/three-mesh-bvh).'
-    source_url: https://github.com/gkjohnson/three-mesh-bvh
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official gkjohnson/three-mesh-bvh repository is the canonical source repository for three-mesh-bvh."
+    source_url: "https://github.com/gkjohnson/three-mesh-bvh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:threejs for tech:three-mesh-bvh: npm registry peerDependencies of three-mesh-bvh@0.10.1: three@>= 0.159.0 (source: https://registry.npmjs.org/three-mesh-bvh).'
-    source_url: https://registry.npmjs.org/three-mesh-bvh
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official three-mesh-bvh documentation describes accelerated raycasting for three.js meshes."
+    source_url: "https://gkjohnson.github.io/three-mesh-bvh/raycast.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

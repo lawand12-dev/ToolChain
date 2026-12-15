@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:selectolax"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "selectolax"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-05-14"}, {major: "1", status: "current", released_at: "2026-10-03"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:beautifulsoup4"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "selectolax and Beautiful Soup both parse HTML in Python; selectolax focuses on speed with CSS selectors on the Lexbor engine."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:scrapy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "selectolax is used as a fast HTML parser in Python web-scraping pipelines such as those built with Scrapy."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists selectolax version 1.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/selectolax/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,024,200 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/selectolax", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms selectolax module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/selectolax/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:selectolax: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/selectolax/json).'
-    source_url: https://pypi.org/pypi/selectolax/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official rushter/selectolax LICENSE file states MIT License terms for selectolax.", source_url: "https://raw.githubusercontent.com/rushter/selectolax/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official rushter/selectolax release v1.0.2 confirms selectolax version 1.0.2.", source_url: "https://github.com/rushter/selectolax/releases/tag/v1.0.2", source_tier: "tier1_official_primary", version_scope: "1.0.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official rushter/selectolax repository presents selectolax: a fast HTML5 parser with CSS selectors written in Cython using the Lexbor engine.", source_url: "https://github.com/rushter/selectolax", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official selectolax documentation describes a fast HTML5 parser with CSS selectors written in Cython using the Lexbor engine."
+    source_url: "https://selectolax.readthedocs.io/en/latest/index.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:selectolax: links.documentation (source: https://github.com/rushter/selectolax).'
-    source_url: https://github.com/rushter/selectolax
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rushter/selectolax repository is the canonical source repository for selectolax."
+    source_url: "https://github.com/rushter/selectolax"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:cython for tech:selectolax: PyPI extra "cython" of selectolax@1.0.2 optionally pulls in Cython (source: https://pypi.org/pypi/selectolax/json).'
-    source_url: https://pypi.org/pypi/selectolax/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official selectolax README describes a fast HTML5 parser written in Cython using Lexbor, with an optional selectolax cython extra."
+    source_url: "https://raw.githubusercontent.com/rushter/selectolax/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

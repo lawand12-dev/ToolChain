@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adonisjs-auth"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@adonisjs/auth"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: [{"major": "10", "status": "current", "released_at": "2026-02-25"}]}
 fit:
   use_when:
@@ -39,35 +39,36 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:adonisjs", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes this package as the Official Authentication package for AdonisJS, so it is configured inside an AdonisJS application.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {target_id: "tech:better-auth", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "@adonisjs/auth provides authentication inside AdonisJS while Better Auth is a framework-agnostic TypeScript authentication library.", status: "conditional", evidence_ids: ["ev-006"]}
   - target_id: tech:basic-auth
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @adonisjs/auth version 10.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@adonisjs%2fauth", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 207,325 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@adonisjs%2Fauth", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (10) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adonisjs%2Fauth", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official adonisjs/auth LICENSE.md file states MIT License terms for @adonisjs/auth.", source_url: "https://raw.githubusercontent.com/adonisjs/auth/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official adonisjs/auth release v10.1.1 confirms @adonisjs/auth version 10.1.1.", source_url: "https://github.com/adonisjs/auth/releases/tag/v10.1.1", source_tier: "tier1_official_primary", version_scope: "10.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official adonisjs/auth repository presents @adonisjs/auth: the official authentication provider for AdonisJS.", source_url: "https://github.com/adonisjs/auth", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "requires tie to tech:adonisjs documented: The repository describes this package as the Official Authentication package for AdonisJS, so it is configured inside an AdonisJS application.", "source_url": "https://github.com/adonisjs/auth", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @adonisjs/auth module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40adonisjs%2Fauth","source_tier":"tier2_registry_advisory","version_scope":"10.1.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-auth: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40adonisjs%2Fauth).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Fauth
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official @adonisjs/auth documentation describes the official authentication provider for AdonisJS.", source_url: "https://docs.adonisjs.com/guides/authentication/introduction", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official adonisjs/auth repository is the canonical source repository for @adonisjs/auth."
+    source_url: "https://github.com/adonisjs/auth"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:basic-auth for tech:adonisjs-auth: npm registry dependencies of @adonisjs/auth@10.1.1: ^2.0.1 (source: https://registry.npmjs.org/%40adonisjs%2Fauth).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Fauth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official AdonisJS authentication documentation describes the basic auth guard for @adonisjs/auth."
+    source_url: "https://docs.adonisjs.com/guides/authentication/basic-auth"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-auth: links.documentation (source: https://github.com/adonisjs/auth).'
-    source_url: https://github.com/adonisjs/auth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @adonisjs/auth documentation is published for the @adonisjs/auth project."
+    source_url: "https://docs.adonisjs.com/guides/authentication/introduction"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

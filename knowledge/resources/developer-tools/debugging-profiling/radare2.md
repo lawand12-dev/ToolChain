@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:radare2"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "radare2"
 aliases: ["r2"]
@@ -35,7 +35,7 @@ software_status:
   note: "Long-running CLI reverse-engineering framework (r2) with libraries, tools, and plugins for binary analysis and patching."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -81,6 +81,8 @@ fit:
     - {statement: "Scriptable, lightweight, cross-platform binary analysis with patching, traded against a steep CLI learning curve and no first-class decompiler GUI.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:gdb", relation: "alternative_to", conditions: "Both inspect native code at assembly level; GDB is a source-focused live debugger, radare2 is a binary-analysis and patching framework with a debugger.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ghidra", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Radare2 and Ghidra both support binary reverse engineering; radare2 is CLI-first while Ghidra provides a graphical analyser.", status: "conditional", evidence_ids: ["ev-001", "ev-007"]}
+  - {target_id: "tech:lldb", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Radare2 includes a debugger and LLDB is a native debugger; both inspect native processes during analysis.", status: "conditional", evidence_ids: ["ev-001", "ev-008"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -88,25 +90,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official radareorg/radare2 repository describes r2 as a UNIX-like reverse engineering framework with libraries, tools and plugins, published under BSD-3-Clause terms.", source_url: "https://github.com/radareorg/radare2", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official radare2 site describes radare2 as a free, lightweight, scriptable tool for security researchers and malware analysts.", source_url: "https://radare2.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms radareorg/radare2 latest stable version 6.2.6 (accessed 2026-12-12).","source_url":"https://github.com/radareorg/radare2/releases/tag/6.2.6","source_tier":"tier2_registry_advisory","version_scope":"6.2.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:radare2: links.documentation (source: https://github.com/radareorg/radare2).'
-    source_url: https://github.com/radareorg/radare2
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official radareorg/radare2 release 6.2.6 confirms radare2 version 6.2.6.", source_url: "https://github.com/radareorg/radare2/releases/tag/6.2.6", source_tier: "tier1_official_primary", version_scope: "6.2.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official radare2 README describes radare2 as a UNIX-like reverse engineering framework for analysing binaries."
+    source_url: "https://github.com/radareorg/radare2/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:radare2: versions.tracked_majors (source: https://github.com/radareorg/radare2/releases).'
-    source_url: https://github.com/radareorg/radare2/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official radareorg/radare2 releases page publishes the radare2 release history."
+    source_url: "https://github.com/radareorg/radare2/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1). github releases radareorg/radare2: major 0 last tag 0.10.6 published 2016-09-27; major 2 first…'
-    source_url: https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official radareorg/radare2 repository contains radare2 framework libraries, tools and plugins."
+    source_url: "https://github.com/radareorg/radare2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Ghidra site presents Ghidra as a software reverse engineering framework from the NSA."
+    source_url: "https://ghidra-sre.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official LLDB site presents LLDB as a debugger for C, C++ and other native languages."
+    source_url: "https://lldb.llvm.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Decompiler capability is not radare2's core; pair it with a decompiler when high-level recovered code is required."

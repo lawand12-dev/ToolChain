@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:multer"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Multer"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2025-05-19"}]}
 fit:
   use_when:
@@ -39,29 +39,37 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:express", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {target_id: "tech:nodejs", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Multer middleware runs on Node.js Express applications to handle multipart/form-data uploads.", status: "verified", evidence_ids: ["ev-003"]}
+  - {target_id: "tech:fastify", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Multer and the Fastify multipart plugin both handle multipart uploads in Node frameworks; Multer targets Express while the plugin targets Fastify.", status: "conditional", evidence_ids: ["ev-003", "ev-007"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists multer version 2.5.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/multer", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 34,166,326 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/multer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official expressjs/multer LICENSE file contains MIT License permission text for Multer.", source_url: "https://github.com/expressjs/multer/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Multer README describes Multer as middleware for handling multipart/form-data file uploads in Express.", source_url: "https://github.com/expressjs/multer/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:express documented: Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.", "source_url": "https://github.com/expressjs/multer/blob/main/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:multer: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/multer).'
-    source_url: https://github.com/expressjs/multer
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official expressjs/multer repository contains the Multer middleware source code and documentation."
+    source_url: "https://github.com/expressjs/multer"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:multer: versions.tracked_majors (source: https://github.com/expressjs/multer/releases).'
-    source_url: https://github.com/expressjs/multer/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official expressjs/multer release v2.5.0 confirms Multer version 2.5.0."
+    source_url: "https://github.com/expressjs/multer/releases/tag/v2.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.5.0"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/multer). npm registry multer@2.5.0 (main/types/exports inspected) plus README for expressjs/multer describing “Middleware for handling multipart/form-dat…'
     source_url: https://github.com/expressjs/multer
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official fastify-multipart plugin repository presents multipart file upload handling for Fastify."
+    source_url: "https://github.com/fastify/fastify-multipart"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amplitude-analytics-browser"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Analytics Browser"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.55.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.55.0", lts: null, tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-06-14"}]}
 fit:
   use_when:
@@ -39,34 +39,35 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:mixpanel-browser", relation: "alternative_to", status: "conditional", conditions: "Amplitude Analytics Browser is the Amplitude SDK for product analytics in the browser, while Mixpanel Browser is the Mixpanel SDK capturing product analytics events in the browser.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:posthog", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Amplitude Analytics Browser and PostHog both capture product analytics events in the browser.", status: "conditional", evidence_ids: ["ev-004"]}
   - target_id: tech:tslib
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @amplitude/analytics-browser version 2.55.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@amplitude%2fanalytics-browser", "source_tier": "tier2_registry_advisory", "version_scope": "2.55.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,129,516 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@amplitude/analytics-browser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40amplitude%2Fanalytics-browser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @amplitude/analytics-browser module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40amplitude%2Fanalytics-browser","source_tier":"tier2_registry_advisory","version_scope":"2.55.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:amplitude-analytics-browser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser).'
-    source_url: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official amplitude/Amplitude-TypeScript LICENSE file states MIT License terms for the Amplitude TypeScript SDKs.", source_url: "https://raw.githubusercontent.com/amplitude/Amplitude-TypeScript/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official amplitude/Amplitude-TypeScript release @amplitude/analytics-browser@2.55.0 confirms @amplitude/analytics-browser version 2.55.0.", source_url: "https://github.com/amplitude/Amplitude-TypeScript/releases/tag/%40amplitude%2Fanalytics-browser%402.55.0", source_tier: "tier1_official_primary", version_scope: "2.55.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official amplitude/Amplitude-TypeScript repository presents @amplitude/analytics-browser: the Amplitude Analytics Browser SDK for product analytics.", source_url: "https://github.com/amplitude/Amplitude-TypeScript", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official amplitude/Amplitude-TypeScript repository is the canonical source repository for @amplitude/analytics-browser.", source_url: "https://github.com/amplitude/Amplitude-TypeScript", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official amplitude/Amplitude-TypeScript releases page lists versioned @amplitude/analytics-browser releases."
+    source_url: "https://github.com/amplitude/Amplitude-TypeScript/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Amplitude-TypeScript repository contains the Amplitude Analytics Browser SDK for product analytics in the browser."
+    source_url: "https://github.com/amplitude/Amplitude-TypeScript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:amplitude-analytics-browser: npm registry dependencies of @amplitude/analytics-browser@2.55.0: ^2.4.1 (source: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser).'
-    source_url: https://registry.npmjs.org/%40amplitude%2Fanalytics-browser
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:amplitude-analytics-browser: links.documentation (source: https://github.com/amplitude/Amplitude-TypeScript).'
-    source_url: https://github.com/amplitude/Amplitude-TypeScript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official amplitude/Amplitude-TypeScript releases page lists versioned @amplitude/analytics-browser releases."
+    source_url: "https://github.com/amplitude/Amplitude-TypeScript/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

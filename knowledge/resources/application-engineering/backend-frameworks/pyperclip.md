@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyperclip"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pyperclip"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.11.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2013-12-28"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:pip"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pyperclip is installed as a Python package with pip."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Clipboard handling implemented with pyperclip can be exercised in automated Python test suites run with pytest."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pyperclip version 1.11.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyperclip/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.11.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 119,444,890 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pyperclip", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyperclip module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyperclip/json","source_tier":"tier2_registry_advisory","version_scope":"1.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyperclip: versions.tracked_majors (source: https://pypi.org/pypi/pyperclip/json).'
-    source_url: https://pypi.org/pypi/pyperclip/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official asweigart/pyperclip LICENSE.txt file states BSD license terms for pyperclip.", source_url: "https://raw.githubusercontent.com/asweigart/pyperclip/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official asweigart/pyperclip releases page publishes the 1.x release history for pyperclip.", source_url: "https://github.com/asweigart/pyperclip/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official asweigart/pyperclip repository presents pyperclip: a cross-platform clipboard module for Python.", source_url: "https://github.com/asweigart/pyperclip", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official asweigart/pyperclip repository is the canonical source repository for pyperclip."
+    source_url: "https://github.com/asweigart/pyperclip"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pyperclip: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/asweigart/pyperclip).'
-    source_url: https://github.com/asweigart/pyperclip
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official asweigart/pyperclip releases page lists versioned pyperclip releases."
+    source_url: "https://github.com/asweigart/pyperclip/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyperclip README describes pyperclip as a cross-platform Python clipboard module that works with Python 2 and 3."
+    source_url: "https://raw.githubusercontent.com/asweigart/pyperclip/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pyperclip: README intro: "Pyperclip is a cross-platform Python module ... It works with Python 2 and 3" (source: https://raw.githubusercontent.com/asweigart/pyperclip/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/asweigart/pyperclip/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

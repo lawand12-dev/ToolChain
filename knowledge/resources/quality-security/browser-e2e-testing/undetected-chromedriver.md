@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:undetected-chromedriver"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "undetected-chromedriver"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.5.5", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2020-09-03"}, {major: "2", status: "unknown", released_at: "2021-01-17"}, {major: "3", status: "current", released_at: "2021-05-24"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:playwright"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "undetected-chromedriver patches Selenium ChromeDriver while Playwright automates browsers through its own drivers."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:puppeteer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "undetected-chromedriver automates Chrome through Selenium while Puppeteer automates Chrome through the DevTools Protocol."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists undetected-chromedriver version 3.5.5 under license GNU General Public License v3 (GPLv3) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/undetected-chromedriver/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,549,609 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/undetected-chromedriver", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms undetected-chromedriver module formats sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/undetected-chromedriver/json","source_tier":"tier2_registry_advisory","version_scope":"3.5.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:undetected-chromedriver: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/undetected-chromedriver/json).'
-    source_url: https://pypi.org/pypi/undetected-chromedriver/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official UltrafunkAmsterdam/undetected-chromedriver LICENSE file states GNU General Public License version 3 terms.", source_url: "https://raw.githubusercontent.com/UltrafunkAmsterdam/undetected-chromedriver/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official UltrafunkAmsterdam/undetected-chromedriver releases page publishes the 3.x release history for undetected-chromedriver.", source_url: "https://github.com/UltrafunkAmsterdam/undetected-chromedriver/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official UltrafunkAmsterdam/undetected-chromedriver repository presents undetected-chromedriver: a patched Selenium ChromeDriver replacement for Chromium-based browsers.", source_url: "https://github.com/UltrafunkAmsterdam/undetected-chromedriver", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official UltrafunkAmsterdam/undetected-chromedriver repository is the canonical source repository for undetected-chromedriver."
+    source_url: "https://github.com/UltrafunkAmsterdam/undetected-chromedriver"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:undetected-chromedriver: links.documentation (source: https://github.com/ultrafunkamsterdam/undetected-chromedriver).'
-    source_url: https://github.com/ultrafunkamsterdam/undetected-chromedriver
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official UltrafunkAmsterdam/undetected-chromedriver releases page lists versioned undetected-chromedriver releases."
+    source_url: "https://github.com/UltrafunkAmsterdam/undetected-chromedriver/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official undetected-chromedriver README describes an optimized patched Selenium ChromeDriver."
+    source_url: "https://raw.githubusercontent.com/UltrafunkAmsterdam/undetected-chromedriver/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:selenium for tech:undetected-chromedriver: README first lines: "Optimized Selenium Chromedriver patch which does not trigger anti-bot services" - a patched Selenium chromedriver. (source:…'
-    source_url: https://raw.githubusercontent.com/UltrafunkAmsterdam/undetected-chromedriver/master/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

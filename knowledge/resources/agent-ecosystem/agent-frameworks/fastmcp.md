@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fastmcp"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "fastmcp"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.9 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.2.9", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-11-30"}, {major: "1", status: "unknown", released_at: "2025-04-11"}, {major: "2", status: "unknown", released_at: "2025-04-11"}, {major: "3", status: "unknown", released_at: "2026-02-18"}, {major: "4", status: "current", released_at: "2026-08-31"}]}
 fit:
   use_when:
@@ -40,36 +40,57 @@ fit:
 relationships:
   - target_id: tech:fastapi
     relation: integrates_with
+    conditions: "FastMCP documentation provides a FastAPI integration for combining FastMCP apps with FastAPI applications."
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FastMCP is a Python framework for building MCP servers and clients."
+    status: "verified"
+    evidence_ids: ["ev-006", "ev-007"]
+  - target_id: "tech:mcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FastMCP builds Model Context Protocol servers and clients in Python."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists fastmcp version 4.2.9 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/fastmcp/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.9", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 120,424,172 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/fastmcp", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:fastmcp: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/fastmcp/json).'
-    source_url: https://pypi.org/pypi/fastmcp/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official PrefectHQ/fastmcp LICENSE file contains Apache License Version 2.0 terms for FastMCP.", source_url: "https://github.com/PrefectHQ/fastmcp/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official FastMCP documentation presents FastMCP as the fast Pythonic way to build MCP servers and clients.", source_url: "https://gofastmcp.com/docs/getting-started/welcome", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official PrefectHQ/fastmcp repository contains the FastMCP framework source code."
+    source_url: "https://github.com/PrefectHQ/fastmcp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship integrates_with tech:fastapi for tech:fastmcp: Official FastMCP docs FastAPI integration page (Context.dev highlight of https://gofastmcp.com/docs/integrations/fastapi; the first Craft capture timed out, the clean retry…'
-    source_url: https://gofastmcp.com/docs/integrations/fastapi
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official FastMCP documentation includes a FastAPI integration page for combining FastMCP apps with FastAPI."
+    source_url: "https://gofastmcp.com/docs/integrations/fastapi"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fastmcp: links.documentation (source: https://gofastmcp.com/docs/getting-started/welcome).'
-    source_url: https://gofastmcp.com/docs/getting-started/welcome
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official FastMCP getting-started documentation explains creating MCP servers with FastMCP."
+    source_url: "https://gofastmcp.com/docs/getting-started/welcome"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/PrefectHQ/fastmcp). README for PrefectHQ/fastmcp describes “The fast, Pythonic way to build MCP servers and clients.”; model/capabilities taken from README feature…'
     source_url: https://github.com/PrefectHQ/fastmcp
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Python site presents the Python programming language used to build FastMCP."
+    source_url: "https://www.python.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

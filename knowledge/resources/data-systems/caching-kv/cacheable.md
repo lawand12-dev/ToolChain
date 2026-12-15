@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cacheable"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cacheable"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-02-23"}, {major: "1", status: "unknown", released_at: "2024-09-17"}, {major: "2", status: "current", released_at: "2025-09-09"}]}
 fit:
   use_when:
@@ -42,29 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: tech:lru-cache
+    relation: alternative_to
+    conditions: "Both cache data in Node.js; Cacheable layers pluggable storage backends such as Keyv while lru-cache is a single in-memory least-recently-used cache."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
+  - target_id: tech:nodejs
+    relation: works_with
+    conditions: "Cacheable provides layered caching for Node.js applications on top of Keyv storage."
+    status: verified
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cacheable version 2.5.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cacheable", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 58,966,305 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cacheable", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms cacheable module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cacheable","source_tier":"tier2_registry_advisory","version_scope":"2.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cacheable: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cacheable).'
-    source_url: https://registry.npmjs.org/cacheable
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jaredwray/cacheable LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/jaredwray/cacheable/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jaredwray/cacheable release 2.5.0 confirms version 2.5.0 of cacheable is published.", source_url: "https://github.com/jaredwray/cacheable/releases/tag/2.5.0", source_tier: "tier1_official_primary", version_scope: "2.5.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jaredwray/cacheable README presents Cacheable as caching for Node.js based on Keyv.", source_url: "https://raw.githubusercontent.com/jaredwray/cacheable/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Cacheable site presents Cacheable as high-performance layered caching built on Keyv storage."
+    source_url: "https://cacheable.org"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:keyv for tech:cacheable: npm registry dependencies of cacheable@2.5.0: ^5.6.0 (source: https://registry.npmjs.org/cacheable).'
-    source_url: https://registry.npmjs.org/cacheable
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jaredwray/cacheable releases page publishes the 2.x release history for cacheable."
+    source_url: "https://github.com/jaredwray/cacheable/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jaredwray/cacheable tags page lists the 2.5.0 tag for cacheable."
+    source_url: "https://github.com/jaredwray/cacheable/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.5.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official isaacs/node-lru-cache repository presents lru-cache as a cache object that deletes the least-recently-used items."
+    source_url: "https://github.com/isaacs/node-lru-cache"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:cacheable: links.documentation (source: https://github.com/jaredwray/cacheable).'
-    source_url: https://github.com/jaredwray/cacheable
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

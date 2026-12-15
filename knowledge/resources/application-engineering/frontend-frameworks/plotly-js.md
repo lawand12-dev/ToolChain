@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:plotly-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Plotly.js"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-11-17"},{"major":"2","status":"unknown","released_at":"2021-06-07"},{"major":"3","status":"unknown","released_at":"2025-01-27"},{"major":"4","status":"current","released_at":"2026-08-24"}]}
 fit:
   use_when:
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:chart-js"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plotly.js and Chart.js both render interactive charts in browsers, while Plotly.js also covers statistical, geographic, and 3D plots."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists plotly.js version 4.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/plotly.js", "source_tier": "tier2_registry_advisory", "version_scope": "4.3.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,037,004 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/plotly.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms plotly.js module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/plotly.js","source_tier":"tier2_registry_advisory","version_scope":"4.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:plotly-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/plotly.js).'
-    source_url: https://registry.npmjs.org/plotly.js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official plotly/plotly.js LICENSE file states the MIT license terms for Plotly.js.", source_url: "https://raw.githubusercontent.com/plotly/plotly.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official plotly/plotly.js README presents the Plotly.js project.", source_url: "https://raw.githubusercontent.com/plotly/plotly.js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official plotly/plotly.js release v4.3.1 confirms Plotly.js version 4.3.1.", source_url: "https://github.com/plotly/plotly.js/releases/tag/v4.3.1", source_tier: "tier1_official_primary", version_scope: "4.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official plotly/plotly.js repository presents the Plotly.js project and its source code."
+    source_url: "https://github.com/plotly/plotly.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:culori for tech:plotly-js: npm registry dependencies of plotly.js@4.3.1: ^4.0.2 (source: https://registry.npmjs.org/plotly.js).'
-    source_url: https://registry.npmjs.org/plotly.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official plotly/plotly.js package.json lists culori among the Plotly.js dependencies."
+    source_url: "https://raw.githubusercontent.com/plotly/plotly.js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:maplibre-gl for tech:plotly-js: npm registry dependencies of plotly.js@4.3.1: 6.20.0 (source: https://registry.npmjs.org/plotly.js).'
-    source_url: https://registry.npmjs.org/plotly.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official plotly/plotly.js package.json lists maplibre-gl among the Plotly.js dependencies."
+    source_url: "https://raw.githubusercontent.com/plotly/plotly.js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/plotly.js). npm time: major 1 last published 2021-07-06; major 3 first published 2024-11-12; zero publishes since'
-    source_url: https://registry.npmjs.org/plotly.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official plotly/plotly.js releases page lists versioned releases of Plotly.js."
+    source_url: "https://github.com/plotly/plotly.js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official chartjs/Chart.js repository presents Chart.js."
+    source_url: "https://github.com/chartjs/Chart.js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

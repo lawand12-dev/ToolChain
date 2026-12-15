@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cross-env"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "cross-env"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-10-01"},{"major":"2","status":"eol","released_at":"2016-07-13"},{"major":"3","status":"eol","released_at":"2016-09-24"},{"major":"4","status":"eol","released_at":"2017-03-31"},{"major":"5","status":"eol","released_at":"2017-05-11"},{"major":"6","status":"eol","released_at":"2019-09-17"},{"major":"7","status":"eol","released_at":"2020-01-25"},{"major":"10","status":"current","released_at":"2025-07-25"}]}
 fit:
   use_when:
@@ -42,40 +42,56 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: tech:execa
+    relation: alternative_to
+    conditions: "Both help run cross-platform commands from Node.js; cross-env sets environment variables for scripts while Execa executes commands with promises and streams."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-008"]
+  - target_id: tech:nodejs
+    relation: works_with
+    conditions: "cross-env runs scripts that set and use environment variables across platforms in Node.js projects."
+    status: verified
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cross-env version 10.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cross-env", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,372,780 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cross-env", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cross-env: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/kentcdodds/cross-env).'
-    source_url: https://github.com/kentcdodds/cross-env
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official kentcdodds/cross-env LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/kentcdodds/cross-env/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official kentcdodds/cross-env release v10.1.0 confirms version 10.1.0 of cross-env is published.", source_url: "https://github.com/kentcdodds/cross-env/releases/tag/v10.1.0", source_tier: "tier1_official_primary", version_scope: "10.1.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official kentcdodds/cross-env README describes cross-env as running scripts that set and use environment variables across platforms."
+    source_url: "https://raw.githubusercontent.com/kentcdodds/cross-env/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:cross-env: npm registry dependencies of cross-env@10.1.0: cross-spawn ^7.0.6 (source: https://registry.npmjs.org/cross-env).'
-    source_url: https://registry.npmjs.org/cross-env
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official kentcdodds/cross-env repository is the source repository for the cross-env package."
+    source_url: "https://github.com/kentcdodds/cross-env"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cross-env: versions.tracked_majors (source: https://github.com/kentcdodds/cross-env/releases).'
-    source_url: https://github.com/kentcdodds/cross-env/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kentcdodds/cross-env releases page publishes the 10.x release history for cross-env."
+    source_url: "https://github.com/kentcdodds/cross-env/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/kentcdodds/cross-env). README for kentcdodds/cross-env describes “Run scripts that set and use environment variables across platforms.” (heading: The problem); ins…'
     source_url: https://github.com/kentcdodds/cross-env
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/kentcdodds/cross-env). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/kentcdodds/cross-env
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official kentcdodds/cross-env tags page lists the v10.1.0 tag for cross-env."
+    source_url: "https://github.com/kentcdodds/cross-env/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sindresorhus/execa repository presents Execa as a library for executing shell and external commands from Node.js."
+    source_url: "https://github.com/sindresorhus/execa"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tokenizers"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tokenizers"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.23.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.23.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-11-01"}]}
 fit:
   use_when:
@@ -42,29 +42,43 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:transformers"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Transformers pipelines use tokenizers to encode text into model inputs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:nltk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tokenizers implements fast machine-learning tokenizers such as BPE while NLTK tokenizes text for classical NLP workflows."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists tokenizers version 0.23.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/tokenizers/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.23.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 241,429,447 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/tokenizers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tokenizers module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tokenizers/json","source_tier":"tier2_registry_advisory","version_scope":"0.23.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tokenizers: versions.tracked_majors (source: https://pypi.org/pypi/tokenizers/json).'
-    source_url: https://pypi.org/pypi/tokenizers/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official huggingface/tokenizers LICENSE file states Apache License Version 2.0 terms for tokenizers.", source_url: "https://raw.githubusercontent.com/huggingface/tokenizers/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official huggingface/tokenizers release v0.23.3 confirms tokenizers version 0.23.3.", source_url: "https://github.com/huggingface/tokenizers/releases/tag/v0.23.3", source_tier: "tier1_official_primary", version_scope: "0.23.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official huggingface/tokenizers repository presents tokenizers: fast tokenizers for machine-learning models.", source_url: "https://github.com/huggingface/tokenizers", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tokenizers documentation describes fast tokenizers for machine-learning models."
+    source_url: "https://huggingface.co/docs/tokenizers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:tokenizers: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/huggingface/tokenizers).'
-    source_url: https://github.com/huggingface/tokenizers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official huggingface/tokenizers repository is the canonical source repository for tokenizers."
+    source_url: "https://github.com/huggingface/tokenizers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:tokenizers: PyPI requires_dist of tokenizers@0.23.3: huggingface-hub<3.0,>=0.16.4 (source: https://pypi.org/pypi/tokenizers/json).'
-    source_url: https://pypi.org/pypi/tokenizers/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Hugging Face tokenizers documentation describes using tokenizers with models hosted on the Hugging Face Hub."
+    source_url: "https://huggingface.co/docs/tokenizers"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

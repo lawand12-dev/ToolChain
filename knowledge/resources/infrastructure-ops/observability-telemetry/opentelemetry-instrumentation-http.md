@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opentelemetry-instrumentation-http"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@opentelemetry/instrumentation-http"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.302.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.302.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-12-17"}]}
 fit:
   use_when:
@@ -40,24 +40,31 @@ fit:
 relationships:
   - {"target_id": "tech:opentelemetry", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The package provides OpenTelemetry HTTP and HTTPS instrumentation for Node.js applications.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The HTTP instrumentation filters tracing of incoming and outgoing Node.js HTTP requests through its hooks.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {target_id: "tech:opentelemetry-api", relation: "requires", source_version_range: null, target_version_range: null, conditions: "The HTTP instrumentation package depends on @opentelemetry/api for its tracing APIs.", status: "verified", evidence_ids: ["ev-007"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @opentelemetry/instrumentation-http version 0.302.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@opentelemetry%2finstrumentation-http", "source_tier": "tier2_registry_advisory", "version_scope": "0.302.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,223,845 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@opentelemetry%2Finstrumentation-http", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official open-telemetry/opentelemetry-js LICENSE file contains Apache License Version 2.0 terms.", source_url: "https://github.com/open-telemetry/opentelemetry-js/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official instrumentation-http package documentation describes OpenTelemetry instrumentation for node:http and node:https.", source_url: "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/opentelemetry-instrumentation-http", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:opentelemetry documented: The package provides OpenTelemetry HTTP and HTTPS instrumentation for Node.js applications.", "source_url": "https://www.npmjs.com/package/@opentelemetry/instrumentation-http", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @opentelemetry/instrumentation-http module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-http","source_tier":"tier2_registry_advisory","version_scope":"0.302.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:opentelemetry-instrumentation-http: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-http).'
-    source_url: https://registry.npmjs.org/%40opentelemetry%2Finstrumentation-http
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official open-telemetry/opentelemetry-js experimental release v0.302.0 confirms instrumentation-http version 0.302.0.", source_url: "https://github.com/open-telemetry/opentelemetry-js/releases/tag/experimental/v0.302.0", source_tier: "tier1_official_primary", version_scope: "0.302.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official open-telemetry/opentelemetry-js repository contains OpenTelemetry JavaScript instrumentation packages."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:opentelemetry-instrumentation-http: links.repository (source: https://github.com/open-telemetry/opentelemetry-js).'
-    source_url: https://github.com/open-telemetry/opentelemetry-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official instrumentation-http package lives in the open-telemetry/opentelemetry-js experimental packages."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js/tree/main/experimental/packages/opentelemetry-instrumentation-http"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @opentelemetry/api package documentation describes the public OpenTelemetry API for JavaScript."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js/tree/main/api/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:doctoc"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "doctoc"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.5.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2026-02-20"}]}
 fit:
   use_when:
@@ -40,40 +40,49 @@ fit:
 relationships:
   - target_id: tech:htmlparser2
     relation: requires
+    conditions: "The doctoc package.json declares htmlparser2 as a dependency."
     status: unknown
     evidence_ids: ["ev-004"]
   - target_id: tech:minimist
     relation: requires
+    conditions: "The doctoc package.json declares minimist as a dependency."
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "doctoc runs as a Node.js command-line tool that updates markdown tables of contents."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists doctoc version 2.5.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/doctoc", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 214,539 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/doctoc", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:doctoc: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/thlorenz/doctoc).'
-    source_url: https://github.com/thlorenz/doctoc
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official thlorenz/doctoc LICENSE file grants permission to use, copy, modify and distribute the software.", source_url: "https://github.com/thlorenz/doctoc/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official thlorenz/doctoc repository presents doctoc as generating a table of contents for markdown files.", source_url: "https://github.com/thlorenz/doctoc", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official thlorenz/doctoc repository contains the doctoc table-of-contents generator source."
+    source_url: "https://github.com/thlorenz/doctoc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:htmlparser2 for tech:doctoc: npm registry dependencies of doctoc@2.5.0: htmlparser2 ^7.2.0 (source: https://registry.npmjs.org/doctoc).'
-    source_url: https://registry.npmjs.org/doctoc
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official doctoc package.json declares htmlparser2 ^7.2.0 as a dependency."
+    source_url: "https://github.com/thlorenz/doctoc/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:doctoc: npm registry dependencies of doctoc@2.5.0: minimist ^1.2.6 (source: https://registry.npmjs.org/doctoc).'
-    source_url: https://registry.npmjs.org/doctoc
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official doctoc package.json declares minimist ^1.2.6 as a dependency."
+    source_url: "https://github.com/thlorenz/doctoc/blob/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:doctoc: versions.tracked_majors (source: https://github.com/thlorenz/doctoc/releases).'
-    source_url: https://github.com/thlorenz/doctoc/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official thlorenz/doctoc release v2.5.0 confirms doctoc version 2.5.0."
+    source_url: "https://github.com/thlorenz/doctoc/releases/tag/v2.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.5.0"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/thlorenz/doctoc). README for thlorenz/doctoc describes “Generates TOC for markdown files of local git repo.” (heading: DocToc [![Node.js CI](https://github.com/thl…'
     source_url: https://github.com/thlorenz/doctoc

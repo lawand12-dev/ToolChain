@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clone-deep"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "clone-deep"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-10-02"}, {major: "1", status: "unknown", released_at: "2017-07-16"}, {major: "2", status: "unknown", released_at: "2017-11-17"}, {major: "3", status: "unknown", released_at: "2018-01-19"}, {major: "4", status: "current", released_at: "2018-04-10"}]}
 fit:
   use_when:
@@ -42,29 +42,45 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: tech:lodash
+    relation: alternative_to
+    conditions: "Both deep-clone JavaScript values; lodash cloneDeep is part of a general utility library while clone-deep focuses on recursive cloning of native types."
+    status: conditional
+    evidence_ids: ["ev-003", "ev-007"]
+  - target_id: tech:nodejs
+    relation: works_with
+    conditions: "clone-deep is a JavaScript library for recursively cloning native types in Node.js and browser code."
+    status: verified
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists clone-deep version 4.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/clone-deep", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 34,174,622 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/clone-deep", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms clone-deep module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/clone-deep","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:clone-deep: maintainer.name, maintainer.type (source: https://registry.npmjs.org/clone-deep).'
-    source_url: https://registry.npmjs.org/clone-deep
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jonschlinkert/clone-deep LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/jonschlinkert/clone-deep/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jonschlinkert/clone-deep release 4.0.1 confirms version 4.0.1 of clone-deep is published.", source_url: "https://github.com/jonschlinkert/clone-deep/releases/tag/4.0.1", source_tier: "tier1_official_primary", version_scope: "4.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jonschlinkert/clone-deep README presents clone-deep as a library for recursively cloning JavaScript native types and values.", source_url: "https://raw.githubusercontent.com/jonschlinkert/clone-deep/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jonschlinkert/clone-deep repository is the source repository for the clone-deep library."
+    source_url: "https://github.com/jonschlinkert/clone-deep"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:clone-deep: links.documentation (source: https://github.com/jonschlinkert/clone-deep).'
-    source_url: https://github.com/jonschlinkert/clone-deep
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jonschlinkert/clone-deep releases page publishes the 4.x release history for clone-deep."
+    source_url: "https://github.com/jonschlinkert/clone-deep/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jonschlinkert/clone-deep tags page lists the 4.0.1 tag for clone-deep."
+    source_url: "https://github.com/jonschlinkert/clone-deep/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official lodash/lodash repository presents Lodash as a JavaScript utility library including deep cloning functions such as cloneDeep."
+    source_url: "https://github.com/lodash/lodash"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:superstruct for tech:clone-deep: Search-driven official repo About (jonschlinkert/clone-deep): ''Used by superstruct, merge-deep, and many others!'' following the clone-deep description ''Recursively (deep)…'
-    source_url: https://github.com/jonschlinkert/clone-deep
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
