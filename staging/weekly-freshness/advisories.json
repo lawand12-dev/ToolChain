@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-15",
   "records": [
     {
       "resource_id": "tech:aider",
@@ -40,6 +40,66 @@
       ]
     },
     {
+      "resource_id": "tech:angularjs",
+      "for_version": "1.8.3",
+      "advisories": [
+        {
+          "id": "GHSA-2qqx-w9hr-q5gx",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cvss_score": 5.3,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-2qqx-w9hr-q5gx"
+        },
+        {
+          "id": "GHSA-2vrf-hf26-jrp5",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cvss_score": 5.3,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-2vrf-hf26-jrp5"
+        },
+        {
+          "id": "GHSA-4w4v-5hc9-xrr2",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-4w4v-5hc9-xrr2"
+        },
+        {
+          "id": "GHSA-7x27-g8rg-x87w",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L",
+          "cvss_score": 7.6,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-7x27-g8rg-x87w"
+        },
+        {
+          "id": "GHSA-j58c-ww9w-pwp5",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cvss_score": 4.8,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-j58c-ww9w-pwp5"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:blitzjs",
+      "for_version": "3.0.2",
+      "advisories": [
+        {
+          "id": "GHSA-h2p9-cr4h-px24",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+          "cvss_score": 4.3,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-h2p9-cr4h-px24"
+        }
+      ]
+    },
+    {
       "resource_id": "tech:chroma",
       "for_version": "1.5.9",
       "advisories": [
@@ -50,6 +110,14 @@
           "cvss_score": 8.8,
           "fixed_in": null,
           "url": "https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr"
+        },
+        {
+          "id": "GHSA-36p7-vc44-83pf",
+          "severity": "critical",
+          "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+          "cvss_score": null,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-36p7-vc44-83pf"
         },
         {
           "id": "GHSA-f4j7-r4q5-qw2c",
@@ -92,6 +160,52 @@
       ]
     },
     {
+      "resource_id": "tech:fastchat",
+      "for_version": "0.2.36",
+      "advisories": [
+        {
+          "id": "GHSA-77cj-rv5x-v6r2",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+          "cvss_score": 6.1,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-77cj-rv5x-v6r2"
+        },
+        {
+          "id": "GHSA-79rp-v9rm-gxm8",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-79rp-v9rm-gxm8"
+        },
+        {
+          "id": "GHSA-f3q6-69f3-vwch",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+          "cvss_score": 5.3,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-f3q6-69f3-vwch"
+        },
+        {
+          "id": "GHSA-g44m-hpf4-vmrp",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-g44m-hpf4-vmrp"
+        },
+        {
+          "id": "GHSA-h254-g997-685c",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-h254-g997-685c"
+        }
+      ]
+    },
+    {
       "resource_id": "tech:httpie",
       "for_version": "3.2.4",
       "advisories": [
@@ -109,6 +223,14 @@
       "resource_id": "tech:nuxt",
       "for_version": "4.7.1",
       "advisories": [
+        {
+          "id": "GHSA-96x6-fvhx-49hg",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cvss_score": 5.3,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-96x6-fvhx-49hg"
+        },
         {
           "id": "GHSA-f3x9-2chm-73c8",
           "severity": "medium",
@@ -132,6 +254,70 @@
           "cvss_score": null,
           "fixed_in": null,
           "url": "https://osv.dev/vulnerability/GHSA-vjh5-4x84-xrqp"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:quill",
+      "for_version": "2.0.3",
+      "advisories": [
+        {
+          "id": "GHSA-v3m3-f69x-jf25",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+          "cvss_score": 6.1,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-v3m3-f69x-jf25"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:taipy",
+      "for_version": "4.1.1",
+      "advisories": [
+        {
+          "id": "GHSA-28gh-q3gw-pvx8",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-28gh-q3gw-pvx8"
+        },
+        {
+          "id": "PYSEC-2026-3081",
+          "severity": null,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "cvss_score": 7.5,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3081"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:tensorrt-llm",
+      "for_version": "1.3.0",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-4390",
+          "severity": null,
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+          "cvss_score": 6.4,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4390"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:tide",
+      "for_version": "0.17.0-beta.1",
+      "advisories": [
+        {
+          "id": "RUSTSEC-2026-0170",
+          "severity": null,
+          "cvss_vector": null,
+          "cvss_score": null,
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0170"
         }
       ]
     }
