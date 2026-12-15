@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:anthropic-api
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Anthropic Claude API
 aliases:
@@ -85,11 +85,11 @@ software_status:
   note: Actively maintained API available directly from Anthropic as well as via AWS Bedrock and Google Cloud Vertex AI.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 2.16.0
+  latest_stable: 2.21.0
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-10-21"}]
   lts: null
 fit:
@@ -199,60 +199,60 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: current
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: anyio<5,>=4.1.0 (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: docstring-parser<1,>=0.15 (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: pydantic<3,>=1.10.0 (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: aiohttp<4,>=3.10.0; extra == "aiohttp" (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: boto3<2,>=1.28.57; extra == "aws" (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: google-auth[requests]<3,>=2; extra == "google-cloud" (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:anthropic-api: PyPI requires_dist of anthropic@2.20.0: mcp<3,>=1.0; python_version >= "3.10" and extra == "mcp" (source: https://pypi.org/pypi/anthropic/json).'
-    source_url: https://pypi.org/pypi/anthropic/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official anthropic-sdk-python releases confirm latest stable v2.21.0 released 2026-12-14."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official anthropic-sdk-python release history records the 2.x line since 2026-10-21 and confirms major 2 remains current."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists anyio >=4.1.0, <5 under a required dependency."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists docstring-parser >=0.15, <1 under a required dependency."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists pydantic >=1.10.0, <3 under a required dependency."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists aiohttp >=3.10.0, <4 under the 'aiohttp' extra."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists boto3 >=1.28.57, <2 under the 'aws' and 'bedrock' extras."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists google-auth[requests] >=2, <3 under the 'vertex' and 'google_cloud' extras."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official anthropic-sdk-python pyproject.toml at v2.21.0 lists mcp >=1.0, <3; python_version >= '3.10' under the 'mcp' extra."
+    source_url: https://github.com/anthropics/anthropic-sdk-python/blob/v2.21.0/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.21.0"
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: context draft applied to tech:anthropic-api: pricing.tiers (source: https://claude.com/pricing).'
     source_url: https://claude.com/pricing

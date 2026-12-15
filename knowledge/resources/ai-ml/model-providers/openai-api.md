@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:openai-api
-record_revision: 3
+record_revision: 4
 kind: cloud_service
 name: OpenAI API
 aliases:
@@ -67,11 +67,11 @@ software_status:
   note: Proprietary frontier model API whose OpenAI-compatible wire schema is also widely emulated by self-hosted gateways.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 3.61.0
+  latest_stable: "3.69.1"
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-08-12"}]
   lts: null
 fit:
@@ -185,66 +185,66 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: current
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:openai-api: PyPI requires_dist of openai@3.68.0: anyio<5,>=4.10.0 (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:openai-api: PyPI requires_dist of openai@3.68.0: pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:openai-api: PyPI requires_dist of openai@3.68.0: aiohttp>=3.14.4; extra == "aiohttp" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:openai-api: PyPI requires_dist of openai@3.68.0: urllib3<3,>=2.7.0; extra == "bedrock" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:openai-api: PyPI requires_dist of openai@3.68.0: numpy>=1; extra == "datalib" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:openai-api: PyPI requires_dist of openai@3.68.0: pandas>=1.2.3; extra == "datalib" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:openai-api: PyPI requires_dist of openai@3.68.0: websockets<18,>=13; extra == "realtime" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:openai-api: PyPI requires_dist of openai@3.68.0: google-auth[requests]<3,>=2.36; extra == "vertex" (source: https://pypi.org/pypi/openai/json).'
-    source_url: https://pypi.org/pypi/openai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official openai-python releases confirm latest stable v3.69.1 released 2026-12-14."
+    source_url: https://github.com/openai/openai-python/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official openai-python release history records the 3.x line since 2026-08-12 and confirms major 3 remains current."
+    source_url: https://github.com/openai/openai-python/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists anyio >=4.10.0, <5 under a required dependency."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists pydantic >=1.10.13, <3, !=2.0.*, !=2.1.*, !=2.2.*, !=2.3.* under a required dependency."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists aiohttp >=3.14.4 under the 'aiohttp' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists urllib3 >=2.7.0, <3 under the 'bedrock' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists numpy >=1 under the 'datalib' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists pandas >=1.2.3 under the 'datalib' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists websockets >=13, <18 under the 'realtime' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official openai-python pyproject.toml at v3.69.1 lists google-auth[requests] >=2.36, <3 under the 'vertex' extra."
+    source_url: https://github.com/openai/openai-python/blob/v3.69.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "3.69.1"
+    observed_at: "2026-12-15"
   - id: ev-015
     claim: 'Staging draft evidence: context draft applied to tech:openai-api: pricing.tiers (source: https://openai.com/api/pricing).'
     source_url: https://openai.com/api/pricing

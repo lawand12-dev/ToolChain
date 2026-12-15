@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:argo-cd"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Argo CD"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; operationally Argo CD is a self-hosted in-cluster controller, not a vendor-hosted SaaS."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,20 @@ relationships:
     conditions: "Argo CD runs as a Kubernetes controller and reconciles Application resources into cluster workloads."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Argo CD renders Helm charts and values for Applications through its Helm integration."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:flux"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Kubernetes GitOps continuous delivery tools; Argo CD centers on Application CRDs and a UI, Flux on toolkit controllers."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -90,26 +104,37 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms argoproj/argo-cd latest stable version 3.6.6 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official argo-cd release v3.6.6 confirms latest stable version 3.6.6."
     source_url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.6
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "3.6.6"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:argo-cd: versions.tracked_majors (source: https://github.com/argoproj/argo-cd/releases).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official argo-cd releases list the 2.x and 3.x release lines with 3.x current."
     source_url: https://github.com/argoproj/argo-cd/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/argo-cd/releases/2.14). endoflife.date product ''argo-cd'' (https://endoflife.date/api/v1/products/argo-cd), latest cycle ''3.6'', observ…'
-    source_url: https://endoflife.date/api/v1/products/argo-cd/releases/2.14
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-unknowns:
-  - "Latest stable Argo CD release number is not pinned in this entry; check argoproj/argo-cd releases before pinning."
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official argo-cd release history dates the 2.x line from 2023-08-07 and the 3.x line from 2025-05-06."
+    source_url: https://github.com/argoproj/argo-cd/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Argo CD Helm documentation describes rendering Helm charts, values, hooks, and plugins for Applications."
+    source_url: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Flux documentation describes Flux as a GitOps continuous delivery tool for Kubernetes applications and infrastructure."
+    source_url: https://fluxcd.io/flux/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+unknowns: []
 spec:
   service_model: "saas_api"
   self_hostable: true

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vllm"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "vLLM"
 aliases:
@@ -57,11 +57,11 @@ software_status:
   note: "Pre-1.0 rapid release cadence supporting CUDA, ROCm, TPU, and structured decoding across major open-weight model families."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "0.33.0"
+  latest_stable: "0.35.0"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-06-19"}]
   lts: null
 fit:
@@ -245,168 +245,168 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.33.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:vllm: PyPI requires_dist of vllm@0.35.0: regex (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:vllm: PyPI requires_dist of vllm@0.35.0: cachetools (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:vllm: PyPI requires_dist of vllm@0.35.0: psutil (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:vllm: PyPI requires_dist of vllm@0.35.0: numpy (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:vllm: PyPI requires_dist of vllm@0.35.0: requests>=2.33.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:vllm: PyPI requires_dist of vllm@0.35.0: tqdm (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:vllm: PyPI requires_dist of vllm@0.35.0: transformers<5.26.0,>=5.16.1 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:vllm: PyPI requires_dist of vllm@0.35.0: huggingface_hub>=2.0.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:vllm: PyPI requires_dist of vllm@0.35.0: tokenizers>=0.23.3 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:vllm: PyPI requires_dist of vllm@0.35.0: safetensors>=0.6.2 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:vllm: PyPI requires_dist of vllm: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:vllm: PyPI requires_dist of vllm@0.35.0: fastapi[standard]<0.137.0,>=0.133.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:vllm: PyPI requires_dist of vllm@0.35.0: aiohttp>=3.14.4 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:vllm: PyPI requires_dist of vllm@0.35.0: openai>=2.25.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:vllm: PyPI requires_dist of vllm@0.35.0: pydantic>=2.12.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:vllm: PyPI requires_dist of vllm@0.35.0: orjson>=3.11.6 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:vllm: PyPI requires_dist of vllm@0.35.0: prometheus_client>=0.18.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:vllm: PyPI requires_dist of vllm@0.35.0: pillow>=13.0.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:vllm: PyPI requires_dist of vllm@0.35.0: tiktoken>=0.6.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:vllm: PyPI requires_dist of vllm@0.35.0: lark==1.2.2 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:vllm: PyPI requires_dist of vllm@0.35.0: filelock>=4.2.4 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:vllm: PyPI requires_dist of vllm@0.35.0: jsonschema>=4.23.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:vllm: PyPI requires_dist of vllm@0.35.0: pyzmq>=25.0.0 (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:vllm: PyPI requires_dist of vllm@0.35.0: pyyaml (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:vllm: PyPI requires_dist of vllm@0.35.0: setuptools<81.0.0,>=78.1.1; python_version > "3.11" (source: https://pypi.org/pypi/vllm/json).'
-    source_url: https://pypi.org/pypi/vllm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official vllm-project/vllm releases confirm latest stable v0.35.0 released 2026-12-08."
+    source_url: https://github.com/vllm-project/vllm/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vLLM release history records the 0.x line since 2023-06-19 and confirms 0.x remains current."
+    source_url: https://github.com/vllm-project/vllm/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists regex."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists cachetools."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists psutil."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists numpy."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists requests >=2.33.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists tqdm."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists transformers >=5.16.1, <5.26.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists huggingface_hub >=2.0.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists tokenizers >=0.23.3."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists safetensors >=0.6.2."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists protobuf >=5.29.6, !=6.30.*, !=6.31.*, !=6.32.*, !=6.33.0.*, !=6.33.1.*, !=6.33.2.*, !=6.33.3.*, !=6.33.4.*."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists fastapi[standard] >=0.133.0, <0.137.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists aiohttp >=3.14.4."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists openai >=2.25.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists pydantic >=2.12.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists orjson >=3.11.6."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists prometheus_client >=0.18.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists pillow >=13.0.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists tiktoken >=0.6.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists lark ==1.2.2."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists filelock >=4.2.4."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists jsonschema >=4.23.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists pyzmq >=25.0.0."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists pyyaml."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official vLLM requirements/common.txt at v0.35.0 lists setuptools >=78.1.1, <81.0.0; python_version > '3.11'."
+    source_url: https://github.com/vllm-project/vllm/blob/v0.35.0/requirements/common.txt
+    source_tier: "tier1_official_primary"
+    version_scope: "0.35.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact GPU throughput and quantization accuracy vary strongly by model architecture, CUDA toolkit version, and hardware generation (H100, B200, L40S, MI300X) and must be benchmarked per workload."
 spec:

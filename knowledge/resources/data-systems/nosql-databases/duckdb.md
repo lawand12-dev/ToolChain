@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:duckdb"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "DuckDB"
 aliases:
@@ -66,11 +66,11 @@ software_status:
   note: "v2.0.0 stable release with backward-compatible storage format guarantees and vectorized parallel execution."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "2.0.0"
+  latest_stable: "2.0.1"
   lts: null
   tracked_majors:
     - major: "2"
@@ -181,36 +181,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: ipython; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
-    source_url: https://pypi.org/pypi/duckdb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: fsspec; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
-    source_url: https://pypi.org/pypi/duckdb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: numpy; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
-    source_url: https://pypi.org/pypi/duckdb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: pandas; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
-    source_url: https://pypi.org/pypi/duckdb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:duckdb: PyPI requires_dist of duckdb@2.0.1: pyarrow; extra == "all" (source: https://pypi.org/pypi/duckdb/json).'
-    source_url: https://pypi.org/pypi/duckdb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official duckdb-python pyproject.toml at v2.0.1 lists ipython under the optional 'all' extra."
+    source_url: https://github.com/duckdb/duckdb-python/blob/v2.0.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official duckdb-python pyproject.toml at v2.0.1 lists fsspec under the optional 'all' extra."
+    source_url: https://github.com/duckdb/duckdb-python/blob/v2.0.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official duckdb-python pyproject.toml at v2.0.1 lists numpy under the optional 'all' extra."
+    source_url: https://github.com/duckdb/duckdb-python/blob/v2.0.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official duckdb-python pyproject.toml at v2.0.1 lists pandas under the optional 'all' extra."
+    source_url: https://github.com/duckdb/duckdb-python/blob/v2.0.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official duckdb-python pyproject.toml at v2.0.1 lists pyarrow under the optional 'all' extra."
+    source_url: https://github.com/duckdb/duckdb-python/blob/v2.0.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Storage file compatibility across future 2.x minor versions should be verified against DuckDB release notes before upgrading shared persistent files."
 spec:

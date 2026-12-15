@@ -15893,6 +15893,29 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Argo CD renders Helm charts and values for Applications through its Helm integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:flux",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Kubernetes GitOps continuous delivery tools; Argo CD centers on Application CRDs and a UI, Flux on toolkit controllers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -26674,6 +26697,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "browser-use requires Python 3.11 or newer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:openai-api",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official quickstart drives browser-use with ChatOpenAI and an OpenAI API key.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],
@@ -53736,6 +53781,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "podman compose runs a compose provider such as docker-compose against the local Podman socket.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -67978,6 +68034,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:argo-cd",
+        "target_id": "tech:flux",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Kubernetes GitOps continuous delivery tools; Argo CD centers on Application CRDs and a UI, Flux on toolkit controllers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:luma",
         "target_id": "tech:flux",
         "relation": "alternative_to",
@@ -81378,6 +81447,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:argo-cd",
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Argo CD renders Helm charts and values for Applications through its Helm integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:cdk8s",
         "target_id": "tech:helm",
@@ -126220,6 +126301,18 @@
         ]
       },
       {
+        "source_id": "tech:browser-use",
+        "target_id": "tech:openai-api",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official quickstart drives browser-use with ChatOpenAI and an OpenAI API key.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:cerebras",
         "target_id": "tech:openai-api",
         "relation": "alternative_to",
@@ -140038,6 +140131,18 @@
         ]
       },
       {
+        "source_id": "tech:docker-compose",
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "podman compose runs a compose provider such as docker-compose against the local Podman socket.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:kind",
         "target_id": "tech:podman",
         "relation": "works_with",
@@ -153395,6 +153500,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:browser-use",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "browser-use requires Python 3.11 or newer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {

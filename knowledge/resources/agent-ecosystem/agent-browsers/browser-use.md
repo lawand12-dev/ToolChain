@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:browser-use
-record_revision: 1
+record_revision: 2
 kind: library
 name: browser-use
 aliases:
@@ -50,8 +50,8 @@ software_status:
   replaced_by: null
   note: Python library by Browser Use; can drive a local Chromium or a hosted cloud browser.
 verification:
-  status: partially_verified
-  last_verified_at: '2026-12-12'
+  status: "verified"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -86,6 +86,22 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: tech:python
+  relation: requires
+  source_version_range: null
+  target_version_range: null
+  conditions: browser-use requires Python 3.11 or newer.
+  status: verified
+  evidence_ids:
+  - ev-005
+- target_id: tech:openai-api
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: The official quickstart drives browser-use with ChatOpenAI and an OpenAI API key.
+  status: verified
+  evidence_ids:
+  - ev-006
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -109,23 +125,29 @@ evidence:
   version_scope: null
   observed_at: '2026-12-11'
 - id: ev-003
-  claim: "PyPI registry confirms browser-use latest stable version 1.0.12 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/browser-use/json
-  source_tier: tier2_registry_advisory
+  claim: "Official browser-use release 1.0.12 confirms latest stable version 1.0.12 released 2026-12-08."
+  source_url: https://github.com/browser-use/browser-use/releases/tag/1.0.12
+  source_tier: tier1_official_primary
   version_scope: "1.0.12"
-  observed_at: '2026-12-12'
+  observed_at: '2026-12-15'
 - id: ev-004
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/browser-use/json
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  claim: "Official browser-use releases list the 1.x line since 2026-11-10 and confirm major 1 remains current."
+  source_url: https://github.com/browser-use/browser-use/releases
+  source_tier: tier1_official_primary
+  version_scope: "1.x"
+  observed_at: '2026-12-15'
 - id: ev-005
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/browser-use/json
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  claim: "Official browser-use pyproject.toml at 1.0.12 declares requires-python >=3.11,<4.0."
+  source_url: https://github.com/browser-use/browser-use/blob/1.0.12/pyproject.toml
+  source_tier: tier1_official_primary
+  version_scope: "1.0.12"
+  observed_at: '2026-12-15'
+- id: ev-006
+  claim: "Official browser-use quickstart requires Python 3.11 or newer and demonstrates ChatOpenAI with an OpenAI API key."
+  source_url: https://docs.browser-use.com/open-source/quickstart
+  source_tier: tier1_official_primary
+  version_scope: "1.0"
+  observed_at: '2026-12-15'
 unknowns:
 - Hosted Browser Use cloud pricing and browser limits were not pinned here.
 spec:

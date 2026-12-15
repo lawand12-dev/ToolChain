@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clickhouse"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "ClickHouse"
 aliases:
@@ -54,13 +54,13 @@ software_status:
   note: "Monthly CalVer releases with designated LTS branches receiving one year of security and bug fixes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "calver"
-  latest_stable: "26.11.6.4"
+  latest_stable: "26.11.20.21"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "26", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need sub-second analytical aggregations over billions to trillions of append-only event, log, trace, or metrics rows."
@@ -118,10 +118,10 @@ security:
   trust_notes: "Disable passwordless default user access, enforce TLS on HTTP (8443) and native TCP (9440) ports, and configure RBAC quotas to bound memory per query."
 evidence:
   - id: "ev-001"
-    claim: "ClickHouse is Apache-2.0 licensed and release 26.11.6.4 is the verified stable version."
+    claim: "ClickHouse is Apache-2.0 licensed and the official repository publishes the ClickHouse source."
     source_url: "https://github.com/ClickHouse/ClickHouse"
     source_tier: "tier1_official_primary"
-    version_scope: "26.11.6.4"
+    version_scope: "26.11.20.21"
     observed_at: "2026-12-01"
   - id: "ev-002"
     claim: "Official documentation confirms columnar MergeTree storage, vectorized SQL execution, materialized views, and ClickHouse Keeper replication."
@@ -130,16 +130,16 @@ evidence:
     version_scope: "26.x"
     observed_at: "2026-12-01"
   - id: "ev-003"
-    claim: "Official changelog or releases page for ClickHouse lists versioned releases and changes."
+    claim: "Official ClickHouse releases list the latest stable release 26.11.20.21 and the 26.x release history."
     source_url: "https://github.com/ClickHouse/ClickHouse/releases"
     source_tier: "tier1_official_primary"
-    version_scope: "26.11.6.4"
-    observed_at: "2026-12-11"
+    version_scope: "26.11.20.21"
+    observed_at: "2026-12-15"
   - id: "ev-004"
     claim: "Official site for ClickHouse describes the product, its features, and intended use."
     source_url: "https://clickhouse.com"
     source_tier: "tier1_official_primary"
-    version_scope: "26.11.6.4"
+    version_scope: "26.11.20.21"
     observed_at: "2026-12-11"
 unknowns:
   - "Exact ClickHouse Cloud compute pricing and current 2026 LTS branch designation should be checked against official ClickHouse release policy pages before production standardization."

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:05:41.000Z",
+  "generated_at": "2026-12-15T10:39:28.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -5848,11 +5848,11 @@
         "typescript"
       ],
       "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
-      "latest_stable": "2.16.0",
+      "latest_stable": "2.21.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:antinuous",
@@ -6530,7 +6530,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:argo-rollouts",
@@ -9920,8 +9920,8 @@
       "latest_stable": "1.0.12",
       "license_spdx": "MIT",
       "software_status": "active",
-      "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:browserbase",
@@ -12312,11 +12312,11 @@
         "observability"
       ],
       "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
-      "latest_stable": "26.11.6.4",
+      "latest_stable": "26.11.20.21",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:clickhouse-connect",
@@ -17462,8 +17462,8 @@
       "latest_stable": "5.8.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
-      "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:dockerode",
@@ -18232,11 +18232,11 @@
         "webassembly"
       ],
       "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
-      "latest_stable": "2.0.0",
+      "latest_stable": "2.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:duckdb-node-api",
@@ -38933,11 +38933,11 @@
         "rag"
       ],
       "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
-      "latest_stable": "3.61.0",
+      "latest_stable": "3.69.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:openai-swarm",
@@ -60645,11 +60645,11 @@
         "runtime"
       ],
       "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
-      "latest_stable": "0.33.0",
+      "latest_stable": "0.35.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:voltagent",

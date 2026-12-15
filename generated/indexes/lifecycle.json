@@ -1,12 +1,36 @@
 {
-  "generated_at": "2026-12-14T19:05:41.000Z",
+  "generated_at": "2026-12-15T10:39:28.000Z",
   "recently_verified": [
     {
       "id": "mcp:github-mcp-server",
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:anthropic-api",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:argo-cd",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:browser-use",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:clickhouse",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:context-dev",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:docker-compose",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:duckdb",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -19,6 +43,10 @@
     },
     {
       "id": "tech:nmap",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:openai-api",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -35,6 +63,10 @@
     },
     {
       "id": "tech:trino",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:vllm",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -746,10 +778,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:anthropic-api",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:antinuous",
       "last_verified_at": "2026-12-12"
     },
@@ -843,10 +871,6 @@
     },
     {
       "id": "tech:argcomplete",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:argo-cd",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -1383,10 +1407,6 @@
     },
     {
       "id": "tech:browser-image-compression",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:browser-use",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -2511,10 +2531,6 @@
     },
     {
       "id": "tech:dnspython",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:docker-compose",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5731,10 +5747,6 @@
     },
     {
       "id": "tech:openai-agents",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:openai-api",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9194,10 +9206,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:vllm",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:voltagent",
       "last_verified_at": "2026-12-12"
     },
@@ -10362,10 +10370,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:clickhouse",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:clip",
       "last_verified_at": "2026-12-11"
     },
@@ -10679,10 +10683,6 @@
     },
     {
       "id": "tech:dspy",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:duckdb",
       "last_verified_at": "2026-12-11"
     },
     {
