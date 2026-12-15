@@ -78,7 +78,7 @@ export function canonicalKind(input: string | undefined | null): Kind | null {
     stack_recipes: "stack_recipe",
   };
 
-  return alias[raw] ?? null;
+  return (Object.hasOwn(alias, raw) ? alias[raw] : undefined) ?? null;
 }
 
 /** Map any legacy v1 or v2 kind to one of the 12 canonical v2.0.0 kinds. */

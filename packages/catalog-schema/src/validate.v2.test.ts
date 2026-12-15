@@ -211,3 +211,16 @@ describe("v2.0.0 schema validation", () => {
     expect(validateTaxonomy({ schema_version: "1.0.0" }).valid).toBe(false);
   });
 });
+
+describe("validateResourceV2 kind schema loading", () => {
+  it("never throws or traverses paths for malicious kind values", () => {
+    for (const kind of ["../../../outside", "../collection", "constructor"]) {
+      let result: ReturnType<typeof validateResourceV2> | undefined;
+      expect(() => {
+        result = validateResourceV2({ ...validV2Mcp, kind, spec: { transport: "stdio" } });
+      }).not.toThrow();
+      expect(result).toBeDefined();
+      expect(result?.errors.every((e) => !e.path.startsWith("/spec"))).toBe(true);
+    }
+  });
+});

@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ErrorObject, ValidateFunction } from "ajv";
 import Ajv from "ajv";
@@ -44,7 +44,12 @@ function loadValidator(relPath: string): ValidateFunction {
   if (!root) {
     throw new Error(`Unable to locate knowledge/schemas directory for ${relPath}`);
   }
-  const raw = JSON.parse(readFileSync(join(root, relPath), "utf8")) as Record<string, unknown>;
+  const rootAbs = resolve(root);
+  const absPath = resolve(join(rootAbs, relPath));
+  if (absPath !== rootAbs && !absPath.startsWith(rootAbs + sep)) {
+    throw new Error(`schema path escapes schemas root: ${relPath}`);
+  }
+  const raw = JSON.parse(readFileSync(absPath, "utf8")) as Record<string, unknown>;
   const fn = ajv2020.compile(raw);
   validatorCache.set(relPath, fn);
   return fn;
@@ -69,14 +74,21 @@ export function validateResourceV2(obj: unknown): ValidationResult {
     const rec = obj as Record<string, unknown>;
     const kind = rec["kind"];
     const spec = rec["spec"];
-    if (typeof kind === "string" && spec !== undefined) {
+    if (typeof kind === "string" && spec !== undefined && /^[a-z][a-z0-9_]*$/.test(kind)) {
       const root = findSchemasRoot();
       const kindRel = `kinds/${kind}.schema.json`;
       if (root && existsSync(join(root, kindRel))) {
-        const validateSpec = loadValidator(kindRel);
-        const specValid = validateSpec(spec) as boolean;
-        if (!specValid) {
-          errors.push(...formatErrors(validateSpec.errors, "/spec"));
+        try {
+          const validateSpec = loadValidator(kindRel);
+          const specValid = validateSpec(spec) as boolean;
+          if (!specValid) {
+            errors.push(...formatErrors(validateSpec.errors, "/spec"));
+          }
+        } catch (err) {
+          errors.push({
+            path: "/kind",
+            message: err instanceof Error ? err.message : "invalid kind schema",
+          });
         }
       }
     }

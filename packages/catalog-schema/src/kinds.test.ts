@@ -17,6 +17,13 @@ describe("canonical kinds", () => {
     expect(canonicalKind("mcp_server")).toBe("mcp_server");
   });
 
+  it("returns null for Object.prototype member names", () => {
+    expect(canonicalKind("constructor")).toBeNull();
+    expect(canonicalKind("toString")).toBeNull();
+    expect(canonicalKind("__proto__")).toBeNull();
+    expect(canonicalKindV2("constructor")).toBeNull();
+  });
+
   it("maps legacy aliases and directory names", () => {
     expect(canonicalKind("tools")).toBe("developer_tool");
     expect(canonicalKind("tool")).toBe("developer_tool");
