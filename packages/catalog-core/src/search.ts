@@ -52,11 +52,11 @@ function bump(map: Record<string, number>, key: string | null | undefined) {
 /** Facet counts over query candidates (before hard filters), for guided narrowing. */
 export function computeFacets(candidates: CatalogRecord[]): SearchFacets {
   const facets: SearchFacets = {
-    kind: {},
-    primary_category: {},
-    license_spdx: {},
-    pricing_model: {},
-    lifecycle: {},
+    kind: Object.create(null),
+    primary_category: Object.create(null),
+    license_spdx: Object.create(null),
+    pricing_model: Object.create(null),
+    lifecycle: Object.create(null),
   };
   for (const r of candidates) {
     bump(facets.kind, r.kind);
@@ -143,12 +143,25 @@ function candidateTokens(query: string | undefined): string[] {
  * results. When no token matches (for example a symbol query such as "C++"),
  * every record is returned and substring ranking decides the matches.
  */
-/** Inverted token → record-index postings, built once per records array identity. */
-const candidateIndexCache = new WeakMap<CatalogRecord[], Map<string, number[]>>();
+/**
+ * Inverted token → record-index postings, built once per records array
+ * identity. The cached snapshot is element-compared on every hit so in-place
+ * pushes/shrinks/replacements rebuild instead of serving a stale index.
+ */
+const candidateIndexCache = new WeakMap<
+  CatalogRecord[],
+  { index: Map<string, number[]>; snapshot: CatalogRecord[] }
+>();
 
 function candidateIndex(records: CatalogRecord[]): Map<string, number[]> {
   const cached = candidateIndexCache.get(records);
-  if (cached) return cached;
+  if (
+    cached &&
+    cached.snapshot.length === records.length &&
+    cached.snapshot.every((r, i) => r === records[i])
+  ) {
+    return cached.index;
+  }
   const index = new Map<string, number[]>();
   records.forEach((record, i) => {
     for (const word of preparedRecord(record).candidateWords) {
@@ -157,7 +170,7 @@ function candidateIndex(records: CatalogRecord[]): Map<string, number[]> {
       else index.set(word, [i]);
     }
   });
-  candidateIndexCache.set(records, index);
+  candidateIndexCache.set(records, { index, snapshot: [...records] });
   return index;
 }
 

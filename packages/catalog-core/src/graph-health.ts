@@ -55,7 +55,7 @@ function allEdges(records: CatalogRecord[]): GraphEdge[] {
 }
 
 function count(values: string[]): Record<string, number> {
-  const out: Record<string, number> = {};
+  const out: Record<string, number> = Object.create(null);
   for (const value of values) out[value] = (out[value] ?? 0) + 1;
   return out;
 }

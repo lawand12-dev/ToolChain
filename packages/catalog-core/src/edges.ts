@@ -15,12 +15,12 @@ const edgesCache = new WeakMap<CatalogRecord, Compatibility[]>();
 
 export function recordEdges(record: CatalogRecord): Compatibility[] {
   const cached = edgesCache.get(record);
-  if (cached) return cached;
+  if (cached) return [...cached];
   const relationships = record.relationships ?? [];
   const compatibility = record.profile?.compatibility ?? [];
   const result: Compatibility[] =
     relationships.length === 0
-      ? compatibility
+      ? [...compatibility]
       : relationships.map((edge) => {
           const legacy = compatibility.find(
             (candidate) =>
@@ -32,5 +32,5 @@ export function recordEdges(record: CatalogRecord): Compatibility[] {
           };
         });
   edgesCache.set(record, result);
-  return result;
+  return [...result];
 }

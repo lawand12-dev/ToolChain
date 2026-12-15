@@ -81,8 +81,12 @@ type RecordsIndex = {
 };
 
 // Lookup structures for a records array, built once and reused across
-// resolveEntity calls. Records arrays are treated as immutable.
-const recordsIndexCache = new WeakMap<CatalogRecord[], RecordsIndex>();
+// resolveEntity calls. The cached snapshot is element-compared on every hit
+// so in-place pushes/shrinks/replacements rebuild instead of going stale.
+const recordsIndexCache = new WeakMap<
+  CatalogRecord[],
+  { index: RecordsIndex; snapshot: CatalogRecord[] }
+>();
 
 function pushToListMap<K, V>(map: Map<K, V[]>, key: K, value: V): void {
   const list = map.get(key);
@@ -112,7 +116,13 @@ function externalIdEntries(r: CatalogRecord): [string, string][] {
 
 function recordsIndex(records: CatalogRecord[]): RecordsIndex {
   const cached = recordsIndexCache.get(records);
-  if (cached) return cached;
+  if (
+    cached &&
+    cached.snapshot.length === records.length &&
+    cached.snapshot.every((r, i) => r === records[i])
+  ) {
+    return cached.index;
+  }
 
   // Map constructor semantics preserved: a later record with the same
   // normalized id overwrites an earlier one.
@@ -154,7 +164,7 @@ function recordsIndex(records: CatalogRecord[]): RecordsIndex {
   }
 
   const index: RecordsIndex = { byId, byExternalId, byDomain, byExactName, partialKeys };
-  recordsIndexCache.set(records, index);
+  recordsIndexCache.set(records, { index, snapshot: [...records] });
   return index;
 }
 
@@ -184,19 +194,27 @@ export function resolveEntity(
     };
   }
 
-  const red = redirects?.redirects.find((e) => e.from_id && norm(e.from_id) === q);
+  let red = redirects?.redirects.find((e) => e.from_id && norm(e.from_id) === q);
   if (red) {
-    const target = byId.get(norm(red.to_id));
-    if (target) {
-      return {
-        status: "resolved",
-        query: rawQuery,
-        canonical_id: target.id,
-        match_kind: "redirect_alias",
-        redirected_from: red.from_id ?? rawQuery,
-        confidence: "high",
-        record: target,
-      };
+    const redirectedFrom = red.from_id ?? rawQuery;
+    const visited = new Set<string>();
+    while (red && visited.size <= 16) {
+      const targetId = norm(red.to_id);
+      if (visited.has(targetId)) break;
+      visited.add(targetId);
+      const target = byId.get(targetId);
+      if (target) {
+        return {
+          status: "resolved",
+          query: rawQuery,
+          canonical_id: target.id,
+          match_kind: "redirect_alias",
+          redirected_from: redirectedFrom,
+          confidence: "high",
+          record: target,
+        };
+      }
+      red = redirects?.redirects.find((e) => e.from_id && norm(e.from_id) === targetId);
     }
   }
 

@@ -537,16 +537,20 @@ function buildVulnerabilities(components: readonly CanonicalComponent[]): Cyclon
   const groups = new Map<string, Group>();
   for (const component of components) {
     for (const advisory of component.advisories) {
-      const key = [
-        advisory.id,
-        advisory.source,
-        advisory.severity,
-        advisory.recommendation ?? "",
-      ].join("\u0000");
+      const key = [advisory.id, advisory.source, advisory.severity].join("\u0000");
       const existing = groups.get(key);
       if (existing) {
         existing.affects.add(component.ref);
         existing.url = existing.url ?? advisory.url;
+        if (
+          existing.recommendation !== null &&
+          advisory.recommendation !== null &&
+          existing.recommendation !== advisory.recommendation
+        ) {
+          // Per-package upgrade text conflicts across components; drop it
+          // rather than attributing one package's fix to another.
+          existing.recommendation = null;
+        }
         continue;
       }
       groups.set(key, {

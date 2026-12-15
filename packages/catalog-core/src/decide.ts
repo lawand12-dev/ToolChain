@@ -90,7 +90,8 @@ export function revisitTriggersFor(records: CatalogRecord[]): string[] {
  *
  * `brief` (default) keeps one rejected alternative per layer, only the
  * permission-bearing security notes for selected tools, and five unknowns.
- * `full` returns every rejection and unknown the blueprint produced.
+ * `full` keeps up to two rejected alternatives per layer (the omitted count
+ * is reported) and every unknown the blueprint produced.
  */
 export function selectStack(
   records: CatalogRecord[],

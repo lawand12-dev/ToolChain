@@ -39,9 +39,16 @@ export function maxAdvisorySeverity(
 ): "critical" | "high" | "medium" | "low" | null {
   let best: "critical" | "high" | "medium" | "low" | null = null;
   for (const adv of r.security?.advisories ?? []) {
-    const sev = adv.severity ?? null;
-    if (sev && (best === null || (SEVERITY_RANK[sev] ?? 0) > (SEVERITY_RANK[best] ?? 0)))
-      best = sev;
+    const raw = adv.severity ?? null;
+    if (!raw) continue;
+    const lowered = String(raw).trim().toLowerCase();
+    const sev = (lowered === "moderate" ? "medium" : lowered) as
+      | "critical"
+      | "high"
+      | "medium"
+      | "low";
+    if (!(sev in SEVERITY_RANK)) continue;
+    if (best === null || (SEVERITY_RANK[sev] ?? 0) > (SEVERITY_RANK[best] ?? 0)) best = sev;
   }
   return best;
 }

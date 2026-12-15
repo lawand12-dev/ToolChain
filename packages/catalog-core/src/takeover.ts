@@ -175,13 +175,20 @@ function normalizeRegistry(value: unknown): Normalized | null {
   return normalizedText(value, (text) => text.replace(/\/+$/, "").toLowerCase());
 }
 
+function firstNonBlank(...values: unknown[]): string | undefined {
+  for (const value of values) {
+    if (typeof value === "string" && value.trim()) return value;
+  }
+  return undefined;
+}
+
 const FIELD_SPECS: readonly FieldSpec[] = [
   {
     field: "name",
     code: "name-changed",
     severity: "high",
     label: "package name",
-    read: (identity) => identity.name ?? identity.package_name,
+    read: (identity) => firstNonBlank(identity.name, identity.package_name),
     normalize: normalizeName,
   },
   {
@@ -213,7 +220,7 @@ const FIELD_SPECS: readonly FieldSpec[] = [
     code: "repository-changed",
     severity: "medium",
     label: "repository",
-    read: (identity) => identity.repository ?? identity.repository_url,
+    read: (identity) => firstNonBlank(identity.repository, identity.repository_url),
     normalize: normalizeRepository,
   },
   {
@@ -221,7 +228,7 @@ const FIELD_SPECS: readonly FieldSpec[] = [
     code: "license-changed",
     severity: "medium",
     label: "license",
-    read: (identity) => identity.license ?? identity.spdx ?? identity.license_spdx,
+    read: (identity) => firstNonBlank(identity.license, identity.spdx, identity.license_spdx),
     normalize: normalizeLicense,
   },
   {
