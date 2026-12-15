@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsx-a11y"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "eslint-plugin-jsx-a11y"
 aliases: ["jsx-a11y-eslint"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "jsx-eslint/eslint-plugin-jsx-a11y"
 links:
   official_site: null
-  documentation: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y#readme"
+  documentation: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/README.md"
   repository: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y"
   changelog: null
   pricing: null

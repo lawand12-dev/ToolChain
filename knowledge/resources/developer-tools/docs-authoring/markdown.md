@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:markdown"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "Markdown"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "markdown", github_repo: "Python-Markdown/markdown"}
 links:
   official_site: "https://Python-Markdown.github.io/"
-  documentation: "https://Python-Markdown.github.io/"
+  documentation: "https://github.com/Python-Markdown/markdown/blob/HEAD/README.md"
   repository: "https://github.com/Python-Markdown/markdown"
   changelog: null
   pricing: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:knip"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "knip"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "knip", github_repo: "webpro-nl/knip"}
 links:
   official_site: "https://knip.dev"
-  documentation: "https://knip.dev/"
+  documentation: "https://github.com/webpro-nl/knip/blob/HEAD/README.md"
   repository: "https://github.com/webpro-nl/knip"
   changelog: null
   pricing: null

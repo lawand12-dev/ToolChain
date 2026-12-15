@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:temporalio"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "temporalio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "temporalio", github_repo: "temporalio/sdk-python"}
 links:
   official_site: "https://docs.temporal.io/docs/python"
-  documentation: "https://docs.temporal.io/docs/python"
+  documentation: "https://github.com/temporalio/sdk-python/blob/HEAD/README.md"
   repository: "https://github.com/temporalio/sdk-python"
   changelog: null
   pricing: null

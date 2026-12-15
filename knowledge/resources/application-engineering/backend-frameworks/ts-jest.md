@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ts-jest"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "ts-jest"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ts-jest", github_repo: "kulshekhar/ts-jest"}
 links:
   official_site: "https://kulshekhar.github.io/ts-jest"
-  documentation: "https://kulshekhar.github.io/ts-jest"
+  documentation: "https://github.com/kulshekhar/ts-jest/blob/HEAD/README.md"
   repository: "https://github.com/kulshekhar/ts-jest"
   changelog: null
   pricing: null

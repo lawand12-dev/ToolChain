@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:less-loader"
-record_revision: 2
+record_revision: 3
 kind: "runtime_toolchain"
 name: "less-loader"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "less-loader", github_repo: "webpack/less-loader"}
 links:
   official_site: null
-  documentation: "https://github.com/webpack/less-loader"
+  documentation: "https://github.com/webpack/less-loader/blob/HEAD/README.md"
   repository: "https://github.com/webpack/less-loader"
   changelog: null
   pricing: null

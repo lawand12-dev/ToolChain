@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:typeorm
-record_revision: 2
+record_revision: 3
 kind: library
 name: "TypeORM"
 summary: "TypeScript and JavaScript ORM supporting DataMapper and Active Record patterns across SQL and MongoDB databases."
@@ -18,7 +18,7 @@ external_ids:
   npm_package: typeorm
 links:
   official_site: "https://typeorm.io"
-  documentation: "https://typeorm.io/"
+  documentation: "https://github.com/typeorm/typeorm/blob/HEAD/README.md"
   repository: "https://github.com/typeorm/typeorm"
 license:
   spdx: "MIT"

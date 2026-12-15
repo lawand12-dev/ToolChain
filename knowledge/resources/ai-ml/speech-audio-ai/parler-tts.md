@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parler-tts"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Parler-TTS"
 aliases: ["Parler TTS"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/parler-tts"
 links:
   official_site: "https://huggingface.co/docs/transformers/main/model_doc/parler_tts"
-  documentation: "https://github.com/huggingface/parler-tts#readme"
+  documentation: "https://github.com/huggingface/parler-tts/blob/HEAD/README.md"
   repository: "https://github.com/huggingface/parler-tts"
   changelog: "https://github.com/huggingface/parler-tts/releases"
   pricing: null

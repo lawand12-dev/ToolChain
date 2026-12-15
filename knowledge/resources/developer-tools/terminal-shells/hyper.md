@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hyper"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Hyper"
 aliases: ["Hyper terminal"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "vercel/hyper"
 links:
   official_site: "https://hyper.is/"
-  documentation: "https://github.com/vercel/hyper#readme"
+  documentation: "https://github.com/vercel/hyper/blob/HEAD/README.md"
   repository: "https://github.com/vercel/hyper"
   changelog: "https://github.com/vercel/hyper/releases"
 license:

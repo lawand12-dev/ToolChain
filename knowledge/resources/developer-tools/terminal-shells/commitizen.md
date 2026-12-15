@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:commitizen"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "commitizen"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "commitizen", github_repo: "commitizen/cz-cli"}
 links:
   official_site: null
-  documentation: "https://github.com/commitizen/cz-cli"
+  documentation: "https://github.com/commitizen/cz-cli/blob/HEAD/README.md"
   repository: "https://github.com/commitizen/cz-cli"
   changelog: null
   pricing: null

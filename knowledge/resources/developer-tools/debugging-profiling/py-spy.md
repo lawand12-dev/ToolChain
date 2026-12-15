@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:py-spy"
-record_revision: 3
+record_revision: 4
 kind: "developer_tool"
 name: "py-spy"
 aliases: ["pyspy"]
@@ -21,7 +21,7 @@ external_ids:
   context7_id: "/benfred/py-spy"
 links:
   official_site: null
-  documentation: "https://github.com/benfred/py-spy#readme"
+  documentation: "https://github.com/benfred/py-spy/blob/HEAD/README.md"
   repository: "https://github.com/benfred/py-spy"
   changelog: "https://github.com/benfred/py-spy/releases"
   security_advisories: "https://github.com/benfred/py-spy/security/advisories"

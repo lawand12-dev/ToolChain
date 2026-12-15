@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ts-node"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "ts-node"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ts-node", github_repo: "TypeStrong/ts-node"}
 links:
   official_site: "https://typestrong.org/ts-node"
-  documentation: "https://typestrong.org/ts-node"
+  documentation: "https://github.com/TypeStrong/ts-node/blob/HEAD/README.md"
   repository: "https://github.com/TypeStrong/ts-node"
   changelog: null
   pricing: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pa11y"
-record_revision: 3
+record_revision: 4
 kind: "developer_tool"
 name: "pa11y"
 aliases: ["pa11y-cli"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "pa11y/pa11y"
 links:
   official_site: "https://pa11y.org"
-  documentation: "https://pa11y.org/"
+  documentation: "https://github.com/pa11y/pa11y/blob/HEAD/README.md"
   repository: "https://github.com/pa11y/pa11y"
   changelog: null
   pricing: null

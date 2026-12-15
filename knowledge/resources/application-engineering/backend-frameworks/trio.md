@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trio"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "trio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "trio", github_repo: "python-trio/trio"}
 links:
   official_site: "https://trio.readthedocs.io/"
-  documentation: "https://trio.readthedocs.io/"
+  documentation: "https://github.com/python-trio/trio/blob/HEAD/README.rst"
   repository: "https://github.com/python-trio/trio"
   changelog: null
   pricing: null

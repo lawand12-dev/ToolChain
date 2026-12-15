@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:click-plugins"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "click-plugins"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "click-plugins", github_repo: "click-contrib/click-plugins"}
 links:
   official_site: null
-  documentation: "https://github.com/click-contrib/click-plugins"
+  documentation: "https://github.com/click-contrib/click-plugins/blob/HEAD/README.rst"
   repository: "https://github.com/click-contrib/click-plugins"
   changelog: null
   pricing: null

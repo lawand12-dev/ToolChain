@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grape"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Grape"
 aliases: ["Grape Ruby", "Ruby Grape", "Grape API"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "api-first", "routing", "extensible"]
 maintainer: {name: "Grape Contributors", type: "community", url: "https://www.ruby-grape.org"}
 external_ids: {github_repo: "ruby-grape/grape"}
-links: {official_site: "https://www.ruby-grape.org", documentation: "https://www.ruby-grape.org/", repository: "https://github.com/ruby-grape/grape", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.ruby-grape.org", documentation: "https://github.com/ruby-grape/grape/blob/HEAD/README.md", repository: "https://github.com/ruby-grape/grape", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

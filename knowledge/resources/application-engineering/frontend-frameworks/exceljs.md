@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:exceljs"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "exceljs"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "exceljs", github_repo: "exceljs/exceljs"}
 links:
   official_site: null
-  documentation: "https://github.com/exceljs/exceljs"
+  documentation: "https://github.com/exceljs/exceljs/blob/HEAD/README.md"
   repository: "https://github.com/exceljs/exceljs"
   changelog: null
   pricing: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:alembic"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Alembic"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "alembic", github_repo: "sqlalchemy/alembic"}
 links:
   official_site: "https://alembic.sqlalchemy.org/en/latest/"
-  documentation: "https://alembic.sqlalchemy.org/en/latest/"
+  documentation: "https://github.com/sqlalchemy/alembic/blob/HEAD/README.rst"
   repository: "https://github.com/sqlalchemy/alembic"
   changelog: null
   pricing: null

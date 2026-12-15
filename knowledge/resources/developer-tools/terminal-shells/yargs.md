@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yargs"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "yargs"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "yargs", github_repo: "yargs/yargs"}
 links:
   official_site: "https://yargs.js.org/"
-  documentation: "https://yargs.js.org/"
+  documentation: "https://github.com/yargs/yargs/blob/HEAD/README.md"
   repository: "https://github.com/yargs/yargs"
   changelog: null
   pricing: null

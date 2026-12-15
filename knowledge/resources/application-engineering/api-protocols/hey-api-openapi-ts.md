@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hey-api-openapi-ts"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@hey-api/openapi-ts"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@hey-api/openapi-ts", github_repo: "hey-api/hey-api"}
 links:
   official_site: "https://heyapi.dev/docs/openapi/typescript/get-started"
-  documentation: "https://heyapi.dev/docs/openapi/typescript/get-started"
+  documentation: "https://github.com/hey-api/hey-api/blob/HEAD/README.md"
   repository: "https://github.com/hey-api/hey-api"
   changelog: null
   pricing: null

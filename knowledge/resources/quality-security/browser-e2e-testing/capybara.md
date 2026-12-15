@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:capybara"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Capybara"
 aliases: ["capybara-ruby"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "teamcapybara/capybara"
 links:
   official_site: "https://teamcapybara.github.io/capybara/"
-  documentation: "https://teamcapybara.github.io/capybara/"
+  documentation: "https://github.com/teamcapybara/capybara/blob/HEAD/README.md"
   repository: "https://github.com/teamcapybara/capybara"
   changelog: null
   pricing: null

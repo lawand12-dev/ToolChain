@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:textual"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Textual"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "textual", github_repo: "Textualize/textual"}
 links:
   official_site: "https://textual.textualize.io/"
-  documentation: "https://textual.textualize.io/"
+  documentation: "https://github.com/Textualize/textual/blob/HEAD/README.md"
   repository: "https://github.com/Textualize/textual"
   changelog: null
   pricing: null

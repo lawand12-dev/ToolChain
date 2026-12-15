@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:globby"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "globby"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "globby", github_repo: "sindresorhus/globby"}
 links:
   official_site: null
-  documentation: "https://github.com/sindresorhus/globby"
+  documentation: "https://github.com/sindresorhus/globby/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/globby"
   changelog: null
   pricing: null

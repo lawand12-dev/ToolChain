@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-plugin-svelte"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "eslint-plugin-svelte"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-plugin-svelte", github_repo: "sveltejs/eslint-plugin-svelte"}
 links:
   official_site: "https://sveltejs.github.io/eslint-plugin-svelte"
-  documentation: "https://sveltejs.github.io/eslint-plugin-svelte/"
+  documentation: "https://github.com/sveltejs/eslint-plugin-svelte/blob/HEAD/README.md"
   repository: "https://github.com/sveltejs/eslint-plugin-svelte"
   changelog: null
   pricing: null

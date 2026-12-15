@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:serve-static"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "serve-static"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "serve-static", github_repo: "expressjs/serve-static"}
 links:
   official_site: null
-  documentation: "https://github.com/expressjs/serve-static#readme"
+  documentation: "https://github.com/expressjs/serve-static/blob/HEAD/README.md"
   repository: "https://github.com/expressjs/serve-static"
   changelog: null
   pricing: null

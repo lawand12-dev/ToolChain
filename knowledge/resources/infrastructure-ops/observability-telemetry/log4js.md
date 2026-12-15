@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:log4js"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "log4js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "log4js", github_repo: "log4js-node/log4js-node"}
 links:
   official_site: "https://log4js-node.github.io/log4js-node/"
-  documentation: "https://log4js-node.github.io/log4js-node/"
+  documentation: "https://github.com/log4js-node/log4js-node/blob/HEAD/README.md"
   repository: "https://github.com/log4js-node/log4js-node"
   changelog: null
   pricing: null

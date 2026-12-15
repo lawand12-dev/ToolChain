@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cliui"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "cliui"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cliui", github_repo: "yargs/cliui"}
 links:
   official_site: null
-  documentation: "https://github.com/yargs/cliui"
+  documentation: "https://github.com/yargs/cliui/blob/HEAD/README.md"
   repository: "https://github.com/yargs/cliui"
   changelog: null
   pricing: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typer"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Typer"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "typer", github_repo: "fastapi/typer"}
 links:
   official_site: "https://typer.tiangolo.com"
-  documentation: "https://typer.tiangolo.com"
+  documentation: "https://github.com/fastapi/typer/blob/HEAD/README.md"
   repository: "https://github.com/fastapi/typer"
   changelog: null
   pricing: null

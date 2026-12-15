@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:gitleaks
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Gitleaks
 aliases:
@@ -26,7 +26,7 @@ external_ids:
   github_repo: gitleaks/gitleaks
 links:
   official_site: https://gitleaks.io
-  documentation: https://github.com/gitleaks/gitleaks#readme
+  documentation: https://github.com/gitleaks/gitleaks/blob/HEAD/README.md
   repository: https://github.com/gitleaks/gitleaks
   changelog: https://github.com/gitleaks/gitleaks/releases
   pricing: null

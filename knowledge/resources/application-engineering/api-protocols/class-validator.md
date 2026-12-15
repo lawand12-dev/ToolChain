@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:class-validator"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "class-validator"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "class-validator", github_repo: "typestack/class-validator"}
 links:
   official_site: null
-  documentation: "https://github.com/typestack/class-validator#readme"
+  documentation: "https://github.com/typestack/class-validator/blob/HEAD/README.md"
   repository: "https://github.com/typestack/class-validator"
   changelog: null
   pricing: null

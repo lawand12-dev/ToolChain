@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bufbuild-protobuf"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@bufbuild/protobuf"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@bufbuild/protobuf", github_repo: "bufbuild/protobuf-es"}
 links:
   official_site: "https://protobufes.com/"
-  documentation: "https://protobufes.com/"
+  documentation: "https://github.com/bufbuild/protobuf-es/blob/HEAD/README.md"
   repository: "https://github.com/bufbuild/protobuf-es"
   changelog: null
   pricing: null

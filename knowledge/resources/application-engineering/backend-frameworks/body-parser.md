@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:body-parser"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "body-parser"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "body-parser", github_repo: "expressjs/body-parser"}
 links:
   official_site: null
-  documentation: "https://github.com/expressjs/body-parser#readme"
+  documentation: "https://github.com/expressjs/body-parser/blob/HEAD/README.md"
   repository: "https://github.com/expressjs/body-parser"
   changelog: null
   pricing: null

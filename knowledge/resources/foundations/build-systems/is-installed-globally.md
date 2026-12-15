@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:is-installed-globally"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "is-installed-globally"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "is-installed-globally", github_repo: "sindresorhus/is-installed-globally"}
 links:
   official_site: null
-  documentation: "https://github.com/sindresorhus/is-installed-globally"
+  documentation: "https://github.com/sindresorhus/is-installed-globally/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/is-installed-globally"
   changelog: null
   pricing: null

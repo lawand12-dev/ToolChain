@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:npm-package-arg"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "npm-package-arg"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "npm-package-arg", github_repo: "npm/npm-package-arg"}
 links:
   official_site: null
-  documentation: "https://github.com/npm/npm-package-arg#readme"
+  documentation: "https://github.com/npm/npm-package-arg/blob/HEAD/README.md"
   repository: "https://github.com/npm/npm-package-arg"
   changelog: null
   pricing: null

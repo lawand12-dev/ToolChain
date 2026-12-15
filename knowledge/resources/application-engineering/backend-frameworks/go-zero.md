@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:go-zero"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "go-zero"
 aliases: ["gozero", "zeromicro/go-zero"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "observability", "typed"]
 maintainer: {name: "zeromicro", type: "community", url: "https://github.com/zeromicro/go-zero"}
 external_ids: {github_repo: "zeromicro/go-zero"}
-links: {official_site: "https://go-zero.dev/", documentation: "https://go-zero.dev/", repository: "https://github.com/zeromicro/go-zero", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://go-zero.dev/", documentation: "https://github.com/zeromicro/go-zero/blob/HEAD/readme.md", repository: "https://github.com/zeromicro/go-zero", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"

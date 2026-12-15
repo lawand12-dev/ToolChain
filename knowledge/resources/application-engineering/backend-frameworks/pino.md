@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pino"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pino"
 aliases: ["pino"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "javascript", "nodejs", "observability", "performance"]
 maintainer: {name: "Pino contributors (Matteo Collina)", type: "community", url: "https://github.com/pinojs/pino"}
 external_ids: {npm_package: "pino", purl: "pkg:npm/pino", github_repo: "pinojs/pino"}
-links: {official_site: "https://getpino.io", documentation: "https://getpino.io", repository: "https://github.com/pinojs/pino", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://getpino.io", documentation: "https://github.com/pinojs/pino/blob/HEAD/README.md", repository: "https://github.com/pinojs/pino", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

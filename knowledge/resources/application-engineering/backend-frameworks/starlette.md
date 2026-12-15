@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:starlette"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Starlette"
 aliases: ["Starlette ASGI", "Starlette Python"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "python", "http-framework", "api-first", "routing"]
 maintainer: {name: "Starlette Contributors", type: "community", url: "https://starlette.dev"}
 external_ids: {context7_id: "/Kludex/starlette", github_repo: "Kludex/starlette"}
-links: {official_site: "https://starlette.dev", documentation: "https://starlette.dev/", repository: "https://github.com/Kludex/starlette", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://starlette.dev", documentation: "https://github.com/Kludex/starlette/blob/HEAD/README.md", repository: "https://github.com/Kludex/starlette", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"
   status: "verified"

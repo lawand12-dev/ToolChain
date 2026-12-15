@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tailwind-merge"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "tailwind-merge"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "tailwind-merge", github_repo: "dcastil/tailwind-merge"}
 links:
   official_site: null
-  documentation: "https://github.com/dcastil/tailwind-merge#readme"
+  documentation: "https://github.com/dcastil/tailwind-merge/blob/HEAD/README.md"
   repository: "https://github.com/dcastil/tailwind-merge"
   changelog: null
   pricing: null

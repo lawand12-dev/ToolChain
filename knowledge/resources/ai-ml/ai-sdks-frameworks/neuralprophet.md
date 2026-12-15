@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:neuralprophet"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "NeuralProphet"
 aliases: ["neuralprophet"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/neuralprophet"
 links:
   official_site: "https://neuralprophet.com"
-  documentation: "https://neuralprophet.com"
+  documentation: "https://github.com/ourownstory/neural_prophet/blob/HEAD/README.md"
   repository: "https://github.com/ourownstory/neural_prophet"
   changelog: "https://github.com/ourownstory/neural_prophet/releases"
   pricing: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deltalake"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "deltalake"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "deltalake", github_repo: "delta-io/delta-rs"}
 links:
   official_site: "https://delta-io.github.io/delta-rs/"
-  documentation: "https://delta-io.github.io/delta-rs/"
+  documentation: "https://github.com/delta-io/delta-rs/blob/HEAD/README.md"
   repository: "https://github.com/delta-io/delta-rs"
   changelog: null
   pricing: null

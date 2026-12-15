@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cargo"
-record_revision: 3
+record_revision: 4
 kind: "runtime_toolchain"
 name: "Cargo"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "rust-lang/cargo"
 links:
   official_site: "https://doc.rust-lang.org/cargo/"
-  documentation: "https://doc.rust-lang.org/cargo/"
+  documentation: "https://github.com/rust-lang/cargo/blob/HEAD/README.md"
   repository: "https://github.com/rust-lang/cargo"
   changelog: null
   pricing: null

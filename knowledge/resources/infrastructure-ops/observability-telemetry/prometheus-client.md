@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prometheus-client"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "prometheus-client"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "prometheus-client", github_repo: "prometheus/client_python"}
 links:
   official_site: "https://prometheus.github.io/client_python/"
-  documentation: "https://prometheus.github.io/client_python/"
+  documentation: "https://github.com/prometheus/client_python/blob/HEAD/README.md"
   repository: "https://github.com/prometheus/client_python"
   changelog: null
   pricing: null

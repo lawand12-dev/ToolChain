@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:get-port"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "get-port"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "get-port", github_repo: "sindresorhus/get-port"}
 links:
   official_site: null
-  documentation: "https://github.com/sindresorhus/get-port"
+  documentation: "https://github.com/sindresorhus/get-port/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/get-port"
   changelog: null
   pricing: null

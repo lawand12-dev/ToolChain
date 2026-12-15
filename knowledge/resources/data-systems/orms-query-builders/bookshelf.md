@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bookshelf
-record_revision: 2
+record_revision: 3
 kind: library
 name: "Bookshelf.js"
 aliases: ["Bookshelf"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: bookshelf/bookshelf
 links:
   official_site: "https://bookshelfjs.org/"
-  documentation: "https://bookshelfjs.org/"
+  documentation: "https://github.com/bookshelf/bookshelf/blob/HEAD/README.md"
   repository: "https://github.com/bookshelf/bookshelf"
 license:
   spdx: "MIT"

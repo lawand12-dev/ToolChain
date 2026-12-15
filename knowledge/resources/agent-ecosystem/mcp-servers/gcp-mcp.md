@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:gcp-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Google Cloud MCP Servers
 aliases: [gcloud-mcp]
@@ -18,7 +18,7 @@ external_ids:
   npm_package: "@google-cloud/gcloud-mcp"
 links:
   official_site: https://cloud.google.com
-  documentation: https://github.com/googleapis/gcloud-mcp#readme
+  documentation: https://github.com/googleapis/gcloud-mcp/blob/HEAD/README.md
   repository: https://github.com/googleapis/gcloud-mcp
   changelog: null
   pricing: null

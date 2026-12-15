@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nanostores"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Nanostores"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "state-data-fetching"
 tags: ["open-source", "typescript", "javascript", "state-management", "frontend"]
 maintainer: {name: "Nanostores contributors", type: "community", url: "https://nanostores.github.io/"}
 external_ids: {npm_package: "nanostores", purl: "pkg:npm/nanostores", github_repo: "nanostores/nanostores"}
-links: {official_site: "https://nanostores.github.io/", documentation: "https://github.com/nanostores/nanostores#readme", repository: "https://github.com/nanostores/nanostores", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://nanostores.github.io/", documentation: "https://github.com/nanostores/nanostores/blob/HEAD/README.md", repository: "https://github.com/nanostores/nanostores", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

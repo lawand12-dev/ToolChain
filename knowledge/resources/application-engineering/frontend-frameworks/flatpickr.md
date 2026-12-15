@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flatpickr"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Flatpickr"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "flatpickr", github_repo: "chmln/flatpickr"}
 links:
   official_site: "https://flatpickr.js.org"
-  documentation: "https://flatpickr.js.org"
+  documentation: "https://github.com/chmln/flatpickr/blob/HEAD/README.md"
   repository: "https://github.com/chmln/flatpickr"
   changelog: null
   pricing: null

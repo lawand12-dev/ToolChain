@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:joserfc"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "joserfc"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "joserfc", github_repo: "sponsors/authlib"}
 links:
   official_site: "https://jose.authlib.org/"
-  documentation: "https://jose.authlib.org/"
+  documentation: "https://github.com/authlib/joserfc/blob/HEAD/README.md"
   repository: "https://github.com/sponsors/authlib"
   changelog: null
   pricing: null

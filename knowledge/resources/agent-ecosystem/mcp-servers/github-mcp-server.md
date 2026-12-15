@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:github-mcp-server"
-record_revision: 2
+record_revision: 3
 kind: "mcp_server"
 name: "GitHub MCP Server"
 aliases:
@@ -25,7 +25,7 @@ external_ids:
   mcp_registry_name: "io.github.github/github-mcp-server"
 links:
   official_site: null
-  documentation: "https://github.com/github/github-mcp-server#readme"
+  documentation: "https://github.com/github/github-mcp-server/blob/HEAD/README.md"
   repository: "https://github.com/github/github-mcp-server"
   changelog: "https://github.com/github/github-mcp-server/releases"
   security_advisories: "https://github.com/github/github-mcp-server/security/advisories"

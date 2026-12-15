@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:standard-version"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "standard-version"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "standard-version", github_repo: "conventional-changelog/standard-version"}
 links:
   official_site: null
-  documentation: "https://github.com/conventional-changelog/standard-version#readme"
+  documentation: "https://github.com/conventional-changelog/standard-version/blob/HEAD/README.md"
   repository: "https://github.com/conventional-changelog/standard-version"
   changelog: null
   pricing: null

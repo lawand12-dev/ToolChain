@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dockerode"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "dockerode"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dockerode", github_repo: "apocas/dockerode"}
 links:
   official_site: null
-  documentation: "https://github.com/apocas/dockerode"
+  documentation: "https://github.com/apocas/dockerode/blob/HEAD/README.md"
   repository: "https://github.com/apocas/dockerode"
   changelog: null
   pricing: null

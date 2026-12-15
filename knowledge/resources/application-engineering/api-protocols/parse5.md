@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parse5"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "parse5"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "parse5", github_repo: "inikulin/parse5"}
 links:
   official_site: "https://parse5.js.org"
-  documentation: "https://parse5.js.org"
+  documentation: "https://github.com/inikulin/parse5/blob/HEAD/README.md"
   repository: "https://github.com/inikulin/parse5"
   changelog: null
   pricing: null

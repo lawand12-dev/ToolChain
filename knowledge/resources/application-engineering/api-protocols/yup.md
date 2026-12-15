@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yup"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Yup"
 aliases: ["yup"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "typed"]
 maintainer: {name: "Jason Quense (jquense)", type: "individual", url: "https://github.com/jquense/yup"}
 external_ids: {npm_package: "yup", purl: "pkg:npm/yup", github_repo: "jquense/yup"}
-links: {official_site: null, documentation: "https://github.com/jquense/yup#readme", repository: "https://github.com/jquense/yup", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/jquense/yup/blob/HEAD/README.md", repository: "https://github.com/jquense/yup", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"

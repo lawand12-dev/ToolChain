@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:colorlog"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "colorlog"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "colorlog", github_repo: "borntyping/python-colorlog"}
 links:
   official_site: null
-  documentation: "https://github.com/borntyping/python-colorlog"
+  documentation: "https://github.com/borntyping/python-colorlog/blob/HEAD/README.md"
   repository: "https://github.com/borntyping/python-colorlog"
   changelog: null
   pricing: null

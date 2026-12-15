@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dedent"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "dedent"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dedent", github_repo: "dmnd/dedent"}
 links:
   official_site: null
-  documentation: "https://github.com/dmnd/dedent"
+  documentation: "https://github.com/dmnd/dedent/blob/HEAD/README.md"
   repository: "https://github.com/dmnd/dedent"
   changelog: null
   pricing: null

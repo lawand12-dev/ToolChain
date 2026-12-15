@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parsel"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "parsel"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "parsel", github_repo: "scrapy/parsel"}
 links:
   official_site: "https://parsel.readthedocs.io/en/latest/"
-  documentation: "https://parsel.readthedocs.io/en/latest/"
+  documentation: "https://github.com/scrapy/parsel/blob/HEAD/README.rst"
   repository: "https://github.com/scrapy/parsel"
   changelog: null
   pricing: null

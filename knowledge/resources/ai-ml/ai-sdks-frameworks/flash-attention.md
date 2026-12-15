@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flash-attention"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "FlashAttention"
 aliases: ["flash-attn"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/flash-attn"
 links:
   official_site: null
-  documentation: "https://github.com/Dao-AILab/flash-attention#readme"
+  documentation: "https://github.com/Dao-AILab/flash-attention/blob/HEAD/README.md"
   repository: "https://github.com/Dao-AILab/flash-attention"
   changelog: "https://github.com/Dao-AILab/flash-attention/releases"
   pricing: null

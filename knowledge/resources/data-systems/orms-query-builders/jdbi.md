@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:jdbi
-record_revision: 2
+record_revision: 3
 kind: library
 name: "jDBI"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: jdbi/jdbi
 links:
   official_site: "https://jdbi.org/"
-  documentation: "https://jdbi.org/"
+  documentation: "https://github.com/jdbi/jdbi/blob/HEAD/README.md"
   repository: "https://github.com/jdbi/jdbi"
 license:
   spdx: "Apache-2.0"

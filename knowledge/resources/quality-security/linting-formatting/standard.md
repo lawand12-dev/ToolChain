@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:standard"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "standard"
 aliases: ["javascript-standard-style", "standardjs"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "standard/standard"
 links:
   official_site: "https://standardjs.com"
-  documentation: "https://standardjs.com/"
+  documentation: "https://github.com/standard/standard/blob/HEAD/README.md"
   repository: "https://github.com/standard/standard"
   changelog: null
   pricing: null

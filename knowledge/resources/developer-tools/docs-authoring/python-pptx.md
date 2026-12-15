@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:python-pptx"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "python-pptx"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "python-pptx", github_repo: "scanny/python-pptx"}
 links:
   official_site: "https://python-pptx.readthedocs.io/en/latest/"
-  documentation: "https://python-pptx.readthedocs.io/en/latest/"
+  documentation: "https://github.com/scanny/python-pptx/blob/HEAD/README.rst"
   repository: "https://github.com/scanny/python-pptx"
   changelog: null
   pricing: null

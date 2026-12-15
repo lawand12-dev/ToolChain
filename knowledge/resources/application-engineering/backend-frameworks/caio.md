@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:caio"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "caio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "caio", github_repo: "mosquito/caio"}
 links:
   official_site: null
-  documentation: "https://github.com/mosquito/caio"
+  documentation: "https://github.com/mosquito/caio/blob/HEAD/README.md"
   repository: "https://github.com/mosquito/caio"
   changelog: null
   pricing: null

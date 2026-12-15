@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typegoose-typegoose"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@typegoose/typegoose"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@typegoose/typegoose", github_repo: "typegoose/typegoose"}
 links:
   official_site: "https://typegoose.github.io/typegoose/"
-  documentation: "https://typegoose.github.io/typegoose/"
+  documentation: "https://github.com/typegoose/typegoose/blob/HEAD/README.md"
   repository: "https://github.com/typegoose/typegoose"
   changelog: null
   pricing: null

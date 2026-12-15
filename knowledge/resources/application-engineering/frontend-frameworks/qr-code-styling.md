@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qr-code-styling"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Qr Code Styling"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "qr-code-styling", github_repo: "kozakdenys/qr-code-styling"}
 links:
   official_site: "https://qr-code-styling.com"
-  documentation: "https://qr-code-styling.com"
+  documentation: "https://github.com/kozakdenys/qr-code-styling/blob/HEAD/README.md"
   repository: "https://github.com/kozakdenys/qr-code-styling"
   changelog: null
   pricing: null
