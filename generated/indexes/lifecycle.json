@@ -1,6 +1,42 @@
 {
-  "generated_at": "2026-12-14T18:33:28.000Z",
+  "generated_at": "2026-12-14T19:05:41.000Z",
   "recently_verified": [
+    {
+      "id": "mcp:github-mcp-server",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:context-dev",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:github-actions",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:kind",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:nmap",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:prowler",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:sigstore",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:together-ai",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:trino",
+      "last_verified_at": "2026-12-15"
+    },
     {
       "id": "mcp:airtable-mcp",
       "last_verified_at": "2026-12-12"
@@ -1951,10 +1987,6 @@
     },
     {
       "id": "tech:contentful-management",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:context-dev",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -4322,10 +4354,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:kind",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:kinde",
       "last_verified_at": "2026-12-12"
     },
@@ -5478,10 +5506,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:nmap",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:nock",
       "last_verified_at": "2026-12-12"
     },
@@ -6491,10 +6515,6 @@
     },
     {
       "id": "tech:protobufjs",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:prowler",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -7710,10 +7730,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:sigstore",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:silmaril",
       "last_verified_at": "2026-12-12"
     },
@@ -8726,10 +8742,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:trino",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:trio",
       "last_verified_at": "2026-12-12"
     },
@@ -9623,10 +9635,6 @@
     },
     {
       "id": "mcp:docker-gateway",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:github-mcp-server",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10939,10 +10947,6 @@
     },
     {
       "id": "tech:gitbook",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:github-actions",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -12603,10 +12607,6 @@
     },
     {
       "id": "tech:tmux",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:together-ai",
       "last_verified_at": "2026-12-11"
     },
     {

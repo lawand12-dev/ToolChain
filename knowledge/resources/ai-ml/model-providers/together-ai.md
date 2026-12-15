@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:together-ai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Together AI"
 aliases: ["Together.ai", "Together API"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.together.ai"
   documentation: "https://docs.together.ai"
-  repository: null
+  repository: "https://github.com/togethercomputer/together-python"
   changelog: null
   pricing: "https://www.together.ai/pricing"
   security_advisories: null
@@ -41,13 +41,14 @@ software_status:
   note: "Hosts open-weight models plus fine-tuning and dedicated endpoints; per-model terms follow each base model's license."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
-  latest_stable: null
+  scheme: "semver"
+  latest_stable: "1.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - {"major": "1", "status": "current", "released_at": null, "eol_at": null, "docs_url": "https://docs.together.ai", "snapshot_path": null, "migration_url": null}
 fit:
   use_when:
     - {"statement": "You want hosted inference for open-weight models with optional fine-tuning and dedicated endpoints under one vendor.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,11 +71,11 @@ evidence:
   - {"id": "ev-002", "claim": "Together's API is compatible with OpenAI REST APIs and SDKs across chat, completions, vision, image, and speech endpoints.", "source_url": "https://docs.together.ai/docs/inference/openai-compatibility", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Dedicated endpoints offer on-demand per-minute pricing and committed-capacity options per official docs.", "source_url": "https://docs.together.ai/docs/dedicated-endpoints/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:together-ai: license.spdx (source: https://www.together.ai/pricing).'
-    source_url: https://www.together.ai/pricing
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    claim: "Official together-python SDK releases list version history; latest stable v1.6.0 released 2026-10-22, and major 1 remains current."
+    source_url: https://github.com/togethercomputer/together-python/releases
+    source_tier: tier1_official_primary
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
 unknowns: ["Hosted model slugs, per-token prices, and fine-tuning base-model availability change and were not pinned here.", "Each hosted model's licence (e.g. Llama Community License) applies separately from Together's service terms."]
 spec:
   service_model: "saas_api"

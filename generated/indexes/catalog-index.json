@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:33:28.000Z",
+  "generated_at": "2026-12-14T19:05:41.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -447,11 +447,11 @@
         "ci-cd"
       ],
       "summary": "Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows.",
-      "latest_stable": "2.0.2",
+      "latest_stable": "2.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "mcp:gitlab-mcp",
@@ -14084,7 +14084,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:contextily",
@@ -23288,7 +23288,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:github-copilot",
@@ -29945,7 +29945,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:kinde",
@@ -37410,7 +37410,7 @@
       "license_spdx": "LicenseRef-Nmap-Public-Source-License",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:nock",
@@ -44084,7 +44084,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:proxmox",
@@ -51313,7 +51313,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:siliconflow",
@@ -57220,11 +57220,11 @@
         "typescript"
       ],
       "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
-      "latest_stable": null,
+      "latest_stable": "1.6.0",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:tokenizers",
@@ -57873,7 +57873,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:trio",

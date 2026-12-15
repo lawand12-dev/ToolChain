@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:github-mcp-server"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "GitHub MCP Server"
 aliases:
@@ -25,7 +25,7 @@ external_ids:
   mcp_registry_name: "io.github.github/github-mcp-server"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/github/github-mcp-server#readme"
   repository: "https://github.com/github/github-mcp-server"
   changelog: "https://github.com/github/github-mcp-server/releases"
   security_advisories: "https://github.com/github/github-mcp-server/security/advisories"
@@ -53,18 +53,18 @@ software_status:
   note: "Official GitHub-maintained MCP server supporting configurable toolsets and read-only mode."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "2.0.2"
+  latest_stable: "2.3.0"
   recommended_version: "2.x"
   minimum_supported: "1.12"
   lts: null
   tracked_majors:
     - major: "2"
       status: "current"
-      released_at: null
+      released_at: "2026-10-06"
       eol_at: null
       docs_url: "https://github.com/github/github-mcp-server#readme"
       snapshot_path: null
@@ -117,11 +117,11 @@ security:
   trust_notes: "Scope GITHUB_PERSONAL_ACCESS_TOKEN to least-privilege repositories and enable --read-only when mutation tools are not required. Treat issue/PR bodies as untrusted input against prompt injection."
 evidence:
   - id: "ev-001"
-    claim: "github/github-mcp-server releases confirm MIT license and latest release GitHub MCP Server 2.0.2."
+    claim: "Official github/github-mcp-server releases confirm the MIT license and the latest stable release 2.3.0 (released 2026-11-24)."
     source_url: "https://github.com/github/github-mcp-server/releases"
     source_tier: "tier1_official_primary"
-    version_scope: "2.0.2"
-    observed_at: "2026-12-01"
+    version_scope: "2.3.0"
+    observed_at: "2026-12-15"
   - id: "ev-002"
     claim: "Official README documents local and remote server modes, supported toolsets, and Docker deployment for the GitHub MCP Server."
     source_url: "https://github.com/github/github-mcp-server/blob/main/README.md"

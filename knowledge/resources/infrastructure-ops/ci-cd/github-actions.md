@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:github-actions"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "GitHub Actions"
 aliases:
@@ -62,7 +62,7 @@ software_status:
   note: "Hosted service continuously updated; open-source runner agent maintained in actions/runner."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "rolling"
@@ -147,11 +147,11 @@ evidence:
     version_scope: "rolling"
     observed_at: "2026-12-11"
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:github-actions: versions.tracked_majors (source: https://github.com/actions/runner/releases).'
+    claim: "Official actions/runner releases list versioned releases and change history for the GitHub Actions runner agent; major 2 remains current."
     source_url: https://github.com/actions/runner/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:github-actions: pricing.tiers (source: https://github.com/pricing).'
     source_url: https://github.com/pricing

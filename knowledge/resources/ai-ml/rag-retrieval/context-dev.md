@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:context-dev
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: context.dev
 aliases:
@@ -77,7 +77,7 @@ software_status:
   note: Hosted-only API; open-source Apache-2.0 client SDKs.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: major_minor
@@ -162,17 +162,11 @@ evidence:
     version_scope: null
     observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/context.dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/context.dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+    claim: "Official context-go-sdk releases list v2.x versions and change history; latest stable v2.56.1 released 2026-12-15."
+    source_url: https://github.com/context-dot-dev/context-go-sdk/releases
+    source_tier: tier1_official_primary
+    version_scope: "v2.56.1"
+    observed_at: '2026-12-15'
 unknowns:
   - Long-term pricing stability and self-hosted edition roadmap are unknown.
 spec:

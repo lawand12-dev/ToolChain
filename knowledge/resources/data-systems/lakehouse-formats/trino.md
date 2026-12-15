@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:trino
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Trino"
 aliases: []
@@ -40,7 +40,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -82,6 +82,7 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Both run analytical SQL; Trino federates across a cluster of sources while DuckDB is an embedded single-node engine.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both serve analytical queries; Trino queries external sources in place while ClickHouse stores data in its own columnar engine.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:docker, relation: requires, status: verified, conditions: "Running Trino in the official trinodb/trino image requires a Docker engine; the docs publish the image and tag per release.", evidence_ids: ["ev-006"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -96,17 +97,23 @@ evidence:
   - {id: ev-002, claim: "Official Trino documentation covers connectors, catalogs, federated queries, and cluster deployment.", source_url: "https://trino.io/docs/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 484 confirmed via Official Trino downloads page: 'The current Trino release is version 484'; trinodb/trino:484 container. (accessed 2026-12-12).", "source_url": "https://trino.io/download", "source_tier": "tier1_official_primary", "version_scope": "484", "observed_at": "2026-12-12"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:trino: versions.tracked_majors (source: https://github.com/trinodb/trino/releases).'
+    claim: "Official trinodb/trino releases list versioned releases and change history; latest stable 484 released 2026-10-16."
     source_url: https://github.com/trinodb/trino/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: "484"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:trino: pricing.tiers (source: https://trino.io/).'
     source_url: https://trino.io/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: "Official Trino container documentation states running Trino in Docker requires the Docker engine and the project publishes the trinodb/trino image."
+    source_url: https://trino.io/docs/current/installation/containers.html
+    source_tier: tier1_official_primary
+    version_scope: "484"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Connector feature support and managed Trino pricing were not verified in this record."

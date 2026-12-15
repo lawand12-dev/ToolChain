@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nmap"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "Nmap"
 aliases: ["network-mapper"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://nmap.org"
   documentation: "https://nmap.org/book/"
-  repository: null
+  repository: "https://github.com/nmap/nmap"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,7 +37,7 @@ software_status:
   note: "NSE scripting engine (`--script`) extends scans from port discovery to vulnerability and misconfiguration checks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,20 @@ relationships:
     conditions: "Pair Nmap active discovery with Wireshark passive packet analysis."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:metasploit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Metasploit's db_nmap command runs Nmap scans and stores discovered hosts and services in the Metasploit database."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:nessus"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Nmap NSE vuln-category scripts provide targeted vulnerability checks, while Nessus offers credentialed, policy-driven vulnerability audits."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -106,19 +120,36 @@ evidence:
     version_scope: "7.993"
     observed_at: '2026-12-12'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nmap: versions.tracked_majors (source: https://nmap.org/changelog).'
+    claim: "Official Nmap changelog documents release history across major versions 2 through 7, with 7.x current."
     source_url: https://nmap.org/changelog
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:nmap: license.spdx (source: https://nmap.org/npsl/).'
+    claim: "Official Nmap Public Source License page documents the Nmap Public Source License terms used by the project."
     source_url: https://nmap.org/npsl/
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: ev-006
+    claim: "GitHub repository nmap/nmap is the project's official SVN mirror and exposes the Nmap source history and issue tracker."
+    source_url: https://github.com/nmap/nmap
+    source_tier: tier1_official_primary
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: ev-007
+    claim: "Official Metasploit documentation describes db_nmap, which runs Nmap scans and stores discovered hosts and services in the Metasploit database."
+    source_url: https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html
+    source_tier: tier1_official_primary
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: ev-008
+    claim: "Official Nmap NSE documentation lists the vuln script category for vulnerability-detection scripts."
+    source_url: https://nmap.org/book/nse-usage.html
+    source_tier: tier1_official_primary
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Nmap version was not pinned in this entry; check nmap.org before pinning in images."
   - "No SPDX identifier is recorded because the Nmap Public License is custom; confirm its redistribution terms for your use."
 spec:
   interface: "cli"

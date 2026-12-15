@@ -53606,6 +53606,16 @@
         ]
       },
       {
+        "source_id": "tech:trino",
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Running Trino in the official trinodb/trino image requires a Docker engine; the docs publish the image and tag per release.",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:trivy",
         "target_id": "tech:docker",
         "relation": "integrates_with",
@@ -73075,6 +73085,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:sigstore",
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official Sigstore CI quickstart signs artifacts keylessly inside GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -93413,6 +93435,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "kind auto-detects podman as an alternative node runtime; rootless podman requires extra host setup for fully functional clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -95992,6 +96025,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sigstore",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Sigstore policy-controller admission plugin enforces image signature verification in Kubernetes clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -108274,6 +108319,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:nmap",
+        "target_id": "tech:metasploit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Metasploit's db_nmap command runs Nmap scans and stores discovered hosts and services in the Metasploit database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
@@ -116023,6 +116080,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:nmap",
+        "target_id": "tech:nessus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nmap NSE vuln-category scripts provide targeted vulnerability checks, while Nessus offers credentialed, policy-driven vulnerability audits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:openvas",
         "target_id": "tech:nessus",
         "relation": "alternative_to",
@@ -118463,6 +118532,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:metasploit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Metasploit's db_nmap command runs Nmap scans and stores discovered hosts and services in the Metasploit database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:nessus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nmap NSE vuln-category scripts provide targeted vulnerability checks, while Nessus offers credentialed, policy-driven vulnerability audits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       }
     ],
@@ -139947,6 +140038,18 @@
         ]
       },
       {
+        "source_id": "tech:kind",
+        "target_id": "tech:podman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "kind auto-detects podman as an alternative node runtime; rootless podman requires extra host setup for fully functional clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:skopeo",
         "target_id": "tech:podman",
         "relation": "works_with",
@@ -145155,6 +145258,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Prowler CLI requires Python >=3.10, <3.14 per the official README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],
@@ -154117,6 +154231,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:prowler",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Prowler CLI requires Python >=3.10, <3.14 per the official README.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -177954,6 +178080,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Sigstore policy-controller admission plugin enforces image signature verification in Kubernetes clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official Sigstore CI quickstart signs artifacts keylessly inside GitHub Actions workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -197409,6 +197557,15 @@
         "conditions": "Both serve analytical queries; Trino queries external sources in place while ClickHouse stores data in its own columnar engine.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Running Trino in the official trinodb/trino image requires a Docker engine; the docs publish the image and tag per release.",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],

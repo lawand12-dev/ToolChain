@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sigstore"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sigstore"
 aliases: ["cosign-signing"]
@@ -39,7 +39,7 @@ software_status:
   note: "Keyless flow uses OIDC identity to get short-lived Fulcio certificates; signatures are recorded in the Rekor transparency log."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,20 @@ relationships:
     conditions: "Cosign is the primary CLI for signing and verifying with Sigstore."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Sigstore policy-controller admission plugin enforces image signature verification in Kubernetes clusters."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The official Sigstore CI quickstart signs artifacts keylessly inside GitHub Actions workflows."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -87,17 +101,29 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms sigstore/cosign latest stable version 3.1.6 (accessed 2026-12-12)."
+    claim: "Official cosign release tag v3.1.6 confirms the CLI latest stable version 3.1.6 (released 2026-11-25)."
     source_url: https://github.com/sigstore/cosign/releases/tag/v3.1.6
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "3.1.6"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sigstore: versions.tracked_majors (source: https://github.com/sigstore/sigstore/releases).'
+    claim: "Official sigstore/sigstore releases list the shared library's version history; latest stable v1.11.4 released 2026-11-22."
     source_url: https://github.com/sigstore/sigstore/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: "1.11.4"
+    observed_at: "2026-12-15"
+  - id: ev-005
+    claim: "Official Sigstore policy-controller documentation describes a Kubernetes admission controller that verifies image signatures against a ClusterImagePolicy."
+    source_url: https://docs.sigstore.dev/policy-controller/overview/
+    source_tier: tier1_official_primary
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: ev-006
+    claim: "Official Sigstore CI quickstart integrates keyless signing with GitHub Actions using the gh-action-sigstore-python action."
+    source_url: https://docs.sigstore.dev/quickstart/quickstart-ci/
+    source_tier: tier1_official_primary
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Cosign/Sigstore release was not pinned in this entry; check official releases before pinning in CI."
   - "Whether your registry supports Cosign signature/attestation storage needs per-registry verification."
