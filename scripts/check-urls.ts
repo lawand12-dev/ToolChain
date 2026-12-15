@@ -2,7 +2,7 @@
  * URL liveness check for catalog waves.
  *
  * Usage:
- *   npx tsx scripts/check-urls.ts --diff            URLs added in `git diff`
+ *   npx tsx scripts/check-urls.ts --diff            URLs changed vs HEAD (+ untracked files)
  *   npx tsx scripts/check-urls.ts --catalog         every evidence/links URL in generated/catalog.json
  *   npx tsx scripts/check-urls.ts --file urls.txt   one URL per line
  *   npx tsx scripts/check-urls.ts <url> [<url>...]  ad-hoc list
@@ -15,7 +15,8 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const CONCURRENCY = 12;
-const TIMEOUT_MS = 20_000;
+const PER_HOST_LIMIT = 3;
+const TIMEOUT_MS = 10_000;
 const UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
 
@@ -41,7 +42,7 @@ async function fetchCode(url: string): Promise<number> {
 
 export async function fetchWithRetry(url: string): Promise<number> {
   let code = await fetchCode(url);
-  for (const delayMs of [1200, 3500, 9000]) {
+  for (const delayMs of [800, 2500]) {
     if (code !== 429 && code !== 0 && code < 500) break;
     await new Promise((r) => setTimeout(r, delayMs));
     code = await fetchCode(url);
@@ -51,12 +52,42 @@ export async function fetchWithRetry(url: string): Promise<number> {
 
 export async function runPool(urls: string[]): Promise<Result[]> {
   const results: Result[] = [];
+  const hostActive = new Map<string, number>();
+  const hostWaiters = new Map<string, Array<() => void>>();
+  const acquireHost = async (host: string): Promise<() => void> => {
+    if ((hostActive.get(host) ?? 0) >= PER_HOST_LIMIT) {
+      await new Promise<void>((resolveWait) => {
+        const queue = hostWaiters.get(host) ?? [];
+        queue.push(resolveWait);
+        hostWaiters.set(host, queue);
+      });
+    }
+    hostActive.set(host, (hostActive.get(host) ?? 0) + 1);
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      hostActive.set(host, Math.max(0, (hostActive.get(host) ?? 1) - 1));
+      hostWaiters.get(host)?.shift()?.();
+    };
+  };
   let next = 0;
   const workers = Array.from({ length: Math.min(CONCURRENCY, urls.length) }, async () => {
     while (next < urls.length) {
       const url = urls[next++];
       if (url === undefined) break;
-      results.push({ url, code: await fetchWithRetry(url) });
+      let host = "unknown";
+      try {
+        host = new URL(url).hostname;
+      } catch {
+        host = "unknown";
+      }
+      const release = await acquireHost(host);
+      try {
+        results.push({ url, code: await fetchWithRetry(url) });
+      } finally {
+        release();
+      }
     }
   });
   await Promise.all(workers);
@@ -64,16 +95,30 @@ export async function runPool(urls: string[]): Promise<Result[]> {
 }
 
 function urlsFromDiff(): string[] {
-  const diff = execFileSync("git", ["diff", "-U0", "--", "knowledge/"], {
+  const found = new Set<string>();
+  const collect = (text: string) => {
+    for (const match of text.matchAll(/https?:\/\/[^\s"'`,)\]}>]+/g)) {
+      found.add(match[0].replace(/[.,;]+$/, ""));
+    }
+  };
+  const diff = execFileSync("git", ["diff", "HEAD", "-U0", "--", "knowledge/"], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
-  const found = new Set<string>();
   for (const line of diff.split("\n")) {
-    if (!line.startsWith("+") || line.startsWith("+++")) continue;
-    for (const match of line.matchAll(/https:\/\/[^\s"'`,)\]}]+/g)) {
-      const url = match[0].replace(/[.,;]+$/, "");
-      found.add(url);
+    if (line.startsWith("+") && !line.startsWith("+++")) collect(line);
+  }
+  const untracked = execFileSync(
+    "git",
+    ["ls-files", "--others", "--exclude-standard", "-z", "--", "knowledge/"],
+    { encoding: "utf8" },
+  );
+  for (const path of untracked.split("\0")) {
+    if (!path) continue;
+    try {
+      collect(readFileSync(path, "utf8"));
+    } catch {
+      // unreadable untracked file: skip
     }
   }
   return [...found].sort();

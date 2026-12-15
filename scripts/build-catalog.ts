@@ -10,7 +10,7 @@
  *   knowledge/resources/<category>/README.md
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import type {
   CatalogRecord,
@@ -82,7 +82,9 @@ type ParsedMd = {
 type Section = { name: string; file: string; body: string };
 
 function readFrontmatter(filePath: string): ParsedMd {
-  const content = readFileSync(filePath, "utf8");
+  const content = readFileSync(filePath, "utf8")
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n");
   const m = content.match(FRONTMATTER_RE);
   if (!m) throw new Error(`Missing YAML frontmatter in ${filePath}`);
   const fm = (yaml.load(m[1] ?? "") as Record<string, unknown>) ?? {};
@@ -113,8 +115,10 @@ function extractSections(body: string, filename: string): Section[] {
     }
   };
 
+  let inFence = false;
   for (const line of lines) {
-    const h2 = line.match(/^##\s+(.+)$/);
+    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+    const h2 = inFence ? null : line.match(/^##\s+(.+)$/);
     if (h2) {
       flush();
       currentName = slugifyHeading(h2[1] ?? "");
@@ -144,12 +148,34 @@ function walkResourceFiles(rootDir: string): string[] {
   return files.sort();
 }
 
-function loadVersionSnapshots(rec: ResourceV2): VersionSnapshot[] {
+function loadVersionSnapshots(
+  rec: ResourceV2,
+  errors: string[],
+  fileLabel: string,
+): VersionSnapshot[] {
   const out: VersionSnapshot[] = [];
   for (const tm of rec.versions.tracked_majors ?? []) {
-    if (!tm.snapshot_path || !existsSync(tm.snapshot_path)) continue;
+    if (!tm.snapshot_path) continue;
+    if (!existsSync(tm.snapshot_path)) {
+      errors.push(
+        `${fileLabel}: snapshot_path points at missing file "${tm.snapshot_path}" (record ${rec.id} major ${tm.major})`,
+      );
+      continue;
+    }
     const parsed = readFrontmatter(tm.snapshot_path);
     const fm = parsed.frontmatter;
+    if (fm["resource_id"] != null && String(fm["resource_id"]) !== rec.id) {
+      errors.push(
+        `${fileLabel}: snapshot ${tm.snapshot_path} resource_id "${String(fm["resource_id"])}" != record ${rec.id}`,
+      );
+      continue;
+    }
+    if (fm["applies_to_major"] != null && String(fm["applies_to_major"]) !== tm.major) {
+      errors.push(
+        `${fileLabel}: snapshot ${tm.snapshot_path} applies_to_major "${String(fm["applies_to_major"])}" != tracked major ${tm.major}`,
+      );
+      continue;
+    }
     out.push({
       resource_id: String(fm["resource_id"] ?? rec.id),
       applies_to_major: String(fm["applies_to_major"] ?? tm.major),
@@ -338,6 +364,14 @@ function writeIndexes(
 
   // 2c. Per-resource minified JSON files for instant DetailPage loads
   mkdirSync(RESOURCES_JSON_DIR, { recursive: true });
+  const expectedResourceFiles = new Set(
+    records.map((r) => `${r.id.replace(/[^a-zA-Z0-9._-]+/g, "--")}.json`),
+  );
+  for (const entry of readdirSync(RESOURCES_JSON_DIR)) {
+    if (entry.endsWith(".json") && !expectedResourceFiles.has(entry)) {
+      rmSync(join(RESOURCES_JSON_DIR, entry));
+    }
+  }
   for (const r of records) {
     const safeId = r.id.replace(/[^a-zA-Z0-9._-]+/g, "--");
     writeFileSync(join(RESOURCES_JSON_DIR, `${safeId}.json`), `${JSON.stringify(r)}\n`);
@@ -515,7 +549,7 @@ function main(): void {
       record._icon_url = icon.url;
       record._icon_mode = icon.mode;
     }
-    const snapshots = loadVersionSnapshots(v2);
+    const snapshots = loadVersionSnapshots(v2, errors, relPath);
     if (snapshots.length > 0) record._version_snapshots = snapshots;
     outRecords.push(record);
   }

@@ -60,6 +60,16 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function safeHref(u) {
+  try {
+    const parsed = new URL(String(u ?? ""));
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return esc(u);
+  } catch {
+    // fall through
+  }
+  return "#";
+}
+
 function fileSlugForId(id) {
   return String(id).replace(/[^a-zA-Z0-9._-]+/g, "--");
 }
@@ -68,7 +78,7 @@ function renderRecord(r) {
   const ev = (r.evidence || [])
     .map(
       (e) =>
-        `<tr><td>${esc(e.claim)}</td><td><a href="${esc(e.source_url)}" rel="noreferrer noopener">${esc(e.source_url)}</a></td><td>${esc(e.verification)}</td><td>${esc(e.observed_at)}</td></tr>`,
+        `<tr><td>${esc(e.claim)}</td><td><a href="${safeHref(e.source_url)}" rel="noreferrer noopener">${esc(e.source_url)}</a></td><td>${esc(e.verification)}</td><td>${esc(e.observed_at)}</td></tr>`,
     )
     .join("\n");
   const cats = (r.categories || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(" ");

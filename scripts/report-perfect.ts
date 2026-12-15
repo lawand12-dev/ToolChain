@@ -14,6 +14,8 @@
  *        npm run report:perfect -- 2026-12-13
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { PerfectTier } from "@toolchain-run/catalog-core";
 import {
   buildPopularity,
@@ -101,4 +103,8 @@ function main(): void {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+)
+  main();

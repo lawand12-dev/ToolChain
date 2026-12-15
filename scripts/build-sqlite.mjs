@@ -14,7 +14,7 @@
  * FTS_POPULATE_SQL, whose correlated group_concat subquery full-scans
  * categories once per resource (no resource_id index in the migrations).
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
@@ -40,9 +40,12 @@ if (!existsSync(CATALOG)) {
 const records = JSON.parse(readFileSync(CATALOG, "utf8"));
 
 mkdirSync(dirname(OUT), { recursive: true });
-if (existsSync(OUT)) rmSync(OUT);
+// Build to a temp file and rename over OUT only after a successful COMMIT,
+// so a failed load never destroys the last good artifact.
+const TMP_OUT = `${OUT}.tmp`;
+if (existsSync(TMP_OUT)) rmSync(TMP_OUT);
 
-const db = new DatabaseSync(OUT);
+const db = new DatabaseSync(TMP_OUT);
 // Regenerable snapshot: crash mid-build only costs a rebuild.
 db.exec("PRAGMA journal_mode = OFF;");
 db.exec("PRAGMA synchronous = OFF;");
@@ -117,6 +120,7 @@ const fkViolations = db.prepare("PRAGMA foreign_key_check").all();
 if (fkViolations.length > 0) {
   db.exec("ROLLBACK");
   db.close();
+  rmSync(TMP_OUT, { force: true });
   process.stderr.write(
     `foreign_key_check failed with ${fkViolations.length} violation(s); rolled back.\n`,
   );
@@ -130,6 +134,7 @@ const redCount = db.prepare("SELECT COUNT(*) AS n FROM redirects").get();
 const colCount = db.prepare("SELECT COUNT(*) AS n FROM collections").get();
 const pbCount = db.prepare("SELECT COUNT(*) AS n FROM playbooks").get();
 db.close();
+renameSync(TMP_OUT, OUT);
 process.stdout.write(
   `Built ${OUT} with ${count?.n ?? 0} resources, ${fts?.n ?? 0} FTS5 rows, ${redCount?.n ?? 0} redirects, ${colCount?.n ?? 0} collections, ${pbCount?.n ?? 0} playbooks\n`,
 );
