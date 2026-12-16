@@ -4,7 +4,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RELEASE_BASE, type FetchFn, updateSqliteArtifact } from "./update-db";
+import {
+  DEFAULT_RELEASE_BASE,
+  type FetchFn,
+  hookAssetName,
+  installHookBinary,
+  updateSqliteArtifact,
+} from "./update-db";
 
 function sha256(buf: Buffer): string {
   return createHash("sha256").update(buf).digest("hex");
@@ -100,6 +106,44 @@ describe("updateSqliteArtifact (GitHub Releases & custom mirrors)", () => {
           fetchImpl,
         }),
       ).rejects.toThrow(/checksum mismatch/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("installs verified prebuilt toolchain-hook binary and firewall.sqlite", async () => {
+    expect(hookAssetName("linux", "x64")).toBe("toolchain-hook-linux-x86_64");
+    expect(hookAssetName("darwin", "arm64")).toBe("toolchain-hook-darwin-arm64");
+    expect(hookAssetName("win32", "x64")).toBe("toolchain-hook-windows-x86_64.exe");
+
+    const dir = mkdtempSync(join(tmpdir(), "tc-hook-inst-"));
+    try {
+      const binBuf = Buffer.from("#!/bin/sh\necho ok\n");
+      const fwBuf = Buffer.from("firewall-sqlite-bytes");
+      const base = DEFAULT_RELEASE_BASE;
+      const fetchImpl = mockFetch({
+        [`${base}/manifest.json`]: JSON.stringify({
+          version: "2026-12-16",
+          checksums: {
+            "toolchain-hook-linux-x86_64": sha256(binBuf),
+            "firewall.sqlite": sha256(fwBuf),
+          },
+        }),
+        [`${base}/toolchain-hook-linux-x86_64`]: binBuf,
+        [`${base}/firewall.sqlite`]: fwBuf,
+      });
+
+      const res = await installHookBinary({
+        baseUrl: base,
+        binDir: join(dir, "bin"),
+        firewallTarget: join(dir, "firewall.sqlite"),
+        platform: "linux",
+        arch: "x64",
+        fetchImpl,
+      });
+      expect(res.asset).toBe("toolchain-hook-linux-x86_64");
+      expect(readFileSync(res.binary_path)).toEqual(binBuf);
+      expect(readFileSync(res.firewall_db.target)).toEqual(fwBuf);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

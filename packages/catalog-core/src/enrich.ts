@@ -136,9 +136,7 @@ export function enrichCatalogRecords(
         const added: Compatibility[] = [];
         for (const inc of trap.incompatible_with) {
           if (!validIds.has(inc.target_id)) continue;
-          const dup = existing.some(
-            (e) => e.relation === "incompatible_with" && e.target_id === inc.target_id,
-          );
+          const dup = existing.some((e) => e.target_id === inc.target_id);
           if (dup) continue;
           added.push({
             target_id: inc.target_id,

@@ -76,7 +76,7 @@ import {
   parsePerfectLimit,
 } from "./perfect";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
-import { DEFAULT_RELEASE_BASE, updateSqliteArtifact } from "./update-db";
+import { DEFAULT_RELEASE_BASE, installHookBinary, updateSqliteArtifact } from "./update-db";
 import { allOk, verifyDirectory, verifySignature } from "./verify";
 
 function cacheDir(): string {
@@ -1390,10 +1390,23 @@ program
     "--hooks",
     "Also emit agent firewall hook config (e.g. .claude/settings.json, .cursor/hooks.json)",
   )
+  .option(
+    "--install-hook",
+    "Download & verify prebuilt toolchain-hook binary + firewall.sqlite from GitHub Releases",
+  )
+  .option("--release-url <base>", "Release/mirror URL for --install-hook", DEFAULT_RELEASE_BASE)
   .option("--dir <dir>", "Target project directory", ".")
   .option("--write", "Write the files; without it the payload is printed only")
   .action(
-    (opts: { agent: string; profile: string; hooks?: boolean; dir: string; write?: boolean }) => {
+    async (opts: {
+      agent: string;
+      profile: string;
+      hooks?: boolean;
+      installHook?: boolean;
+      releaseUrl: string;
+      dir: string;
+      write?: boolean;
+    }) => {
       const agents: AgentTarget[] = [
         "claude",
         "cursor",
@@ -1426,25 +1439,47 @@ program
         process.exitCode = 1;
         return;
       }
-      const { files, notes } = agentInstall(agent, { profile, hooks: Boolean(opts.hooks) });
-      if (!opts.write) {
-        out(json({ agent, profile, hooks: Boolean(opts.hooks), wrote: false, files, notes }));
+      const useHooks = Boolean(opts.hooks || opts.installHook);
+      const { files, notes } = agentInstall(agent, { profile, hooks: useHooks });
+      if (!opts.write && !opts.installHook) {
+        out(json({ agent, profile, hooks: useHooks, wrote: false, files, notes }));
         return;
       }
       const written: string[] = [];
       const skipped: string[] = [];
-      for (const file of files) {
-        const target = join(opts.dir, file.path);
-        if (existsSync(target)) {
-          skipped.push(file.path);
-          continue;
+      if (opts.write) {
+        for (const file of files) {
+          const target = join(opts.dir, file.path);
+          if (existsSync(target)) {
+            skipped.push(file.path);
+            continue;
+          }
+          mkdirSync(dirname(target), { recursive: true });
+          writeFileSync(target, file.content, "utf8");
+          written.push(file.path);
         }
-        mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, file.content, "utf8");
-        written.push(file.path);
+      }
+      let hookInstall: Awaited<ReturnType<typeof installHookBinary>> | undefined;
+      if (opts.installHook) {
+        const binDir = join(homedir(), ".local", "bin");
+        const fwTarget = process.env["TOOLCHAIN_FIREWALL_DB"] ?? cacheFirewallDbPath();
+        hookInstall = await installHookBinary({
+          baseUrl: opts.releaseUrl,
+          binDir,
+          firewallTarget: fwTarget,
+        });
       }
       out(
-        json({ agent, profile, hooks: Boolean(opts.hooks), wrote: true, written, skipped, notes }),
+        json({
+          agent,
+          profile,
+          hooks: useHooks,
+          wrote: Boolean(opts.write),
+          written,
+          skipped,
+          ...(hookInstall ? { hook_install: hookInstall } : {}),
+          notes,
+        }),
       );
     },
   );

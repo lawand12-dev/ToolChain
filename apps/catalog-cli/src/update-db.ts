@@ -7,8 +7,8 @@
  * exact SHA-256 against `manifest.json` before atomically replacing the DB.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
 export const DEFAULT_RELEASE_BASE =
@@ -136,5 +136,84 @@ export async function updateSqliteArtifact(opts: {
     bytes: rawBuffer.length,
     sha256: actual,
     compressed,
+  };
+}
+
+/** Map Node platform/arch to the published prebuilt `toolchain-hook` release asset name, or null. */
+export function hookAssetName(
+  platform: string = process.platform,
+  arch: string = process.arch,
+): string | null {
+  if (platform === "linux" && arch === "x64") return "toolchain-hook-linux-x86_64";
+  if (platform === "darwin" && arch === "arm64") return "toolchain-hook-darwin-arm64";
+  if (platform === "win32" && arch === "x64") return "toolchain-hook-windows-x86_64.exe";
+  return null;
+}
+
+export type InstallHookResult = {
+  asset: string;
+  binary_path: string;
+  firewall_db: UpdateArtifactResult;
+  sha256: string;
+  bytes: number;
+};
+
+/**
+ * Download & SHA-256-verify the prebuilt `toolchain-hook` binary plus `firewall.sqlite`
+ * from GitHub Releases (or a custom mirror) — zero Rust/Cargo install needed.
+ */
+export async function installHookBinary(opts: {
+  baseUrl?: string;
+  binDir: string;
+  firewallTarget: string;
+  platform?: string;
+  arch?: string;
+  fetchImpl?: FetchFn;
+}): Promise<InstallHookResult> {
+  const platform = opts.platform ?? process.platform;
+  const arch = opts.arch ?? process.arch;
+  const asset = hookAssetName(platform, arch);
+  if (!asset) {
+    throw new Error(
+      `No prebuilt toolchain-hook binary for ${platform}/${arch}; build from apps/toolchain-hook with cargo.`,
+    );
+  }
+  const baseUrl = opts.baseUrl ?? DEFAULT_RELEASE_BASE;
+  const fetchImpl = opts.fetchImpl ?? fetch;
+  const { manifest, resolvedBase } = await fetchManifest(baseUrl, fetchImpl);
+  const expected = manifest.checksums?.[asset];
+  if (!expected) {
+    throw new Error(`manifest has no checksum for ${asset}; refusing to install binary`);
+  }
+
+  const res = await fetchImpl(resolveAssetUrl(resolvedBase, asset));
+  if (!res.ok) throw new Error(`${asset} fetch failed: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  const actual = createHash("sha256").update(buf).digest("hex");
+  if (actual !== expected) {
+    throw new Error(`${asset} checksum mismatch: expected ${expected}, got ${actual}`);
+  }
+
+  const binName = platform === "win32" ? "toolchain-hook.exe" : "toolchain-hook";
+  const binPath = join(opts.binDir, binName);
+  mkdirSync(opts.binDir, { recursive: true });
+  const temp = `${binPath}.tmp-${process.pid}`;
+  writeFileSync(temp, buf);
+  if (platform !== "win32") chmodSync(temp, 0o755);
+  renameSync(temp, binPath);
+
+  const firewallDb = await updateSqliteArtifact({
+    baseUrl: resolvedBase,
+    filename: "firewall.sqlite",
+    targetPath: opts.firewallTarget,
+    fetchImpl,
+  });
+
+  return {
+    asset,
+    binary_path: binPath,
+    firewall_db: firewallDb,
+    sha256: actual,
+    bytes: buf.length,
   };
 }

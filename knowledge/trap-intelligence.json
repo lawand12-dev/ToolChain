@@ -24,14 +24,6 @@
         {
           "target_id": "tech:remix",
           "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime."
-        },
-        {
-          "target_id": "tech:astro",
-          "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes."
-        },
-        {
-          "target_id": "tech:nuxt",
-          "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines."
         }
       ]
     },
@@ -159,13 +151,7 @@
           "Client-exposed env vars must start with VITE_ and are read via import.meta.env, never process.env in browser code.",
           "Do not install webpack loaders or babel-loader into a Vite project."
         ]
-      },
-      "incompatible_with": [
-        {
-          "target_id": "tech:webpack",
-          "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app."
-        }
-      ]
+      }
     },
     "tech:express": {
       "source_url": "https://expressjs.com/en/guide/migrating-5.html",
@@ -692,13 +678,7 @@
         "llm_hallucination_traps": [
           "Svelte 5 uses runes ($state, $derived, $effect, $props) and onclick={...} instead of legacy export let, $: reactive statements, and on:click."
         ]
-      },
-      "incompatible_with": [
-        {
-          "target_id": "tech:nextjs",
-          "conditions": "Competing full-stack frameworks (Svelte vs React)."
-        }
-      ]
+      }
     },
     "tech:nuxt": {
       "source_url": "https://nuxt.com/docs",

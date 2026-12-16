@@ -27948,16 +27948,6 @@
         "evidence_ids": []
       },
       {
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
-        "status": "verified",
-        "evidence_ids": []
-      },
-      {
         "target_id": "tech:quartz",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -28000,15 +27990,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:nextjs",
-        "target_id": "tech:astro",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:nextjs",
@@ -187438,22 +187419,6 @@
         "evidence_ids": []
       },
       {
-        "target_id": "tech:astro",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
-        "evidence_ids": []
-      },
-      {
-        "target_id": "tech:nuxt",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
-        "evidence_ids": []
-      },
-      {
         "target_id": "tech:analogjs",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -187560,16 +187525,6 @@
         "target_version_range": null,
         "version_constraint": null,
         "conditions": "Next.js is the React-based full-stack alternative when the React ecosystem is required.",
-        "status": "verified",
-        "evidence_ids": []
-      },
-      {
-        "target_id": "tech:sveltekit",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing full-stack frameworks (Svelte vs React).",
         "status": "verified",
         "evidence_ids": []
       },
@@ -187683,17 +187638,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:astro",
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
-        "status": "verified",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:auth0-nextjs-auth0",
@@ -187858,17 +187802,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:nuxt",
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
-        "status": "verified",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:onlook",
@@ -188068,15 +188001,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:sveltekit",
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing full-stack frameworks (Svelte vs React).",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:swr",
@@ -198123,16 +198047,6 @@
         "conditions": "Both are full-stack JavaScript frameworks for web applications, with Meteor providing integrated reactivity and Nuxt providing a Vue-based full-stack framework.",
         "status": "conditional",
         "evidence_ids": []
-      },
-      {
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
-        "status": "verified",
-        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -198175,15 +198089,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:nextjs",
-        "target_id": "tech:nuxt",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:nextjs",
@@ -296253,14 +296158,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "target_id": "tech:nextjs",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing full-stack frameworks (Svelte vs React).",
-        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -296282,17 +296179,6 @@
         "target_version_range": null,
         "version_constraint": null,
         "conditions": "Next.js is the React-based full-stack alternative when the React ecosystem is required.",
-        "status": "verified",
-        "evidence_ids": []
-      },
-      {
-        "source_id": "tech:nextjs",
-        "target_id": "tech:sveltekit",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing full-stack frameworks (Svelte vs React).",
         "status": "verified",
         "evidence_ids": []
       },
@@ -327471,14 +327357,6 @@
         ]
       },
       {
-        "target_id": "tech:webpack",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
-        "evidence_ids": []
-      },
-      {
         "target_id": "tech:nextjs",
         "relation": "incompatible_with",
         "source_version_range": null,
@@ -328146,17 +328024,6 @@
         "evidence_ids": [
           "ev-002"
         ]
-      },
-      {
-        "source_id": "tech:webpack",
-        "target_id": "tech:vite",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
-        "status": "verified",
-        "evidence_ids": []
       }
     ]
   },
@@ -334311,16 +334178,6 @@
         "conditions": "Turbopack is Vercel's Rust-based successor path to webpack inside Next.js development builds.",
         "status": "verified",
         "evidence_ids": []
-      },
-      {
-        "target_id": "tech:vite",
-        "relation": "incompatible_with",
-        "source_version_range": null,
-        "target_version_range": null,
-        "version_constraint": null,
-        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
-        "status": "verified",
-        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -334664,15 +334521,6 @@
         "evidence_ids": [
           "ev-009"
         ]
-      },
-      {
-        "source_id": "tech:vite",
-        "target_id": "tech:webpack",
-        "relation": "incompatible_with",
-        "status": "verified",
-        "version_constraint": null,
-        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
-        "evidence_ids": []
       },
       {
         "source_id": "tech:vite",
