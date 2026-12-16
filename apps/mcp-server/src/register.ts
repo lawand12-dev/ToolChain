@@ -48,6 +48,7 @@ import {
   neverUseForTool,
   pinForTool,
   planMigrationTool,
+  preflightTool,
   prepareProjectBlueprintTool,
   recordById,
   resolveEntityTool,
@@ -77,6 +78,7 @@ const FULL_CARD_ONLY_FIELDS = new Set([
 
 /** Tools kept in the slim `TOOLCHAIN_PROFILE=core` registration. */
 export const CORE_TOOL_NAMES = [
+  "preflight",
   "search_resources",
   "get_resource",
   "compare_resources",
@@ -88,6 +90,7 @@ export const CORE_TOOL_NAMES = [
 
 /** Guard-focused profile for CI/firewall/security-sensitive coding sessions. */
 export const FIREWALL_TOOL_NAMES = [
+  "preflight",
   "check_dependencies",
   "pin_for",
   "audit_project_manifest",
@@ -99,6 +102,7 @@ export const FIREWALL_TOOL_NAMES = [
 
 /** Architecture & founder/CTO decision profile (stack, TCO, migration, ADR, compat). */
 export const ARCHITECT_TOOL_NAMES = [
+  "preflight",
   "search_resources",
   "get_resource",
   "compare_resources",
@@ -1366,6 +1370,41 @@ export function registerTools(
     },
     async (args) => {
       const out = analyzeStackHealthTool(source, args.ids);
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "preflight",
+    {
+      description:
+        "One-call task preflight: audit manifest, pin stack, flag traps/conflicts, hand off Context7 IDs.",
+      inputSchema: {
+        task: z.string().min(3).max(500),
+        ecosystem: z.string().max(80).optional(),
+        runtime_target: z.string().max(80).optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        stack_ids: z.array(z.string().max(120)).max(20).optional(),
+        manifest_filename: z.string().max(120).optional(),
+        manifest_content: z.string().max(200_000).optional(),
+        max_candidates: z.number().int().min(1).max(12).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const manifests = args.manifest_content
+        ? [{ filename: args.manifest_filename, content: args.manifest_content }]
+        : undefined;
+      const out = preflightTool(source, {
+        task: args.task,
+        ecosystem: args.ecosystem,
+        runtime_target: args.runtime_target,
+        license_policy: args.license_policy,
+        stack_ids: args.stack_ids,
+        manifests,
+        max_candidates: args.max_candidates,
+      });
       return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );

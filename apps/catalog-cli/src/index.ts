@@ -36,6 +36,7 @@ import {
   parseRepoPolicy,
   pinFor,
   planMigration,
+  preflightTask,
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
@@ -1273,6 +1274,54 @@ program
     }
     if (!ok) process.exitCode = 1;
   });
+
+program
+  .command("preflight")
+  .description(
+    "One-call agent preflight: audit manifest, pin stack, flag traps/conflicts, hand off docs",
+  )
+  .argument("<task...>", "Task or project description")
+  .option("--ecosystem <slug>", "Target ecosystem (e.g. rust, python, javascript-typescript, go)")
+  .option("--runtime <target>", "Target runtime (e.g. cloudflare-workers, vercel-edge, node)")
+  .option("--manifest <path>", "Path to package.json / pyproject.toml / Cargo.toml / go.mod")
+  .option(
+    "--license-policy <policy>",
+    "License policy: any | no-copyleft | permissive-only",
+    "no-copyleft",
+  )
+  .option("--policy <path>", "Path to .toolchain.json policy file")
+  .action(
+    (
+      taskWords: string[],
+      opts: {
+        ecosystem?: string;
+        runtime?: string;
+        manifest?: string;
+        licensePolicy: string;
+        policy?: string;
+      },
+    ) => {
+      const repoPolicy = autoDiscoverRepoPolicy(opts.policy);
+      if (repoPolicy === null) {
+        process.exitCode = 1;
+        return;
+      }
+      const manifests: ManifestInput[] | undefined = opts.manifest
+        ? [{ filename: basename(opts.manifest), content: readFileSync(opts.manifest, "utf8") }]
+        : undefined;
+      const c = db();
+      const res = preflightTask(allRecords(c), storeListCollections(c), storeListPlaybooks(c), {
+        task: taskWords.join(" "),
+        ecosystem: opts.ecosystem,
+        runtime_target: opts.runtime,
+        license_policy: opts.licensePolicy as LicensePolicy,
+        manifests,
+        policy: repoPolicy,
+      });
+      out(json(res));
+      c.db.close();
+    },
+  );
 
 program
   .command("pin")

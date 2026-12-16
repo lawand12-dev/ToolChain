@@ -226,6 +226,7 @@ if (existsSync("server.json")) {
       "generate_adr",
       "get_stack_recipe",
       "analyze_stack_health",
+      "preflight",
     ],
     profiles: {
       core: "https://toolchain.run/api/mcp",
@@ -326,6 +327,81 @@ if (existsSync("server.json")) {
           operationId: "listStackRecipes",
           summary: "List stage-aware full-stack recipes",
           responses: { 200: { description: "Recipe catalog" } },
+        },
+      },
+      "/api/v1/compare": {
+        get: {
+          operationId: "compareResources",
+          summary: "Compare 2-5 technologies side-by-side without declaring a winner",
+          parameters: [
+            { name: "ids", in: "query", required: true, schema: { type: "string" } },
+            { name: "format", in: "query", schema: { type: "string", enum: ["json", "human"] } },
+          ],
+          responses: { 200: { description: "Factual comparison matrix" } },
+        },
+      },
+      "/api/v1/compat/{id}": {
+        get: {
+          operationId: "getCompatibility",
+          summary: "Inspect verified compatibility and incompatibility edges",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          responses: { 200: { description: "Compatibility edges" } },
+        },
+      },
+      "/api/v1/mcp-health": {
+        get: {
+          operationId: "getMcpHealth",
+          summary:
+            "Inspect live canary health status and rug-pull definition hashes for MCP servers",
+          responses: { 200: { description: "MCP server health summary" } },
+        },
+      },
+      "/api/v1/preflight": {
+        post: {
+          operationId: "preflightTask",
+          summary:
+            "One-call preflight: manifest audit, stack pins, traps, conflicts, Context7 handoff",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["task"],
+                  properties: {
+                    task: { type: "string" },
+                    ecosystem: { type: "string" },
+                    runtime_target: { type: "string" },
+                    manifest_filename: { type: "string" },
+                    manifest_content: { type: "string" },
+                    stack_ids: { type: "array", items: { type: "string" } },
+                  },
+                },
+              },
+            },
+          },
+          responses: { 200: { description: "One-call preflight dossier" } },
+        },
+      },
+      "/api/v1/cost": {
+        post: {
+          operationId: "estimateStackCost",
+          summary: "Forecast monthly stack TCO and pricing cliffs",
+          responses: { 200: { description: "TCO forecast" } },
+        },
+      },
+      "/api/v1/migrate": {
+        post: {
+          operationId: "planMigration",
+          summary: "Build cross-tool exit and migration plan",
+          responses: { 200: { description: "Migration plan" } },
+        },
+      },
+      "/api/v1/health": {
+        post: {
+          operationId: "analyzeStackHealth",
+          summary: "Audit stack EOL, CVE, copyleft, MCP gaps, and concentration",
+          responses: { 200: { description: "Stack health report" } },
         },
       },
       "/api/v1/check": {

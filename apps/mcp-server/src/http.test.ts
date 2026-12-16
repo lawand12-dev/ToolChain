@@ -76,7 +76,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(30);
+    expect(body.tools).toBe(31);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -87,7 +87,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       const res = await STATUS();
       expect(res.status).toBe(200);
       const body = (await res.json()) as { tools: number };
-      expect(body.tools).toBe(7);
+      expect(body.tools).toBe(8);
     } finally {
       if (previous === undefined) delete process.env["TOOLCHAIN_PROFILE"];
       else process.env["TOOLCHAIN_PROFILE"] = previous;
@@ -126,10 +126,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(30);
+    expect(JSON.parse(text).result.tools).toHaveLength(31);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // 30 tools in full profile (core = 7, firewall = 7, architect = 11).
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(32_000);
+    // 31 tools in full profile (core = 8, firewall = 8, architect = 12).
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(33_500);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -145,7 +145,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(30);
+    expect(tools).toHaveLength(31);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
@@ -423,10 +423,10 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
       .tools;
     expect(fwTools.map((t) => t.name)).toContain("check_dependencies");
     expect(fwTools.map((t) => t.name)).toContain("vet_mcp");
-    expect(fwTools).toHaveLength(7);
+    expect(fwTools).toHaveLength(8);
   });
 
-  it("serves REST v1 GET search, pin, resource, ecosystem, recipes and POST check", async () => {
+  it("serves REST v1 GET search, pin, compare, compat, ecosystem, mcp-health and POST preflight/check/cost/migrate/health", async () => {
     const searchRes = await REST_GET(
       new Request("https://toolchain.run/api/v1/search?q=postgres&limit=3"),
     );
@@ -460,5 +460,61 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
     expect(checkRes.status).toBe(200);
     const checkBody = (await checkRes.json()) as { checks: { verdict: string }[] };
     expect(checkBody.checks).toHaveLength(1);
+
+    const cmpRes = await REST_GET(
+      new Request("https://toolchain.run/api/v1/compare?ids=tech:nextjs,tech:remix"),
+    );
+    expect(cmpRes.status).toBe(200);
+
+    const compatRes = await REST_GET(
+      new Request("https://toolchain.run/api/v1/compat/tech:nextjs"),
+    );
+    expect(compatRes.status).toBe(200);
+
+    const mcpHealthRes = await REST_GET(new Request("https://toolchain.run/api/v1/mcp-health"));
+    expect(mcpHealthRes.status).toBe(200);
+    const mcpHealth = (await mcpHealthRes.json()) as { total: number };
+    expect(mcpHealth.total).toBeGreaterThan(0);
+
+    const preflightRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/preflight", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task: "TypeScript web app with Postgres ORM",
+          ecosystem: "javascript-typescript",
+        }),
+      }),
+    );
+    expect(preflightRes.status).toBe(200);
+    const pf = (await preflightRes.json()) as { recommended_pins: unknown[] };
+    expect(Array.isArray(pf.recommended_pins)).toBe(true);
+
+    const costRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/cost", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: ["tech:linear", "tech:notion"], seats: 10 }),
+      }),
+    );
+    expect(costRes.status).toBe(200);
+
+    const migRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/migrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from_id: "tech:jira", to_id: "tech:linear" }),
+      }),
+    );
+    expect(migRes.status).toBe(200);
+
+    const healthRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/health", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: ["tech:nextjs", "tech:postgresql"] }),
+      }),
+    );
+    expect(healthRes.status).toBe(200);
   });
 });

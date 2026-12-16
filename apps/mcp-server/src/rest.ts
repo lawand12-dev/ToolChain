@@ -8,12 +8,19 @@ import type { DependencyProposal, LicensePolicy, ManifestInput } from "@toolchai
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import type { CatalogSource } from "./source";
 import {
+  analyzeStackHealthTool,
   auditProjectManifestTool,
   checkDependenciesTool,
+  compareResourcesTool,
+  estimateStackCostTool,
+  getCompatibilityTool,
   getEcosystemTool,
   getResource,
   getStackRecipeTool,
+  mcpHealthSummaryTool,
   pinForTool,
+  planMigrationTool,
+  preflightTool,
   searchResources,
 } from "./tools";
 
@@ -67,11 +74,18 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
             "GET /api/v1/search?q=...&category=...&ecosystem=...&limit=5",
             "GET /api/v1/resource/:id?detail=summary|decision|full",
             "GET /api/v1/pin/:id?license_policy=no-copyleft",
+            "GET /api/v1/compare?ids=tech:a,tech:b",
+            "GET /api/v1/compat/:id",
             "GET /api/v1/ecosystem/:slug",
             "GET /api/v1/recipes",
             "GET /api/v1/recipes/:slug",
+            "GET /api/v1/mcp-health",
+            "POST /api/v1/preflight",
             "POST /api/v1/check",
             "POST /api/v1/audit",
+            "POST /api/v1/cost",
+            "POST /api/v1/migrate",
+            "POST /api/v1/health",
           ],
           openapi: "https://toolchain.run/.well-known/openapi.json",
           mcp: "https://toolchain.run/api/mcp",
@@ -158,6 +172,42 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
     );
   }
 
+  if (head === "compare") {
+    const rawIds = url.searchParams.get("ids") ?? "";
+    const ids = rawIds
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 5);
+    if (ids.length < 2) {
+      return jsonResponse(
+        { error: "invalid_input", message: "Provide ?ids=id1,id2 (2-5 IDs)." },
+        400,
+      );
+    }
+    const fmt = url.searchParams.get("format") === "human" ? "human" : "json";
+    const out = compareResourcesTool(source, ids, undefined, { format: fmt });
+    return jsonResponse(withCatalog(out as Record<string, unknown>, meta), 200, cache);
+  }
+
+  if (head === "compat" && tail) {
+    const out = getCompatibilityTool(source, tail, {
+      targetId: url.searchParams.get("target_id") ?? undefined,
+      pathTo: url.searchParams.get("path_to") ?? undefined,
+    });
+    const status = (out as { found?: boolean }).found === false ? 404 : 200;
+    return jsonResponse(
+      withCatalog(out as Record<string, unknown>, meta),
+      status,
+      status === 200 ? cache : undefined,
+    );
+  }
+
+  if (head === "mcp-health") {
+    const out = mcpHealthSummaryTool(source);
+    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200, cache);
+  }
+
   if (head === "recipes") {
     const out = getStackRecipeTool(source, tail || undefined);
     const status = "found" in out && out.found === false ? 404 : 200;
@@ -187,6 +237,73 @@ export async function handleRestPost(request: Request, source: CatalogSource): P
       { error: "invalid_json", message: "Request body must be valid JSON." },
       400,
     );
+  }
+
+  if (head === "preflight") {
+    const task = typeof body["task"] === "string" ? body["task"].trim() : "";
+    if (!task) {
+      return jsonResponse(
+        { error: "invalid_input", message: "Provide a non-empty task string." },
+        400,
+      );
+    }
+    const manifests: ManifestInput[] | undefined = Array.isArray(body["manifests"])
+      ? (body["manifests"].slice(0, 5) as ManifestInput[])
+      : typeof body["manifest_content"] === "string"
+        ? [
+            {
+              filename:
+                typeof body["manifest_filename"] === "string"
+                  ? body["manifest_filename"]
+                  : undefined,
+              content: body["manifest_content"],
+            },
+          ]
+        : undefined;
+    const out = preflightTool(source, {
+      task,
+      ecosystem: typeof body["ecosystem"] === "string" ? body["ecosystem"] : undefined,
+      runtime_target:
+        typeof body["runtime_target"] === "string" ? body["runtime_target"] : undefined,
+      license_policy: (body["license_policy"] as LicensePolicy | undefined) ?? "no-copyleft",
+      stack_ids: Array.isArray(body["stack_ids"])
+        ? (body["stack_ids"].slice(0, 20) as string[])
+        : undefined,
+      manifests,
+      max_candidates:
+        typeof body["max_candidates"] === "number" ? body["max_candidates"] : undefined,
+    });
+    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
+  }
+
+  if (head === "cost") {
+    const ids = Array.isArray(body["ids"]) ? (body["ids"].slice(0, 20) as string[]) : [];
+    if (ids.length === 0) {
+      return jsonResponse({ error: "invalid_input", message: "Provide non-empty ids[]." }, 400);
+    }
+    const out = estimateStackCostTool(source, ids, {
+      seats: typeof body["seats"] === "number" ? body["seats"] : undefined,
+    });
+    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
+  }
+
+  if (head === "migrate") {
+    const fromId = typeof body["from_id"] === "string" ? body["from_id"] : "";
+    const toId = typeof body["to_id"] === "string" ? body["to_id"] : "";
+    if (!fromId || !toId) {
+      return jsonResponse({ error: "invalid_input", message: "Provide from_id and to_id." }, 400);
+    }
+    const out = planMigrationTool(source, fromId, toId);
+    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
+  }
+
+  if (head === "health") {
+    const ids = Array.isArray(body["ids"]) ? (body["ids"].slice(0, 40) as string[]) : [];
+    if (ids.length === 0) {
+      return jsonResponse({ error: "invalid_input", message: "Provide non-empty ids[]." }, 400);
+    }
+    const out = analyzeStackHealthTool(source, ids);
+    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "check") {

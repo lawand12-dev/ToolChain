@@ -55,15 +55,16 @@ describe("tool profile registration", () => {
     expect(resolveToolProfile({}, "full")).toBe("full");
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
-    expect(toolNamesForProfile("firewall")).toHaveLength(7);
-    expect(toolNamesForProfile("architect")).toHaveLength(11);
-    expect(toolNamesForProfile("full")).toHaveLength(30);
+    expect(toolNamesForProfile("firewall")).toHaveLength(8);
+    expect(toolNamesForProfile("architect")).toHaveLength(12);
+    expect(toolNamesForProfile("full")).toHaveLength(31);
   });
 
-  it("registers all 30 tools under TOOLCHAIN_PROFILE=full, including Phase 5 decision tools", () => {
+  it("registers all 31 tools under TOOLCHAIN_PROFILE=full, including Phase 5 decision tools and preflight", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(30);
+    expect(tools).toHaveLength(31);
+    expect(tools).toContain("preflight");
     expect(tools).toContain("pin_for");
     expect(tools).toContain("never_use_for");
     expect(tools).toContain("context_pack");
@@ -81,7 +82,7 @@ describe("tool profile registration", () => {
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(30);
+    expect(tools).toHaveLength(31);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,
@@ -121,7 +122,7 @@ describe("tool profile registration", () => {
     expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
-  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core; prompts gated on their tools", () => {
+  it("registers only the 8 core tools under TOOLCHAIN_PROFILE=core; prompts gated on their tools", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "core" } });
     expect(tools).toEqual([
@@ -132,6 +133,7 @@ describe("tool profile registration", () => {
       "pin_for",
       "never_use_for",
       "audit_project_manifest",
+      "preflight",
     ]);
     expect(tools).not.toContain("check_compatibility");
     expect(tools).not.toContain("context_pack");

@@ -196,6 +196,13 @@ export type {
 export { isProseVersionString, neverUseFor, pinFor, resolveMachinePin } from "./pin.js";
 export type { PolicyDecision, RepoPolicy, RepoPolicyParseResult } from "./policy.js";
 export { parseRepoPolicy, validatePolicy } from "./policy.js";
+export type {
+  PreflightPinCard,
+  PreflightRequest,
+  PreflightResult,
+  PreflightTrap,
+} from "./preflight.js";
+export { preflightTask } from "./preflight.js";
 export type { MatchClassifier, MatchConfidence } from "./rank.js";
 export {
   applyFiltersAndRank,

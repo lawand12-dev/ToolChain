@@ -10,6 +10,7 @@ import type {
   McpConfigEntry,
   NeverUseForOptions,
   PinForOptions,
+  PreflightRequest,
   ToolLike,
   ToolNameServer,
   VerifyCompletionInput,
@@ -40,6 +41,7 @@ import {
   neverUseFor,
   pinFor,
   planMigration,
+  preflightTask,
   prepareProjectBlueprint,
   recordEdges,
   recordFreshness,
@@ -1741,4 +1743,42 @@ export function getStackRecipeTool(source: CatalogSource, slug?: string) {
 export function analyzeStackHealthTool(source: CatalogSource, ids: string[]) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
   return analyzeStackHealth(source.records, resolved);
+}
+
+/** One-call agent preflight: manifest audit + pins + conflicts + traps + Context7 handoff. */
+export function preflightTool(source: CatalogSource, request: PreflightRequest) {
+  const stackIds = request.stack_ids?.map((raw) => source.resolveId(raw).canonicalId);
+  return preflightTask(source.records, source.collections, source.playbooks, {
+    ...request,
+    stack_ids: stackIds,
+  });
+}
+
+/** Live/canary health & rug-pull hash summary across cataloged MCP servers. */
+export function mcpHealthSummaryTool(source: CatalogSource) {
+  const servers = source.records
+    .filter((r) => r.kind === "mcp_server" || r.id.startsWith("mcp:"))
+    .map((r) => {
+      const spec = (r.spec ?? {}) as Record<string, unknown>;
+      return {
+        id: r.id,
+        name: r.name,
+        health_status: (spec["health_status"] as string | undefined) ?? "unknown",
+        auth_required: (spec["auth_required"] as boolean | null | undefined) ?? null,
+        verification_method: (spec["verification_method"] as string | undefined) ?? "static_only",
+        last_health_check_at: (spec["last_health_check_at"] as string | undefined) ?? null,
+        approved_definition_hash: (spec["approved_definition_hash"] as string | undefined) ?? null,
+        remote_url:
+          (spec["remote_url"] as string | undefined) ??
+          r.links.official_site ??
+          r.links.repository ??
+          null,
+      };
+    });
+  const counts = { healthy: 0, degraded: 0, broken: 0, auth_gated_untested: 0, unknown: 0 };
+  for (const s of servers) {
+    if (s.health_status in counts) counts[s.health_status as keyof typeof counts] += 1;
+    else counts.unknown += 1;
+  }
+  return { total: servers.length, counts, servers };
 }
