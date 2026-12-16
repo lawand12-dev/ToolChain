@@ -1,7 +1,7 @@
 ---
-schema_version: "2.0.0"
+schema_version: "2.1.0"
 id: "tech:obsidian"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Obsidian"
 aliases: ["Obsidian notes", "obsidian.md"]
@@ -43,6 +43,9 @@ pricing:
       summary: $50 USD per user, per year; supports development and features the organization.
 platforms: ["linux", "macos", "windows", "ios", "android"]
 languages: ["TypeScript", "JavaScript"]
+target_ecosystems: ["polyglot"]
+runtime_targets: ["native-binary"]
+manifest_file: "none"
 software_status:
   state: "active"
   note: "Widely adopted proprietary local-first note app; vaults are plain Markdown files, with plugins and Sync/Publish as paid extras."
@@ -70,6 +73,50 @@ relationships:
   - {target_id: "tech:logseq", relation: "alternative_to", conditions: "Both are local-first linked-note apps over Markdown; Obsidian is proprietary and file-centric, Logseq is open-source and block/outliner-centric.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:trilium", relation: "alternative_to", conditions: "Both note apps with trees/graphs; Obsidian is local-file based, Trilium is a self-hosted database-backed knowledge base.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:joplin", relation: "alternative_to", conditions: "Both are local-first note apps storing Markdown; Obsidian adds linking and plugins while Joplin focuses on sync and notebooks.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:notion", relation: "alternative_to", conditions: "Choose Obsidian for local-first plain Markdown file ownership and offline speed; choose Notion for collaborative cloud databases and official remote MCP.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "tech:affine", relation: "alternative_to", conditions: "Choose Obsidian for plain-text Markdown vaults and plugins; choose AFFiNE for open-source licensing and self-hosted collaborative docs+whiteboards.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
+lock_in:
+  level: "low"
+  database_portable: true
+  auth_portable: true
+  storage_portable: true
+  export_formats: ["markdown"]
+  bulk_export_api: true
+  self_service_export_without_support: true
+  self_hostable: true
+  self_host_complexity: "single_binary"
+  local_dev_parity: "full"
+  notes: "Vaults are plain Markdown files on local disk; zero vendor lock-in and trivial Git backup."
+agent_access:
+  mcp_server_id: null
+  mcp_official: false
+  mcp_transports: []
+  cli_command: null
+  cli_json_output: null
+  api_style: "none"
+  openapi_spec_url: null
+  structured_errors: null
+  auth_methods: ["none"]
+  granular_scopes: false
+  agent_capabilities: ["read", "write", "search"]
+  webhooks: false
+  sandbox_mode: true
+  dry_run_supported: false
+  idempotency_keys: false
+  rate_limit_headers: false
+  rate_limit_notes: "Local filesystem vault; coding agents read and write Markdown files directly without remote API rate limits."
+  human_only_gaps:
+    - "Plugin installation, Obsidian Sync billing, and visual canvas/graph exploration require desktop or mobile UI."
+human_fit:
+  team_sizes: ["solo", "startup_2_20"]
+  target_roles: ["engineers", "product_managers"]
+  learning_curve: "medium"
+  setup_time: "minutes"
+  workflow_style: "highly_configurable"
+  admin_overhead: "none"
+  migration_effort: "trivial"
+  official_importers: ["Notion", "Evernote", "Apple Notes", "Roam", "HTML", "Markdown"]
+  migration_notes: "Plain Markdown vault makes exiting Obsidian trivial; official Importer plugin handles Notion and Evernote imports."
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]

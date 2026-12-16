@@ -1,7 +1,7 @@
 ---
-schema_version: "2.0.0"
+schema_version: "2.1.0"
 id: "tech:notion"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Notion"
 aliases: ["Notion workspace"]
@@ -18,9 +18,14 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Freemium hosted plans; exact current tiers and limits were not pinned in this record."
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  summary: "Freemium hosted plans; Free ($0), Plus ($12/seat/mo), Business ($24/seat/mo with SAML SSO), Enterprise (custom)."
+  status: "verified"
+  billing_metric: "per_seat"
+  pricing_traps:
+    - "sso_tax"
+    - "seat_tier_cliff"
+  scale_cost_warning: "SAML SSO requires Business ($24/seat/mo); SCIM, audit logs, and DLP require Enterprise."
+  evidence_ids: ["ev-001", "ev-003"]
   tiers:
     - name: Free
       price_usd_month: 0
@@ -36,6 +41,9 @@ pricing:
       summary: 'Custom pricing/contact sales (visible card): for organizations needing scalability, control and security; SCIM, audit log, advanced security, DLP/SIEM connections, domain management. Embedded data differs — see note'
 platforms: ["cloud", "browser", "macos", "windows", "ios", "android"]
 languages: ["JavaScript", "TypeScript", "Python"]
+target_ecosystems: ["polyglot"]
+runtime_targets: ["cloud-saas"]
+manifest_file: "none"
 software_status:
   state: "active"
   replaced_by: null
@@ -59,8 +67,53 @@ fit:
   tradeoffs:
     - {statement: "Fast collaborative authoring and a typed API traded against a proprietary block and database model hosted by Notion.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
-  - {target_id: "mcp:notion", relation: "works_with", status: "conditional", conditions: "The MCP server record (mcp:notion) exposes this workspace to agents; this record is the hosted Notion product itself.", evidence_ids: ["ev-001"]}
+  - {target_id: "mcp:notion", relation: "controlled_by_mcp", status: "verified", conditions: "Official Notion MCP server (mcp:notion) exposes Notion workspace search, page reads, and Markdown edits to agents.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:confluence", relation: "alternative_to", status: "conditional", conditions: "Both are hosted team wiki and documentation workspaces; Notion emphasises docs plus databases in one model.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:obsidian", relation: "alternative_to", status: "verified", conditions: "Choose Notion for real-time team collaboration, databases, and official remote MCP; choose Obsidian for local-first plain Markdown vaults.", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "tech:coda", relation: "alternative_to", status: "verified", conditions: "Choose Notion for simpler team wikis and official MCP; choose Coda for spreadsheet-grade formulas and Doc Maker pricing.", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "tech:affine", relation: "alternative_to", status: "verified", conditions: "Choose Notion for turnkey SaaS collaboration and official MCP; choose AFFiNE for open-source local-first self-hosting.", evidence_ids: ["ev-001", "ev-002"]}
+lock_in:
+  level: "medium"
+  database_portable: false
+  auth_portable: false
+  storage_portable: false
+  export_formats: ["markdown", "csv", "html", "pdf"]
+  bulk_export_api: true
+  self_service_export_without_support: true
+  self_hostable: false
+  self_host_complexity: "not_applicable"
+  local_dev_parity: "cloud_only"
+  notes: "Workspace exports to Markdown/CSV/HTML, but relational databases and block embeds do not transfer losslessly."
+agent_access:
+  mcp_server_id: "mcp:notion"
+  mcp_official: true
+  mcp_transports: ["streamable_http", "stdio"]
+  cli_command: null
+  cli_json_output: null
+  api_style: "rest"
+  openapi_spec_url: null
+  structured_errors: true
+  auth_methods: ["oauth2_pkce", "api_key"]
+  granular_scopes: true
+  agent_capabilities: ["read", "write", "search", "webhook_trigger"]
+  webhooks: true
+  sandbox_mode: false
+  dry_run_supported: false
+  idempotency_keys: false
+  rate_limit_headers: true
+  rate_limit_notes: "Notion REST API averages ~3 requests/second per integration; heavy parallel agent sweeps must throttle on Retry-After."
+  human_only_gaps:
+    - "Sharing pages with internal integrations, billing changes, and SAML/SCIM setup require browser workspace admin."
+human_fit:
+  team_sizes: ["solo", "startup_2_20", "growth_20_200", "enterprise_200_plus"]
+  target_roles: ["engineers", "product_managers", "designers", "gtm_sales", "non_technical_ops"]
+  learning_curve: "low"
+  setup_time: "minutes"
+  workflow_style: "balanced"
+  admin_overhead: "part_time"
+  migration_effort: "moderate"
+  official_importers: ["Confluence", "Markdown", "CSV", "Google Docs", "Trello"]
+  migration_notes: "Fast team adoption and broad importers; large workspaces require periodic information-architecture cleanup."
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

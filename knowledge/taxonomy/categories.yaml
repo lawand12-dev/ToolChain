@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-taxonomy_version: "2.4.0"
+taxonomy_version: "2.5.0"
 categories:
   - slug: foundations
     label: Foundations
@@ -98,6 +98,30 @@ categories:
         label: Commerce Platforms
         description: E-commerce engines, storefront platforms, and headless commerce systems.
         examples: [medusa, shopify, woocommerce, saleor]
+      - slug: cli-tui-frameworks
+        label: CLI & TUI Frameworks
+        description: Command-line argument parsers, interactive prompts, and terminal UI frameworks across languages.
+        examples: [clap, ratatui, bubble-tea, cobra, commander, ink]
+      - slug: validation-serialization
+        label: Validation & Serialization
+        description: Runtime schema validation, typed serialization/deserialization, and binary codec libraries.
+        examples: [serde, zod, pydantic, valibot, protobuf]
+      - slug: async-concurrency
+        label: Async & Concurrency Runtimes
+        description: Asynchronous executors, work-stealing thread pools, actors, and structured concurrency libraries.
+        examples: [tokio, rayon, asyncio]
+      - slug: media-document-apis
+        label: Media & Document APIs
+        description: Video streaming, image transformation, PDF generation, and programmatic document rendering APIs.
+        examples: [mux, cloudinary, typst, sharp, react-pdf]
+      - slug: maps-geospatial
+        label: Maps & Geospatial
+        description: Vector map rendering, geocoding APIs, routing engines, and geospatial query toolkits.
+        examples: [mapbox, maplibre, postgis]
+      - slug: i18n-localization
+        label: i18n & Localization
+        description: Internationalization runtime libraries, message compilers, and translation management workflows.
+        examples: [i18next, paraglide, tolgee, crowdin]
 
   - slug: data-systems
     label: Data Systems
@@ -153,6 +177,14 @@ categories:
         label: Business Intelligence & Semantic Layer
         description: Dashboards, governed metrics, semantic layers, and embedded analytics over warehouse data.
         examples: [metabase, lightdash, apache-superset, cube]
+      - slug: object-file-storage
+        label: Object & File Storage
+        description: S3-compatible object stores, edge blob storage, and developer file-upload pipelines.
+        examples: [cloudflare-r2, aws-s3, minio, tigris, uploadthing]
+      - slug: background-jobs-queues
+        label: Background Jobs & Durable Queues
+        description: Durable background task runners, scheduled jobs, and workflow queues for application workloads.
+        examples: [trigger-dev, inngest, bullmq, celery, river, sidekiq]
 
   - slug: ai-ml
     label: AI & Machine Learning
@@ -290,6 +322,14 @@ categories:
         label: Incident Management & Uptime
         description: Incident response coordination, on-call scheduling, status pages, and uptime/synthetic monitoring.
         examples: [pagerduty, incident-io, uptimerobot, statuspage]
+      - slug: dns-domains-email-infra
+        label: DNS, Domains & Email Infrastructure
+        description: Authoritative DNS, domain registrars, and low-level SMTP/SES mail delivery infrastructure.
+        examples: [cloudflare-dns, route53, aws-ses, porkbun]
+      - slug: internal-tools-admin
+        label: Internal Tools & Admin Panels
+        description: Rapid internal app builders, CRUD admin dashboards, and headless back-office UI frameworks.
+        examples: [retool, appsmith, refine, directus]
 
   - slug: quality-security
     label: Quality & Security
@@ -403,3 +443,92 @@ categories:
         label: Authoritative References
         description: Primary engineering reference handbooks and security baselines.
         examples: [mdn-web-docs, owasp-asvs, twelve-factor]
+
+  - slug: product-collaboration
+    label: Product & Collaboration
+    description: Issue trackers, knowledge workspaces, design tools, team communication, product analytics, and workflow automation.
+    include: Team workspaces, issue/roadmap trackers, design/prototyping tools, chat, product analytics, and no-code/low-code automation.
+    exclude: Code editors and Git clients (developer-tools); external customer CRMs and marketing tools (growth-gtm-support).
+    subcategories:
+      - slug: issue-project-tracking
+        label: Issue & Project Tracking
+        description: Engineering issue trackers, sprint boards, roadmaps, and product delivery workspaces.
+        examples: [linear, jira, plane, shortcut]
+      - slug: docs-knowledge-workspaces
+        label: Docs & Knowledge Workspaces
+        description: Collaborative wikis, block workspaces, local-first vaults, and structured doc-database platforms.
+        examples: [notion, obsidian, coda, affine, outline, confluence]
+      - slug: design-prototyping-media
+        label: Design, Prototyping & Media
+        description: Collaborative UI design, vector whiteboards, interactive motion, and async video capture tools.
+        examples: [figma, penpot, framer, excalidraw, rive, loom]
+      - slug: team-communication-async
+        label: Team Communication & Async
+        description: Real-time team chat, threaded async messaging, and self-hostable org communication hubs.
+        examples: [slack, discord, mattermost, zulip]
+      - slug: product-analytics-feedback
+        label: Product Analytics & Feedback
+        description: Event analytics, session replay, experimentation, and customer feature-feedback portals.
+        examples: [posthog, amplitude, mixpanel, statsig, canny]
+      - slug: workflow-automation-nocode
+        label: Workflow Automation & Integration
+        description: Visual and code-hybrid workflow orchestrators connecting SaaS APIs, webhooks, and agents.
+        examples: [n8n, zapier, make, windmill, pipedream]
+
+  - slug: growth-gtm-support
+    label: Growth, GTM & Support
+    description: CRMs, transactional/lifecycle email, customer support helpdesks, web analytics, forms/scheduling, and attribution.
+    include: Revenue ops, email/notification APIs, support desks, privacy-friendly web analytics, scheduling, and CDPs.
+    exclude: Internal engineering wikis/issue trackers (product-collaboration); billing and tax infrastructure (commerce-finance-compliance).
+    subcategories:
+      - slug: crm-revenue-ops
+        label: CRM & Revenue Ops
+        description: Customer relationship management, pipeline tracking, and B2B data enrichment workspaces.
+        examples: [hubspot, attio, twenty, salesforce, pipedrive, clay]
+      - slug: email-messaging-notifications
+        label: Email, Messaging & Notifications
+        description: Transactional email APIs, lifecycle marketing campaigns, SMS, and multi-channel notification routers.
+        examples: [resend, postmark, loops, customer-io, brevo, knock, twilio]
+      - slug: customer-support-helpdesk
+        label: Customer Support & Helpdesk
+        description: Shared support inboxes, B2B Slack-native support queues, live chat, and help centers.
+        examples: [intercom, plain, zendesk, crisp, chatwoot]
+      - slug: web-analytics-seo
+        label: Web Analytics & SEO
+        description: Privacy-friendly traffic analytics, Core Web Vitals telemetry, and search visibility platforms.
+        examples: [plausible, umami, fathom, ahrefs]
+      - slug: forms-surveys-scheduling
+        label: Forms, Surveys & Scheduling
+        description: Booking/scheduling infrastructure, conversational forms, and open-source product surveys.
+        examples: [cal-com, calendly, tally, typeform, formbricks]
+      - slug: links-attribution-cdp
+        label: Links, Attribution & CDPs
+        description: Branded short-link attribution, affiliate tracking, and customer data pipelines.
+        examples: [dub-co, segment, rudderstack, rewardful]
+
+  - slug: commerce-finance-compliance
+    label: Commerce, Finance & Compliance
+    description: Payments, Merchant of Record billing, security compliance/GRC, fraud/KYC, accounting/equity, and e-signatures.
+    include: Payment processors, subscription billing, SOC 2/ISO GRC automation, bot/fraud defense, treasury/cap-table, and legal ops.
+    exclude: Storefront CMS/e-commerce engines (application-engineering/commerce-platforms); code AppSec scanners (quality-security).
+    subcategories:
+      - slug: payments-billing-mor
+        label: Payments, Billing & Merchant of Record
+        description: Payment APIs, usage-based metering engines, and Merchant of Record tax/checkout platforms.
+        examples: [stripe, polar, paddle, lemon-squeezy, lago, adyen]
+      - slug: compliance-grc-trust
+        label: Compliance, GRC & Trust Centers
+        description: Automated SOC 2, ISO 27001, and HIPAA compliance monitoring platforms and public trust centers.
+        examples: [vanta, drata, secureframe, sprinto]
+      - slug: fraud-kyc-bot-protection
+        label: Fraud, KYC & Bot Protection
+        description: CAPTCHA alternatives, application-layer bot protection, identity verification, and device fingerprinting.
+        examples: [cloudflare-turnstile, arcjet, persona, fingerprint]
+      - slug: accounting-treasury-equity
+        label: Accounting, Treasury & Equity
+        description: Startup banking, spend management, automated bookkeeping, and cap-table/equity platforms.
+        examples: [mercury, ramp, puzzle, carta, pulley, xero]
+      - slug: esignature-legal-ops
+        label: E-Signature & Legal Ops
+        description: Document signing APIs, contract workflows, and self-hostable e-signature platforms.
+        examples: [documenso, docusign, pandadoc]

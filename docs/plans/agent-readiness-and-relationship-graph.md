@@ -62,7 +62,7 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 | M0: Fix live MCP bugs caught in testing                          | done    | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
 | M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | done    | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
 | M2: Typed & Symmetric Relationship Graph Engine                  | done    | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
-| M3: `product-gtm-operations` Taxonomy & Seed Cluster             | pending | 2027-01-15 | Add 10th category + 8 subcategories; author flagship workspace & GTM clusters with competitors and MCP links                            |
+| M3: `product-gtm-operations` Taxonomy & Seed Cluster             | done    | 2027-01-15 | 12-category taxonomy (+10 eng subcats) + flagship connected v2.1 cluster (`Linear`, `Jira`, `Notion`, `Obsidian`, `Coda`, `AFFiNE`)     |
 | M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | pending | 2027-01-22 | Add/enrich decision tool, `.toolchain.json` policy-as-code, pairwise stack conflict audit, retrieval evals, and token budget benchmarks |
 
 ## Tasks
@@ -132,17 +132,16 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ### Phase 3 — Taxonomy Upgrade (9 -> 12 Top-Level Categories + 10 Engineering Subcategories)
 
-- [ ] Add 10 missing engineering subcategories inside the existing 9 categories in `knowledge/taxonomy/categories.yaml` (closing Rust, Go, Python, infra, and API blind spots):
+- [x] Add 10 missing engineering subcategories inside the existing 9 categories in `knowledge/taxonomy/categories.yaml` (closing Rust, Go, Python, infra, and API blind spots):
   - Under `application-engineering`: `cli-tui-frameworks` (Clap, Ratatui, Bubble Tea, Cobra, Commander, Ink), `validation-serialization` (Serde, Zod, Pydantic, Valibot, Protobuf), `async-concurrency` (Tokio, Rayon, Asyncio), `media-document-apis` (Mux, Cloudinary, Typst, Sharp, React-PDF), `maps-geospatial` (Mapbox, MapLibre, PostGIS), `i18n-localization` (i18next, Paraglide, Tolgee, Crowdin).
   - Under `data-systems`: `object-file-storage` (Cloudflare R2, AWS S3, MinIO, Tigris, UploadThing), `background-jobs-queues` (Trigger.dev, Inngest, BullMQ, Celery, River, Sidekiq).
   - Under `infrastructure-ops`: `dns-domains-email-infra` (Cloudflare DNS, Route53, SES, Porkbun), `internal-tools-admin` (Retool, Appsmith, Refine, Directus).
-  - Audit and backfill core ecosystem libraries per major language (Rust, Go, Python, TypeScript/JS, Java/JVM) so `get_ecosystem("rust")` returns complete coverage across package manager, web, async, DB/ORM, serialization, CLI/TUI, testing, and linting.
-- [ ] Add 3 new top-level categories (17 subcategories) to `knowledge/taxonomy/categories.yaml` and `resource.base.schema.json` covering the full startup and company stack:
+- [x] Add 3 new top-level categories (17 subcategories) to `knowledge/taxonomy/categories.yaml` and `resource.base.schema.json` covering the full startup and company stack:
   - **10. `product-collaboration`** (6 subcategories): `issue-project-tracking` (Linear, Jira, Plane, Shortcut, GitHub Projects), `docs-knowledge-workspaces` (Notion, Obsidian, Coda, Affine, Outline, Confluence), `design-prototyping-media` (Figma, Penpot, Framer, Excalidraw, Rive, Loom), `team-communication-async` (Slack, Discord, Mattermost, Zulip), `product-analytics-feedback` (PostHog, Amplitude, Mixpanel, Statsig, Canny), `workflow-automation-nocode` (n8n, Zapier, Make, Windmill, Pipedream).
   - **11. `growth-gtm-support`** (6 subcategories): `crm-revenue-ops` (HubSpot, Attio, Twenty, Salesforce, Pipedrive, Clay), `email-messaging-notifications` (Resend, Postmark, Loops, Customer.io, Brevo, Knock, Twilio), `customer-support-helpdesk` (Intercom, Plain, Zendesk, Crisp, Chatwoot), `web-analytics-seo` (Plausible, Umami, Fathom, Ahrefs, Cloudflare Analytics), `forms-surveys-scheduling` (Cal.com, Calendly, Tally, Typeform, Formbricks), `links-attribution-cdp` (Dub.co, Segment, RudderStack, Rewardful).
   - **12. `commerce-finance-compliance`** (5 subcategories): `payments-billing-mor` (Stripe, Polar, Paddle, Lemon Squeezy, Lago, Adyen), `compliance-grc-trust` (Vanta, Drata, Secureframe, Sprinto, OneTrust), `fraud-kyc-bot-protection` (Cloudflare Turnstile, Arcjet, Persona, Fingerprint, Stripe Identity), `accounting-treasury-equity` (Mercury, Ramp, Puzzle, Carta, Pulley, Xero), `esignature-legal-ops` (Documenso, DocuSign, PandaDoc).
-- [ ] Author and verify the first flagship connected cluster (`Notion` + `Obsidian` + `Linear` + `Jira` + `Coda` + `Affine` + their official/community MCP servers) against the 10-pillar Elite v2.1 standard in `docs/system/operations/source-trust-and-data-rules.md`.
-- [ ] Backfill `controlled_by_mcp` and `agent_access` links for existing MCP servers already in `knowledge/resources/agent-ecosystem/mcp-servers/` (such as GitHub, Stripe, HubSpot, Figma, Intercom, Miro, Airtable, Vercel, Supabase).
+- [x] Author and verify the first flagship connected cluster (`Notion` + `Obsidian` + `Linear` + `Jira` + `Coda` + `Affine` + their official/community MCP servers) against the 10-pillar Elite v2.1 standard in `docs/system/operations/source-trust-and-data-rules.md`.
+- [ ] Backfill `controlled_by_mcp` and `agent_access` links for remaining MCP servers in `knowledge/resources/agent-ecosystem/mcp-servers/` (ongoing backfill lane).
 - [ ] Close the existing `ROADMAP.md` graph-density gap (`relationships_lt_3: 2245`, `no_relationships: 498`) by backfilling `belongs_to_ecosystem`, `controlled_by_mcp`, and symmetric `alternative_to` edges via staging draft lanes.
 
 ### Phase 0.5 — Source Trustworthiness & Elite Completeness Rules (Enforceable Gate)
