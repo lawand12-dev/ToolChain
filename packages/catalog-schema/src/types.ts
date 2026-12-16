@@ -72,11 +72,37 @@ export type Links = {
 
 export type FactState = "verified" | "unknown" | "stale" | "disputed";
 
+export type LicenseHistoryEntry = {
+  date: string;
+  from_spdx: string | null;
+  to_spdx: string | null;
+  note?: string | null;
+  evidence_id: string;
+};
+
 export type License = {
   spdx: string | null;
   status: FactState;
   evidence_ids: string[];
+  license_history?: LicenseHistoryEntry[];
 };
+
+export type PricingTrap =
+  | "sso_tax"
+  | "seat_tier_cliff"
+  | "usage_spike_risk"
+  | "egress_fees"
+  | "api_gated_by_tier";
+
+export type BillingMetric =
+  | "per_seat"
+  | "per_active_user"
+  | "per_record"
+  | "per_gb"
+  | "per_api_call"
+  | "flat"
+  | "free"
+  | "unknown";
 
 export type PricingModel =
   | "open_source"
@@ -96,6 +122,9 @@ export type Pricing = {
   checked_at?: string | null;
   evidence_ids?: string[];
   tiers?: Array<{ name: string; price_usd_month?: number | null; summary: string }>;
+  billing_metric?: BillingMetric;
+  pricing_traps?: PricingTrap[];
+  scale_cost_warning?: string | null;
   status: FactState;
 };
 
@@ -172,7 +201,12 @@ export type Relation =
   | "integrates_with"
   | "replaces"
   | "supersedes"
-  | "incompatible_with";
+  | "incompatible_with"
+  | "controlled_by_mcp"
+  | "automated_by_cli"
+  | "documented_by_skill"
+  | "migrates_from"
+  | "belongs_to_ecosystem";
 
 export type CompatibilityStatus = "verified" | "conditional" | "unknown" | "stale" | "disputed";
 
@@ -198,11 +232,150 @@ export type AdvisoryRef = {
   url?: string | null;
 };
 
+export type TargetEcosystem =
+  | "javascript-typescript"
+  | "rust"
+  | "python"
+  | "go"
+  | "jvm"
+  | "dotnet"
+  | "swift"
+  | "kotlin"
+  | "dart-flutter"
+  | "php"
+  | "ruby"
+  | "c-cpp"
+  | "polyglot";
+
+export type RuntimeTarget =
+  | "node"
+  | "bun"
+  | "deno"
+  | "cloudflare-workers"
+  | "vercel-edge"
+  | "browser"
+  | "wasm"
+  | "aws-lambda"
+  | "native-binary"
+  | "jvm"
+  | "cpython"
+  | "cloud-saas";
+
+export type ManifestFile =
+  | "package.json"
+  | "Cargo.toml"
+  | "pyproject.toml"
+  | "go.mod"
+  | "pom.xml"
+  | "pubspec.yaml"
+  | "Gemfile"
+  | "composer.json"
+  | "none";
+
+export type ComplianceCertification =
+  | "soc2_type2"
+  | "iso27001"
+  | "hipaa_baa"
+  | "pci_dss"
+  | "gdpr_dpa";
+
+export type AiTrainingOptOut =
+  | "default_off"
+  | "opt_out_available"
+  | "enterprise_only"
+  | "trains_by_default"
+  | "unknown";
+
+export type AgentAccess = {
+  mcp_server_id?: string | null;
+  mcp_official?: boolean | null;
+  mcp_transports?: Array<"stdio" | "streamable_http" | "sse">;
+  cli_command?: string | null;
+  cli_json_output?: boolean | null;
+  api_style?: "rest" | "graphql" | "rpc" | "sdk_only" | "none" | "unknown";
+  openapi_spec_url?: string | null;
+  structured_errors?: boolean | null;
+  auth_methods?: Array<"oauth2_pkce" | "api_key" | "pat" | "service_account" | "none">;
+  granular_scopes?: boolean | null;
+  agent_capabilities?: Array<"read" | "write" | "search" | "webhook_trigger" | "admin">;
+  webhooks?: boolean | null;
+  sandbox_mode?: boolean | null;
+  dry_run_supported?: boolean | null;
+  idempotency_keys?: boolean | null;
+  rate_limit_headers?: boolean | null;
+  rate_limit_notes?: string | null;
+  llms_txt_url?: string | null;
+  agent_card_url?: string | null;
+  skill_ids?: string[];
+  human_only_gaps?: string[];
+};
+
+export type HumanFit = {
+  team_sizes?: Array<"solo" | "startup_2_20" | "growth_20_200" | "enterprise_200_plus">;
+  target_roles?: Array<
+    "engineers" | "product_managers" | "designers" | "gtm_sales" | "non_technical_ops"
+  >;
+  learning_curve?: "low" | "medium" | "high" | "unknown";
+  setup_time?: "minutes" | "hours" | "days_to_weeks" | "unknown";
+  workflow_style?: "opinionated" | "balanced" | "highly_configurable" | "unknown";
+  admin_overhead?: "none" | "part_time" | "dedicated_admin" | "unknown";
+  migration_effort?: "trivial" | "moderate" | "high" | "unknown";
+  official_importers?: string[];
+  migration_notes?: string | null;
+};
+
+export type AiCodingFit = {
+  api_stability?: "high" | "medium" | "churning" | "unknown";
+  type_feedback_loop?: "compile_time" | "static_typed" | "runtime_only" | "none" | "unknown";
+  docs_for_agents?: "mcp_and_llmstxt" | "llmstxt_only" | "markdown_docs" | "html_only" | "unknown";
+  llm_hallucination_traps?: string[];
+  notes?: string | null;
+};
+
+export type EcosystemHealth = {
+  maintainer_bus_factor?: "single_maintainer" | "small_team" | "foundation_or_org" | "unknown";
+  governance_model?:
+    | "foundation"
+    | "company_oss"
+    | "bdfl"
+    | "community"
+    | "commercial_saas"
+    | "unknown";
+  release_cadence?: "weekly" | "monthly" | "quarterly" | "sporadic" | "stalled" | "unknown";
+  ownership_transfer_flag?: boolean | null;
+  adoption_signals?: string[];
+};
+
+export type OperationsInfo = {
+  uptime_sla_percent?: number | null;
+  status_page_url?: string | null;
+  trust_center_url?: string | null;
+  pen_test_public?: boolean | null;
+  sso_enterprise_gated?: boolean | null;
+  breach_notification_sla?: string | null;
+  compliance_certifications?: ComplianceCertification[];
+  ai_training_opt_out?: AiTrainingOptOut;
+  data_residency_regions?: string[];
+  byok_supported?: boolean | null;
+};
+
 export type LockIn = {
   level: "low" | "medium" | "high" | "unknown";
   database_portable?: boolean | null;
   auth_portable?: boolean | null;
   storage_portable?: boolean | null;
+  export_formats?: string[];
+  bulk_export_api?: boolean | null;
+  self_service_export_without_support?: boolean | null;
+  self_hostable?: boolean | null;
+  self_host_complexity?:
+    | "single_binary"
+    | "docker_compose"
+    | "kubernetes_cluster"
+    | "not_applicable"
+    | "unknown";
+  min_ops_dependencies?: string[];
+  local_dev_parity?: "full" | "partial" | "cloud_only" | "unknown";
   notes?: string | null;
 };
 
@@ -221,6 +394,12 @@ export type SecurityInfo = {
   /** Build-time OSV findings for the recorded version; absent/empty ≠ clean. */
   advisories?: AdvisoryRef[];
   advisories_checked_at?: string | null;
+  install_scripts_required?: boolean | null;
+  requires_native_build?: boolean | null;
+  compliance_certifications?: ComplianceCertification[];
+  ai_training_opt_out?: AiTrainingOptOut;
+  data_residency_regions?: string[];
+  byok_supported?: boolean | null;
 };
 
 export type ExternalIds = {
@@ -308,9 +487,9 @@ export type Api = {
   };
 };
 
-/** Canonical v2.0.0 YAML frontmatter shape. */
+/** Canonical v2.0.0 / v2.1.0 YAML frontmatter shape. */
 export type ResourceV2 = {
-  schema_version: "2.0.0";
+  schema_version: "2.0.0" | "2.1.0";
   id: string;
   record_revision: number;
   kind: KindV2;
@@ -327,6 +506,9 @@ export type ResourceV2 = {
   pricing?: Pricing;
   platforms?: string[];
   languages?: string[];
+  target_ecosystems?: TargetEcosystem[];
+  runtime_targets?: RuntimeTarget[];
+  manifest_file?: ManifestFile;
   software_status: SoftwareStatus;
   verification: VerificationInfo;
   versions: VersionInfo;
@@ -338,13 +520,18 @@ export type ResourceV2 = {
   relationships?: Compatibility[];
   security?: SecurityInfo;
   lock_in?: LockIn;
+  agent_access?: AgentAccess;
+  human_fit?: HumanFit;
+  ai_coding_fit?: AiCodingFit;
+  ecosystem_health?: EcosystemHealth;
+  operations?: OperationsInfo;
   evidence: EvidenceV2[];
   unknowns: string[];
   spec?: Record<string, unknown>;
 };
 
 export type Resource = {
-  schema_version: "1.0.0" | "2.0.0";
+  schema_version: "1.0.0" | "2.0.0" | "2.1.0";
   id: string;
   record_revision?: number;
   kind: Kind;
@@ -373,6 +560,14 @@ export type Resource = {
   relationships?: Compatibility[];
   security?: SecurityInfo;
   lock_in?: LockIn;
+  target_ecosystems?: TargetEcosystem[];
+  runtime_targets?: RuntimeTarget[];
+  manifest_file?: ManifestFile;
+  agent_access?: AgentAccess;
+  human_fit?: HumanFit;
+  ai_coding_fit?: AiCodingFit;
+  ecosystem_health?: EcosystemHealth;
+  operations?: OperationsInfo;
   unknowns?: string[];
   spec?: Record<string, unknown>;
   profile: Profile;

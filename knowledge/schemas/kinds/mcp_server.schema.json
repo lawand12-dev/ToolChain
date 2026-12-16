@@ -51,6 +51,36 @@
           "purpose": { "type": "string", "maxLength": 160 }
         }
       }
+    },
+    "auth_required": { "type": ["boolean", "null"] },
+    "auth_env_vars": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "destructive_tools_present": { "type": ["boolean", "null"] },
+    "health_status": {
+      "enum": ["healthy", "degraded", "broken", "auth_gated_untested", "unknown"]
+    },
+    "last_health_check_at": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "verification_method": {
+      "enum": ["static_only", "handshake_only", "live_tool_call"]
+    },
+    "approved_definition_hash": {
+      "type": ["string", "null"],
+      "pattern": "^(sha256:)?[a-f0-9]{64}$"
+    },
+    "privilege_ring": {
+      "enum": [
+        "read_only_local",
+        "read_only_remote",
+        "write_workspace",
+        "write_external_saas",
+        "shell_or_secrets_exec"
+      ]
     }
   }
 }

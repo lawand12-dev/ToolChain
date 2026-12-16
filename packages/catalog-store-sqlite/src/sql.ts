@@ -117,6 +117,21 @@ CREATE TABLE IF NOT EXISTS brand_assets (
   json TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS resource_ecosystems (
+  resource_id TEXT NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  ecosystem TEXT NOT NULL,
+  PRIMARY KEY (resource_id, ecosystem)
+);
+
+CREATE TABLE IF NOT EXISTS resource_capabilities (
+  resource_id TEXT PRIMARY KEY REFERENCES resources(id) ON DELETE CASCADE,
+  has_official_mcp INTEGER NOT NULL DEFAULT 0,
+  mcp_server_id TEXT,
+  supports_write INTEGER NOT NULL DEFAULT 0,
+  self_hostable INTEGER,
+  manifest_file TEXT
+);
+
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
 CREATE INDEX IF NOT EXISTS idx_categories_resource_category ON categories(resource_id, category);
 CREATE INDEX IF NOT EXISTS idx_sections_resource_name ON sections(resource_id, name);
@@ -127,6 +142,10 @@ CREATE INDEX IF NOT EXISTS idx_compat_relation ON compatibility(relation);
 CREATE INDEX IF NOT EXISTS idx_redirects_from_id ON redirects(from_id);
 CREATE INDEX IF NOT EXISTS idx_redirects_from_path ON redirects(from_path);
 CREATE INDEX IF NOT EXISTS idx_playbooks_domain ON playbooks(domain);
+CREATE INDEX IF NOT EXISTS idx_resource_ecosystems_eco ON resource_ecosystems(ecosystem);
+CREATE INDEX IF NOT EXISTS idx_resource_capabilities_mcp ON resource_capabilities(has_official_mcp);
+CREATE INDEX IF NOT EXISTS idx_resource_capabilities_write ON resource_capabilities(supports_write);
+CREATE INDEX IF NOT EXISTS idx_resource_capabilities_self_host ON resource_capabilities(self_hostable);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories);
 `.trim();
@@ -139,6 +158,23 @@ function sqlString(v: string | null | undefined): string {
 function sqlStringOrNull(v: string | null | undefined): string {
   if (v === null || v === undefined || v === "") return "NULL";
   return sqlString(v);
+}
+
+function capabilityFlags(r: CatalogRecord): {
+  hasOfficialMcp: number;
+  mcpServerId: string | null;
+  supportsWrite: number;
+  selfHostable: number | null;
+  manifestFile: string | null;
+} {
+  const access = r.agent_access;
+  const hasOfficialMcp = access?.mcp_official === true ? 1 : 0;
+  const mcpServerId = access?.mcp_server_id ?? null;
+  const supportsWrite = (access?.agent_capabilities ?? []).includes("write") ? 1 : 0;
+  const selfHostable =
+    typeof r.lock_in?.self_hostable === "boolean" ? (r.lock_in.self_hostable ? 1 : 0) : null;
+  const manifestFile = r.manifest_file ?? null;
+  return { hasOfficialMcp, mcpServerId, supportsWrite, selfHostable, manifestFile };
 }
 
 /** Generate INSERT statements for a record. Pure + testable. */
@@ -218,6 +254,24 @@ export function insertsForRecord(r: CatalogRecord): string[] {
       ].join(", ")});`,
     );
   }
+
+  for (const eco of r.target_ecosystems ?? []) {
+    out.push(
+      `INSERT OR IGNORE INTO resource_ecosystems (resource_id, ecosystem) VALUES (${sqlString(r.id)}, ${sqlString(eco)});`,
+    );
+  }
+
+  const caps = capabilityFlags(r);
+  out.push(
+    `INSERT OR REPLACE INTO resource_capabilities (resource_id, has_official_mcp, mcp_server_id, supports_write, self_hostable, manifest_file) VALUES (${[
+      sqlString(r.id),
+      String(caps.hasOfficialMcp),
+      sqlStringOrNull(caps.mcpServerId),
+      String(caps.supportsWrite),
+      caps.selfHostable === null ? "NULL" : String(caps.selfHostable),
+      sqlStringOrNull(caps.manifestFile),
+    ].join(", ")});`,
+  );
 
   return out;
 }
@@ -316,6 +370,8 @@ export interface InsertStatements {
   taxonomy: PreparedStatement;
   playbook: PreparedStatement;
   brandAsset: PreparedStatement;
+  resourceEcosystem: PreparedStatement;
+  resourceCapability: PreparedStatement;
   fts: PreparedStatement;
 }
 
@@ -350,6 +406,12 @@ export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements 
     ),
     brandAsset: db.prepare(
       "INSERT INTO brand_assets (resource_id, icon_url, icon_mode, provider, request_id, verified_at, json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ),
+    resourceEcosystem: db.prepare(
+      "INSERT OR IGNORE INTO resource_ecosystems (resource_id, ecosystem) VALUES (?, ?)",
+    ),
+    resourceCapability: db.prepare(
+      "INSERT OR REPLACE INTO resource_capabilities (resource_id, has_official_mcp, mcp_server_id, supports_write, self_hostable, manifest_file) VALUES (?, ?, ?, ?, ?, ?)",
     ),
     fts: db.prepare(
       "INSERT INTO resources_fts (rowid, name, summary, body, categories) VALUES (?, ?, ?, ?, ?)",
@@ -413,6 +475,18 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
       paramString(snap.body),
     );
   }
+  for (const eco of r.target_ecosystems ?? []) {
+    stmts.resourceEcosystem.run(paramString(r.id), paramString(eco));
+  }
+  const caps = capabilityFlags(r);
+  stmts.resourceCapability.run(
+    paramString(r.id),
+    caps.hasOfficialMcp,
+    paramStringOrNull(caps.mcpServerId),
+    caps.supportsWrite,
+    caps.selfHostable,
+    paramStringOrNull(caps.manifestFile),
+  );
 }
 
 export function insertRedirect(stmts: InsertStatements, e: RedirectEntry): void {

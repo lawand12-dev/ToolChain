@@ -98,12 +98,11 @@ export function validateResourceV2(obj: unknown): ValidationResult {
 }
 
 export function validateResource(obj: unknown): ValidationResult {
-  if (
-    obj &&
-    typeof obj === "object" &&
-    (obj as Record<string, unknown>)["schema_version"] === "2.0.0"
-  ) {
-    return validateResourceV2(obj);
+  if (obj && typeof obj === "object") {
+    const ver = (obj as Record<string, unknown>)["schema_version"];
+    if (ver === "2.0.0" || ver === "2.1.0") {
+      return validateResourceV2(obj);
+    }
   }
   const valid = validateV1(obj) as boolean;
   return { valid, errors: formatErrors(validateV1.errors) };
@@ -192,7 +191,7 @@ export function normalizeV2Record(
     : [];
 
   return {
-    schema_version: "2.0.0",
+    schema_version: rec.schema_version,
     id: rec.id,
     record_revision: rec.record_revision,
     kind: rec.kind,
@@ -224,6 +223,14 @@ export function normalizeV2Record(
     security: rec.security,
     unknowns: rec.unknowns,
     lock_in: rec.lock_in,
+    ...(rec.target_ecosystems ? { target_ecosystems: rec.target_ecosystems } : {}),
+    ...(rec.runtime_targets ? { runtime_targets: rec.runtime_targets } : {}),
+    ...(rec.manifest_file ? { manifest_file: rec.manifest_file } : {}),
+    ...(rec.agent_access ? { agent_access: rec.agent_access } : {}),
+    ...(rec.human_fit ? { human_fit: rec.human_fit } : {}),
+    ...(rec.ai_coding_fit ? { ai_coding_fit: rec.ai_coding_fit } : {}),
+    ...(rec.ecosystem_health ? { ecosystem_health: rec.ecosystem_health } : {}),
+    ...(rec.operations ? { operations: rec.operations } : {}),
     spec: rec.spec,
     profile: {
       languages: rec.languages ?? [],

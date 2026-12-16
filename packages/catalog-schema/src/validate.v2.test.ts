@@ -224,3 +224,113 @@ describe("validateResourceV2 kind schema loading", () => {
     }
   });
 });
+
+describe("v2.1.0 schema extensions", () => {
+  it("validates and normalizes v2.1.0 records with agent_access, human_fit, ai_coding_fit, ecosystems, and MCP rug-pull metadata", () => {
+    const v21: ResourceV2 = {
+      ...validV2Mcp,
+      schema_version: "2.1.0",
+      primary_category: "product-collaboration",
+      subcategory: "issue-project-tracking",
+      target_ecosystems: ["polyglot"],
+      runtime_targets: ["cloud-saas"],
+      manifest_file: "none",
+      pricing: {
+        model: "freemium",
+        status: "verified",
+        summary: "Free tier + paid seat plans.",
+        billing_metric: "per_seat",
+        pricing_traps: ["sso_tax", "seat_tier_cliff"],
+        scale_cost_warning: "SAML SSO requires Enterprise tier.",
+      },
+      lock_in: {
+        level: "medium",
+        export_formats: ["csv", "json"],
+        bulk_export_api: true,
+        self_service_export_without_support: true,
+        self_hostable: false,
+        self_host_complexity: "not_applicable",
+        local_dev_parity: "cloud_only",
+      },
+      agent_access: {
+        mcp_server_id: "mcp:example-docs",
+        mcp_official: true,
+        mcp_transports: ["streamable_http", "stdio"],
+        api_style: "graphql",
+        auth_methods: ["oauth2_pkce", "api_key"],
+        granular_scopes: true,
+        agent_capabilities: ["read", "write", "search"],
+        webhooks: true,
+        sandbox_mode: false,
+        dry_run_supported: false,
+        idempotency_keys: true,
+        rate_limit_headers: true,
+        human_only_gaps: ["Billing changes require browser admin"],
+      },
+      human_fit: {
+        team_sizes: ["startup_2_20", "growth_20_200"],
+        target_roles: ["engineers", "product_managers"],
+        learning_curve: "low",
+        setup_time: "minutes",
+        workflow_style: "opinionated",
+        admin_overhead: "none",
+        migration_effort: "moderate",
+        official_importers: ["Jira", "GitHub Issues"],
+      },
+      ai_coding_fit: {
+        api_stability: "high",
+        type_feedback_loop: "static_typed",
+        docs_for_agents: "mcp_and_llmstxt",
+        llm_hallucination_traps: ["Avoid legacy v1 endpoints"],
+      },
+      ecosystem_health: {
+        maintainer_bus_factor: "foundation_or_org",
+        governance_model: "commercial_saas",
+        release_cadence: "weekly",
+        ownership_transfer_flag: false,
+      },
+      operations: {
+        uptime_sla_percent: 99.9,
+        compliance_certifications: ["soc2_type2", "gdpr_dpa"],
+        ai_training_opt_out: "default_off",
+        data_residency_regions: ["US", "EU"],
+        byok_supported: false,
+      },
+      relationships: [
+        {
+          target_id: "mcp:example-docs",
+          relation: "controlled_by_mcp",
+          status: "verified",
+          evidence_ids: ["ev-001"],
+        },
+      ],
+      spec: {
+        ...(validV2Mcp.spec ?? {}),
+        auth_required: true,
+        auth_env_vars: ["EXAMPLE_API_KEY"],
+        destructive_tools_present: false,
+        health_status: "healthy",
+        last_health_check_at: "2026-12-16",
+        verification_method: "live_tool_call",
+        approved_definition_hash: `sha256:${"a".repeat(64)}`,
+        privilege_ring: "write_external_saas",
+      },
+    };
+    const res = validateResource(v21);
+    expect(res.valid).toBe(true);
+    expect(res.errors).toEqual([]);
+
+    const norm = normalizeV2Record(v21, {
+      body: "## Overview\nExample.",
+      sections: [{ name: "overview", file: "example.md", body: "Example." }],
+      path: "knowledge/resources/product-collaboration/issue-project-tracking/example.md",
+      slug: "example",
+    });
+    expect(norm.schema_version).toBe("2.1.0");
+    expect(norm.target_ecosystems).toEqual(["polyglot"]);
+    expect(norm.agent_access?.mcp_official).toBe(true);
+    expect(norm.human_fit?.workflow_style).toBe("opinionated");
+    expect(norm.ai_coding_fit?.api_stability).toBe("high");
+    expect(norm.operations?.uptime_sla_percent).toBe(99.9);
+  });
+});

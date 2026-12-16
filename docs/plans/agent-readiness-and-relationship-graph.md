@@ -60,7 +60,7 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 | Milestone                                                        | Status  | Target     | Notes                                                                                                                                   |
 | ---------------------------------------------------------------- | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | M0: Fix live MCP bugs caught in testing                          | done    | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
-| M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | pending | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
+| M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | done    | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
 | M2: Typed & Symmetric Relationship Graph Engine                  | pending | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
 | M3: `product-gtm-operations` Taxonomy & Seed Cluster             | pending | 2027-01-15 | Add 10th category + 8 subcategories; author flagship workspace & GTM clusters with competitors and MCP links                            |
 | M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | pending | 2027-01-22 | Add/enrich decision tool, `.toolchain.json` policy-as-code, pairwise stack conflict audit, retrieval evals, and token budget benchmarks |
@@ -77,8 +77,8 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ### Phase 1 — Schema v2.1: `agent_access` & Real-World Decision Fields
 
-- [ ] Draft RFC `docs/rfcs/0003-agent-access-and-ecosystem-graph.md` documenting all additive Schema v2.1 fields.
-- [ ] Add optional `agent_access` block to `knowledge/schemas/resource.base.schema.json`:
+- [x] Draft RFC `docs/rfcs/0003-agent-access-and-ecosystem-graph.md` documenting all additive Schema v2.1 fields.
+- [x] Add optional `agent_access` block to `knowledge/schemas/resource.base.schema.json`:
   - `mcp_server_id` (`string | null`), `mcp_official` (`boolean | null`), `mcp_transports` (`["stdio", "streamable_http", "sse"]`)
   - `cli_command` (`string | null`), `cli_json_output` (`boolean | null`)
   - `api_style` (`"rest" | "graphql" | "rpc" | "sdk_only" | "none" | "unknown"`), `openapi_spec_url` (`httpsUrl | null`), `structured_errors` (`boolean | null`)
@@ -88,23 +88,23 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
   - `rate_limit_headers` (`boolean | null`), `rate_limit_notes` (`string | null`)
   - `llms_txt_url` (`httpsUrl | null`), `skill_ids` (`string[]`)
   - `human_only_gaps` (`string[]`)
-- [ ] Extend `lock_in` and `pricing` in `resource.base.schema.json`:
+- [x] Extend `lock_in` and `pricing` in `resource.base.schema.json`:
   - `lock_in.export_formats` (`string[]`), `lock_in.bulk_export_api` (`boolean | null`), `lock_in.self_service_export_without_support` (`boolean | null`), `lock_in.self_hostable` (`boolean | null`), `lock_in.self_host_complexity` (`"single_binary" | "docker_compose" | "kubernetes_cluster" | "not_applicable" | "unknown"`), `lock_in.min_ops_dependencies` (`string[]`), `lock_in.local_dev_parity` (`"full" | "partial" | "cloud_only" | "unknown"`)
   - `pricing.billing_metric` (`"per_seat" | "per_active_user" | "per_record" | "per_gb" | "per_api_call" | "flat" | "free" | "unknown"`), `pricing.pricing_traps` (`["sso_tax", "seat_tier_cliff", "usage_spike_risk", "egress_fees", "api_gated_by_tier"]`), `pricing.scale_cost_warning` (`string | null`)
   - `license.license_history` (`array` of `{ date, from_spdx, to_spdx, note, evidence_id }`)
-- [ ] Extend `security` and `operations` for SaaS/enterprise, MCP rug-pull, and supply-chain evaluation:
+- [x] Extend `security` and `operations` for SaaS/enterprise, MCP rug-pull, and supply-chain evaluation:
   - `compliance_certifications`: sourced array (`"soc2_type2"`, `"iso27001"`, `"hipaa_baa"`, `"pci_dss"`, `"gdpr_dpa"`) + `trust_center_url` + `pen_test_public` (`boolean | null`) + `sso_enterprise_gated` (`boolean | null`) + `breach_notification_sla` (`string | null`)
   - `uptime_sla_percent` (`number | null`), `status_page_url` (`httpsUrl | null`)
   - `ai_training_opt_out` (`"default_off" | "opt_out_available" | "enterprise_only" | "trains_by_default" | "unknown"`)
   - `data_residency_regions` (`string[]`), `byok_supported` (`boolean | null`)
   - `install_scripts_required` (`boolean | null` — flags npm `postinstall` / native build scripts), `requires_native_build` (`boolean | null`), `maintainer_bus_factor` (`"single_maintainer" | "small_team" | "foundation_or_org" | "unknown"`), `ownership_transfer_flag` (`boolean | null`)
-- [ ] Extend `mcp_server` kind schema (`knowledge/schemas/kinds/mcp_server.schema.json`) for live reliability and OWASP MCP03:2025 defense:
+- [x] Extend `mcp_server` kind schema (`knowledge/schemas/kinds/mcp_server.schema.json`) for live reliability and OWASP MCP03:2025 defense:
   - `auth_required` (`boolean | null`), `auth_env_vars` (`string[]`), `destructive_tools_present` (`boolean | null`)
   - `health_status` (`"healthy" | "degraded" | "broken" | "auth_gated_untested" | "unknown"`), `last_health_check_at` (ISO date), `verification_method` (`"static_only" | "handshake_only" | "live_tool_call"`)
   - `approved_definition_hash` (SHA-256 over normalized tool names, descriptions, and JSON schemas) to detect post-approval rug-pulls in `vet_mcp` and `audit_mcp_configs`
-- [ ] Plan future entity & discovery support for **A2A Agent Cards** (`a2a_agent` kind or `agent_card_url`) and **SEP-2127** (`/.well-known/ai-catalog.json` + `/server-card`) without conflating agents, MCP servers, and Agent Skills.
-- [ ] Add `runtime_targets` controlled array enum (`"node"`, `"bun"`, `"deno"`, `"cloudflare-workers"`, `"vercel-edge"`, `"browser"`, `"wasm"`, `"aws-lambda"`, `"native-binary"`, `"jvm"`, `"cpython"`, `"cloud-saas"`) so Edge/Serverless/Wasm incompatibilities are caught deterministically.
-- [ ] Add optional `human_fit` block for human buyers, founders, CTOs, and engineering managers choosing between products (such as Linear vs Jira, Notion vs Coda, HubSpot vs Attio):
+- [x] Plan future entity & discovery support for **A2A Agent Cards** (`a2a_agent` kind or `agent_card_url`) and **SEP-2127** (`/.well-known/ai-catalog.json` + `/server-card`) without conflating agents, MCP servers, and Agent Skills.
+- [x] Add `runtime_targets` controlled array enum (`"node"`, `"bun"`, `"deno"`, `"cloudflare-workers"`, `"vercel-edge"`, `"browser"`, `"wasm"`, `"aws-lambda"`, `"native-binary"`, `"jvm"`, `"cpython"`, `"cloud-saas"`) so Edge/Serverless/Wasm incompatibilities are caught deterministically.
+- [x] Add optional `human_fit` block for human buyers, founders, CTOs, and engineering managers choosing between products (such as Linear vs Jira, Notion vs Coda, HubSpot vs Attio):
   - `team_sizes`: `["solo", "startup_2_20", "growth_20_200", "enterprise_200_plus"]`
   - `target_roles`: `["engineers", "product_managers", "designers", "gtm_sales", "non_technical_ops"]`
   - `learning_curve`: `"low" | "medium" | "high" | "unknown"`
@@ -112,7 +112,7 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
   - `workflow_style`: `"opinionated" | "balanced" | "highly_configurable" | "unknown"` (for example Linear's fast opinionated flow vs Jira's enterprise configurability)
   - `admin_overhead`: `"none" | "part_time" | "dedicated_admin" | "unknown"`
   - `migration_notes`: official importer availability and switching effort (`"trivial" | "moderate" | "high"`)
-- [ ] Update `packages/catalog-schema` types, validators, and SQLite build/index columns to persist and filter on `agent_access` (for example `has_official_mcp=true`, `supports_write=true`, `self_hostable=true`).
+- [x] Update `packages/catalog-schema` types, validators, and SQLite build/index columns to persist and filter on `agent_access` (for example `has_official_mcp=true`, `supports_write=true`, `self_hostable=true`).
 
 ### Phase 2 — Upgraded Typed, Symmetric & Ecosystem-Scoped Relationship Graph
 

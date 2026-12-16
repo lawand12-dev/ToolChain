@@ -246,4 +246,40 @@ describe("prepared insert statements", () => {
     expect(fts).toMatchObject({ name: "Supa'base", categories: "baas open-source" });
     db.close();
   });
+
+  it("persists v2.1 target_ecosystems and agent capability flags into indexed tables", () => {
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    const v21Rec: CatalogRecord = {
+      ...rec,
+      id: "tech:linear",
+      target_ecosystems: ["polyglot"],
+      manifest_file: "none",
+      lock_in: { level: "medium", self_hostable: false },
+      agent_access: {
+        mcp_server_id: "mcp:linear",
+        mcp_official: true,
+        agent_capabilities: ["read", "write", "search"],
+      },
+    };
+    insertRecord(stmts, v21Rec);
+    const ecos = db
+      .prepare("SELECT ecosystem FROM resource_ecosystems WHERE resource_id = ?")
+      .all("tech:linear")
+      .map((r) => r["ecosystem"]);
+    expect(ecos).toEqual(["polyglot"]);
+    const caps = db
+      .prepare(
+        "SELECT has_official_mcp, mcp_server_id, supports_write, self_hostable, manifest_file FROM resource_capabilities WHERE resource_id = ?",
+      )
+      .get("tech:linear");
+    expect(caps).toMatchObject({
+      has_official_mcp: 1,
+      mcp_server_id: "mcp:linear",
+      supports_write: 1,
+      self_hostable: 0,
+      manifest_file: "none",
+    });
+    db.close();
+  });
 });

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://toolchain.run/schemas/v2.0.0/resource.base.schema.json",
+  "$id": "https://toolchain.run/schemas/v2.1.0/resource.base.schema.json",
   "title": "Engineering Knowledge Resource Base Schema",
   "type": "object",
   "additionalProperties": false,
@@ -24,7 +24,7 @@
     "unknowns"
   ],
   "properties": {
-    "schema_version": { "const": "2.0.0" },
+    "schema_version": { "enum": ["2.0.0", "2.1.0"] },
     "id": {
       "type": "string",
       "pattern": "^(tech|mcp|skill|plugin|resource):[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -68,7 +68,10 @@
         "infrastructure-ops",
         "quality-security",
         "developer-tools",
-        "engineering-resources"
+        "engineering-resources",
+        "product-collaboration",
+        "growth-gtm-support",
+        "commerce-finance-compliance"
       ]
     },
     "subcategory": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
@@ -123,7 +126,22 @@
       "properties": {
         "spdx": { "type": ["string", "null"] },
         "status": { "enum": ["verified", "unknown", "disputed"] },
-        "evidence_ids": { "$ref": "#/$defs/evidenceIdList" }
+        "evidence_ids": { "$ref": "#/$defs/evidenceIdList" },
+        "license_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "from_spdx", "to_spdx", "evidence_id"],
+            "properties": {
+              "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "from_spdx": { "type": ["string", "null"] },
+              "to_spdx": { "type": ["string", "null"] },
+              "note": { "type": ["string", "null"], "maxLength": 240 },
+              "evidence_id": { "type": "string", "pattern": "^ev-[0-9]{3}$" }
+            }
+          }
+        }
       }
     },
     "pricing": {
@@ -157,7 +175,33 @@
               "summary": { "type": "string", "minLength": 1, "maxLength": 240 }
             }
           }
-        }
+        },
+        "billing_metric": {
+          "enum": [
+            "per_seat",
+            "per_active_user",
+            "per_record",
+            "per_gb",
+            "per_api_call",
+            "flat",
+            "free",
+            "unknown"
+          ]
+        },
+        "pricing_traps": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "sso_tax",
+              "seat_tier_cliff",
+              "usage_spike_risk",
+              "egress_fees",
+              "api_gated_by_tier"
+            ]
+          }
+        },
+        "scale_cost_warning": { "type": ["string", "null"], "maxLength": 260 }
       }
     },
     "platforms": {
@@ -182,6 +226,60 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string" }
+    },
+    "target_ecosystems": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "javascript-typescript",
+          "rust",
+          "python",
+          "go",
+          "jvm",
+          "dotnet",
+          "swift",
+          "kotlin",
+          "dart-flutter",
+          "php",
+          "ruby",
+          "c-cpp",
+          "polyglot"
+        ]
+      }
+    },
+    "runtime_targets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "node",
+          "bun",
+          "deno",
+          "cloudflare-workers",
+          "vercel-edge",
+          "browser",
+          "wasm",
+          "aws-lambda",
+          "native-binary",
+          "jvm",
+          "cpython",
+          "cloud-saas"
+        ]
+      }
+    },
+    "manifest_file": {
+      "enum": [
+        "package.json",
+        "Cargo.toml",
+        "pyproject.toml",
+        "go.mod",
+        "pom.xml",
+        "pubspec.yaml",
+        "Gemfile",
+        "composer.json",
+        "none"
+      ]
     },
     "software_status": {
       "type": "object",
@@ -281,7 +379,12 @@
               "integrates_with",
               "alternative_to",
               "supersedes",
-              "incompatible_with"
+              "incompatible_with",
+              "controlled_by_mcp",
+              "automated_by_cli",
+              "documented_by_skill",
+              "migrates_from",
+              "belongs_to_ecosystem"
             ]
           },
           "source_version_range": { "type": ["string", "null"] },
@@ -326,7 +429,31 @@
             },
             "required": ["id"]
           }
-        }
+        },
+        "install_scripts_required": { "type": ["boolean", "null"] },
+        "requires_native_build": { "type": ["boolean", "null"] },
+        "compliance_certifications": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["soc2_type2", "iso27001", "hipaa_baa", "pci_dss", "gdpr_dpa"]
+          }
+        },
+        "ai_training_opt_out": {
+          "enum": [
+            "default_off",
+            "opt_out_available",
+            "enterprise_only",
+            "trains_by_default",
+            "unknown"
+          ]
+        },
+        "data_residency_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "byok_supported": { "type": ["boolean", "null"] }
       }
     },
     "lock_in": {
@@ -338,7 +465,182 @@
         "database_portable": { "type": ["boolean", "null"] },
         "auth_portable": { "type": ["boolean", "null"] },
         "storage_portable": { "type": ["boolean", "null"] },
+        "export_formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "bulk_export_api": { "type": ["boolean", "null"] },
+        "self_service_export_without_support": { "type": ["boolean", "null"] },
+        "self_hostable": { "type": ["boolean", "null"] },
+        "self_host_complexity": {
+          "enum": [
+            "single_binary",
+            "docker_compose",
+            "kubernetes_cluster",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "min_ops_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "local_dev_parity": { "enum": ["full", "partial", "cloud_only", "unknown"] },
         "notes": { "type": ["string", "null"], "maxLength": 300 }
+      }
+    },
+    "agent_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mcp_server_id": {
+          "anyOf": [
+            { "type": "string", "pattern": "^mcp:[a-z0-9]+(?:-[a-z0-9]+)*$" },
+            { "type": "null" }
+          ]
+        },
+        "mcp_official": { "type": ["boolean", "null"] },
+        "mcp_transports": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["stdio", "streamable_http", "sse"] }
+        },
+        "cli_command": { "type": ["string", "null"], "maxLength": 120 },
+        "cli_json_output": { "type": ["boolean", "null"] },
+        "api_style": { "enum": ["rest", "graphql", "rpc", "sdk_only", "none", "unknown"] },
+        "openapi_spec_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "structured_errors": { "type": ["boolean", "null"] },
+        "auth_methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["oauth2_pkce", "api_key", "pat", "service_account", "none"] }
+        },
+        "granular_scopes": { "type": ["boolean", "null"] },
+        "agent_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["read", "write", "search", "webhook_trigger", "admin"] }
+        },
+        "webhooks": { "type": ["boolean", "null"] },
+        "sandbox_mode": { "type": ["boolean", "null"] },
+        "dry_run_supported": { "type": ["boolean", "null"] },
+        "idempotency_keys": { "type": ["boolean", "null"] },
+        "rate_limit_headers": { "type": ["boolean", "null"] },
+        "rate_limit_notes": { "type": ["string", "null"], "maxLength": 240 },
+        "llms_txt_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "agent_card_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "skill_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^skill:[a-z0-9]+(?:-[a-z0-9]+)*$" }
+        },
+        "human_only_gaps": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        }
+      }
+    },
+    "human_fit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "team_sizes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["solo", "startup_2_20", "growth_20_200", "enterprise_200_plus"] }
+        },
+        "target_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["engineers", "product_managers", "designers", "gtm_sales", "non_technical_ops"]
+          }
+        },
+        "learning_curve": { "enum": ["low", "medium", "high", "unknown"] },
+        "setup_time": { "enum": ["minutes", "hours", "days_to_weeks", "unknown"] },
+        "workflow_style": { "enum": ["opinionated", "balanced", "highly_configurable", "unknown"] },
+        "admin_overhead": { "enum": ["none", "part_time", "dedicated_admin", "unknown"] },
+        "migration_effort": { "enum": ["trivial", "moderate", "high", "unknown"] },
+        "official_importers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "migration_notes": { "type": ["string", "null"], "maxLength": 300 }
+      }
+    },
+    "ai_coding_fit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "api_stability": { "enum": ["high", "medium", "churning", "unknown"] },
+        "type_feedback_loop": {
+          "enum": ["compile_time", "static_typed", "runtime_only", "none", "unknown"]
+        },
+        "docs_for_agents": {
+          "enum": ["mcp_and_llmstxt", "llmstxt_only", "markdown_docs", "html_only", "unknown"]
+        },
+        "llm_hallucination_traps": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "notes": { "type": ["string", "null"], "maxLength": 300 }
+      }
+    },
+    "ecosystem_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maintainer_bus_factor": {
+          "enum": ["single_maintainer", "small_team", "foundation_or_org", "unknown"]
+        },
+        "governance_model": {
+          "enum": ["foundation", "company_oss", "bdfl", "community", "commercial_saas", "unknown"]
+        },
+        "release_cadence": {
+          "enum": ["weekly", "monthly", "quarterly", "sporadic", "stalled", "unknown"]
+        },
+        "ownership_transfer_flag": { "type": ["boolean", "null"] },
+        "adoption_signals": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uptime_sla_percent": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "status_page_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "trust_center_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "pen_test_public": { "type": ["boolean", "null"] },
+        "sso_enterprise_gated": { "type": ["boolean", "null"] },
+        "breach_notification_sla": { "type": ["string", "null"], "maxLength": 120 },
+        "compliance_certifications": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["soc2_type2", "iso27001", "hipaa_baa", "pci_dss", "gdpr_dpa"]
+          }
+        },
+        "ai_training_opt_out": {
+          "enum": [
+            "default_off",
+            "opt_out_available",
+            "enterprise_only",
+            "trains_by_default",
+            "unknown"
+          ]
+        },
+        "data_residency_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "byok_supported": { "type": ["boolean", "null"] }
       }
     },
     "evidence": {
