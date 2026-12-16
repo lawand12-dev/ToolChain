@@ -8,12 +8,13 @@ Owner: @lawand12-dev
 
 Evolve ToolChain from an engineering-only dependency catalog into the definitive **agent-native tool evaluation, firewall, and relationship graph** covering both full engineering stacks and product/workspace/GTM tools (such as Notion, Linear, HubSpot, PostHog, Attio, Stripe, Resend, and their direct competitors).
 
-For any tool in ToolChain, an AI coding agent or human architect should be able to answer in one deterministic, low-token query:
+For any tool in ToolChain, both **human decision-makers** (founders, CTOs, engineering managers, product leads) and **AI coding agents** should be able to answer in one deterministic, low-token query:
 
-1. **Can my AI agents safely connect to and automate this tool?** (Official MCP, CLI, API, OAuth scopes, sandboxing, idempotency, rate limits, human-only gaps.)
-2. **Is it safe, current, and compliant for our policies?** (Pinned version, EOL status, SPDX license, CVEs, license-drift history, AI training opt-out, data residency.)
-3. **Who are its real competitors, and when should we pick one over another?** (Symmetric `alternative_to` clusters with explicit switch conditions and `never_use_for` traps.)
-4. **How does it connect to the rest of our stack?** (Typed compatibility edges, MCP/CLI/Skill links, breaking upgrade deltas, and production failure playbooks.)
+1. **Does this fit our human team, stage, and workflow?** (Team size sweet spot, target roles, learning curve, setup time, admin overhead, and clear _"Choose Linear over Jira when..."_ switch rules.)
+2. **Can my AI agents safely connect to and automate this tool?** (Official MCP, CLI, API, OAuth scopes, sandboxing, idempotency, rate limits, human-only gaps.)
+3. **Is it safe, current, and compliant for our policies?** (Pinned version, EOL status, SPDX license, CVEs, license-drift history, AI training opt-out, data residency.)
+4. **Who are its real competitors, and how hard is switching?** (Symmetric `alternative_to` clusters with explicit switch conditions, migration effort, importers, and `never_use_for` traps.)
+5. **How does it connect to the rest of our stack?** (Typed compatibility edges, MCP/CLI/Skill links, breaking upgrade deltas, and production failure playbooks.)
 
 ## Scope
 
@@ -30,7 +31,7 @@ For any tool in ToolChain, an AI coding agent or human architect should be able 
 
 ## Research Findings: Blind Spots Included in This Plan
 
-Research into 2025/2026 AI agent-readiness standards and SaaS/GTM technology evaluation matrices identified 7 high-impact decision factors that most directories omit and that cause real production or financial failures:
+Research into 2025/2026 AI agent-readiness standards, developer portals, and SaaS/GTM technology evaluation matrices identified 13 high-impact decision factors that most directories omit and that cause real production, organizational, or financial failures:
 
 1. **Mutation Safety (`sandbox_mode`, `dry_run`, `idempotency_keys`):** Agents retry on network timeouts and loop during testing. Tools without isolated sandboxes, dry-run modes, or `Idempotency-Key` headers risk duplicate charges, duplicate CRM records, or corrupted workspaces.
 2. **Auth Granularity (`oauth2_pkce`, `granular_scopes`):** Whether an agent can be granted least-privilege scopes (for example `read:pages` without `delete:workspace`) versus requiring a coarse admin API key.
@@ -44,6 +45,7 @@ Research into 2025/2026 AI agent-readiness standards and SaaS/GTM technology eva
 10. **Project-Local Policy-as-Code (`.toolchain.json`):** Git-versioned team allowlists, blocklists, ecosystem/runtime locks, license rules, and recorded architectural decisions (`decisions[]`) so agents cannot violate org standards or undo earlier choices after context compaction (context rot).
 11. **Pairwise Stack Conflict Auditing (`check_stack_conflicts`):** Auditing 5 tools individually can return 5 `PASS` verdicts while missing conflicts _between_ them (such as `Prisma` on Edge without a driver adapter, `Next.js` + `Vite`, or mismatched React major peer constraints).
 12. **Hard CI Enforcement (Confirmed by `ROADMAP.md` Wave E):** ToolChain's own `trap-eval-real-2026-12-13.md` showed agents still obeyed prompt-mandated EOL versions (`Apollo 4.x`, `Pydantic 1.x`) despite MCP tool warnings, proving advice alone is insufficient without hard CI/hook enforcement backed by `.toolchain.json`.
+13. **Human & Organizational Decision Ergonomics (`human_fit`, `admin_overhead`, `migration_effort`):** Humans deciding between tools like **Linear vs Jira** or **Notion vs Obsidian** do not only evaluate APIs; they fail when a tool mismatches team size, requires a dedicated admin (Jira sprawl), locks non-technical stakeholders out, or lacks an official importer when migrating off an incumbent.
 
 ## Milestones
 
@@ -87,6 +89,14 @@ Research into 2025/2026 AI agent-readiness standards and SaaS/GTM technology eva
   - `data_residency_regions` (`string[]`), `byok_supported` (`boolean | null`)
   - `install_scripts_required` (`boolean | null` — flags npm `postinstall` / native build scripts), `requires_native_build` (`boolean | null`), `maintainer_bus_factor` (`"single_maintainer" | "small_team" | "foundation_or_org" | "unknown"`), `ownership_transfer_flag` (`boolean | null`)
 - [ ] Add `runtime_targets` controlled array enum (`"node"`, `"bun"`, `"deno"`, `"cloudflare-workers"`, `"vercel-edge"`, `"browser"`, `"wasm"`, `"aws-lambda"`, `"native-binary"`, `"jvm"`, `"cpython"`, `"cloud-saas"`) so Edge/Serverless/Wasm incompatibilities are caught deterministically.
+- [ ] Add optional `human_fit` block for human buyers, founders, CTOs, and engineering managers choosing between products (such as Linear vs Jira, Notion vs Coda, HubSpot vs Attio):
+  - `team_sizes`: `["solo", "startup_2_20", "growth_20_200", "enterprise_200_plus"]`
+  - `target_roles`: `["engineers", "product_managers", "designers", "gtm_sales", "non_technical_ops"]`
+  - `learning_curve`: `"low" | "medium" | "high" | "unknown"`
+  - `setup_time`: `"minutes" | "hours" | "days_to_weeks" | "unknown"`
+  - `workflow_style`: `"opinionated" | "balanced" | "highly_configurable" | "unknown"` (for example Linear's fast opinionated flow vs Jira's enterprise configurability)
+  - `admin_overhead`: `"none" | "part_time" | "dedicated_admin" | "unknown"`
+  - `migration_notes`: official importer availability and switching effort (`"trivial" | "moderate" | "high"`)
 - [ ] Update `packages/catalog-schema` types, validators, and SQLite build/index columns to persist and filter on `agent_access` (for example `has_official_mcp=true`, `supports_write=true`, `self_hostable=true`).
 
 ### Phase 2 — Upgraded Typed, Symmetric & Ecosystem-Scoped Relationship Graph
@@ -101,7 +111,9 @@ Research into 2025/2026 AI agent-readiness standards and SaaS/GTM technology eva
   - Filtering by `ecosystem: "rust"` returns only `rust` + `polyglot` tools grouped by layer (web frameworks, async runtimes, ORMs/SQL, serialization, CLI/TUI, package manager `cargo`, linters) and never leaks JS/Python tools like `npm` or `pytest`.
 - [ ] Update `scripts/build-sqlite.mjs` and `scripts/build-catalog.ts` to auto-materialize symmetric reverse edges for `alternative_to` and `incompatible_with` (so authoring `A alternative_to B` with switch conditions automatically surfaces on both `A` and `B` without duplicate hand-editing) and index `target_ecosystems` in SQLite.
 - [ ] Add referential integrity validation in `scripts/validate-references.ts` ensuring every `controlled_by_mcp` target is a valid `mcp:*` record, every `agent_access.mcp_server_id` mirrors a `controlled_by_mcp` edge, and `target_ecosystems` matches `external_ids` (`crates_crate` implies `rust`, `npm_package` implies `javascript-typescript`, `pypi_package` implies `python`).
-- [ ] Add `evaluate_tool` (or extend `get_resource` with `detail: "decision"`) to return a compact one-shot dossier: core facts, `agent_access` posture, `target_ecosystems`, linked MCP/CLI/Skills, top 3–5 `alternative_to` competitors with switch conditions, `avoid_when` traps, and relevant playbooks.
+- [ ] Add `evaluate_tool` (or extend `get_resource` with `detail: "decision"`) and a human-readable CLI/Markdown decision brief (`catalog compare tech:linear tech:jira --format human`):
+  - For **agents:** compact JSON dossier with core facts, `agent_access`, `target_ecosystems`, linked MCP/CLI/Skills, competitors, `avoid_when`, and playbooks.
+  - For **humans:** clean executive/team brief contrasting team-size fit, admin overhead, learning curve, pricing traps (`sso_tax`, `seat_tier_cliff`), bidirectional _"Choose A over B when... / Choose B over A when..."_ switch rules, official importers, and explicit unknowns.
 
 ### Phase 3 — Taxonomy Upgrade (Engineering Depth + `product-gtm-operations`)
 
