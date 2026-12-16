@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type {
@@ -76,11 +75,20 @@ import {
   parsePerfectLimit,
 } from "./perfect";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
+import { DEFAULT_RELEASE_BASE, updateSqliteArtifact } from "./update-db";
 import { allOk, verifyDirectory, verifySignature } from "./verify";
 
-function cacheDbPath(): string {
+function cacheDir(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
-  return join(base, "toolchain", "catalog.sqlite");
+  return join(base, "toolchain");
+}
+
+function cacheDbPath(): string {
+  return join(cacheDir(), "catalog.sqlite");
+}
+
+function cacheFirewallDbPath(): string {
+  return join(cacheDir(), "firewall.sqlite");
 }
 
 function resolveDbPath(): string {
@@ -1167,41 +1175,45 @@ program
 
 program
   .command("update")
-  .description("Download the latest verified SQLite catalog snapshot")
-  .option("--url <base>", "Catalog base URL", "https://toolchain.run")
+  .description("Download the latest verified SQLite catalog snapshot (defaults to GitHub Releases)")
+  .option(
+    "--url <base>",
+    "Release or mirror base URL (e.g. GitHub Releases or Cloudflare R2)",
+    DEFAULT_RELEASE_BASE,
+  )
+  .option("--firewall", "Also download and verify firewall.sqlite for toolchain-hook")
   .option("--force", "Rewrite even when the snapshot is already current")
-  .action(async (opts: { url: string; force?: boolean }) => {
-    const base = opts.url.replace(/\/$/, "");
-    const manifestRes = await fetch(`${base}/downloads/latest/manifest.json`);
-    if (!manifestRes.ok) {
-      throw new Error(`manifest fetch failed: HTTP ${manifestRes.status}`);
-    }
-    const manifest = (await manifestRes.json()) as {
-      version?: string;
-      checksums?: Record<string, string>;
-    };
-    const expected = manifest.checksums?.["catalog.sqlite"];
-    if (!expected) throw new Error("manifest has no catalog.sqlite checksum; refusing to update");
+  .action(async (opts: { url: string; firewall?: boolean; force?: boolean }) => {
     const target = process.env["CATALOG_DB"] ?? cacheDbPath();
-    if (!opts.force && existsSync(target)) {
-      const current = createHash("sha256").update(readFileSync(target)).digest("hex");
-      if (current === expected) {
-        out(`Catalog already current (${manifest.version ?? "latest"}): ${target}`);
-        return;
+    const res = await updateSqliteArtifact({
+      baseUrl: opts.url,
+      filename: "catalog.sqlite",
+      targetPath: target,
+      force: opts.force,
+    });
+    if (!res.updated) {
+      out(`Catalog already current (${res.version}): ${res.target}`);
+    } else {
+      out(
+        `Updated ${res.target} (${res.bytes} bytes, ${res.compressed ? "gzip" : "raw"}, sha256 ${res.sha256.slice(0, 16)}...)`,
+      );
+    }
+    if (opts.firewall) {
+      const fwTarget = process.env["TOOLCHAIN_FIREWALL_DB"] ?? cacheFirewallDbPath();
+      const fwRes = await updateSqliteArtifact({
+        baseUrl: opts.url,
+        filename: "firewall.sqlite",
+        targetPath: fwTarget,
+        force: opts.force,
+      });
+      if (!fwRes.updated) {
+        out(`Firewall DB already current (${fwRes.version}): ${fwRes.target}`);
+      } else {
+        out(
+          `Updated ${fwRes.target} (${fwRes.bytes} bytes, sha256 ${fwRes.sha256.slice(0, 16)}...)`,
+        );
       }
     }
-    const res = await fetch(`${base}/downloads/latest/catalog.sqlite`);
-    if (!res.ok) throw new Error(`catalog fetch failed: HTTP ${res.status}`);
-    const buffer = Buffer.from(await res.arrayBuffer());
-    const actual = createHash("sha256").update(buffer).digest("hex");
-    if (actual !== expected) {
-      throw new Error(`checksum mismatch: expected ${expected}, got ${actual}`);
-    }
-    mkdirSync(dirname(target), { recursive: true });
-    const temp = `${target}.tmp-${process.pid}`;
-    writeFileSync(temp, buffer);
-    renameSync(temp, target);
-    out(`Updated ${target} (${buffer.length} bytes, sha256 ${actual.slice(0, 16)}...)`);
   });
 
 program

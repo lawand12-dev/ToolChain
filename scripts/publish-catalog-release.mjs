@@ -14,11 +14,23 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash, createPrivateKey, sign } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const DRY_RUN = process.argv.includes("--dry-run");
-const TAG = "catalog-latest";
+const tagIdx = process.argv.indexOf("--tag");
+const TAG = tagIdx >= 0 && process.argv[tagIdx + 1] ? process.argv[tagIdx + 1] : "catalog-latest";
+const hooksIdx = process.argv.indexOf("--hooks-dir");
+const HOOKS_DIR = hooksIdx >= 0 && process.argv[hooksIdx + 1] ? process.argv[hooksIdx + 1] : null;
 const OUT = join("site-data", "downloads", "release-latest");
 const CUTOFF_DATE = new Date().toISOString().slice(0, 10);
 
@@ -28,6 +40,7 @@ const SOURCES = [
   ["generated/indexes/catalog-index.json", "catalog-index.json"],
   ["site-data/categories.json", "categories.json"],
 ];
+const OPTIONAL_SOURCES = [["generated/firewall.sqlite", "firewall.sqlite"]];
 
 function gh(args) {
   return execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
@@ -45,6 +58,24 @@ const copied = [];
 for (const [src, dst] of SOURCES) {
   copyFileSync(src, join(OUT, dst));
   copied.push(dst);
+}
+for (const [src, dst] of OPTIONAL_SOURCES) {
+  if (existsSync(src)) {
+    copyFileSync(src, join(OUT, dst));
+    copied.push(dst);
+  }
+}
+// Ship a gzipped SQLite snapshot (~4x smaller over the wire for `catalog update`).
+const gzBytes = gzipSync(readFileSync(join(OUT, "catalog.sqlite")), { level: 9 });
+writeFileSync(join(OUT, "catalog.sqlite.gz"), gzBytes);
+copied.push("catalog.sqlite.gz");
+
+if (HOOKS_DIR && existsSync(HOOKS_DIR)) {
+  for (const name of readdirSync(HOOKS_DIR).sort()) {
+    if (!name.startsWith("toolchain-hook")) continue;
+    copyFileSync(join(HOOKS_DIR, name), join(OUT, name));
+    copied.push(name);
+  }
 }
 const checksums = Object.fromEntries(
   copied.map((file) => [

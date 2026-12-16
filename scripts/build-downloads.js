@@ -5,6 +5,7 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
+const { gzipSync } = require("node:zlib");
 
 const version = process.argv[2] || new Date().toISOString().slice(0, 10);
 const OUT = path.join("site-data", "downloads", version);
@@ -12,6 +13,7 @@ const OUT = path.join("site-data", "downloads", version);
 const sources = [
   { from: "generated/catalog.json", to: "catalog.json" },
   { from: "generated/catalog.sqlite", to: "catalog.sqlite" },
+  { from: "generated/firewall.sqlite", to: "firewall.sqlite" },
   { from: "site-data/categories.json", to: "categories.json" },
 ];
 
@@ -23,6 +25,11 @@ for (const s of sources) {
     fs.copyFileSync(s.from, path.join(OUT, s.to));
     copied.push(s.to);
   }
+}
+if (copied.includes("catalog.sqlite")) {
+  const gz = gzipSync(fs.readFileSync(path.join(OUT, "catalog.sqlite")), { level: 9 });
+  fs.writeFileSync(path.join(OUT, "catalog.sqlite.gz"), gz);
+  copied.push("catalog.sqlite.gz");
 }
 
 const { createHash, createPrivateKey, sign } = require("node:crypto");
