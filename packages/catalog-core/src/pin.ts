@@ -360,12 +360,35 @@ function neverUseReasonCodes(record: CatalogRecord): string[] {
   return reasons;
 }
 
-function queryHaystack(record: CatalogRecord): string {
+const GENERIC_NEVER_USE_TERMS = new Set([
+  "framework",
+  "frameworks",
+  "library",
+  "libraries",
+  "tool",
+  "tools",
+  "platform",
+  "platforms",
+  "service",
+  "services",
+  "package",
+  "packages",
+  "sdk",
+  "api",
+  "app",
+  "system",
+  "software",
+  "web",
+  "open",
+  "source",
+  "modern",
+  "best",
+]);
+
+function queryIdentityHaystack(record: CatalogRecord): string {
   return [
     record.id,
     record.name,
-    record.kind,
-    record.summary,
     record.primary_category ?? "",
     record.subcategory ?? "",
     ...(record.categories ?? []),
@@ -376,12 +399,18 @@ function queryHaystack(record: CatalogRecord): string {
     .toLowerCase();
 }
 
+function queryHaystack(record: CatalogRecord): string {
+  return [queryIdentityHaystack(record), record.kind, record.summary].join(" ").toLowerCase();
+}
+
 /**
  * Records a caller should not adopt, restricted to a candidate pool derived
  * from `stackIds` (same category/subcategory), explicit category/subcategory
  * filters, and/or a token query. Only records with a blocking catalog fact
- * (deprecated-ish status, EOL major posture, CVSS >= 9 advisory) are returned,
- * sorted by name; `total` counts matches before the limit cap.
+ * (deprecated-ish status, EOL major posture, CVSS >= 9 advisory) are returned.
+ * Query matches require specific (non-generic) tokens when present and rank
+ * by token relevance before alphabetical tie-breaking; `total` counts matches
+ * before the limit cap.
  */
 export function neverUseFor(
   records: CatalogRecord[],
@@ -415,14 +444,29 @@ export function neverUseFor(
     const wanted = opts.subcategory.trim().toLowerCase();
     pool = pool.filter((r) => r.subcategory?.toLowerCase() === wanted);
   }
-  if (opts.query?.trim()) {
-    const tokens = tokenizeQuery(opts.query);
-    if (tokens.length > 0) {
-      pool = pool.filter((r) => {
-        const hay = queryHaystack(r);
-        return tokens.some((t) => containsQueryTerm(hay, t));
-      });
+
+  const queryTokens = opts.query?.trim() ? tokenizeQuery(opts.query) : [];
+  const specificTokens = queryTokens.filter((t) => !GENERIC_NEVER_USE_TERMS.has(t));
+  const scoreById = new Map<string, number>();
+
+  if (queryTokens.length > 0) {
+    const scored: { record: CatalogRecord; score: number }[] = [];
+    for (const record of pool) {
+      const hay = queryHaystack(record);
+      const idHay = queryIdentityHaystack(record);
+      const specificHits = specificTokens.filter((t) => containsQueryTerm(hay, t)).length;
+      if (specificTokens.length > 0 && specificHits === 0) continue;
+      const totalHits = queryTokens.filter((t) => containsQueryTerm(hay, t)).length;
+      if (specificTokens.length === 0 && totalHits < queryTokens.length) continue;
+      const identityHits = (specificTokens.length > 0 ? specificTokens : queryTokens).filter((t) =>
+        containsQueryTerm(idHay, t),
+      ).length;
+      const fullBonus = totalHits === queryTokens.length ? 200 : 0;
+      const score = fullBonus + specificHits * 100 + totalHits * 20 + identityHits * 30;
+      scored.push({ record, score });
+      scoreById.set(record.id, score);
     }
+    pool = scored.map((entry) => entry.record);
   }
 
   const items: NeverUseItem[] = [];
@@ -439,7 +483,13 @@ export function neverUseFor(
       evidence_ids: (record.evidence ?? []).map((e) => e.id),
     });
   }
-  items.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  items.sort((a, b) => {
+    if (queryTokens.length > 0) {
+      const diff = (scoreById.get(b.id) ?? 0) - (scoreById.get(a.id) ?? 0);
+      if (diff !== 0) return diff;
+    }
+    return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+  });
 
   const limit = Math.max(0, Math.min(50, Math.trunc(opts.limit ?? 10)));
   return { items: items.slice(0, limit), total: items.length };

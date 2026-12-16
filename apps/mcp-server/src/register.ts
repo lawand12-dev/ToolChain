@@ -608,6 +608,7 @@ export function registerTools(
         target_id: z.string().max(200).optional(),
         relation: z.array(z.string()).optional(),
         depth: z.number().int().min(1).max(4).optional(),
+        limit: z.number().int().min(1).max(100).optional(),
         path_to: z.string().optional(),
         impact_event: z
           .object({
@@ -634,6 +635,7 @@ export function registerTools(
         targetId: args.target_id,
         relation: args.relation,
         depth: args.depth,
+        limit: args.limit,
         pathTo: args.path_to,
         impactEvent: args.impact_event,
       });

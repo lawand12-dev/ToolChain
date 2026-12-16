@@ -185,6 +185,48 @@ export type VersionDeltaReport = {
 
 const MAX_SNAPSHOT_CHARS = 600;
 
+function parseNumericSegments(raw: string): number[] | null {
+  const cleaned = raw.trim().replace(/^v/i, "");
+  if (!/^\d+(?:\.\d+)*$/.test(cleaned)) return null;
+  return cleaned.split(".").map((part) => Number.parseInt(part, 10));
+}
+
+function compareMajorStrings(a: string, b: string): number | null {
+  const aTrim = a.trim();
+  const bTrim = b.trim();
+  if (aTrim === bTrim) return 0;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(aTrim) && /^\d{4}-\d{2}-\d{2}$/.test(bTrim)) {
+    return aTrim < bTrim ? -1 : 1;
+  }
+  const aSeg = parseNumericSegments(aTrim);
+  const bSeg = parseNumericSegments(bTrim);
+  if (aSeg && bSeg) {
+    const len = Math.max(aSeg.length, bSeg.length);
+    for (let i = 0; i < len; i += 1) {
+      const av = aSeg[i] ?? 0;
+      const bv = bSeg[i] ?? 0;
+      if (av !== bv) return av - bv;
+    }
+    return 0;
+  }
+  return null;
+}
+
+function sortTrackedMajorsChronological(majors: TrackedMajor[]): TrackedMajor[] {
+  if (majors.length <= 1) return [...majors];
+  return majors
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const byMajor = compareMajorStrings(a.item.major, b.item.major);
+      if (byMajor !== null && byMajor !== 0) return byMajor;
+      const aRel = a.item.released_at?.trim() ?? "";
+      const bRel = b.item.released_at?.trim() ?? "";
+      if (aRel && bRel && aRel !== bRel) return aRel < bRel ? -1 : 1;
+      return a.idx - b.idx;
+    })
+    .map((entry) => entry.item);
+}
+
 function trackedIndexOf(majors: TrackedMajor[], raw: string | null | undefined): number {
   if (!raw) return -1;
   const found = findTrackedMajor(majors, raw);
@@ -194,16 +236,16 @@ function trackedIndexOf(majors: TrackedMajor[], raw: string | null | undefined):
 }
 
 /**
- * Majors crossed between two versions, from tracked_majors (authored in
- * chronological order) plus any delta snapshots. Missing snapshots stay
- * explicit unknowns — never invented.
+ * Majors crossed between two versions, from tracked_majors (normalized to
+ * chronological oldest-to-newest order regardless of authoring order) plus
+ * any delta snapshots. Missing snapshots stay explicit unknowns — never invented.
  */
 export function getVersionDelta(
   record: CatalogRecord,
   fromVersion: string,
   toVersion?: string | null,
 ): VersionDeltaReport {
-  const tracked = record.versions?.tracked_majors ?? [];
+  const tracked = sortTrackedMajorsChronological(record.versions?.tracked_majors ?? []);
   const latestStable = record.versions?.latest_stable ?? null;
   const unknowns: string[] = [];
   const toRaw = toVersion?.trim() ? toVersion.trim() : latestStable;
@@ -211,13 +253,40 @@ export function getVersionDelta(
   const toIdx = trackedIndexOf(tracked, toRaw);
   if (fromIdx < 0) unknowns.push(`from version "${fromVersion}" is not a tracked major`);
   if (toIdx < 0) unknowns.push(`to version "${toRaw ?? "latest"}" is not a tracked major`);
-  const start = fromIdx < 0 ? -1 : fromIdx;
+
+  const fromMajor =
+    fromIdx >= 0 ? (tracked[fromIdx]?.major ?? null) : extractMajorVersion(fromVersion);
   const end = toIdx < 0 ? tracked.length - 1 : toIdx;
-  const direction = end > start ? "upgrade" : end < start ? "downgrade" : "same";
-  const slice =
-    direction === "downgrade"
-      ? tracked.slice(end, start).reverse()
-      : tracked.slice(start + 1, end + 1);
+  const toMajor = end >= 0 ? (tracked[end]?.major ?? null) : extractMajorVersion(toRaw);
+
+  let direction: "upgrade" | "downgrade" | "same";
+  let slice: TrackedMajor[];
+  if (fromIdx >= 0 && toIdx >= 0) {
+    direction = toIdx > fromIdx ? "upgrade" : toIdx < fromIdx ? "downgrade" : "same";
+    slice =
+      direction === "downgrade"
+        ? tracked.slice(toIdx, fromIdx).reverse()
+        : tracked.slice(fromIdx + 1, toIdx + 1);
+  } else {
+    const cmp = fromMajor && toMajor ? compareMajorStrings(fromMajor, toMajor) : null;
+    if (cmp !== null) {
+      direction = cmp < 0 ? "upgrade" : cmp > 0 ? "downgrade" : "same";
+    } else {
+      const start = fromIdx < 0 ? -1 : fromIdx;
+      direction = end > start ? "upgrade" : end < start ? "downgrade" : "same";
+    }
+    if (direction === "same") {
+      slice = [];
+    } else if (direction === "downgrade") {
+      const hi = fromIdx >= 0 ? fromIdx : tracked.length;
+      const lo = Math.max(toIdx, 0);
+      slice = tracked.slice(lo, hi).reverse();
+    } else {
+      const start = fromIdx < 0 ? -1 : fromIdx;
+      slice = tracked.slice(start + 1, end + 1);
+    }
+  }
+
   const snapshots = record._version_snapshots ?? [];
   const majors: VersionDeltaEntry[] = slice.map((m) => {
     const snap = snapshots.find((s) => s.applies_to_major === m.major) ?? null;
@@ -236,8 +305,8 @@ export function getVersionDelta(
   return {
     resource_id: record.id,
     name: record.name,
-    from_major: fromIdx >= 0 ? (tracked[fromIdx]?.major ?? null) : extractMajorVersion(fromVersion),
-    to_major: end >= 0 ? (tracked[end]?.major ?? null) : extractMajorVersion(toRaw),
+    from_major: fromMajor,
+    to_major: toMajor,
     direction,
     latest_stable: latestStable,
     majors,
@@ -247,6 +316,6 @@ export function getVersionDelta(
       record.links.changelog ??
       null,
     unknowns,
-    note: "tracked_majors order is the authored chronological order; majors between the two versions are listed in crossing order.",
+    note: "tracked_majors normalized to chronological order; majors between the two versions are listed in crossing order.",
   };
 }

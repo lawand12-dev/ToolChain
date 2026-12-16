@@ -364,6 +364,67 @@ describe("mcp tools v2", () => {
     }
   });
 
+  it("get_compatibility prioritizes critical relations and bounds high-degree nodes", () => {
+    const hub = makeTestRecord({
+      id: "tech:hub",
+      name: "Hub",
+      relationships: [
+        ...Array.from({ length: 18 }, (_, i) => ({
+          target_id: `tech:plugin-${String(i).padStart(2, "0")}`,
+          relation: "works_with" as const,
+          status: "verified" as const,
+          evidence_ids: ["ev-1"],
+        })),
+        {
+          target_id: "tech:core-dep",
+          relation: "requires" as const,
+          status: "verified" as const,
+          evidence_ids: ["ev-1"],
+        },
+        {
+          target_id: "tech:conflict-lib",
+          relation: "incompatible_with" as const,
+          status: "verified" as const,
+          evidence_ids: ["ev-1"],
+        },
+        {
+          target_id: "tech:alt-hub",
+          relation: "alternative_to" as const,
+          status: "verified" as const,
+          evidence_ids: ["ev-1"],
+        },
+      ],
+    });
+    const hubSource = jsonSource({
+      records: [hub],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const out = getCompatibilityTool(hubSource, "tech:hub");
+    expect(out.found).toBe(true);
+    if (out.found && "edges" in out && out.edges) {
+      expect(out.total_edges).toBe(21);
+      expect(out.returned_edges).toBe(15);
+      expect(out.truncated_edges).toBe(true);
+      expect(out.edges).toHaveLength(15);
+      expect(out.edges[0]?.relation).toBe("incompatible_with");
+      expect(out.edges[1]?.relation).toBe("requires");
+      expect(out.edges[2]?.relation).toBe("alternative_to");
+      expect(out.grouped_counts).toEqual({
+        incompatible_with: 1,
+        requires: 1,
+        alternative_to: 1,
+        works_with: 18,
+      });
+    }
+    const larger = getCompatibilityTool(hubSource, "tech:hub", { limit: 25 });
+    expect(larger.found && "edges" in larger && larger.edges?.length === 21).toBe(true);
+  });
+
   it("check_compatibility gives a binary verdict from the direct edge, gated by versions", () => {
     const ok = checkCompatibilityTool(source, "legacy-alpha", "tech:beta", {
       aVersion: "2.1.0",

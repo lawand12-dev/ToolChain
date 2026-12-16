@@ -734,4 +734,24 @@ describe("buildPreflightReceipt", () => {
     expect(receipt.catalog_version).toBeNull();
     expect(receipt.generated_at.length).toBeGreaterThan(0);
   });
+
+  it("distinguishes OSV-checked clean records from unchecked records and resolves crates", () => {
+    const checkedClean = cleanRecord({
+      id: "tech:tokio-like",
+      name: "Tokio Like",
+      external_ids: { crates_crate: "tokio-like" },
+      security: {
+        advisories: [],
+        advisories_checked_at: "2026-12-16",
+      },
+    });
+    const [check] = evaluateDependencyProposals([checkedClean], [{ name: "tokio-like" }], {
+      licensePolicy: "any",
+    });
+    expect(check?.verdict).toBe("pass");
+    expect(check?.record_id).toBe("tech:tokio-like");
+    expect(check?.advisories).toEqual([]);
+    expect(check?.max_cvss).toBe(0);
+    expect(check?.advisories_checked_at).toBe("2026-12-16");
+  });
 });

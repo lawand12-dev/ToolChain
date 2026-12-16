@@ -59,7 +59,7 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 | Milestone                                                        | Status  | Target     | Notes                                                                                                                                   |
 | ---------------------------------------------------------------- | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| M0: Fix live MCP bugs caught in testing                          | pending | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
+| M0: Fix live MCP bugs caught in testing                          | done    | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
 | M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | pending | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
 | M2: Typed & Symmetric Relationship Graph Engine                  | pending | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
 | M3: `product-gtm-operations` Taxonomy & Seed Cluster             | pending | 2027-01-15 | Add 10th category + 8 subcategories; author flagship workspace & GTM clusters with competitors and MCP links                            |
@@ -69,11 +69,11 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ### Phase 0 — Fix Live MCP Bugs & Data Gaps (Immediate)
 
-- [ ] Fix `get_version_delta` direction calculation when `tracked_majors` is ordered newest-first (`from: "14.2.0"` to `"16"` currently reports `"direction": "downgrade"` instead of `"upgrade"`). Add regression unit tests in `packages/catalog-core`.
-- [ ] Fix `never_use_for` query filtering so passing `query` / `category` / `subcategory` scopes results to matching domains instead of returning unrelated alphabetical deprecated records. Add regression tests.
-- [ ] Verify and wire live OSV advisory data (`npm run build:firewall-db` / SQLite join) so `max_cvss` and `advisories` populate accurately instead of returning `null` on active npm/PyPI/Cargo packages.
-- [ ] Bound and prioritize `get_compatibility` output: return grouped sections (`controlled_by_mcp`, `alternative_to`, `requires`, `incompatible_with`, then top `works_with`) with a strict default limit so high-degree nodes like `tech:nextjs` or `tech:postgresql` stay under ~500 tokens.
-- [ ] Audit minor version drift where evidence cites a newer patch than `latest_stable` (such as `tech:nextjs` `ev-005` citing `16.5.1` while `latest_stable` is `16.4.6`).
+- [x] Fix `get_version_delta` direction calculation when `tracked_majors` is ordered newest-first (`from: "14.2.0"` to `"16"` currently reports `"direction": "downgrade"` instead of `"upgrade"`). Add regression unit tests in `packages/catalog-core`.
+- [x] Fix `never_use_for` query filtering so passing `query` / `category` / `subcategory` scopes results to matching domains instead of returning unrelated alphabetical deprecated records. Add regression tests.
+- [x] Verify and wire live OSV advisory data (`npm run build:firewall-db` / SQLite join) so `max_cvss` and `advisories` populate accurately instead of returning `null` on active npm/PyPI/Cargo packages.
+- [x] Bound and prioritize `get_compatibility` output: return grouped sections (`controlled_by_mcp`, `alternative_to`, `requires`, `incompatible_with`, then top `works_with`) with a strict default limit so high-degree nodes like `tech:nextjs` or `tech:postgresql` stay under ~500 tokens.
+- [x] Audit minor version drift where evidence cites a newer patch than `latest_stable` (such as `tech:nextjs` `ev-005` citing `16.5.1` while `latest_stable` is `16.4.6`).
 
 ### Phase 1 — Schema v2.1: `agent_access` & Real-World Decision Fields
 

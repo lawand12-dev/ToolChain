@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nextjs
-record_revision: 7
+record_revision: 8
 kind: framework
 name: Next.js
 aliases:
@@ -58,11 +58,11 @@ software_status:
   note: App Router is the primary architecture; Pages Router remains supported.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-16'
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 16.4.6
+  latest_stable: 16.5.1
   recommended_version: '16.x'
   minimum_supported: '15.x'
   lts: '16.x'

@@ -33,6 +33,9 @@ function textOrNull(value) {
 function maxCvss(record) {
   const advisories = record.security?.advisories;
   if (!Array.isArray(advisories)) return null;
+  if (advisories.length === 0) {
+    return record.security?.advisories_checked_at ? 0 : null;
+  }
   const scores = advisories.map((a) => a?.cvss_score).filter((s) => typeof s === "number");
   return scores.length > 0 ? Math.max(...scores) : null;
 }

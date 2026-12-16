@@ -76,4 +76,54 @@ describe("getVersionDelta", () => {
     expect(down.direction).toBe("downgrade");
     expect(down.majors.map((m) => m.major)).toEqual(["2", "1"]);
   });
+
+  it("normalizes newest-first tracked_majors when computing upgrade and downgrade direction", () => {
+    const newestFirst = makeTestRecord({
+      id: "tech:nextjs-like",
+      versions: {
+        scheme: "semver",
+        latest_stable: "16.5.1",
+        tracked_majors: [
+          { major: "16", status: "current", released_at: "2025-10-21" },
+          { major: "15", status: "maintenance", released_at: "2024-10-21" },
+          { major: "14", status: "eol", released_at: "2023-10-26" },
+        ],
+      },
+    });
+    const up = getVersionDelta(newestFirst, "14.2.0");
+    expect(up.from_major).toBe("14");
+    expect(up.to_major).toBe("16");
+    expect(up.direction).toBe("upgrade");
+    expect(up.majors.map((m) => m.major)).toEqual(["15", "16"]);
+
+    const down = getVersionDelta(newestFirst, "16.5.1", "14.0.0");
+    expect(down.from_major).toBe("16");
+    expect(down.to_major).toBe("14");
+    expect(down.direction).toBe("downgrade");
+    expect(down.majors.map((m) => m.major)).toEqual(["15", "14"]);
+
+    const same = getVersionDelta(newestFirst, "16.0.0", "16.5.1");
+    expect(same.direction).toBe("same");
+    expect(same.majors).toEqual([]);
+  });
+
+  it("normalizes multi-segment Kubernetes-style majors ordered newest-first", () => {
+    const k8s = makeTestRecord({
+      id: "tech:k8s-like",
+      versions: {
+        scheme: "semver",
+        latest_stable: "1.37.0",
+        tracked_majors: [
+          { major: "1.37", status: "current" },
+          { major: "1.36", status: "supported" },
+          { major: "1.35", status: "maintenance" },
+        ],
+      },
+    });
+    const up = getVersionDelta(k8s, "1.35.2");
+    expect(up.direction).toBe("upgrade");
+    expect(up.from_major).toBe("1.35");
+    expect(up.to_major).toBe("1.37");
+    expect(up.majors.map((m) => m.major)).toEqual(["1.36", "1.37"]);
+  });
 });

@@ -364,45 +364,70 @@ function osvSeverity(vuln: OsvVuln): AdvisoryDetail {
   };
 }
 
-async function checkOsvAdvisories(
-  records: CatalogRecord[],
-): Promise<{ ids: Map<string, string[]>; details: Map<string, AdvisoryDetail[]> }> {
+const OSV_QUERYBATCH_CHUNK_SIZE = 250;
+
+function osvPackageForRecord(rec: CatalogRecord): { name: string; ecosystem: string } | null {
+  const purl = parsePurl(rec.external_ids?.purl);
+  if (purl) return { name: purl.name, ecosystem: purl.osvEcosystem };
+  if (rec.external_ids?.npm_package?.trim()) {
+    return { name: rec.external_ids.npm_package.trim(), ecosystem: "npm" };
+  }
+  if (rec.external_ids?.pypi_package?.trim()) {
+    return { name: rec.external_ids.pypi_package.trim(), ecosystem: "PyPI" };
+  }
+  if (rec.external_ids?.crates_crate?.trim()) {
+    return { name: rec.external_ids.crates_crate.trim(), ecosystem: "crates.io" };
+  }
+  return null;
+}
+
+async function checkOsvAdvisories(records: CatalogRecord[]): Promise<{
+  ids: Map<string, string[]>;
+  details: Map<string, AdvisoryDetail[]>;
+  checkedIds: Set<string>;
+}> {
   const queries: {
     resource_id: string;
     body: { version: string; package: { name: string; ecosystem: string } };
   }[] = [];
   for (const rec of records) {
-    const purl = parsePurl(rec.external_ids?.purl);
+    const pkg = osvPackageForRecord(rec);
     const ver = normalizeVersionTag(rec.versions?.latest_stable);
-    if (!purl || !ver) continue;
+    if (!pkg || !ver) continue;
     queries.push({
       resource_id: rec.id,
-      body: { version: ver, package: { name: purl.name, ecosystem: purl.osvEcosystem } },
+      body: { version: ver, package: pkg },
     });
   }
   const ids = new Map<string, string[]>();
   const details = new Map<string, AdvisoryDetail[]>();
-  if (queries.length === 0) return { ids, details };
+  const checkedIds = new Set<string>();
+  if (queries.length === 0) return { ids, details, checkedIds };
 
-  const res = await fetchJson<{ results?: { vulns?: { id?: string }[] }[] }>(
-    "https://api.osv.dev/v1/querybatch",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ queries: queries.map((q) => q.body) }),
-    },
-  );
-  if (!res?.results) return { ids, details };
   const wanted = new Set<string>();
-  res.results.forEach((item, idx) => {
-    const itemIds = (item.vulns ?? []).map((v) => v.id).filter((id): id is string => Boolean(id));
-    const q = queries[idx];
-    if (q && itemIds.length > 0) {
-      const sliced = itemIds.slice(0, 5);
-      ids.set(q.resource_id, sliced);
-      for (const id of sliced) wanted.add(id);
-    }
-  });
+  for (let i = 0; i < queries.length; i += OSV_QUERYBATCH_CHUNK_SIZE) {
+    const chunk = queries.slice(i, i + OSV_QUERYBATCH_CHUNK_SIZE);
+    const res = await fetchJson<{ results?: { vulns?: { id?: string }[] }[] }>(
+      "https://api.osv.dev/v1/querybatch",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ queries: chunk.map((q) => q.body) }),
+      },
+    );
+    if (!res?.results) continue;
+    res.results.forEach((item, idx) => {
+      const q = chunk[idx];
+      if (!q) return;
+      checkedIds.add(q.resource_id);
+      const itemIds = (item.vulns ?? []).map((v) => v.id).filter((id): id is string => Boolean(id));
+      if (itemIds.length > 0) {
+        const sliced = itemIds.slice(0, 5);
+        ids.set(q.resource_id, sliced);
+        for (const id of sliced) wanted.add(id);
+      }
+    });
+  }
 
   // Detail pass (severity/CVSS vector/fixed version), capped to stay polite.
   const detailList = [...wanted].slice(0, 200);
@@ -423,7 +448,7 @@ async function checkOsvAdvisories(
     const list = advIds.map((id) => byId.get(id)).filter((d): d is AdvisoryDetail => Boolean(d));
     if (list.length > 0) details.set(rid, list);
   }
-  return { ids, details };
+  return { ids, details, checkedIds };
 }
 
 const VERSION_DRAFTS_DIR = join("staging", "version-drafts");
@@ -607,7 +632,11 @@ async function main(): Promise<void> {
     }
   }
 
-  const { ids: osvMap, details: osvDetails } = await checkOsvAdvisories(records);
+  const {
+    ids: osvMap,
+    details: osvDetails,
+    checkedIds: osvCheckedIds,
+  } = await checkOsvAdvisories(records);
   const observedAt = new Date().toISOString().slice(0, 10);
   for (const [rid, advIds] of osvMap.entries()) {
     const existing = diffs.find((d) => d.resource_id === rid);
@@ -660,11 +689,12 @@ async function main(): Promise<void> {
 
   const reportDir = join("staging", STAGING_ADAPTER);
   mkdirSync(reportDir, { recursive: true });
-  if (osvDetails.size > 0) {
-    const stagedAdvisories = [...osvDetails.entries()].map(([resource_id, advisories]) => ({
+  if (osvCheckedIds.size > 0) {
+    const byRecordId = new Map(records.map((r) => [r.id, r]));
+    const stagedAdvisories = [...osvCheckedIds].sort().map((resource_id) => ({
       resource_id,
-      for_version: records.find((r) => r.id === resource_id)?.versions?.latest_stable ?? null,
-      advisories,
+      for_version: byRecordId.get(resource_id)?.versions?.latest_stable ?? null,
+      advisories: osvDetails.get(resource_id) ?? [],
     }));
     writeFileSync(
       join(reportDir, "advisories.json"),

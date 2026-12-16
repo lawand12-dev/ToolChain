@@ -827,6 +827,24 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
   };
 }
 
+const COMPAT_RELATION_PRIORITY: Record<string, number> = {
+  incompatible_with: 0,
+  requires: 1,
+  controlled_by_mcp: 2,
+  automated_by_cli: 3,
+  documented_by_skill: 4,
+  alternative_to: 5,
+  migrates_from: 6,
+  supersedes: 7,
+  replaces: 8,
+  belongs_to_ecosystem: 9,
+  integrates_with: 10,
+  works_with: 11,
+};
+
+const DEFAULT_COMPAT_EDGE_LIMIT = 15;
+const MAX_COMPAT_EDGE_LIMIT = 100;
+
 /** Directed compatibility, multi-hop traversal, shortest path, and change-impact analysis. */
 export function getCompatibilityTool(
   source: CatalogSource,
@@ -835,6 +853,7 @@ export function getCompatibilityTool(
     targetId?: string;
     relation?: string[];
     depth?: number;
+    limit?: number;
     pathTo?: string;
     impactEvent?: {
       event_kind: ChangeEventKind;
@@ -931,6 +950,35 @@ export function getCompatibilityTool(
     edges = edges.filter((edge) => allowed.has(edge.relation));
   }
 
+  edges.sort((a, b) => {
+    const prioA = COMPAT_RELATION_PRIORITY[a.relation] ?? 99;
+    const prioB = COMPAT_RELATION_PRIORITY[b.relation] ?? 99;
+    if (prioA !== prioB) return prioA - prioB;
+    if (a.direction !== b.direction) return a.direction === "outgoing" ? -1 : 1;
+    if (a.status !== b.status)
+      return a.status === "verified" ? -1 : b.status === "verified" ? 1 : 0;
+    return (
+      a.target_id.localeCompare(b.target_id) ||
+      a.source_id.localeCompare(b.source_id) ||
+      a.relation.localeCompare(b.relation)
+    );
+  });
+
+  const groupedCounts: Record<string, number> = {};
+  for (const edge of edges) {
+    groupedCounts[edge.relation] = (groupedCounts[edge.relation] ?? 0) + 1;
+  }
+
+  const totalEdges = edges.length;
+  const effectiveLimit = opts.targetId
+    ? totalEdges
+    : Math.max(
+        1,
+        Math.min(MAX_COMPAT_EDGE_LIMIT, Math.trunc(opts.limit ?? DEFAULT_COMPAT_EDGE_LIMIT)),
+      );
+  const boundedEdges = opts.targetId ? edges : edges.slice(0, effectiveLimit);
+  const truncatedEdges = boundedEdges.length < totalEdges;
+
   const conflicts = conflictsFor(source.records, canonicalId);
 
   return {
@@ -938,7 +986,11 @@ export function getCompatibilityTool(
     id: canonicalId,
     resolved_from: redirectedFrom,
     latest_stable: rec.versions?.latest_stable ?? null,
-    edges,
+    total_edges: totalEdges,
+    returned_edges: boundedEdges.length,
+    ...(truncatedEdges ? { truncated_edges: true as const } : {}),
+    grouped_counts: groupedCounts,
+    edges: boundedEdges,
     ...(conflicts.length > 0 ? { conflicts } : {}),
   };
 }

@@ -298,4 +298,50 @@ describe("neverUseFor", () => {
     expect(neverUseFor(many, {}).total).toBe(60);
     expect(neverUseFor(many, { limit: 999 }).items).toHaveLength(50);
   });
+
+  it("scopes domain queries to specific terms and ranks relevant deprecated tools first", () => {
+    const pool = [
+      cleanRecord({
+        id: "tech:angularjs",
+        name: "AngularJS",
+        summary: "Legacy JavaScript web framework.",
+        tags: ["javascript", "framework"],
+        lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      }),
+      cleanRecord({
+        id: "tech:mxnet",
+        name: "Apache MXNet",
+        summary: "Deep learning framework.",
+        tags: ["deep-learning", "framework"],
+        lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      }),
+      cleanRecord({
+        id: "tech:martini",
+        name: "Martini (Go)",
+        summary: "Go web framework.",
+        tags: ["go", "framework"],
+        lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      }),
+      cleanRecord({
+        id: "tech:create-react-app",
+        name: "Create React App",
+        summary: "Deprecated React web toolchain and starter.",
+        tags: ["react", "frontend"],
+        lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      }),
+      cleanRecord({
+        id: "tech:legacy-fullstack-react",
+        name: "Legacy Fullstack React",
+        summary: "Deprecated fullstack React framework.",
+        tags: ["react", "fullstack", "framework"],
+        lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      }),
+    ];
+    const result = neverUseFor(pool, { query: "fullstack react framework" });
+    expect(result.items.map((i) => i.id)).toEqual([
+      "tech:legacy-fullstack-react",
+      "tech:create-react-app",
+    ]);
+    expect(result.total).toBe(2);
+  });
 });

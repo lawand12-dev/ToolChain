@@ -54,6 +54,7 @@ export type DependencyCheck = {
   license_spdx: string | null;
   max_cvss: number | null;
   advisories: { id: string; severity: string; cvss_score: number | null }[] | null;
+  advisories_checked_at: string | null;
   eol_majors: string[];
   lifecycle_status: string | null;
   maintenance_risk: "low" | "medium" | "high" | "unknown";
@@ -199,6 +200,7 @@ function matchKeys(record: CatalogRecord): Set<string> {
   }
   add(record.external_ids?.npm_package);
   add(record.external_ids?.pypi_package);
+  add(record.external_ids?.crates_crate);
   return keys;
 }
 
@@ -278,9 +280,14 @@ function isCopyleftSpdx(spdx: string): boolean {
 
 function summarizeAdvisories(
   record: CatalogRecord,
-): Pick<DependencyCheck, "advisories" | "max_cvss"> {
-  const advisories = record.security?.advisories ?? [];
-  if (advisories.length === 0) return { advisories: null, max_cvss: null };
+): Pick<DependencyCheck, "advisories" | "max_cvss" | "advisories_checked_at"> {
+  const checkedAt = record.security?.advisories_checked_at ?? null;
+  const raw = record.security?.advisories;
+  const advisories = Array.isArray(raw) ? raw : [];
+  if (advisories.length === 0) {
+    if (checkedAt) return { advisories: [], max_cvss: 0, advisories_checked_at: checkedAt };
+    return { advisories: null, max_cvss: null, advisories_checked_at: null };
+  }
   const scores = advisories
     .map((a) => a.cvss_score)
     .filter((s): s is number => typeof s === "number");
@@ -300,6 +307,7 @@ function summarizeAdvisories(
   return {
     advisories: sorted,
     max_cvss: scores.length > 0 ? Math.max(...scores) : null,
+    advisories_checked_at: checkedAt,
   };
 }
 
@@ -404,6 +412,7 @@ function unresolvedCheck(
       license_spdx: null,
       max_cvss: null,
       advisories: null,
+      advisories_checked_at: null,
       eol_majors: [],
       lifecycle_status: null,
       maintenance_risk: "unknown",
@@ -428,6 +437,7 @@ function unresolvedCheck(
     license_spdx: null,
     max_cvss: null,
     advisories: null,
+    advisories_checked_at: null,
     eol_majors: [],
     lifecycle_status: null,
     maintenance_risk: "unknown",
@@ -448,7 +458,11 @@ function checkResolved(
   const versionMajor = versionRaw ? extractMajorVersion(versionRaw) : null;
   const tracked = record.versions?.tracked_majors ?? [];
   const eolMajors = tracked.filter((m) => m.status === "eol").map((m) => m.major);
-  const { advisories, max_cvss: maxCvss } = summarizeAdvisories(record);
+  const {
+    advisories,
+    max_cvss: maxCvss,
+    advisories_checked_at: advisoriesCheckedAt,
+  } = summarizeAdvisories(record);
   const spdxRaw = record.license?.spdx ?? null;
   const spdx = spdxRaw?.trim() ? spdxRaw.trim() : null;
   const deprecatedLabel = deprecatedStatusLabel(record);
@@ -583,6 +597,7 @@ function checkResolved(
     license_spdx: spdx,
     max_cvss: maxCvss,
     advisories,
+    advisories_checked_at: advisoriesCheckedAt,
     eol_majors: eolMajors,
     lifecycle_status: lifecycleStatus,
     maintenance_risk: maintenanceRiskFor(record, new Date(nowTime)),
