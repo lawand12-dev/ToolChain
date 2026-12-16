@@ -35,6 +35,7 @@ import {
   getCollectionTool,
   getCompatibilityTool,
   getDocsHandoffTool,
+  getEcosystemTool,
   getPlaybookTool,
   getResource,
   getResources,
@@ -388,6 +389,10 @@ export function registerTools(
         facets: z.boolean().optional(),
         language: z.string().optional(),
         platform: z.string().optional(),
+        ecosystem: z.string().optional(),
+        runtime_target: z.string().optional(),
+        has_official_mcp: z.boolean().optional(),
+        supports_write: z.boolean().optional(),
         pricing_model: z.string().optional(),
         open_source: z.boolean().optional(),
         self_hostable: z.boolean().optional(),
@@ -424,6 +429,10 @@ export function registerTools(
         facets: args.facets,
         language: args.language,
         platform: args.platform,
+        ecosystem: args.ecosystem,
+        runtimeTarget: args.runtime_target,
+        hasOfficialMcp: args.has_official_mcp,
+        supportsWrite: args.supports_write,
         pricingModel: args.pricing_model,
         openSource: args.open_source,
         selfHostable: args.self_hostable,
@@ -482,10 +491,12 @@ export function registerTools(
     "get_resource",
     {
       description:
-        "One resource by id. detail: summary (default), sections, section, spec, delta, full.",
+        "One resource by id. detail: summary (default), sections, section, spec, delta, decision, full.",
       inputSchema: {
         id: z.string().max(200),
-        detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
+        detail: z
+          .enum(["summary", "sections", "section", "spec", "delta", "decision", "full"])
+          .optional(),
         section: z.string().optional(),
         known_section_hashes: z.record(z.string(), z.string()).optional(),
         software_version: z.string().optional(),
@@ -532,7 +543,9 @@ export function registerTools(
       description: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
       inputSchema: {
         ids: z.array(z.string().max(200)).min(1).max(10),
-        detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
+        detail: z
+          .enum(["summary", "sections", "section", "spec", "delta", "decision", "full"])
+          .optional(),
         known_section_hashes: z.record(z.string(), z.string()).optional(),
         section: z.string().optional(),
         fields: z.array(z.string()).optional(),
@@ -584,6 +597,7 @@ export function registerTools(
       inputSchema: {
         ids: z.array(z.string().max(200)).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
+        format: z.enum(["json", "human"]).optional(),
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -592,7 +606,7 @@ export function registerTools(
     },
     async (args) => {
       const out = withState(
-        { ...compareResourcesTool(source, args.ids, args.dimensions) },
+        { ...compareResourcesTool(source, args.ids, args.dimensions, { format: args.format }) },
         args.state,
       );
       return { ...finish(out, catalog, args.max_tokens) };
@@ -677,6 +691,8 @@ export function registerTools(
       inputSchema: {
         description: z.string(),
         languages: z.array(z.string()).optional(),
+        ecosystem: z.string().optional(),
+        runtime_target: z.string().optional(),
         deployment: z.string().optional(),
         requirements: z.array(z.string()).optional(),
         constraints: z.array(z.string()).optional(),
@@ -693,6 +709,8 @@ export function registerTools(
         {
           description: args.description,
           languages: args.languages,
+          ecosystem: args.ecosystem,
+          runtime_target: args.runtime_target,
           deployment: args.deployment,
           requirements: args.requirements,
           constraints: args.constraints,
@@ -1191,6 +1209,29 @@ export function registerTools(
       const out = auditProjectManifestTool(source, inputs, { only: args.only });
       return {
         ...finish(out, catalog, args.max_tokens),
+      };
+    },
+  );
+
+  registerTool(
+    "get_ecosystem",
+    {
+      description: "Ecosystem-scoped tool map grouped by subcategory (rust, python, go, js/ts).",
+      inputSchema: {
+        ecosystem: z.string().max(80),
+        include_polyglot: z.boolean().optional(),
+        limit_per_layer: z.number().int().min(1).max(20).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = getEcosystemTool(source, args.ecosystem, {
+        includePolyglot: args.include_polyglot,
+        limitPerLayer: args.limit_per_layer,
+      });
+      return {
+        ...(out.found === false ? renderErrorPayload(out) : finish(out, catalog, args.max_tokens)),
       };
     },
   );

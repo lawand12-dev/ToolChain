@@ -30,6 +30,10 @@ export type SearchFilters = {
   facets?: boolean;
   language?: string;
   platform?: string;
+  ecosystem?: string;
+  runtimeTarget?: string;
+  hasOfficialMcp?: boolean;
+  supportsWrite?: boolean;
   licenseSpdx?: string;
   pricingModel?: string;
   selfHostable?: boolean;

@@ -6,7 +6,12 @@
  * edges, so merge in `version_constraint` when only the legacy field has it.
  * This single derivation keeps every transport and backend byte-identical.
  */
-import type { CatalogRecord, Compatibility } from "@toolchain-run/catalog-schema";
+import type { CatalogRecord, Compatibility, Relation } from "@toolchain-run/catalog-schema";
+
+export const SYMMETRIC_RELATIONS: ReadonlySet<Relation> = new Set<Relation>([
+  "alternative_to",
+  "incompatible_with",
+]);
 
 // Records are treated as immutable, so the derived edges for a given record
 // object never change; cache them instead of re-mapping and re-scanning the
@@ -33,4 +38,57 @@ export function recordEdges(record: CatalogRecord): Compatibility[] {
         });
   edgesCache.set(record, result);
   return [...result];
+}
+
+/**
+ * Auto-materialize symmetric reverse edges (`alternative_to`,
+ * `incompatible_with`) across a catalog record array without mutating inputs.
+ * Authoring `A alternative_to B` automatically surfaces `B alternative_to A`
+ * with swapped version ranges if not already explicitly authored on B.
+ */
+export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogRecord[] {
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const additions = new Map<string, Compatibility[]>();
+
+  for (const source of records) {
+    for (const edge of recordEdges(source)) {
+      if (!SYMMETRIC_RELATIONS.has(edge.relation)) continue;
+      if (edge.target_id === source.id) continue;
+      const target = byId.get(edge.target_id);
+      if (!target) continue;
+      const existingOnTarget = recordEdges(target);
+      const pendingOnTarget = additions.get(target.id) ?? [];
+      const alreadyPresent =
+        existingOnTarget.some((e) => e.target_id === source.id && e.relation === edge.relation) ||
+        pendingOnTarget.some((e) => e.target_id === source.id && e.relation === edge.relation);
+      if (alreadyPresent) continue;
+
+      const reversed: Compatibility = {
+        target_id: source.id,
+        relation: edge.relation,
+        source_version_range: edge.target_version_range ?? null,
+        target_version_range: edge.source_version_range ?? null,
+        version_constraint: edge.target_version_range ?? edge.source_version_range ?? null,
+        conditions: edge.conditions ?? null,
+        status: edge.status,
+        evidence_ids: [...(edge.evidence_ids ?? [])],
+      };
+      additions.set(target.id, [...pendingOnTarget, reversed]);
+    }
+  }
+
+  if (additions.size === 0) return records;
+
+  return records.map((rec) => {
+    const extra = additions.get(rec.id);
+    if (!extra || extra.length === 0) return rec;
+    return {
+      ...rec,
+      relationships: [...(rec.relationships ?? []), ...extra],
+      profile: {
+        ...rec.profile,
+        compatibility: [...(rec.profile?.compatibility ?? []), ...extra],
+      },
+    };
+  });
 }

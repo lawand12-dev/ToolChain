@@ -61,7 +61,7 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 | ---------------------------------------------------------------- | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | M0: Fix live MCP bugs caught in testing                          | done    | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
 | M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | done    | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
-| M2: Typed & Symmetric Relationship Graph Engine                  | pending | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
+| M2: Typed & Symmetric Relationship Graph Engine                  | done    | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
 | M3: `product-gtm-operations` Taxonomy & Seed Cluster             | pending | 2027-01-15 | Add 10th category + 8 subcategories; author flagship workspace & GTM clusters with competitors and MCP links                            |
 | M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | pending | 2027-01-22 | Add/enrich decision tool, `.toolchain.json` policy-as-code, pairwise stack conflict audit, retrieval evals, and token budget benchmarks |
 
@@ -116,17 +116,17 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ### Phase 2 — Upgraded Typed, Symmetric & Ecosystem-Scoped Relationship Graph
 
-- [ ] Add strict ecosystem boundary fields to `knowledge/schemas/resource.base.schema.json` (separating _what language a tool is written in_ from _which ecosystem it serves_):
+- [x] Add strict ecosystem boundary fields to `knowledge/schemas/resource.base.schema.json` (separating _what language a tool is written in_ from _which ecosystem it serves_):
   - `target_ecosystems`: controlled array enum (`"javascript-typescript"`, `"rust"`, `"python"`, `"go"`, `"jvm"`, `"dotnet"`, `"swift"`, `"kotlin"`, `"dart-flutter"`, `"php"`, `"ruby"`, `"c-cpp"`, `"polyglot"`). Example: `uv` is written in Rust (`languages: ["Rust"]`) but serves Python (`target_ecosystems: ["python"]`); `npm` serves only `["javascript-typescript"]` and is hard-blocked from Rust stack suggestions; `postgresql` and `docker` serve `["polyglot"]`.
   - `manifest_file`: `"package.json" | "Cargo.toml" | "pyproject.toml" | "go.mod" | "pom.xml" | "pubspec.yaml" | "Gemfile" | "composer.json" | "none"`.
-- [ ] Expand `relationships[].relation` enum in `resource.base.schema.json`:
+- [x] Expand `relationships[].relation` enum in `resource.base.schema.json`:
   - Keep: `requires`, `works_with`, `integrates_with`, `alternative_to`, `supersedes`, `incompatible_with`
   - Add: `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, `migrates_from`, `belongs_to_ecosystem`
-- [ ] Add hard ecosystem enforcement in `search_resources`, `select_stack`, `check_dependencies`, and `prepare_project_blueprint` (plus a dedicated `get_ecosystem` query):
+- [x] Add hard ecosystem enforcement in `search_resources`, `select_stack`, `check_dependencies`, and `prepare_project_blueprint` (plus a dedicated `get_ecosystem` query):
   - Filtering by `ecosystem: "rust"` returns only `rust` + `polyglot` tools grouped by layer (web frameworks, async runtimes, ORMs/SQL, serialization, CLI/TUI, package manager `cargo`, linters) and never leaks JS/Python tools like `npm` or `pytest`.
-- [ ] Update `scripts/build-sqlite.mjs` and `scripts/build-catalog.ts` to auto-materialize symmetric reverse edges for `alternative_to` and `incompatible_with` (so authoring `A alternative_to B` with switch conditions automatically surfaces on both `A` and `B` without duplicate hand-editing) and index `target_ecosystems` in SQLite.
-- [ ] Add referential integrity validation in `scripts/validate-references.ts` ensuring every `controlled_by_mcp` target is a valid `mcp:*` record, every `agent_access.mcp_server_id` mirrors a `controlled_by_mcp` edge, and `target_ecosystems` matches `external_ids` (`crates_crate` implies `rust`, `npm_package` implies `javascript-typescript`, `pypi_package` implies `python`).
-- [ ] Add `evaluate_tool` (or extend `get_resource` with `detail: "decision"`) and a human-readable CLI/Markdown decision brief (`catalog compare tech:linear tech:jira --format human`):
+- [x] Update `scripts/build-sqlite.mjs` and `scripts/build-catalog.ts` to auto-materialize symmetric reverse edges for `alternative_to` and `incompatible_with` (so authoring `A alternative_to B` with switch conditions automatically surfaces on both `A` and `B` without duplicate hand-editing) and index `target_ecosystems` in SQLite.
+- [x] Add referential integrity validation in `scripts/validate-references.ts` ensuring every `controlled_by_mcp` target is a valid `mcp:*` record, every `agent_access.mcp_server_id` mirrors a `controlled_by_mcp` edge, and `target_ecosystems` matches `external_ids` (`crates_crate` implies `rust`, `npm_package` implies `javascript-typescript`, `pypi_package` implies `python`).
+- [x] Add `evaluate_tool` (or extend `get_resource` with `detail: "decision"`) and a human-readable CLI/Markdown decision brief (`catalog compare tech:linear tech:jira --format human`):
   - For **agents:** compact JSON dossier with core facts, `agent_access`, `target_ecosystems`, linked MCP/CLI/Skills, competitors, `avoid_when`, and playbooks.
   - For **humans:** clean executive/team brief contrasting team-size fit, admin overhead, learning curve, pricing traps (`sso_tax`, `seat_tier_cliff`), bidirectional _"Choose A over B when... / Choose B over A when..."_ switch rules, official importers, and explicit unknowns.
 

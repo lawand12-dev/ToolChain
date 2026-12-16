@@ -25,6 +25,7 @@ import {
   fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
+  formatHumanComparisonBrief,
   isPerfectTier,
   PERFECT_TIERS,
   parseRepoPolicy,
@@ -456,7 +457,8 @@ program
   .command("compare")
   .description("Compare 2 to 5 resources side by side without declaring a winner")
   .argument("<ids...>")
-  .action((ids: string[]) => {
+  .option("--format <fmt>", "Output format: json or human", "json")
+  .action((ids: string[], opts: { format?: string }) => {
     if (ids.length < 2 || ids.length > 5) {
       process.stderr.write(`compare expects 2 to 5 ids, got ${ids.length}\n`);
       process.exitCode = 1;
@@ -473,6 +475,10 @@ program
         `compare needs at least 2 known ids; missing: ${missing.join(", ") || "none"}\n`,
       );
       process.exitCode = 1;
+      return;
+    }
+    if (opts.format === "human") {
+      out(formatHumanComparisonBrief(knownRecords, [...knownIds]));
       return;
     }
     out(

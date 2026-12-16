@@ -12,6 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
+import { materializeSymmetricEdges } from "@toolchain-run/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
@@ -585,15 +586,16 @@ function main(): void {
     }
   }
 
-  outRecords.sort((a, b) => a.id.localeCompare(b.id));
+  const materialized = materializeSymmetricEdges(outRecords);
+  materialized.sort((a, b) => a.id.localeCompare(b.id));
   mkdirSync("generated", { recursive: true });
-  writeFileSync(OUT_JSON, `${JSON.stringify(outRecords, null, 2)}\n`);
-  writeIndexes(taxonomy, outRecords, collections, playbooks);
-  generateCategoryReadmes(taxonomy, outRecords);
-  generateRootCatalogMd(taxonomy, outRecords, collections, playbooks);
+  writeFileSync(OUT_JSON, `${JSON.stringify(materialized, null, 2)}\n`);
+  writeIndexes(taxonomy, materialized, collections, playbooks);
+  generateCategoryReadmes(taxonomy, materialized);
+  generateRootCatalogMd(taxonomy, materialized, collections, playbooks);
 
   process.stdout.write(
-    `Built ${outRecords.length} canonical resources + ${playbooks.length} problem playbooks -> ${OUT_JSON}, ${INDEXES_DIR}/ (8 indexes), CATALOG.md, and ${taxonomy.categories.length} category READMEs\n`,
+    `Built ${materialized.length} canonical resources + ${playbooks.length} problem playbooks -> ${OUT_JSON}, ${INDEXES_DIR}/ (8 indexes), CATALOG.md, and ${taxonomy.categories.length} category READMEs\n`,
   );
 }
 

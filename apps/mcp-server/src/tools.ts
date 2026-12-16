@@ -26,7 +26,10 @@ import {
   conflictsFor,
   contextPack,
   evaluateDependencyProposals,
+  evaluateToolDecision,
   findDependencyPath,
+  formatHumanComparisonBrief,
+  getEcosystemView,
   getVersionDelta,
   maintenanceRiskFor,
   neverUseFor,
@@ -70,6 +73,10 @@ export type SearchArgs = {
   facets?: boolean;
   language?: string;
   platform?: string;
+  ecosystem?: string;
+  runtimeTarget?: string;
+  hasOfficialMcp?: boolean;
+  supportsWrite?: boolean;
   pricingModel?: string;
   openSource?: boolean;
   selfHostable?: boolean;
@@ -80,7 +87,7 @@ export type SearchArgs = {
 };
 
 export type GetResourceOpts = {
-  detail?: "summary" | "sections" | "section" | "spec" | "delta" | "full";
+  detail?: "summary" | "sections" | "section" | "spec" | "delta" | "decision" | "full";
   knownSectionHashes?: Record<string, string>;
   section?: string;
   softwareVersion?: string;
@@ -363,6 +370,10 @@ export function searchFilterHash(args: SearchArgs): string {
     excludeAdvisorySeverity: args.excludeAdvisorySeverity ?? null,
     language: args.language ?? null,
     platform: args.platform ?? null,
+    ecosystem: args.ecosystem ?? null,
+    runtimeTarget: args.runtimeTarget ?? null,
+    hasOfficialMcp: args.hasOfficialMcp ?? null,
+    supportsWrite: args.supportsWrite ?? null,
     pricingModel: args.pricingModel ?? null,
     openSource: args.openSource ?? null,
     selfHostable: args.selfHostable ?? null,
@@ -396,6 +407,10 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     facets: args.facets,
     language: args.language,
     platform: args.platform,
+    ecosystem: args.ecosystem,
+    runtimeTarget: args.runtimeTarget,
+    hasOfficialMcp: args.hasOfficialMcp,
+    supportsWrite: args.supportsWrite,
     pricingModel: args.pricingModel,
     openSource: args.openSource,
     selfHostable: args.selfHostable,
@@ -665,6 +680,15 @@ export function getResource(
     };
   }
 
+  if (opts.detail === "decision") {
+    const dossier = evaluateToolDecision(source.records, rec.id);
+    return {
+      ...baseMeta,
+      dossier,
+      available_sections: availableSections,
+    };
+  }
+
   if (opts.detail !== "full") {
     return {
       ...baseMeta,
@@ -699,7 +723,7 @@ export function getResources(
   source: CatalogSource,
   ids: string[],
   opts: {
-    detail?: "summary" | "sections" | "section" | "spec" | "delta" | "full";
+    detail?: "summary" | "sections" | "section" | "spec" | "delta" | "decision" | "full";
     section?: string;
     knownSectionHashes?: Record<string, string>;
     includeEvidence?: boolean;
@@ -736,7 +760,12 @@ const IDENTITY_DIMENSIONS = new Set(["name", "kind", "primary_category"]);
  * dimension name appears once, and prose (`_body`, `_sections`, evidence
  * bodies) never ships. Comparison needs facts, not documentation.
  */
-export function compareResourcesTool(source: CatalogSource, ids: string[], dimensions?: string[]) {
+export function compareResourcesTool(
+  source: CatalogSource,
+  ids: string[],
+  dimensions?: string[],
+  opts: { format?: "json" | "human" } = {},
+) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
   const known = resolved.filter((id) => source.records.some((r) => r.id === id));
   const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
@@ -823,8 +852,30 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
     })),
     revisit_triggers: revisitTriggersFor(result.records),
     ...(thin.length > 0 ? { thin_coverage: thin } : {}),
+    ...(opts.format === "human"
+      ? { human_brief: formatHumanComparisonBrief(source.records, result.ids) }
+      : {}),
     note: "No winner is declared; the caller decides. Values are aligned with `ids`.",
   };
+}
+
+/** Ecosystem-scoped tool map grouped by architecture layer with strict boundaries. */
+export function getEcosystemTool(
+  source: CatalogSource,
+  ecosystem: string,
+  opts: { includePolyglot?: boolean; limitPerLayer?: number } = {},
+) {
+  const view = getEcosystemView(source.records, ecosystem, opts);
+  if (!view) {
+    return {
+      found: false as const,
+      ecosystem,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `unknown ecosystem: ${ecosystem}`,
+      note: "Pass a canonical ecosystem such as rust, javascript-typescript, python, go, jvm, dotnet, swift, kotlin, dart-flutter, php, ruby, c-cpp, or polyglot.",
+    };
+  }
+  return { found: true as const, ...view };
 }
 
 const COMPAT_RELATION_PRIORITY: Record<string, number> = {

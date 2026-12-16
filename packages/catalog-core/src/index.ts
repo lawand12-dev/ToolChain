@@ -54,7 +54,17 @@ export type {
 export { contextPack } from "./context-pack.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
-export { recordEdges } from "./edges.js";
+export type { EcosystemSummary, EcosystemToolCard } from "./ecosystems.js";
+export {
+  getEcosystemView,
+  inferRecordEcosystems,
+  matchesEcosystem,
+  normalizeEcosystemSlug,
+  TARGET_ECOSYSTEMS,
+} from "./ecosystems.js";
+export { materializeSymmetricEdges, recordEdges, SYMMETRIC_RELATIONS } from "./edges.js";
+export type { CompetitorLink, ToolDecisionDossier } from "./evaluate.js";
+export { evaluateToolDecision, formatHumanComparisonBrief } from "./evaluate.js";
 export { filterResources, maxAdvisorySeverity } from "./filter.js";
 export type {
   DependencyCheck,

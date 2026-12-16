@@ -1,3 +1,4 @@
+import { matchesEcosystem } from "./ecosystems.js";
 import type { CatalogRecord, SearchFilters } from "./types.js";
 
 function eqCI(a: string, b: string): boolean {
@@ -145,6 +146,24 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
       if (!includesCI(plats, filters.platform)) return false;
     }
 
+    if (filters.ecosystem) {
+      if (!matchesEcosystem(r, filters.ecosystem)) return false;
+    }
+
+    if (filters.runtimeTarget) {
+      const targets = r.runtime_targets ?? [];
+      if (targets.length === 0 || !includesCI(targets, filters.runtimeTarget)) return false;
+    }
+
+    if (filters.hasOfficialMcp === true) {
+      if (r.agent_access?.mcp_official !== true) return false;
+    }
+
+    if (filters.supportsWrite === true) {
+      const caps = r.agent_access?.agent_capabilities ?? [];
+      if (!caps.includes("write")) return false;
+    }
+
     if (filters.licenseSpdx) {
       const spdx = r.license?.spdx ?? null;
       if (!spdx || !eqCI(spdx, filters.licenseSpdx)) return false;
@@ -176,6 +195,7 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
 
     if (filters.selfHostable === true) {
       const selfHosted =
+        r.lock_in?.self_hostable === true ||
         r.categories.includes("self-hostable") ||
         r.categories.includes("self-hosted") ||
         (r.tags ?? []).includes("self-hosted") ||

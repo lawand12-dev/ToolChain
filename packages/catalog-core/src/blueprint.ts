@@ -6,6 +6,7 @@ import {
   toCandidate,
   tokenize,
 } from "./blueprint-layers.js";
+import { matchesEcosystem } from "./ecosystems.js";
 import type { StackConflict } from "./impact.js";
 import { detectStackConflicts } from "./impact.js";
 
@@ -13,6 +14,8 @@ export type BlueprintRequest = {
   description: string;
   requirements?: string[];
   languages?: string[];
+  ecosystem?: string;
+  runtime_target?: string;
   deployment?: string;
   constraints?: string[];
   existing_stack?: string[];
@@ -154,7 +157,19 @@ export function prepareProjectBlueprint(
     if (match) existingIds.add(match.id);
   }
 
-  const eligible = records.filter((r) => passesConstraints(r, constraints));
+  const eligible = records.filter((r) => {
+    if (!passesConstraints(r, constraints)) return false;
+    if (request.ecosystem && !matchesEcosystem(r, request.ecosystem)) return false;
+    if (
+      request.runtime_target &&
+      r.runtime_targets &&
+      r.runtime_targets.length > 0 &&
+      !r.runtime_targets.some((rt) => rt.toLowerCase() === request.runtime_target?.toLowerCase())
+    ) {
+      return false;
+    }
+    return true;
+  });
   const detectedSignals: string[] = [];
 
   const isFullstackRequest =

@@ -131,12 +131,14 @@ function main(): void {
   const knownTags = new Set(tagsFile.tags.map((t) => t.slug));
 
   const ids = new Set<string>();
+  const kindById = new Map<string, string>();
   const seenPurls = new Map<string, string>();
   const seenMcpNames = new Map<string, string>();
 
   for (const r of records) {
     if (ids.has(r.id)) problems.push(`duplicate id: ${r.id}`);
     ids.add(r.id);
+    kindById.set(r.id, r.kind);
 
     const purl = r.external_ids?.purl;
     if (purl) {
@@ -194,6 +196,52 @@ function main(): void {
     for (const rel of r.relationships ?? []) {
       if (!ids.has(rel.target_id)) {
         problems.push(`${r.id}: relationship target_id "${rel.target_id}" does not exist`);
+      } else if (rel.relation === "controlled_by_mcp") {
+        if (!rel.target_id.startsWith("mcp:") || kindById.get(rel.target_id) !== "mcp_server") {
+          problems.push(
+            `${r.id}: controlled_by_mcp target "${rel.target_id}" must be a valid mcp:* mcp_server record`,
+          );
+        }
+      }
+    }
+
+    const accessMcpId = r.agent_access?.mcp_server_id;
+    if (accessMcpId) {
+      if (!ids.has(accessMcpId) || kindById.get(accessMcpId) !== "mcp_server") {
+        problems.push(
+          `${r.id}: agent_access.mcp_server_id "${accessMcpId}" must reference an existing mcp_server record`,
+        );
+      } else if (
+        !(r.relationships ?? []).some(
+          (rel) => rel.relation === "controlled_by_mcp" && rel.target_id === accessMcpId,
+        )
+      ) {
+        problems.push(
+          `${r.id}: agent_access.mcp_server_id "${accessMcpId}" must mirror a controlled_by_mcp relationship edge`,
+        );
+      }
+    }
+
+    if (r.target_ecosystems && r.target_ecosystems.length > 0) {
+      const ecos = new Set(r.target_ecosystems);
+      if (r.external_ids?.crates_crate && !ecos.has("rust") && !ecos.has("polyglot")) {
+        problems.push(
+          `${r.id}: external_ids.crates_crate requires "rust" or "polyglot" in target_ecosystems`,
+        );
+      }
+      if (
+        r.external_ids?.npm_package &&
+        !ecos.has("javascript-typescript") &&
+        !ecos.has("polyglot")
+      ) {
+        problems.push(
+          `${r.id}: external_ids.npm_package requires "javascript-typescript" or "polyglot" in target_ecosystems`,
+        );
+      }
+      if (r.external_ids?.pypi_package && !ecos.has("python") && !ecos.has("polyglot")) {
+        problems.push(
+          `${r.id}: external_ids.pypi_package requires "python" or "polyglot" in target_ecosystems`,
+        );
       }
     }
 
