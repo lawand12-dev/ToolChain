@@ -107,4 +107,56 @@ describe("evaluateToolDecision & formatHumanComparisonBrief", () => {
     expect(brief).toContain("sso_tax");
     expect(brief).toContain("dedicated_admin");
   });
+
+  it("covers null lookup, incompatible_with edges, controlled_by_mcp fallback, unknowns, and empty comparison", () => {
+    expect(evaluateToolDecision([linear], "tech:missing")).toBeNull();
+    expect(formatHumanComparisonBrief([linear], ["tech:missing"])).toBe(
+      "No matching catalog records found for comparison.",
+    );
+
+    const toolA = makeTestRecord({
+      id: "tech:tool-a",
+      name: "ToolA",
+      unknowns: ["Enterprise SLA not publicly listed."],
+      human_fit: { migration_notes: "Manual CSV import only.", migration_effort: "high" },
+      relationships: [
+        {
+          target_id: "tech:tool-b",
+          relation: "incompatible_with",
+          status: "verified",
+          conditions: "Conflicts on port 8080.",
+          evidence_ids: ["ev-001"],
+        },
+        {
+          target_id: "mcp:linear",
+          relation: "controlled_by_mcp",
+          status: "verified",
+          evidence_ids: ["ev-001"],
+        },
+      ],
+    });
+    const toolB = makeTestRecord({
+      id: "tech:tool-b",
+      name: "ToolB",
+      lock_in: { level: "low", self_hostable: true, export_formats: [] },
+      fit: {
+        use_when: [],
+        avoid_when: [],
+        tradeoffs: [{ statement: "Minimal defaults.", evidence_ids: ["ev-001"] }],
+      },
+    });
+
+    const dossierA = evaluateToolDecision([toolA, toolB, linearMcp], "tech:tool-a");
+    expect(dossierA?.incompatible_with[0]?.id).toBe("tech:tool-b");
+    expect(dossierA?.linked_mcp_server?.id).toBe("mcp:linear");
+
+    const dossierB = evaluateToolDecision([toolA, toolB, linearMcp], "tech:tool-b");
+    expect(dossierB?.incompatible_with[0]?.id).toBe("tech:tool-a");
+
+    const brief = formatHumanComparisonBrief([toolA, toolB], ["tech:tool-a", "tech:tool-b"]);
+    expect(brief).toContain("No verified `use_when` statements recorded yet.");
+    expect(brief).toContain("## Explicit Unknowns");
+    expect(brief).toContain("ToolA: Enterprise SLA not publicly listed.");
+    expect(brief).toContain("Manual CSV import only.");
+  });
 });
