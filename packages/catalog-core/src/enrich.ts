@@ -6,9 +6,14 @@
  * version-scoped OSV security advisories without mutating inputs or
  * overwriting hand-authored values.
  */
-import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
+import type {
+  AiCodingFit,
+  CatalogRecord,
+  Compatibility,
+  RuntimeTarget,
+} from "@toolchain-run/catalog-schema/types";
 import { inferManifestFile, inferRecordEcosystems } from "./ecosystems.js";
-import { deriveMcpControlLinks, materializeSymmetricEdges } from "./edges.js";
+import { deriveMcpControlLinks, materializeSymmetricEdges, recordEdges } from "./edges.js";
 
 export type CatalogAdvisory = NonNullable<
   NonNullable<CatalogRecord["security"]>["advisories"]
@@ -28,19 +33,55 @@ export type OsvAdvisoryIndex = {
   records: Record<string, OsvHydrationRecord>;
 };
 
+export type TrapIntelligenceEntry = {
+  source_url: string;
+  runtime_targets?: RuntimeTarget[];
+  requires_native_build?: boolean;
+  ai_coding_fit?: AiCodingFit;
+  incompatible_with?: { target_id: string; conditions?: string }[];
+};
+
+export type TrapIntelligenceIndex = {
+  schema_version?: string;
+  observed_at?: string;
+  records: Record<string, TrapIntelligenceEntry>;
+};
+
+export type McpHealthEntry = {
+  remote_url: string;
+  health_status: "healthy" | "degraded" | "broken" | "auth_gated_untested" | "unknown";
+  auth_required: boolean | null;
+  verification_method: "static_only" | "handshake_only" | "live_tool_call";
+  last_health_check_at: string;
+  approved_definition_hash?: string | null;
+  tool_count?: number | null;
+  latency_ms?: number | null;
+};
+
+export type McpHealthIndex = {
+  schema_version?: string;
+  generated_at?: string;
+  records: Record<string, McpHealthEntry>;
+};
+
 export type EnrichOptions = {
   osvIndex?: OsvAdvisoryIndex | null;
+  trapIndex?: TrapIntelligenceIndex | null;
+  mcpHealthIndex?: McpHealthIndex | null;
 };
 
 /**
  * Enrich records deterministically at build time.
- * Safe to run offline when `osvIndex` is omitted.
+ * Safe to run offline when optional indexes are omitted.
  */
 export function enrichCatalogRecords(
   records: CatalogRecord[],
   opts: EnrichOptions = {},
 ): CatalogRecord[] {
   const osvRecords = opts.osvIndex?.records ?? {};
+  const trapRecords = opts.trapIndex?.records ?? {};
+  const healthRecords = opts.mcpHealthIndex?.records ?? {};
+  const validIds = new Set(records.map((r) => r.id));
 
   const withDerived = records.map((rec) => {
     const targetEcosystems =
@@ -68,11 +109,88 @@ export function enrichCatalogRecords(
       };
     }
 
+    const trap = trapRecords[rec.id];
+    let nextRuntimeTargets = rec.runtime_targets;
+    let nextAiCodingFit = rec.ai_coding_fit;
+    let nextRelationships = rec.relationships;
+    let nextCompat = rec.profile?.compatibility;
+
+    if (trap) {
+      if (!nextRuntimeTargets?.length && trap.runtime_targets?.length) {
+        nextRuntimeTargets = [...trap.runtime_targets];
+      }
+      if (!nextAiCodingFit && trap.ai_coding_fit) {
+        nextAiCodingFit = { ...trap.ai_coding_fit };
+      }
+      if (
+        trap.requires_native_build !== undefined &&
+        nextSecurity?.requires_native_build === undefined
+      ) {
+        nextSecurity = {
+          ...(nextSecurity ?? {}),
+          requires_native_build: trap.requires_native_build,
+        };
+      }
+      if (trap.incompatible_with?.length) {
+        const existing = recordEdges(rec);
+        const added: Compatibility[] = [];
+        for (const inc of trap.incompatible_with) {
+          if (!validIds.has(inc.target_id)) continue;
+          const dup = existing.some(
+            (e) => e.relation === "incompatible_with" && e.target_id === inc.target_id,
+          );
+          if (dup) continue;
+          added.push({
+            target_id: inc.target_id,
+            relation: "incompatible_with",
+            status: "verified",
+            version_constraint: null,
+            conditions: inc.conditions ?? null,
+            evidence_ids: [],
+          });
+        }
+        if (added.length > 0) {
+          nextRelationships = [...(nextRelationships ?? []), ...added];
+          nextCompat = [...(nextCompat ?? []), ...added];
+        }
+      }
+    }
+
+    let nextSpec = rec.spec;
+    const health = healthRecords[rec.id];
+    if (health) {
+      nextSpec = {
+        ...(rec.spec ?? {}),
+        remote_url: (rec.spec?.["remote_url"] as string | undefined) ?? health.remote_url,
+        health_status: health.health_status,
+        auth_required: health.auth_required,
+        verification_method: health.verification_method,
+        last_health_check_at: health.last_health_check_at,
+        ...(health.approved_definition_hash
+          ? { approved_definition_hash: health.approved_definition_hash }
+          : {}),
+        ...(health.tool_count !== undefined ? { live_tool_count: health.tool_count } : {}),
+        ...(health.latency_ms !== undefined ? { live_latency_ms: health.latency_ms } : {}),
+      };
+    }
+
     return {
       ...rec,
       target_ecosystems: targetEcosystems,
       ...(manifestFile ? { manifest_file: manifestFile } : {}),
+      ...(nextRuntimeTargets ? { runtime_targets: nextRuntimeTargets } : {}),
+      ...(nextAiCodingFit ? { ai_coding_fit: nextAiCodingFit } : {}),
       ...(nextSecurity ? { security: nextSecurity } : {}),
+      ...(nextSpec ? { spec: nextSpec } : {}),
+      ...(nextRelationships ? { relationships: nextRelationships } : {}),
+      ...(nextCompat
+        ? {
+            profile: {
+              ...rec.profile,
+              compatibility: nextCompat,
+            },
+          }
+        : {}),
     };
   });
 

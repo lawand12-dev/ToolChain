@@ -92,7 +92,15 @@ export {
   recordEdges,
   SYMMETRIC_RELATIONS,
 } from "./edges.js";
-export type { EnrichOptions, OsvAdvisoryIndex, OsvHydrationRecord } from "./enrich.js";
+export type {
+  EnrichOptions,
+  McpHealthEntry,
+  McpHealthIndex,
+  OsvAdvisoryIndex,
+  OsvHydrationRecord,
+  TrapIntelligenceEntry,
+  TrapIntelligenceIndex,
+} from "./enrich.js";
 export { enrichCatalogRecords } from "./enrich.js";
 export type { CompetitorLink, ToolDecisionDossier } from "./evaluate.js";
 export { evaluateToolDecision, formatHumanComparisonBrief } from "./evaluate.js";

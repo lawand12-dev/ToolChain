@@ -94,4 +94,54 @@ describe("Phase 2 deterministic enrichment & pin hygiene", () => {
     });
     expect(resolveMachinePin(rec)).toBe("8.5.4");
   });
+
+  it("hydrates trap intelligence (ai_coding_fit, runtime_targets, symmetric incompatible_with) and MCP health", () => {
+    const nextjs = makeTestRecord({ id: "tech:nextjs", name: "Next.js" });
+    const vite = makeTestRecord({ id: "tech:vite", name: "Vite" });
+    const mcp = makeTestRecord({ id: "mcp:example", kind: "mcp_server", name: "Example MCP" });
+
+    const out = enrichCatalogRecords([nextjs, vite, mcp], {
+      trapIndex: {
+        records: {
+          "tech:nextjs": {
+            source_url: "https://nextjs.org/docs",
+            runtime_targets: ["node", "vercel-edge"],
+            ai_coding_fit: {
+              api_stability: "churning",
+              llm_hallucination_traps: ["cookies() is async in Next.js 15+."],
+            },
+            incompatible_with: [{ target_id: "tech:vite", conditions: "Competing bundlers." }],
+          },
+        },
+      },
+      mcpHealthIndex: {
+        records: {
+          "mcp:example": {
+            remote_url: "https://example.com/mcp",
+            health_status: "healthy",
+            auth_required: false,
+            verification_method: "handshake_only",
+            last_health_check_at: "2026-12-16",
+            approved_definition_hash: "sha256:abc123",
+            tool_count: 5,
+            latency_ms: 42,
+          },
+        },
+      },
+    });
+
+    const outNext = out.find((r) => r.id === "tech:nextjs");
+    const outVite = out.find((r) => r.id === "tech:vite");
+    const outMcp = out.find((r) => r.id === "mcp:example");
+
+    expect(outNext?.ai_coding_fit?.llm_hallucination_traps?.[0]).toContain("async");
+    expect(outNext?.runtime_targets).toEqual(["node", "vercel-edge"]);
+    expect(
+      outVite?.relationships?.some(
+        (e) => e.relation === "incompatible_with" && e.target_id === "tech:nextjs",
+      ),
+    ).toBe(true);
+    expect(outMcp?.spec?.["health_status"]).toBe("healthy");
+    expect(outMcp?.spec?.["approved_definition_hash"]).toBe("sha256:abc123");
+  });
 });

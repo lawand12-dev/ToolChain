@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-12-16",
+  "description": "Primary-source-cited AI coding hallucination traps, runtime targets, native addon flags, and stack incompatibility edges hydrated at build time without overwriting hand-authored record fields.",
+  "records": {
+    "tech:nextjs": {
+      "source_url": "https://nextjs.org/docs/app/guides/upgrading",
+      "runtime_targets": ["node", "vercel-edge", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Next.js 15/16 made cookies(), headers(), draftMode(), params, and searchParams async; awaiting them is mandatory.",
+          "Do not mix Pages Router (pages/, getServerSideProps) with App Router (app/, Server Components) patterns in the same route.",
+          "fetch() requests are no longer cached by default since Next.js 15; opt in explicitly with cache: 'force-cache'."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:vite",
+          "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite."
+        },
+        {
+          "target_id": "tech:remix",
+          "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime."
+        },
+        {
+          "target_id": "tech:astro",
+          "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes."
+        },
+        {
+          "target_id": "tech:nuxt",
+          "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines."
+        }
+      ]
+    },
+    "tech:react": {
+      "source_url": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+      "runtime_targets": ["browser", "node", "bun", "deno", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "React 19 removed ReactDOM.render, defaultProps on function components, and legacy propTypes; use createRoot and JS default parameters.",
+          "useFormState from react-dom was renamed to useActionState from react in React 19.",
+          "forwardRef is no longer required in React 19; pass ref directly as a regular prop."
+        ]
+      }
+    },
+    "tech:react-router": {
+      "source_url": "https://reactrouter.com/upgrading/v6",
+      "runtime_targets": ["browser", "node", "bun", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "React Router v7+ consolidates react-router-dom into react-router; avoid importing legacy react-router-dom in v7/v8 apps.",
+          "Do not generate v5 Switch or component={...} props; use Routes and element={...} or framework route modules."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:nextjs",
+          "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app."
+        }
+      ]
+    },
+    "tech:tailwindcss": {
+      "source_url": "https://tailwindcss.com/docs/upgrade-guide",
+      "runtime_targets": ["browser", "node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Tailwind v4 replaced @tailwind base/components/utilities directives with @import 'tailwindcss'; and CSS-first @theme configuration.",
+          "Tailwind v4 dropped tailwind.config.js by default and moved PostCSS to @tailwindcss/postcss or @tailwindcss/vite."
+        ]
+      }
+    },
+    "tech:prisma": {
+      "source_url": "https://www.prisma.io/docs/orm/prisma-client/deployment/edge/overview",
+      "runtime_targets": ["node", "bun", "aws-lambda"],
+      "requires_native_build": false,
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Default Prisma binary query engine fails on Cloudflare Workers and Vercel Edge unless paired with a driver adapter or Prisma Accelerate.",
+          "Always run prisma generate after editing schema.prisma before typechecking."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate."
+        }
+      ]
+    },
+    "tech:drizzle-orm": {
+      "source_url": "https://orm.drizzle.team/docs/overview",
+      "runtime_targets": ["node", "bun", "deno", "cloudflare-workers", "vercel-edge", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Drizzle pgTable/sqliteTable third argument moved from returning an object to returning an array in Drizzle 0.36+.",
+          "Import driver-specific drizzle() from drizzle-orm/node-postgres, drizzle-orm/neon-http, or drizzle-orm/d1 — never mix drivers."
+        ]
+      }
+    },
+    "tech:zod": {
+      "source_url": "https://zod.dev/v4",
+      "runtime_targets": [
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "vercel-edge",
+        "browser",
+        "aws-lambda"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Zod v4 replaced z.string().email() method chaining recommendations with top-level z.email() and changed error customization from message/invalid_type_error to unified error parameter.",
+          "Zod v4 z.record() requires two arguments (keySchema, valueSchema) instead of single-argument v3 shorthand."
+        ]
+      }
+    },
+    "tech:typescript": {
+      "source_url": "https://www.typescriptlang.org/docs/",
+      "runtime_targets": ["node", "bun", "deno", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Under verbatimModuleSyntax / Node ESM, use explicit import type for type-only imports and matching .js extensions for NodeNext resolution.",
+          "TypeScript 5.8+ erasableSyntaxOnly forbids enums and parameter properties when running directly in Node type-stripping mode."
+        ]
+      }
+    },
+    "tech:vite": {
+      "source_url": "https://vite.dev/guide/migration.html",
+      "runtime_targets": ["node", "bun", "deno", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Client-exposed env vars must start with VITE_ and are read via import.meta.env, never process.env in browser code.",
+          "Do not install webpack loaders or babel-loader into a Vite project."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:webpack",
+          "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app."
+        }
+      ]
+    },
+    "tech:express": {
+      "source_url": "https://expressjs.com/en/guide/migrating-5.html",
+      "runtime_targets": ["node", "bun", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Express 5 removed app.del(), changed wildcard routes from '*' to '/*splat', and automatically forwards rejected async route promises to error middleware.",
+          "Express depends on Node http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers or Vercel Edge."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers."
+        }
+      ]
+    },
+    "tech:fastify": {
+      "source_url": "https://fastify.dev/docs/latest/Guides/Migration-Guide-V5/",
+      "runtime_targets": ["node", "bun", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Fastify v5 requires Node 20+ and drops callback-style listen(port, host, cb); pass options object fastify.listen({ port, host }).",
+          "Fastify relies on Node HTTP sockets and does not run directly on Cloudflare Workers Edge."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes."
+        }
+      ]
+    },
+    "tech:hono": {
+      "source_url": "https://hono.dev/docs/",
+      "runtime_targets": ["cloudflare-workers", "vercel-edge", "node", "bun", "deno", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Node.js requires @hono/node-server serve() adapter; exporting default app directly only works on Workers/Bun/Deno."
+        ]
+      }
+    },
+    "tech:better-auth": {
+      "source_url": "https://www.better-auth.com/docs/introduction",
+      "runtime_targets": ["node", "bun", "deno", "cloudflare-workers", "vercel-edge", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Server auth instance lives in auth.ts using betterAuth(), while browser client must import createAuthClient from better-auth/react or better-auth/client.",
+          "After enabling plugins (organization, twoFactor, passkey), regenerate and migrate database schema tables."
+        ]
+      }
+    },
+    "tech:better-sqlite3": {
+      "source_url": "https://github.com/WiseLibs/better-sqlite3",
+      "runtime_targets": ["node"],
+      "requires_native_build": true,
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "better-sqlite3 is a native C++ N-API addon requiring node-gyp/prebuilds; it cannot run in Cloudflare Workers, Vercel Edge, browser, or Bun (use bun:sqlite or node:sqlite instead)."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL."
+        }
+      ]
+    },
+    "tech:sharp": {
+      "source_url": "https://sharp.pixelplumbing.com/install",
+      "runtime_targets": ["node", "aws-lambda"],
+      "requires_native_build": true,
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "sharp links native libvips binaries per OS/arch/libc (glibc vs Alpine musl) and cannot execute on Cloudflare Workers or Vercel Edge."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates."
+        }
+      ]
+    },
+    "tech:bcrypt": {
+      "source_url": "https://github.com/kelektiv/node.bcrypt.js",
+      "runtime_targets": ["node"],
+      "requires_native_build": true,
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "bcrypt silently truncates passwords at 72 bytes and compiles a native C++ addon (fails on Edge/Workers/Alpine without build tools)."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM."
+        }
+      ]
+    },
+    "tech:vitest": {
+      "source_url": "https://vitest.dev/guide/migration.html",
+      "runtime_targets": ["node", "bun", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Do not import jest.* globals in Vitest; use vi.fn(), vi.spyOn(), and vi.mock() from 'vitest'."
+        ]
+      }
+    },
+    "tech:jest": {
+      "source_url": "https://jestjs.io/docs/ecmascript-modules",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Jest ESM support requires NODE_OPTIONS=--experimental-vm-modules and unstable_mockModule; CommonJS jest.mock hoisting fails in native ESM."
+        ]
+      }
+    },
+    "tech:playwright": {
+      "source_url": "https://playwright.dev/docs/intro",
+      "runtime_targets": ["node", "cpython", "jvm", "dotnet"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Always use web-first auto-waiting assertions (await expect(locator).toBeVisible()) instead of page.waitForTimeout() or deprecated page.$() handles."
+        ]
+      }
+    },
+    "tech:eslint": {
+      "source_url": "https://eslint.org/docs/latest/use/configure/migration-guide",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "ESLint v9+ defaults to flat config (eslint.config.mjs) and ignores legacy .eslintrc.json unless ESLINT_USE_FLAT_CONFIG=false."
+        ]
+      }
+    },
+    "tech:biome": {
+      "source_url": "https://biomejs.dev/guides/upgrade-to-biome-v2/",
+      "runtime_targets": ["native-binary", "node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Biome v2 replaced --apply with --write and moved files.ignore to files.includes with negated patterns ('!dist')."
+        ]
+      }
+    },
+    "tech:pydantic": {
+      "source_url": "https://docs.pydantic.dev/latest/migration/",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Pydantic v2 replaced .dict()/.json()/.parse_obj() with .model_dump()/.model_dump_json()/.model_validate().",
+          "Pydantic v2 replaced inner class Config with model_config = ConfigDict(...) and @validator with @field_validator."
+        ]
+      }
+    },
+    "tech:fastapi": {
+      "source_url": "https://fastapi.tiangolo.com/advanced/events/",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "@app.on_event('startup'/'shutdown') is deprecated; use @asynccontextmanager async def lifespan(app) instead.",
+          "Never run blocking synchronous DB/HTTP calls inside async def route handlers — either use def or async drivers."
+        ]
+      }
+    },
+    "tech:sqlalchemy": {
+      "source_url": "https://docs.sqlalchemy.org/en/20/changelog/migration_20.html",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "SQLAlchemy 2.0 replaced legacy session.query(Model) with select(Model) + session.execute()/scalars() and Mapped[]/mapped_column() annotations.",
+          "AsyncSession raises MissingGreenlet on implicit lazy loads; always use selectinload()/joinedload() or expire_on_commit=False."
+        ]
+      }
+    },
+    "tech:uv": {
+      "source_url": "https://docs.astral.sh/uv/",
+      "runtime_targets": ["native-binary", "cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Prefer uv add / uv run / uv sync (which manage pyproject.toml and uv.lock) over legacy uv pip install in managed projects."
+        ]
+      }
+    },
+    "tech:ruff": {
+      "source_url": "https://docs.astral.sh/ruff/",
+      "runtime_targets": ["native-binary", "cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Lint settings in pyproject.toml moved under [tool.ruff.lint] instead of top-level [tool.ruff] (select, ignore)."
+        ]
+      }
+    },
+    "tech:django": {
+      "source_url": "https://docs.djangoproject.com/en/stable/releases/",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "django.conf.urls.url() was removed; always use django.urls.path() or re_path().",
+          "CSRF_TRUSTED_ORIGINS requires explicit scheme (https://example.com) in Django 4+."
+        ]
+      }
+    },
+    "tech:langchain": {
+      "source_url": "https://python.langchain.com/docs/versions/migrating_chains/",
+      "runtime_targets": ["cpython", "node"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Legacy LLMChain, initialize_agent, and imports directly from langchain.chat_models are deprecated; use provider packages (langchain_openai/langchain_anthropic) and LangGraph."
+        ]
+      }
+    },
+    "tech:tokio": {
+      "source_url": "https://tokio.rs/tokio/tutorial",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Never hold a std::sync::MutexGuard across an .await point; use tokio::sync::Mutex or drop the lock before awaiting.",
+          "Enable explicit Cargo features (macros, rt-multi-thread) or features = ['full'] when using #[tokio::main]."
+        ]
+      }
+    },
+    "tech:axum": {
+      "source_url": "https://docs.rs/axum/latest/axum/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Axum 0.8 changed path parameter syntax from /:id and /*rest to /{id} and /{*rest}; old colon syntax panics at router creation.",
+          "axum::Server::bind was removed in 0.7+; bind a tokio::net::TcpListener and call axum::serve(listener, app)."
+        ]
+      }
+    },
+    "tech:actix-web": {
+      "source_url": "https://actix.rs/docs/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "App::new() factory closure runs once per worker thread; wrap shared mutable state in web::Data::new(...) outside HttpServer::new."
+        ]
+      }
+    },
+    "tech:serde": {
+      "source_url": "https://serde.rs/derive.html",
+      "runtime_targets": ["native-binary", "wasm"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "#[derive(Serialize, Deserialize)] requires serde = { version = '1', features = ['derive'] } in Cargo.toml."
+        ]
+      }
+    },
+    "tech:sqlx": {
+      "source_url": "https://github.com/launchbadge/sqlx",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Compile-time sqlx::query! macros require a live DATABASE_URL or checked-in .sqlx offline cache (cargo sqlx prepare)."
+        ]
+      }
+    },
+    "tech:gin": {
+      "source_url": "https://gin-gonic.com/docs/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Never pass *gin.Context directly into a spawned goroutine; call c.Copy() first to prevent data races."
+        ]
+      }
+    },
+    "tech:apollo-server": {
+      "source_url": "https://www.apollographql.com/docs/apollo-server/migration/",
+      "runtime_targets": ["node", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Apollo Server v4 reached EOL; use @apollo/server v5/v6 and @as-integrations/express5 instead of deprecated apollo-server-express."
+        ]
+      }
+    },
+    "tech:postgresql": {
+      "source_url": "https://www.postgresql.org/docs/current/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "PostgreSQL Row-Level Security (RLS) policies are bypassed by table owners unless FORCE ROW LEVEL SECURITY is enabled or queries run as a non-owner role.",
+          "Serverless functions exhaust direct Postgres connection limits fast; route through PgBouncer/pooler or HTTP driver."
+        ]
+      }
+    },
+    "tech:redis": {
+      "source_url": "https://redis.io/legal/licenses/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Redis 7.4+ / 8.x switched from BSD-3-Clause to dual RSALv2/SSPLv1 and AGPLv3; evaluate Valkey (BSD-3-Clause) if permissive licensing is required.",
+          "Standard TCP Redis clients (ioredis, node-redis) cannot open raw sockets on Cloudflare Workers/Vercel Edge without HTTP/REST proxies like Upstash."
+        ]
+      }
+    },
+    "tech:valkey": {
+      "source_url": "https://valkey.io/documentation/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Valkey is wire-compatible with Redis 7.2 RESP clients under BSD-3-Clause, so standard Redis drivers connect cleanly without vendor lock-in."
+        ]
+      }
+    },
+    "tech:supabase": {
+      "source_url": "https://supabase.com/docs/guides/auth/server-side/nextjs",
+      "runtime_targets": [
+        "cloud-saas",
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "vercel-edge",
+        "browser"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Always use @supabase/ssr (not deprecated @supabase/auth-helpers-nextjs) and verify sessions server-side with supabase.auth.getUser(), never trusting getSession() alone.",
+          "Enable Row-Level Security on every public schema table before exposing the anon key."
+        ]
+      }
+    },
+    "tech:neon": {
+      "source_url": "https://neon.tech/docs/serverless/serverless-driver",
+      "runtime_targets": [
+        "cloud-saas",
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "vercel-edge",
+        "aws-lambda"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Use @neondatabase/serverless HTTP/WebSocket driver in Edge/Workers runtimes instead of TCP-only pg."
+        ]
+      }
+    },
+    "tech:tanstack-query": {
+      "source_url": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "TanStack Query v5 requires the single-object signature useQuery({ queryKey, queryFn }), removed onSuccess/onError callbacks from useQuery, and renamed cacheTime to gcTime."
+        ]
+      }
+    },
+    "tech:trpc": {
+      "source_url": "https://trpc.io/docs/migrate-from-v10-to-v11",
+      "runtime_targets": ["node", "bun", "deno", "cloudflare-workers", "vercel-edge", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "tRPC v11 moved transformer configuration onto initTRPC.create({ transformer }) and client links rather than top-level createTRPCClient."
+        ]
+      }
+    },
+    "tech:cloudflare-workers": {
+      "source_url": "https://developers.cloudflare.com/workers/runtime-apis/nodejs/",
+      "runtime_targets": ["cloudflare-workers", "wasm"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "mcp_and_llmstxt",
+        "llm_hallucination_traps": [
+          "Node.js built-ins require compatibility_flags = ['nodejs_compat'] in wrangler.toml, and native C++ addons (sharp, better-sqlite3, bcrypt) cannot run."
+        ]
+      }
+    },
+    "tech:bun": {
+      "source_url": "https://bun.sh/docs",
+      "runtime_targets": ["bun", "native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Use built-in bun:sqlite and Bun.password instead of native C++ addons better-sqlite3 and bcrypt."
+        ]
+      }
+    },
+    "tech:deno": {
+      "source_url": "https://docs.deno.com/",
+      "runtime_targets": ["deno", "native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Deno 2 supports npm: and jsr: specifiers in deno.json; avoid deprecated deno.land/x URLs and Deno.serveHttp."
+        ]
+      }
+    },
+    "tech:bullmq": {
+      "source_url": "https://docs.bullmq.io/",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "BullMQ Workers require maxRetriesPerRequest: null on the ioredis connection and persistent long-running processes (cannot run in ephemeral serverless/edge functions)."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers."
+        },
+        {
+          "target_id": "tech:vercel",
+          "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions."
+        }
+      ]
+    },
+    "tech:sveltekit": {
+      "source_url": "https://svelte.dev/docs/kit",
+      "runtime_targets": ["node", "bun", "cloudflare-workers", "vercel-edge", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Svelte 5 uses runes ($state, $derived, $effect, $props) and onclick={...} instead of legacy export let, $: reactive statements, and on:click."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:nextjs",
+          "conditions": "Competing full-stack frameworks (Svelte vs React)."
+        }
+      ]
+    },
+    "tech:nuxt": {
+      "source_url": "https://nuxt.com/docs",
+      "runtime_targets": ["node", "bun", "cloudflare-workers", "vercel-edge", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Nuxt 3/4 uses Nitro server routes in server/api/ and composables (useFetch, useAsyncData); never generate Nuxt 2 asyncData or store/ Vuex modules."
+        ]
+      }
+    },
+    "tech:astro": {
+      "source_url": "https://docs.astro.build/en/guides/upgrade-to/v5/",
+      "runtime_targets": ["node", "bun", "deno", "cloudflare-workers", "vercel-edge", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Astro v5 moved Content Collections config to src/content.config.ts with explicit loaders (glob(), file()) and removed output: 'hybrid' (static is now hybrid by default)."
+        ]
+      }
+    },
+    "tech:shadcn-ui": {
+      "source_url": "https://ui.shadcn.com/docs/tailwind-v4",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "shadcn/ui is copy-owned source code via `npx shadcn@latest add`, not an npm runtime library; do not import components from 'shadcn-ui'."
+        ]
+      }
+    },
+    "tech:docker": {
+      "source_url": "https://docs.docker.com/compose/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Compose v2 uses `docker compose` (space) and omits the obsolete top-level `version:` key in compose.yaml."
+        ]
+      }
+    },
+    "tech:kubernetes": {
+      "source_url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "PodSecurityPolicy (policy/v1beta1) and extensions/v1beta1 Ingress were removed; use Pod Security Admission and networking.k8s.io/v1 Ingress or Gateway API."
+        ]
+      }
+    }
+  }
+}

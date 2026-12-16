@@ -27948,6 +27948,16 @@
         "evidence_ids": []
       },
       {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:quartz",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -27990,6 +28000,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:astro",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:nextjs",
@@ -37086,6 +37105,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:argon2",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -37129,6 +37156,17 @@
           "ev-003",
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:bcrypt",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cryptography",
@@ -38922,6 +38960,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:duckdb-node-api",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -38941,6 +38987,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:better-sqlite3",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:duckdb-node-api",
@@ -45022,6 +45079,22 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:vercel",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:fastq",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -45034,6 +45107,17 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:fastq",
         "target_id": "tech:bullmq",
         "relation": "alternative_to",
@@ -45044,6 +45128,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:vercel",
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ]
   },
@@ -57356,6 +57451,76 @@
         ]
       },
       {
+        "target_id": "tech:sharp",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:bcrypt",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:fastify",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:prisma",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:better-sqlite3",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:aws-lambda",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -57398,6 +57563,33 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:bcrypt",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:bullmq",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cloudflare-pages",
@@ -57465,6 +57657,24 @@
         ]
       },
       {
+        "source_id": "tech:express",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:fastify",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:hono",
         "target_id": "tech:cloudflare-workers",
         "relation": "works_with",
@@ -57519,6 +57729,15 @@
         ]
       },
       {
+        "source_id": "tech:prisma",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:resend",
         "target_id": "tech:cloudflare-workers",
         "relation": "integrates_with",
@@ -57529,6 +57748,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:sharp",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:stripe-node",
@@ -98820,6 +99048,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:elysia",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -98971,6 +99207,17 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:express",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:compression",
@@ -102405,6 +102652,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:multer",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -102426,6 +102681,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:fastify",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:debug",
         "target_id": "tech:fastify",
@@ -187156,6 +187422,38 @@
         ]
       },
       {
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:remix",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:astro",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:nuxt",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:analogjs",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -187266,6 +187564,16 @@
         "evidence_ids": []
       },
       {
+        "target_id": "tech:sveltekit",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack frameworks (Svelte vs React).",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:tanstack-start",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -187283,6 +187591,16 @@
         "version_constraint": null,
         "conditions": "Next.js is the mature batteries-included RSC framework; Waku is a minimal RSC-focused alternative.",
         "status": "conditional",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:react-router",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "status": "verified",
         "evidence_ids": []
       }
     ],
@@ -187365,6 +187683,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:astro",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack SSR frameworks; deploy as separate apps rather than nesting runtimes.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:auth0-nextjs-auth0",
@@ -187531,6 +187860,17 @@
         ]
       },
       {
+        "source_id": "tech:nuxt",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:onlook",
         "target_id": "tech:nextjs",
         "relation": "works_with",
@@ -187598,6 +187938,15 @@
         ]
       },
       {
+        "source_id": "tech:react-router",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:redwoodjs",
         "target_id": "tech:nextjs",
         "relation": "alternative_to",
@@ -187606,6 +187955,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:remix",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:resend",
@@ -187708,6 +188068,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:sveltekit",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack frameworks (Svelte vs React).",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:swr",
@@ -187846,6 +188215,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:vite",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:vitest",
@@ -197743,6 +198123,16 @@
         "conditions": "Both are full-stack JavaScript frameworks for web applications, with Meteor providing integrated reactivity and Nuxt providing a Vue-based full-stack framework.",
         "status": "conditional",
         "evidence_ids": []
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -197785,6 +198175,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:nuxt",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Nuxt is Vue-based and conflicts with Next.js React SSR build pipelines.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:nextjs",
@@ -229261,6 +229660,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:bookshelf",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -229323,6 +229730,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:prisma",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:drizzle-orm",
@@ -259489,6 +259907,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -259510,6 +259936,17 @@
         "evidence_ids": [
           "ev-017"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:react-router",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:remix",
@@ -262567,6 +263004,16 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -262580,6 +263027,15 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:remix",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:solidity",
@@ -279769,6 +280225,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:napi-rs-canvas",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -279780,6 +280244,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:sharp",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:huggingface-transformers",
         "target_id": "tech:sharp",
@@ -295778,6 +296253,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack frameworks (Svelte vs React).",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -295799,6 +296282,17 @@
         "target_version_range": null,
         "version_constraint": null,
         "conditions": "Next.js is the React-based full-stack alternative when the React ecosystem is required.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:sveltekit",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack frameworks (Svelte vs React).",
         "status": "verified",
         "evidence_ids": []
       },
@@ -324870,6 +325364,16 @@
         "evidence_ids": []
       },
       {
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:akamai",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -324944,6 +325448,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:bullmq",
+        "target_id": "tech:vercel",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cloudflare-pages",
@@ -326958,6 +327471,24 @@
         ]
       },
       {
+        "target_id": "tech:webpack",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "resource:create-react-app",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -327241,6 +327772,15 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:ol",
@@ -327606,6 +328146,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:webpack",
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ]
   },
@@ -333760,6 +334311,16 @@
         "conditions": "Turbopack is Vercel's Rust-based successor path to webpack inside Next.js development builds.",
         "status": "verified",
         "evidence_ids": []
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -334103,6 +334664,15 @@
         "evidence_ids": [
           "ev-009"
         ]
+      },
+      {
+        "source_id": "tech:vite",
+        "target_id": "tech:webpack",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing bundlers; do not mix Webpack and Vite build pipelines for the same app.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:vite",
