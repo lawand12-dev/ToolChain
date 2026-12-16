@@ -1,0 +1,147 @@
+# Plan: Agent Readiness, Typed Relationship Graph & GTM Tool Ecosystem (Schema v2.1)
+
+Date: 2026-12-16
+Status: active
+Owner: @lawand12-dev
+
+## Goal
+
+Evolve ToolChain from an engineering-only dependency catalog into the definitive **agent-native tool evaluation, firewall, and relationship graph** covering both full engineering stacks and product/workspace/GTM tools (such as Notion, Linear, HubSpot, PostHog, Attio, Stripe, Resend, and their direct competitors).
+
+For any tool in ToolChain, an AI coding agent or human architect should be able to answer in one deterministic, low-token query:
+
+1. **Can my AI agents safely connect to and automate this tool?** (Official MCP, CLI, API, OAuth scopes, sandboxing, idempotency, rate limits, human-only gaps.)
+2. **Is it safe, current, and compliant for our policies?** (Pinned version, EOL status, SPDX license, CVEs, license-drift history, AI training opt-out, data residency.)
+3. **Who are its real competitors, and when should we pick one over another?** (Symmetric `alternative_to` clusters with explicit switch conditions and `never_use_for` traps.)
+4. **How does it connect to the rest of our stack?** (Typed compatibility edges, MCP/CLI/Skill links, breaking upgrade deltas, and production failure playbooks.)
+
+## Scope
+
+- **In scope:**
+  - Fixing 4 live MCP server/catalog issues discovered during end-to-end testing on `tech:nextjs`.
+  - Designing and shipping Schema v2.1 optional additive fields (`agent_access`, strict `target_ecosystems` boundary, extended `lock_in` portability, pricing/compliance traps, license history).
+  - Upgrading the `relationships` graph mechanism (new agent-connectivity edge types, `belongs_to_ecosystem` language-stack edges, build-time symmetric `alternative_to` derivation, prioritized/bounded `get_compatibility` output).
+  - Expanding `knowledge/taxonomy/categories.yaml` with missing engineering subcategories (CLI/TUI, validation/serialization, async runtimes) AND a 10th top-level category (`product-gtm-operations`) for workspace, CRM, analytics, email/lifecycle, support, billing, and design tools.
+  - Shipping ecosystem-scoped queries (`ecosystem: "rust" | "javascript-typescript" | "python" | "go" | ...`) and a one-shot decision summary (`evaluate_tool` or enriched `get_resource` profile).
+- **Out of scope:**
+  - Adding arbitrary numeric quality scores or universal "winner" rankings (strictly prohibited by ToolChain principles).
+  - Adding an LLM into the query path (must remain 100% deterministic SQLite + FTS5).
+  - Publishing npm packages or registering in the official MCP Registry (deferred until all milestones pass).
+
+## Research Findings: Blind Spots Included in This Plan
+
+Research into 2025/2026 AI agent-readiness standards and SaaS/GTM technology evaluation matrices identified 7 high-impact decision factors that most directories omit and that cause real production or financial failures:
+
+1. **Mutation Safety (`sandbox_mode`, `dry_run`, `idempotency_keys`):** Agents retry on network timeouts and loop during testing. Tools without isolated sandboxes, dry-run modes, or `Idempotency-Key` headers risk duplicate charges, duplicate CRM records, or corrupted workspaces.
+2. **Auth Granularity (`oauth2_pkce`, `granular_scopes`):** Whether an agent can be granted least-privilege scopes (for example `read:pages` without `delete:workspace`) versus requiring a coarse admin API key.
+3. **Machine-Readable API Contracts (`openapi_spec_url`, `structured_errors`):** Whether the tool ships strict OpenAPI/GraphQL schemas and actionable machine-readable error codes rather than vague 500s that trigger agent hallucination loops.
+4. **Agent Concurrency & Rate Limits (`rate_limit_headers`, `rate_limit_notes`):** Many workspace SaaS tools (such as Notion's 3 req/sec limit) throttle parallel agent workloads; documenting rate-limit posture and `Retry-After` support prevents silent workflow failures.
+5. **Local-Dev & CI Parity (`local_dev_parity`):** Whether developers and agents can run a local emulator/container offline in CI versus being forced into paid cloud sandboxes.
+6. **AI Data-Training & Sovereignty (`ai_training_opt_out`, `data_residency`, `byok_supported`):** Whether customer/workspace data is excluded from model training by default, whether regional data residency (EU/US) is available, and whether BYOK encryption exists.
+7. **Pricing Traps & License-Drift History (`pricing_traps`, `license_history`):** Explicit flags for SSO Tax (SAML gated behind enterprise plans), Seat-Tier Cliffs (forcing all seats onto higher tiers), Usage-Spike/Egress traps, and Commercial Open Source (COSS) license shifts (such as Apache-2.0 to SSPL/BSL/AGPL in Redis, MongoDB, Elasticsearch, or Terraform).
+8. **Runtime Target & Native Addon Compatibility (`runtime_targets`, `requires_native_build`):** Even inside one language ecosystem (such as JavaScript/TypeScript), agents routinely install Node-only (`fs`/`net`) or native `node-gyp`/C++ packages (`sharp`, `better-sqlite3`, `bcrypt`) into Cloudflare Workers, Vercel Edge, Wasm, or Alpine/musl containers where they fail at build or runtime.
+9. **Supply-Chain & Bus-Factor Signals (`install_scripts_required`, `maintainer_bus_factor`, `ownership_transfer_flag`):** Factual, non-subjective risk flags for npm `postinstall` / `build.rs` execution vectors (AI-targeted supply-chain poisoning), single-maintainer risk, and sudden repo ownership transfers.
+10. **Project-Local Policy-as-Code (`.toolchain.json`):** Git-versioned team allowlists, blocklists, ecosystem/runtime locks, license rules, and recorded architectural decisions (`decisions[]`) so agents cannot violate org standards or undo earlier choices after context compaction (context rot).
+11. **Pairwise Stack Conflict Auditing (`check_stack_conflicts`):** Auditing 5 tools individually can return 5 `PASS` verdicts while missing conflicts _between_ them (such as `Prisma` on Edge without a driver adapter, `Next.js` + `Vite`, or mismatched React major peer constraints).
+12. **Hard CI Enforcement (Confirmed by `ROADMAP.md` Wave E):** ToolChain's own `trap-eval-real-2026-12-13.md` showed agents still obeyed prompt-mandated EOL versions (`Apollo 4.x`, `Pydantic 1.x`) despite MCP tool warnings, proving advice alone is insufficient without hard CI/hook enforcement backed by `.toolchain.json`.
+
+## Milestones
+
+| Milestone                                                        | Status  | Target     | Notes                                                                                                                                   |
+| ---------------------------------------------------------------- | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| M0: Fix live MCP bugs caught in testing                          | pending | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
+| M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | pending | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
+| M2: Typed & Symmetric Relationship Graph Engine                  | pending | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
+| M3: `product-gtm-operations` Taxonomy & Seed Cluster             | pending | 2027-01-15 | Add 10th category + 8 subcategories; author flagship workspace & GTM clusters with competitors and MCP links                            |
+| M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | pending | 2027-01-22 | Add/enrich decision tool, `.toolchain.json` policy-as-code, pairwise stack conflict audit, retrieval evals, and token budget benchmarks |
+
+## Tasks
+
+### Phase 0 — Fix Live MCP Bugs & Data Gaps (Immediate)
+
+- [ ] Fix `get_version_delta` direction calculation when `tracked_majors` is ordered newest-first (`from: "14.2.0"` to `"16"` currently reports `"direction": "downgrade"` instead of `"upgrade"`). Add regression unit tests in `packages/catalog-core`.
+- [ ] Fix `never_use_for` query filtering so passing `query` / `category` / `subcategory` scopes results to matching domains instead of returning unrelated alphabetical deprecated records. Add regression tests.
+- [ ] Verify and wire live OSV advisory data (`npm run build:firewall-db` / SQLite join) so `max_cvss` and `advisories` populate accurately instead of returning `null` on active npm/PyPI/Cargo packages.
+- [ ] Bound and prioritize `get_compatibility` output: return grouped sections (`controlled_by_mcp`, `alternative_to`, `requires`, `incompatible_with`, then top `works_with`) with a strict default limit so high-degree nodes like `tech:nextjs` or `tech:postgresql` stay under ~500 tokens.
+- [ ] Audit minor version drift where evidence cites a newer patch than `latest_stable` (such as `tech:nextjs` `ev-005` citing `16.5.1` while `latest_stable` is `16.4.6`).
+
+### Phase 1 — Schema v2.1: `agent_access` & Real-World Decision Fields
+
+- [ ] Draft RFC `docs/rfcs/0003-agent-access-and-ecosystem-graph.md` documenting all additive Schema v2.1 fields.
+- [ ] Add optional `agent_access` block to `knowledge/schemas/resource.base.schema.json`:
+  - `mcp_server_id` (`string | null`), `mcp_official` (`boolean | null`), `mcp_transports` (`["stdio", "streamable_http", "sse"]`)
+  - `cli_command` (`string | null`), `cli_json_output` (`boolean | null`)
+  - `api_style` (`"rest" | "graphql" | "rpc" | "sdk_only" | "none" | "unknown"`), `openapi_spec_url` (`httpsUrl | null`), `structured_errors` (`boolean | null`)
+  - `auth_methods` (`["oauth2_pkce", "api_key", "pat", "service_account", "none"]`), `granular_scopes` (`boolean | null`)
+  - `agent_capabilities` (`["read", "write", "search", "webhook_trigger", "admin"]`)
+  - `webhooks` (`boolean | null`), `sandbox_mode` (`boolean | null`), `dry_run_supported` (`boolean | null`), `idempotency_keys` (`boolean | null`)
+  - `rate_limit_headers` (`boolean | null`), `rate_limit_notes` (`string | null`)
+  - `llms_txt_url` (`httpsUrl | null`), `skill_ids` (`string[]`)
+  - `human_only_gaps` (`string[]`)
+- [ ] Extend `lock_in` and `pricing` in `resource.base.schema.json`:
+  - `lock_in.export_formats` (`string[]`), `lock_in.bulk_export_api` (`boolean | null`), `lock_in.self_hostable` (`boolean | null`), `lock_in.local_dev_parity` (`"full" | "partial" | "cloud_only" | "unknown"`)
+  - `pricing.pricing_traps` (`["sso_tax", "seat_tier_cliff", "usage_spike_risk", "egress_fees", "api_gated_by_tier"]`)
+  - `license.license_history` (`array` of `{ date, from_spdx, to_spdx, note, evidence_id }`)
+- [ ] Extend `security` for SaaS/enterprise and supply-chain evaluation:
+  - `ai_training_opt_out` (`"default_off" | "opt_out_available" | "enterprise_only" | "trains_by_default" | "unknown"`)
+  - `data_residency_regions` (`string[]`), `byok_supported` (`boolean | null`)
+  - `install_scripts_required` (`boolean | null` — flags npm `postinstall` / native build scripts), `requires_native_build` (`boolean | null`), `maintainer_bus_factor` (`"single_maintainer" | "small_team" | "foundation_or_org" | "unknown"`), `ownership_transfer_flag` (`boolean | null`)
+- [ ] Add `runtime_targets` controlled array enum (`"node"`, `"bun"`, `"deno"`, `"cloudflare-workers"`, `"vercel-edge"`, `"browser"`, `"wasm"`, `"aws-lambda"`, `"native-binary"`, `"jvm"`, `"cpython"`, `"cloud-saas"`) so Edge/Serverless/Wasm incompatibilities are caught deterministically.
+- [ ] Update `packages/catalog-schema` types, validators, and SQLite build/index columns to persist and filter on `agent_access` (for example `has_official_mcp=true`, `supports_write=true`, `self_hostable=true`).
+
+### Phase 2 — Upgraded Typed, Symmetric & Ecosystem-Scoped Relationship Graph
+
+- [ ] Add strict ecosystem boundary fields to `knowledge/schemas/resource.base.schema.json` (separating _what language a tool is written in_ from _which ecosystem it serves_):
+  - `target_ecosystems`: controlled array enum (`"javascript-typescript"`, `"rust"`, `"python"`, `"go"`, `"jvm"`, `"dotnet"`, `"swift"`, `"kotlin"`, `"dart-flutter"`, `"php"`, `"ruby"`, `"c-cpp"`, `"polyglot"`). Example: `uv` is written in Rust (`languages: ["Rust"]`) but serves Python (`target_ecosystems: ["python"]`); `npm` serves only `["javascript-typescript"]` and is hard-blocked from Rust stack suggestions; `postgresql` and `docker` serve `["polyglot"]`.
+  - `manifest_file`: `"package.json" | "Cargo.toml" | "pyproject.toml" | "go.mod" | "pom.xml" | "pubspec.yaml" | "Gemfile" | "composer.json" | "none"`.
+- [ ] Expand `relationships[].relation` enum in `resource.base.schema.json`:
+  - Keep: `requires`, `works_with`, `integrates_with`, `alternative_to`, `supersedes`, `incompatible_with`
+  - Add: `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, `migrates_from`, `belongs_to_ecosystem`
+- [ ] Add hard ecosystem enforcement in `search_resources`, `select_stack`, `check_dependencies`, and `prepare_project_blueprint` (plus a dedicated `get_ecosystem` query):
+  - Filtering by `ecosystem: "rust"` returns only `rust` + `polyglot` tools grouped by layer (web frameworks, async runtimes, ORMs/SQL, serialization, CLI/TUI, package manager `cargo`, linters) and never leaks JS/Python tools like `npm` or `pytest`.
+- [ ] Update `scripts/build-sqlite.mjs` and `scripts/build-catalog.ts` to auto-materialize symmetric reverse edges for `alternative_to` and `incompatible_with` (so authoring `A alternative_to B` with switch conditions automatically surfaces on both `A` and `B` without duplicate hand-editing) and index `target_ecosystems` in SQLite.
+- [ ] Add referential integrity validation in `scripts/validate-references.ts` ensuring every `controlled_by_mcp` target is a valid `mcp:*` record, every `agent_access.mcp_server_id` mirrors a `controlled_by_mcp` edge, and `target_ecosystems` matches `external_ids` (`crates_crate` implies `rust`, `npm_package` implies `javascript-typescript`, `pypi_package` implies `python`).
+- [ ] Add `evaluate_tool` (or extend `get_resource` with `detail: "decision"`) to return a compact one-shot dossier: core facts, `agent_access` posture, `target_ecosystems`, linked MCP/CLI/Skills, top 3–5 `alternative_to` competitors with switch conditions, `avoid_when` traps, and relevant playbooks.
+
+### Phase 3 — Taxonomy Upgrade (Engineering Depth + `product-gtm-operations`)
+
+- [ ] Expand engineering subcategories in `knowledge/taxonomy/categories.yaml` to cover deep language-ecosystem libraries cleanly (currently Rust has 126 records skewed toward CLI apps rather than crate layers):
+  - Under `application-engineering`: add `cli-tui-frameworks` (Clap, Ratatui, Bubble Tea, Cobra, Commander, Ink), `validation-serialization` (Serde, Zod, Pydantic, Valibot, Protobuf), and `async-concurrency-runtimes` (Tokio, Rayon, Asyncio).
+  - Audit and backfill core ecosystem libraries per major language (Rust, Go, Python, TypeScript/JS, Java/JVM) so `get_ecosystem("rust")` returns complete coverage across package manager, web, async, DB/ORM, serialization, CLI/TUI, testing, and linting.
+- [ ] Add 10th top-level category `product-gtm-operations` to `knowledge/taxonomy/categories.yaml` and `resource.base.schema.json` with 8 focused subcategories:
+  - `docs-knowledge-workspaces` (Notion, Coda, Obsidian, Affine, Outline, Confluence)
+  - `issue-project-tracking` (Linear, Jira, Plane, GitHub Projects)
+  - `crm-sales` (HubSpot, Attio, Twenty, Salesforce, Pipedrive)
+  - `product-analytics-experimentation` (PostHog, Amplitude, Mixpanel, Statsig)
+  - `email-lifecycle-marketing` (Resend, Loops, Customer.io, Brevo)
+  - `customer-support-feedback` (Intercom, Plain, Zendesk, Crisp)
+  - `billing-payments` (Stripe, Polar, Paddle, Lemon Squeezy)
+  - `design-prototyping` (Figma, Penpot, Framer)
+- [ ] Author and verify the first flagship connected cluster (`Notion` + `Obsidian` + `Linear` + `Coda` + `Affine` + their official/community MCP servers) with full `agent_access`, `alternative_to` switch rules, `pricing_traps`, and `lock_in` portability data.
+- [ ] Backfill `controlled_by_mcp` and `agent_access` links for existing MCP servers already in `knowledge/resources/agent-ecosystem/mcp-servers/` (such as GitHub, Stripe, HubSpot, Figma, Intercom, Miro, Airtable, Vercel, Supabase).
+- [ ] Close the existing `ROADMAP.md` graph-density gap (`relationships_lt_3: 2245`, `no_relationships: 498`) by backfilling `belongs_to_ecosystem`, `controlled_by_mcp`, and symmetric `alternative_to` edges via staging draft lanes.
+
+### Phase 4 — Team Policy-as-Code (`.toolchain.json`), Pairwise Stack Conflicts & Anti-Context-Rot
+
+- [ ] Define `.toolchain.json` repo policy schema (`ecosystem`, `runtime_target`, `license_policy`, `max_cvss_block`, `require_official_mcp`, `block_ai_training_default`, `allowlist`, `blocklist`, and `decisions[]` locking past stack ADRs against agent context rot).
+- [ ] Wire `check_dependencies`, `audit_project_manifest`, `select_stack`, `verify_completion`, and CLI `catalog audit` to auto-read `.toolchain.json` when present in the project root.
+- [ ] Add pairwise stack conflict auditing (`check_stack_conflicts` or enhanced `check_compatibility`) checking a full proposed set of tools against each other AND against the declared `runtime_target` (catching Node-only packages on Cloudflare Workers, native addons on edge, or conflicting frameworks).
+- [ ] Pair `.toolchain.json` with the existing `toolchain-hook` and CI composite GitHub Action so policy violations (including prompt-mandated EOL versions proven in `trap-eval-real-2026-12-13.md`) fail closed automatically rather than relying on LLM compliance.
+
+## Risks / dependencies
+
+- **Schema bloat vs authoring friction:** Keep all v2.1 fields optional on existing records so all 3,226 existing Markdown files stay valid on day one, then enforce richer completeness checks progressively on flagship and `product-gtm-operations` records.
+- **Stale SaaS pricing/rate-limit claims:** Pricing tiers, SSO taxes, and API limits change faster than open-source licenses. Every `pricing_traps` and `agent_access` claim must attach a primary-source `evidence_id` and `observed_at` date, defaulting to `"unknown"` when unverified.
+- **Token budget growth:** Adding `agent_access` and competitors must never inflate default MCP responses beyond ~900 tokens; keep slim projections in `search_resources` and progressive detail levels in `get_resource`.
+
+## Verification
+
+- [ ] All Phase 0 MCP bug fixes covered by Vitest regression tests (`npm test`).
+- [ ] `npm run validate`, `npm run typecheck`, `npm run lint`, and `npm run build` pass cleanly after Schema v2.1 updates.
+- [ ] New retrieval and decision evals added to `evals/` testing queries like _"Notion alternative with official MCP, read+write API, and Markdown export"_ and _"Permissive-only cache alternative to Redis"_.
+- [ ] `npm run report:tokens` confirms decision queries remain within target token budgets.
+- [ ] `docs/plans/ROADMAP.md` and `docs/rfcs/0001-rfc-index.md` updated to link the RFC and completed milestones.
+
+## Outcome
+
+Pending execution.
