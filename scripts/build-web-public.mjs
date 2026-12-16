@@ -56,6 +56,9 @@ if (existsSync("site-data/llms.txt")) {
 if (existsSync("site-data/llms-full.txt")) {
   cpSync("site-data/llms-full.txt", join(PUBLIC, "llms-full.txt"));
 }
+if (existsSync("scripts/install-hook.sh")) {
+  cpSync("scripts/install-hook.sh", join(PUBLIC, "install.sh"));
+}
 
 // OpenSearch XML for browser address-bar catalog search
 writeFileSync(

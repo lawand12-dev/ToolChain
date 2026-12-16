@@ -71,3 +71,7 @@ apps/catalog-web/public/og-image.png
 apps/catalog-web/public/site.webmanifest
 
 apps/catalog-web/dist-server/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
