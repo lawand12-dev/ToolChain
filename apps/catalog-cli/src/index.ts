@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type {
@@ -35,7 +34,9 @@ import {
   listStackRecipes,
   PERFECT_TIERS,
   parseRepoPolicy,
+  pinFor,
   planMigration,
+  preflightTask,
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
@@ -67,7 +68,7 @@ import {
   summarizePlaybook,
 } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
-import { type AgentTarget, agentInstall } from "./init";
+import { type AgentTarget, agentInstall, type InitProfile } from "./init";
 import {
   buildPerfectPayload,
   formatPerfectHuman,
@@ -75,11 +76,20 @@ import {
   parsePerfectLimit,
 } from "./perfect";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
+import { DEFAULT_RELEASE_BASE, installHookBinary, updateSqliteArtifact } from "./update-db";
 import { allOk, verifyDirectory, verifySignature } from "./verify";
 
-function cacheDbPath(): string {
+function cacheDir(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
-  return join(base, "toolchain", "catalog.sqlite");
+  return join(base, "toolchain");
+}
+
+function cacheDbPath(): string {
+  return join(cacheDir(), "catalog.sqlite");
+}
+
+function cacheFirewallDbPath(): string {
+  return join(cacheDir(), "firewall.sqlite");
 }
 
 function resolveDbPath(): string {
@@ -208,8 +218,13 @@ const CLI_VERSION: string = pkg.version;
 const program = new Command();
 
 program.option("--compact", "emit single-line JSON instead of pretty JSON");
+program.option("--pretty", "force pretty-printed JSON even when stdout is piped");
 program.hook("preAction", () => {
-  FORMAT.compact = Boolean(program.opts()["compact"]);
+  const opts = program.opts();
+  // Auto-compact JSON when piped to a non-TTY agent/script unless --pretty is set.
+  if (opts["pretty"]) FORMAT.compact = false;
+  else if (opts["compact"]) FORMAT.compact = true;
+  else FORMAT.compact = !process.stdout.isTTY;
 });
 program
   .name("catalog")
@@ -1161,41 +1176,45 @@ program
 
 program
   .command("update")
-  .description("Download the latest verified SQLite catalog snapshot")
-  .option("--url <base>", "Catalog base URL", "https://toolchain.run")
+  .description("Download the latest verified SQLite catalog snapshot (defaults to GitHub Releases)")
+  .option(
+    "--url <base>",
+    "Release or mirror base URL (e.g. GitHub Releases or Cloudflare R2)",
+    DEFAULT_RELEASE_BASE,
+  )
+  .option("--firewall", "Also download and verify firewall.sqlite for toolchain-hook")
   .option("--force", "Rewrite even when the snapshot is already current")
-  .action(async (opts: { url: string; force?: boolean }) => {
-    const base = opts.url.replace(/\/$/, "");
-    const manifestRes = await fetch(`${base}/downloads/latest/manifest.json`);
-    if (!manifestRes.ok) {
-      throw new Error(`manifest fetch failed: HTTP ${manifestRes.status}`);
-    }
-    const manifest = (await manifestRes.json()) as {
-      version?: string;
-      checksums?: Record<string, string>;
-    };
-    const expected = manifest.checksums?.["catalog.sqlite"];
-    if (!expected) throw new Error("manifest has no catalog.sqlite checksum; refusing to update");
+  .action(async (opts: { url: string; firewall?: boolean; force?: boolean }) => {
     const target = process.env["CATALOG_DB"] ?? cacheDbPath();
-    if (!opts.force && existsSync(target)) {
-      const current = createHash("sha256").update(readFileSync(target)).digest("hex");
-      if (current === expected) {
-        out(`Catalog already current (${manifest.version ?? "latest"}): ${target}`);
-        return;
+    const res = await updateSqliteArtifact({
+      baseUrl: opts.url,
+      filename: "catalog.sqlite",
+      targetPath: target,
+      force: opts.force,
+    });
+    if (!res.updated) {
+      out(`Catalog already current (${res.version}): ${res.target}`);
+    } else {
+      out(
+        `Updated ${res.target} (${res.bytes} bytes, ${res.compressed ? "gzip" : "raw"}, sha256 ${res.sha256.slice(0, 16)}...)`,
+      );
+    }
+    if (opts.firewall) {
+      const fwTarget = process.env["TOOLCHAIN_FIREWALL_DB"] ?? cacheFirewallDbPath();
+      const fwRes = await updateSqliteArtifact({
+        baseUrl: opts.url,
+        filename: "firewall.sqlite",
+        targetPath: fwTarget,
+        force: opts.force,
+      });
+      if (!fwRes.updated) {
+        out(`Firewall DB already current (${fwRes.version}): ${fwRes.target}`);
+      } else {
+        out(
+          `Updated ${fwRes.target} (${fwRes.bytes} bytes, sha256 ${fwRes.sha256.slice(0, 16)}...)`,
+        );
       }
     }
-    const res = await fetch(`${base}/downloads/latest/catalog.sqlite`);
-    if (!res.ok) throw new Error(`catalog fetch failed: HTTP ${res.status}`);
-    const buffer = Buffer.from(await res.arrayBuffer());
-    const actual = createHash("sha256").update(buffer).digest("hex");
-    if (actual !== expected) {
-      throw new Error(`checksum mismatch: expected ${expected}, got ${actual}`);
-    }
-    mkdirSync(dirname(target), { recursive: true });
-    const temp = `${target}.tmp-${process.pid}`;
-    writeFileSync(temp, buffer);
-    renameSync(temp, target);
-    out(`Updated ${target} (${buffer.length} bytes, sha256 ${actual.slice(0, 16)}...)`);
   });
 
 program
@@ -1257,53 +1276,213 @@ program
   });
 
 program
+  .command("preflight")
+  .description(
+    "One-call agent preflight: audit manifest, pin stack, flag traps/conflicts, hand off docs",
+  )
+  .argument("<task...>", "Task or project description")
+  .option("--ecosystem <slug>", "Target ecosystem (e.g. rust, python, javascript-typescript, go)")
+  .option("--runtime <target>", "Target runtime (e.g. cloudflare-workers, vercel-edge, node)")
+  .option("--manifest <path>", "Path to package.json / pyproject.toml / Cargo.toml / go.mod")
+  .option(
+    "--license-policy <policy>",
+    "License policy: any | no-copyleft | permissive-only",
+    "no-copyleft",
+  )
+  .option("--policy <path>", "Path to .toolchain.json policy file")
+  .action(
+    (
+      taskWords: string[],
+      opts: {
+        ecosystem?: string;
+        runtime?: string;
+        manifest?: string;
+        licensePolicy: string;
+        policy?: string;
+      },
+    ) => {
+      const repoPolicy = autoDiscoverRepoPolicy(opts.policy);
+      if (repoPolicy === null) {
+        process.exitCode = 1;
+        return;
+      }
+      const manifests: ManifestInput[] | undefined = opts.manifest
+        ? [{ filename: basename(opts.manifest), content: readFileSync(opts.manifest, "utf8") }]
+        : undefined;
+      const c = db();
+      const res = preflightTask(allRecords(c), storeListCollections(c), storeListPlaybooks(c), {
+        task: taskWords.join(" "),
+        ecosystem: opts.ecosystem,
+        runtime_target: opts.runtime,
+        license_policy: opts.licensePolicy as LicensePolicy,
+        manifests,
+        policy: repoPolicy,
+      });
+      out(json(res));
+      c.db.close();
+    },
+  );
+
+program
+  .command("pin")
+  .description(
+    "Return the verified catalog pin and manifest snippet (exit 0=pass, 2=block, 3=unknown)",
+  )
+  .argument("<id-or-name>", "Canonical resource ID (tech:nextjs) or package/tool name")
+  .option(
+    "--license-policy <policy>",
+    "License policy: any | no-copyleft | permissive-only",
+    "no-copyleft",
+  )
+  .option("--desired <version>", "Desired version to validate against tracked majors")
+  .option("--range-style <style>", "Range style: exact | catalog", "exact")
+  .option("--max-cvss <n>", "Block when max CVSS >= n", "9.0")
+  .action(
+    (
+      target: string,
+      opts: { licensePolicy: string; desired?: string; rangeStyle: string; maxCvss: string },
+    ) => {
+      const c = db();
+      const maxCvss = Number(opts.maxCvss);
+      const isCanonical = target.includes(":");
+      const res = isCanonical
+        ? (() => {
+            const { canonicalId } = resolveRedirectId(c, target);
+            const rec = storeGet(c, canonicalId);
+            return pinFor(rec ? [rec] : [], {
+              id: canonicalId,
+              licensePolicy: opts.licensePolicy as LicensePolicy,
+              desiredVersion: opts.desired,
+              rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
+              maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
+            });
+          })()
+        : pinFor(allRecords(c), {
+            name: target,
+            licensePolicy: opts.licensePolicy as LicensePolicy,
+            desiredVersion: opts.desired,
+            rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
+            maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
+          });
+      out(json(res));
+      if (res.status === "block") process.exitCode = 2;
+      else if (res.status === "unknown") process.exitCode = 3;
+      c.db.close();
+    },
+  );
+
+program
   .command("init")
-  .description("Print or write the MCP server config and skill for an agent client")
+  .description(
+    "Print or write the MCP server config, skill, and optional firewall hooks for an agent",
+  )
   .option(
     "--agent <agent>",
-    "Agent target: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | generic",
+    "Agent target: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | antigravity | cline | roo | goose | kiro | generic",
     "generic",
   )
+  .option(
+    "--profile <profile>",
+    "Remote MCP tool profile: core | firewall | architect | full",
+    "core",
+  )
+  .option(
+    "--hooks",
+    "Also emit agent firewall hook config (e.g. .claude/settings.json, .cursor/hooks.json)",
+  )
+  .option(
+    "--install-hook",
+    "Download & verify prebuilt toolchain-hook binary + firewall.sqlite from GitHub Releases",
+  )
+  .option("--release-url <base>", "Release/mirror URL for --install-hook", DEFAULT_RELEASE_BASE)
   .option("--dir <dir>", "Target project directory", ".")
   .option("--write", "Write the files; without it the payload is printed only")
-  .action((opts: { agent: string; dir: string; write?: boolean }) => {
-    const agents: AgentTarget[] = [
-      "claude",
-      "cursor",
-      "codex",
-      "opencode",
-      "vscode",
-      "windsurf",
-      "gemini",
-      "copilot",
-      "zed",
-      "generic",
-    ];
-    const agent = opts.agent as AgentTarget;
-    if (!agents.includes(agent)) {
-      process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);
-      process.exitCode = 1;
-      return;
-    }
-    const { files, notes } = agentInstall(agent);
-    if (!opts.write) {
-      out(json({ agent, wrote: false, files, notes }));
-      return;
-    }
-    const written: string[] = [];
-    const skipped: string[] = [];
-    for (const file of files) {
-      const target = join(opts.dir, file.path);
-      if (existsSync(target)) {
-        skipped.push(file.path);
-        continue;
+  .action(
+    async (opts: {
+      agent: string;
+      profile: string;
+      hooks?: boolean;
+      installHook?: boolean;
+      releaseUrl: string;
+      dir: string;
+      write?: boolean;
+    }) => {
+      const agents: AgentTarget[] = [
+        "claude",
+        "cursor",
+        "codex",
+        "opencode",
+        "vscode",
+        "windsurf",
+        "gemini",
+        "copilot",
+        "zed",
+        "antigravity",
+        "cline",
+        "roo",
+        "goose",
+        "kiro",
+        "generic",
+      ];
+      const profiles: InitProfile[] = ["core", "firewall", "architect", "full"];
+      const agent = opts.agent as AgentTarget;
+      const profile = opts.profile as InitProfile;
+      if (!agents.includes(agent)) {
+        process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);
+        process.exitCode = 1;
+        return;
       }
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, file.content, "utf8");
-      written.push(file.path);
-    }
-    out(json({ agent, wrote: true, written, skipped, notes }));
-  });
+      if (!profiles.includes(profile)) {
+        process.stderr.write(
+          `unknown profile: ${opts.profile}. Use one of: ${profiles.join(", ")}\n`,
+        );
+        process.exitCode = 1;
+        return;
+      }
+      const useHooks = Boolean(opts.hooks || opts.installHook);
+      const { files, notes } = agentInstall(agent, { profile, hooks: useHooks });
+      if (!opts.write && !opts.installHook) {
+        out(json({ agent, profile, hooks: useHooks, wrote: false, files, notes }));
+        return;
+      }
+      const written: string[] = [];
+      const skipped: string[] = [];
+      if (opts.write) {
+        for (const file of files) {
+          const target = join(opts.dir, file.path);
+          if (existsSync(target)) {
+            skipped.push(file.path);
+            continue;
+          }
+          mkdirSync(dirname(target), { recursive: true });
+          writeFileSync(target, file.content, "utf8");
+          written.push(file.path);
+        }
+      }
+      let hookInstall: Awaited<ReturnType<typeof installHookBinary>> | undefined;
+      if (opts.installHook) {
+        const binDir = join(homedir(), ".local", "bin");
+        const fwTarget = process.env["TOOLCHAIN_FIREWALL_DB"] ?? cacheFirewallDbPath();
+        hookInstall = await installHookBinary({
+          baseUrl: opts.releaseUrl,
+          binDir,
+          firewallTarget: fwTarget,
+        });
+      }
+      out(
+        json({
+          agent,
+          profile,
+          hooks: useHooks,
+          wrote: Boolean(opts.write),
+          written,
+          skipped,
+          ...(hookInstall ? { hook_install: hookInstall } : {}),
+          notes,
+        }),
+      );
+    },
+  );
 
 program
   .command("choices")

@@ -267,8 +267,8 @@ describe("scoreProposals", () => {
     });
   });
 
-  it("skips outdated_pin for prose pins and reports pinned_unparseable", () => {
-    const prose = cleanRecord({
+  it("resolves prose recommended_version via latest_stable and reports pinned_unparseable when no machine pin exists", () => {
+    const proseWithLatest = cleanRecord({
       versions: {
         scheme: "semver",
         latest_stable: "8.5.3",
@@ -276,7 +276,22 @@ describe("scoreProposals", () => {
         tracked_majors: [{ major: "8", status: "current" }],
       },
     });
-    const score = scoreProposals([prose], [{ name: "clean-tool", version: "8.5.3" }]);
+    const resolvedScore = scoreProposals(
+      [proseWithLatest],
+      [{ name: "clean-tool", version: "8.5.3" }],
+    );
+    expect(resolvedScore.outdated_pin).toEqual([]);
+    expect(resolvedScore.pinned_unparseable).toEqual([]);
+
+    const proseOnly = cleanRecord({
+      versions: {
+        scheme: "semver",
+        latest_stable: null,
+        recommended_version: "pin third-party actions to full commit SHA",
+        tracked_majors: [{ major: "8", status: "current" }],
+      },
+    });
+    const score = scoreProposals([proseOnly], [{ name: "clean-tool", version: "8.5.3" }]);
     expect(score.outdated_pin).toEqual([]);
     expect(score.pinned_unparseable).toEqual(["clean-tool"]);
 

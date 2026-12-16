@@ -10,12 +10,14 @@ import type {
   McpConfigEntry,
   NeverUseForOptions,
   PinForOptions,
+  PreflightRequest,
   ToolLike,
   ToolNameServer,
   VerifyCompletionInput,
 } from "@toolchain-run/catalog-core";
 import {
   analyzeChangeImpact,
+  analyzeStackHealth,
   auditMcpConfigs,
   auditProjectManifests,
   buildPreflightReceipt,
@@ -25,15 +27,21 @@ import {
   compareResources,
   conflictsFor,
   contextPack,
+  estimateStackCost,
   evaluateDependencyProposals,
   evaluateToolDecision,
   findDependencyPath,
   formatHumanComparisonBrief,
+  generateDecisionAdr,
   getEcosystemView,
+  getStackRecipe,
   getVersionDelta,
+  listStackRecipes,
   maintenanceRiskFor,
   neverUseFor,
   pinFor,
+  planMigration,
+  preflightTask,
   prepareProjectBlueprint,
   recordEdges,
   recordFreshness,
@@ -162,8 +170,9 @@ const asOfCache = new WeakMap<CatalogSource, string>();
 const byIdCache = new WeakMap<CatalogSource, Map<string, CatalogRecord>>();
 const subcategoryCountCache = new WeakMap<CatalogSource, Map<string, number>>();
 
-/** O(1) record lookup cached per source; replaces per-call linear scans. */
+/** O(1) record lookup cached per source; prefers lazy SQLite lookup when available. */
 export function recordById(source: CatalogSource, id: string): CatalogRecord | undefined {
+  if (source.getRecord) return source.getRecord(id);
   let byId = byIdCache.get(source);
   if (!byId) {
     byId = new Map(source.records.map((record) => [record.id, record]));
@@ -175,10 +184,14 @@ export function recordById(source: CatalogSource, id: string): CatalogRecord | u
 function subcategoryCounts(source: CatalogSource): Map<string, number> {
   let counts = subcategoryCountCache.get(source);
   if (!counts) {
-    counts = new Map();
-    for (const record of source.records) {
-      if (record.subcategory) {
-        counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+    if (source.subcategoryCounts) {
+      counts = source.subcategoryCounts();
+    } else {
+      counts = new Map();
+      for (const record of source.records) {
+        if (record.subcategory) {
+          counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+        }
       }
     }
     subcategoryCountCache.set(source, counts);
@@ -190,6 +203,11 @@ function subcategoryCounts(source: CatalogSource): Map<string, number> {
 export function catalogAsOf(source: CatalogSource): string {
   const cached = asOfCache.get(source);
   if (cached) return cached;
+  if (source.latestCheckedAt) {
+    const asOf = source.latestCheckedAt();
+    asOfCache.set(source, asOf);
+    return asOf;
+  }
   let latest = "";
   for (const r of source.records) {
     const day = (r.lifecycle?.checked_at ?? "").slice(0, 10);
@@ -767,9 +785,11 @@ export function compareResourcesTool(
   opts: { format?: "json" | "human" } = {},
 ) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
-  const known = resolved.filter((id) => source.records.some((r) => r.id === id));
-  const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
-  const result = compareResources(source.records, known.slice(0, 5), dimensions);
+  const fetched = resolved.map((id) => recordById(source, id));
+  const known = resolved.filter((_, idx) => fetched[idx] !== undefined);
+  const missing = ids.filter((_, idx) => fetched[idx] === undefined);
+  const subset = fetched.filter((r): r is CatalogRecord => r !== undefined);
+  const result = compareResources(subset, known.slice(0, 5), dimensions);
   if (dimensions && !(dimensions.length === 1 && dimensions[0] === "auto")) {
     const allowed = new Set<string>([
       ...COMPARE_DIMENSION_CATALOG.defaults,
@@ -1668,4 +1688,97 @@ export function auditProjectManifestTool(
     },
     omitted: ["resolved_dependencies", "cyclonedx_bom"],
   };
+}
+
+/** Deterministic stack TCO & pricing-cliff estimator across solo/seed/growth. */
+export function estimateStackCostTool(
+  source: CatalogSource,
+  ids: string[],
+  opts: { seats?: number } = {},
+) {
+  const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
+  const stages = opts.seats
+    ? [{ label: `Custom (${opts.seats} seats)`, seats: opts.seats }]
+    : undefined;
+  return estimateStackCost(source.records, resolved, stages ? { stages } : {});
+}
+
+/** Cross-tool migration & exit planner using lock-in, importers, and graph edges. */
+export function planMigrationTool(source: CatalogSource, fromId: string, toId: string) {
+  const from = source.resolveId(fromId).canonicalId;
+  const to = source.resolveId(toId).canonicalId;
+  return planMigration(source.records, from, to);
+}
+
+/** Emit an evidence-cited Markdown Architecture Decision Record comparing candidates. */
+export function generateAdrTool(
+  source: CatalogSource,
+  opts: { chosenId: string; alternativeIds?: string[]; rationale: string; date?: string },
+) {
+  const chosen = source.resolveId(opts.chosenId).canonicalId;
+  const rejectedIds = (opts.alternativeIds ?? []).map((id) => source.resolveId(id).canonicalId);
+  return generateDecisionAdr(source.records, {
+    chosenId: chosen,
+    rejectedIds,
+    rationale: opts.rationale,
+    date: opts.date,
+  });
+}
+
+/** List stage-aware company/stack recipes or resolve one recipe against live records. */
+export function getStackRecipeTool(source: CatalogSource, slug?: string) {
+  if (!slug) return { recipes: listStackRecipes() };
+  const recipe = getStackRecipe(source.records, slug);
+  if (!recipe) {
+    return {
+      found: false,
+      slug,
+      available_slugs: listStackRecipes().map((r) => r.slug),
+    };
+  }
+  return { found: true, ...recipe };
+}
+
+/** Analyze stack health: EOL majors, CVEs, copyleft risks, MCP gaps, vendor concentration. */
+export function analyzeStackHealthTool(source: CatalogSource, ids: string[]) {
+  const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
+  return analyzeStackHealth(source.records, resolved);
+}
+
+/** One-call agent preflight: manifest audit + pins + conflicts + traps + Context7 handoff. */
+export function preflightTool(source: CatalogSource, request: PreflightRequest) {
+  const stackIds = request.stack_ids?.map((raw) => source.resolveId(raw).canonicalId);
+  return preflightTask(source.records, source.collections, source.playbooks, {
+    ...request,
+    stack_ids: stackIds,
+  });
+}
+
+/** Live/canary health & rug-pull hash summary across cataloged MCP servers. */
+export function mcpHealthSummaryTool(source: CatalogSource) {
+  const servers = source.records
+    .filter((r) => r.kind === "mcp_server" || r.id.startsWith("mcp:"))
+    .map((r) => {
+      const spec = (r.spec ?? {}) as Record<string, unknown>;
+      return {
+        id: r.id,
+        name: r.name,
+        health_status: (spec["health_status"] as string | undefined) ?? "unknown",
+        auth_required: (spec["auth_required"] as boolean | null | undefined) ?? null,
+        verification_method: (spec["verification_method"] as string | undefined) ?? "static_only",
+        last_health_check_at: (spec["last_health_check_at"] as string | undefined) ?? null,
+        approved_definition_hash: (spec["approved_definition_hash"] as string | undefined) ?? null,
+        remote_url:
+          (spec["remote_url"] as string | undefined) ??
+          r.links.official_site ??
+          r.links.repository ??
+          null,
+      };
+    });
+  const counts = { healthy: 0, degraded: 0, broken: 0, auth_gated_untested: 0, unknown: 0 };
+  for (const s of servers) {
+    if (s.health_status in counts) counts[s.health_status as keyof typeof counts] += 1;
+    else counts.unknown += 1;
+  }
+  return { total: servers.length, counts, servers };
 }

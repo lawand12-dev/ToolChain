@@ -34,6 +34,12 @@ export const MCP_TOOL_NAMES = [
   "verify_completion",
   "audit_mcp_configs",
   "get_ecosystem",
+  "estimate_stack_cost",
+  "plan_migration",
+  "generate_adr",
+  "get_stack_recipe",
+  "analyze_stack_health",
+  "preflight",
 ] as const;
 
 export const MCP_PROMPT_NAMES = ["audit-stack", "prepare-project", "compare-candidates"] as const;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeTestRecord } from "./make-test-record";
-import { classifyMatch, rankResources } from "./rank";
+import { classifyMatch, rankResources, singularizeToken } from "./rank";
 import { synonymsFor } from "./tokenize";
 
 describe("rankResources", () => {
@@ -120,6 +120,40 @@ describe("rankResources", () => {
     const a = makeTestRecord({ id: "aa", name: "Same" });
     const b = makeTestRecord({ id: "bb", name: "Same" });
     expect(rankResources([b, a], "same").map((x) => x.record.id)).toEqual(["aa", "bb"]);
+  });
+
+  it("matches compound and hyphenated bigrams (e.g. type safe -> typesafe / fine-tuning)", () => {
+    const typesafe = makeTestRecord({
+      id: "tech:rpc-lib",
+      name: "RPC Lib",
+      summary: "End-to-end typesafe API layer without REST codegen.",
+    });
+    const unrelated = makeTestRecord({
+      id: "tech:other-type",
+      name: "OtherType",
+      summary: "Generic type converter.",
+    });
+    const ranked = rankResources([unrelated, typesafe], "type safe api");
+    expect(ranked[0]?.record.id).toBe("tech:rpc-lib");
+    expect(ranked[0]?.fit.matched).toContain('phrase "type safe"');
+  });
+
+  it("scores subcategory and conservative singular stems without stripping technical terms", () => {
+    expect(singularizeToken("schemas")).toBe("schema");
+    expect(singularizeToken("binaries")).toBe("binary");
+    expect(singularizeToken("postgres")).toBeNull();
+    expect(singularizeToken("redis")).toBeNull();
+    expect(singularizeToken("css")).toBeNull();
+    expect(singularizeToken("nextjs")).toBeNull();
+
+    const rec = makeTestRecord({
+      id: "tech:runner",
+      name: "Runner",
+      subcategory: "monorepo-task-runners",
+      summary: "Builds small binary artifacts from a schema.",
+    });
+    const [scored] = rankResources([rec], "monorepo binaries schemas");
+    expect(scored?.fit.matchedFields).toEqual(expect.arrayContaining(["subcategory", "summary"]));
   });
 });
 

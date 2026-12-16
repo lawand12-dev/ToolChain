@@ -11,6 +11,7 @@ const ORDER = [
   "packages/catalog-store-sqlite",
   "packages/source-adapters",
   "packages/catalog-ui",
+  "packages/sdk",
 ];
 
 for (const dir of ORDER) {

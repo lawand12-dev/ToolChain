@@ -17,12 +17,21 @@ import type {
   PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain-run/catalog-schema/types";
+import { openCatalog } from "@toolchain-run/catalog-store-sqlite";
 import { z } from "zod";
-import { registerTools, resolveToolProfile, toolNamesForProfile } from "./register";
+import {
+  parseToolProfile,
+  registerTools,
+  resolveToolProfile,
+  type ToolchainProfile,
+  toolNamesForProfile,
+} from "./register";
+import { handleRestGet, handleRestOptions, handleRestPost } from "./rest";
 import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";
 import { loadSkillMarkdown } from "./skill";
-import type { JsonCatalogData } from "./source";
+import type { CatalogSource, JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
+import { sqliteSource } from "./source-sqlite";
 
 // Per-instance sliding-window limiter keyed by client IP. In-memory only:
 // serverless instances reset on cold start and scale out independently, so
@@ -139,6 +148,45 @@ type CategoriesIndex = {
 };
 
 let cache: JsonCatalogData | null = null;
+let cachedSource: CatalogSource | null = null;
+
+function findFirstExistingPath(candidates: string[]): string | null {
+  const roots = candidateRoots();
+  for (const root of roots) {
+    for (const rel of candidates) {
+      const abs = join(root, rel);
+      if (existsSync(abs)) return abs;
+    }
+  }
+  return null;
+}
+
+/**
+ * Load the shared read-only CatalogSource for HTTP requests.
+ * Prefers the compiled SQLite snapshot (0.3ms open + FTS5 + lazy reads)
+ * over parsing the full 60+ MB JSON dump, falling back to JSON only when
+ * no SQLite file is bundled.
+ */
+export function loadHttpSource(): CatalogSource {
+  if (cachedSource) return cachedSource;
+  const dbPath =
+    process.env["CATALOG_DB"] ||
+    findFirstExistingPath([
+      "generated/catalog.sqlite",
+      "apps/mcp-server/dist/catalog.sqlite",
+      "apps/catalog-web/public/downloads/latest/catalog.sqlite",
+    ]);
+  if (dbPath && existsSync(dbPath)) {
+    try {
+      cachedSource = sqliteSource(openCatalog(dbPath));
+      return cachedSource;
+    } catch {
+      // Fall back to JSON artifacts if SQLite cannot be opened in this runtime.
+    }
+  }
+  cachedSource = jsonSource(loadData());
+  return cachedSource;
+}
 
 function candidateRoots(): string[] {
   const roots = [process.cwd()];
@@ -219,17 +267,38 @@ export function loadData(): JsonCatalogData {
   return cache;
 }
 
-function buildHttpMcpServer(): McpServer {
+/**
+ * Resolve the MCP tool profile for one HTTP request.
+ * Precedence: `?profile=` query param -> `/api/mcp/<profile>` path suffix ->
+ * `X-Toolchain-Profile` header -> `TOOLCHAIN_PROFILE` env -> `"core"`.
+ */
+export function resolveRequestProfile(
+  request?: Request,
+  env: Record<string, string | undefined> = process.env,
+): ToolchainProfile {
+  if (request) {
+    try {
+      const url = new URL(request.url);
+      const fromQuery = parseToolProfile(url.searchParams.get("profile"));
+      if (fromQuery) return fromQuery;
+      const match = url.pathname.match(/\/api\/mcp\/([a-z-]+)\/?$/i);
+      const fromPath = parseToolProfile(match?.[1]);
+      if (fromPath) return fromPath;
+    } catch {
+      // ignore malformed URL
+    }
+    const fromHeader = parseToolProfile(request.headers.get("x-toolchain-profile"));
+    if (fromHeader) return fromHeader;
+  }
+  return resolveToolProfile(env, "core");
+}
+
+function buildHttpMcpServer(profile: ToolchainProfile): McpServer {
   const server = new McpServer(SERVER_INFO, {
     capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
     instructions: SERVER_INSTRUCTIONS,
   });
-  // Remote HTTP defaults to the core profile. The server is built once per
-  // request handler, so there is no per-request profile switching; operators
-  // opt into the full profile by setting TOOLCHAIN_PROFILE=full (env wins).
-  registerTools(server, jsonSource(loadData()), {
-    profile: resolveToolProfile(process.env, "core"),
-  });
+  registerTools(server, loadHttpSource(), { profile });
   return server;
 }
 
@@ -259,12 +328,13 @@ export async function GET(): Promise<Response> {
 /** Liveness/readiness probe for `/api/status`: catalog size + tool surface, no per-record data. */
 export async function STATUS(): Promise<Response> {
   try {
-    const data = loadData();
+    const source = loadHttpSource();
+    const recordTotal = source.recordCount ? source.recordCount() : source.records.length;
     return new Response(
       JSON.stringify({
         ok: true,
         catalog_version: SERVER_INFO.version,
-        records: data.records.length,
+        records: recordTotal,
         tools: toolNamesForProfile(resolveToolProfile(process.env, "core")).length,
         generated_at: new Date().toISOString(),
       }),
@@ -332,7 +402,7 @@ export async function POST(
     const transport = new WebStandardStreamableHTTPServerTransport({
       enableJsonResponse: true,
     });
-    const server = buildHttpMcpServer();
+    const server = buildHttpMcpServer(resolveRequestProfile(request));
     await server.connect(transport);
     try {
       return await transport.handleRequest(request);
@@ -354,4 +424,50 @@ export async function POST(
       { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
+}
+
+export async function REST_OPTIONS(): Promise<Response> {
+  return handleRestOptions();
+}
+
+export async function REST_GET(
+  request: Request,
+  limiter: RateLimiter = defaultRateLimiter,
+): Promise<Response> {
+  const activeLimiter: RateLimiter =
+    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+      ? limiter
+      : defaultRateLimiter;
+  const decision = activeLimiter.tryAcquire(getClientIp(request));
+  if (!decision.allowed) {
+    return new Response(JSON.stringify({ error: "rate_limited" }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+      },
+    });
+  }
+  return handleRestGet(request, loadHttpSource());
+}
+
+export async function REST_POST(
+  request: Request,
+  limiter: RateLimiter = defaultRateLimiter,
+): Promise<Response> {
+  const activeLimiter: RateLimiter =
+    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+      ? limiter
+      : defaultRateLimiter;
+  const decision = activeLimiter.tryAcquire(getClientIp(request));
+  if (!decision.allowed) {
+    return new Response(JSON.stringify({ error: "rate_limited" }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+      },
+    });
+  }
+  return handleRestPost(request, loadHttpSource());
 }

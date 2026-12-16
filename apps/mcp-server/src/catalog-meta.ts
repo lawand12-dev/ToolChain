@@ -18,8 +18,14 @@ export type CatalogMeta = { version: string; records: number };
 const catalogMetaCache = new WeakMap<CatalogSource, CatalogMeta>();
 
 function computeCatalogVersionUncached(source: CatalogSource): string {
+  const revisions = source.recordRevisions
+    ? source.recordRevisions()
+    : source.records.map((record) => ({
+        id: record.id,
+        record_revision: record.record_revision ?? 1,
+      }));
   const parts = [
-    ...source.records.map((record) => `record:${record.id}@${record.record_revision ?? 1}`),
+    ...revisions.map((record) => `record:${record.id}@${record.record_revision ?? 1}`),
     ...source.collections.map(
       (collection) =>
         `collection:${collection.slug}@${collection.last_reviewed_at}:${collection.members
@@ -54,7 +60,7 @@ function cachedCatalogMeta(source: CatalogSource): CatalogMeta {
   if (cached) return cached;
   const meta: CatalogMeta = {
     version: computeCatalogVersionUncached(source),
-    records: source.records.length,
+    records: source.recordCount ? source.recordCount() : source.records.length,
   };
   catalogMetaCache.set(source, meta);
   return meta;

@@ -79,6 +79,15 @@ const insert = db.prepare(
 );
 const insertMeta = db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)");
 
+function machinePin(record) {
+  const rec = textOrNull(record.versions?.recommended_version);
+  const latest = textOrNull(record.versions?.latest_stable);
+  const isProse = (v) => /[\s;()]/.test(v);
+  if (rec && !isProse(rec)) return rec;
+  if (latest && !isProse(latest)) return latest;
+  return rec || latest;
+}
+
 db.exec("BEGIN");
 for (const record of records) {
   if (!record?.id) continue;
@@ -94,7 +103,7 @@ for (const record of records) {
     textOrNull(record.lifecycle?.status),
     textOrNull(record.software_status?.state),
     maxCvss(record),
-    textOrNull(record.versions?.recommended_version) || textOrNull(record.versions?.latest_stable),
+    machinePin(record),
     JSON.stringify(eolMajors),
     textOrNull(record.external_ids?.npm_package),
     textOrNull(record.external_ids?.pypi_package),

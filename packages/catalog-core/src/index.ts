@@ -80,12 +80,28 @@ export {
 export type { EcosystemSummary, EcosystemToolCard } from "./ecosystems.js";
 export {
   getEcosystemView,
+  inferManifestFile,
   inferRecordEcosystems,
   matchesEcosystem,
   normalizeEcosystemSlug,
   TARGET_ECOSYSTEMS,
 } from "./ecosystems.js";
-export { materializeSymmetricEdges, recordEdges, SYMMETRIC_RELATIONS } from "./edges.js";
+export {
+  deriveMcpControlLinks,
+  materializeSymmetricEdges,
+  recordEdges,
+  SYMMETRIC_RELATIONS,
+} from "./edges.js";
+export type {
+  EnrichOptions,
+  McpHealthEntry,
+  McpHealthIndex,
+  OsvAdvisoryIndex,
+  OsvHydrationRecord,
+  TrapIntelligenceEntry,
+  TrapIntelligenceIndex,
+} from "./enrich.js";
+export { enrichCatalogRecords } from "./enrich.js";
 export type { CompetitorLink, ToolDecisionDossier } from "./evaluate.js";
 export { evaluateToolDecision, formatHumanComparisonBrief } from "./evaluate.js";
 export { filterResources, maxAdvisorySeverity } from "./filter.js";
@@ -185,9 +201,16 @@ export type {
   PinRangeStyle,
   PinResult,
 } from "./pin.js";
-export { neverUseFor, pinFor } from "./pin.js";
+export { isProseVersionString, neverUseFor, pinFor, resolveMachinePin } from "./pin.js";
 export type { PolicyDecision, RepoPolicy, RepoPolicyParseResult } from "./policy.js";
 export { parseRepoPolicy, validatePolicy } from "./policy.js";
+export type {
+  PreflightPinCard,
+  PreflightRequest,
+  PreflightResult,
+  PreflightTrap,
+} from "./preflight.js";
+export { preflightTask } from "./preflight.js";
 export type { MatchClassifier, MatchConfidence } from "./rank.js";
 export {
   applyFiltersAndRank,

@@ -127,9 +127,11 @@ if (fkViolations.length > 0) {
   process.exit(1);
 }
 db.exec("COMMIT");
+// Compact B-trees and reclaim any freelist pages after index creation.
+db.exec("VACUUM;");
 
 const count = db.prepare("SELECT COUNT(*) AS n FROM resources").get();
-const fts = db.prepare("SELECT COUNT(*) AS n FROM resources_fts").get();
+const fts = db.prepare("SELECT COUNT(*) AS n FROM resources_fts_docsize").get();
 const redCount = db.prepare("SELECT COUNT(*) AS n FROM redirects").get();
 const colCount = db.prepare("SELECT COUNT(*) AS n FROM collections").get();
 const pbCount = db.prepare("SELECT COUNT(*) AS n FROM playbooks").get();

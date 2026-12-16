@@ -55,18 +55,26 @@ describe("tool profile registration", () => {
     expect(resolveToolProfile({}, "full")).toBe("full");
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
-    expect(toolNamesForProfile("full")).toHaveLength(25);
+    expect(toolNamesForProfile("firewall")).toHaveLength(8);
+    expect(toolNamesForProfile("architect")).toHaveLength(12);
+    expect(toolNamesForProfile("full")).toHaveLength(31);
   });
 
-  it("registers all 25 tools under TOOLCHAIN_PROFILE=full, including check_compatibility and get_ecosystem", () => {
+  it("registers all 31 tools under TOOLCHAIN_PROFILE=full, including Phase 5 decision tools and preflight", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(25);
+    expect(tools).toHaveLength(31);
+    expect(tools).toContain("preflight");
     expect(tools).toContain("pin_for");
     expect(tools).toContain("never_use_for");
     expect(tools).toContain("context_pack");
     expect(tools).toContain("check_compatibility");
     expect(tools).toContain("get_ecosystem");
+    expect(tools).toContain("estimate_stack_cost");
+    expect(tools).toContain("plan_migration");
+    expect(tools).toContain("generate_adr");
+    expect(tools).toContain("get_stack_recipe");
+    expect(tools).toContain("analyze_stack_health");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
   });
@@ -74,7 +82,7 @@ describe("tool profile registration", () => {
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(25);
+    expect(tools).toHaveLength(31);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,
@@ -114,7 +122,7 @@ describe("tool profile registration", () => {
     expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
-  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core; prompts gated on their tools", () => {
+  it("registers only the 8 core tools under TOOLCHAIN_PROFILE=core; prompts gated on their tools", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "core" } });
     expect(tools).toEqual([
@@ -125,6 +133,7 @@ describe("tool profile registration", () => {
       "pin_for",
       "never_use_for",
       "audit_project_manifest",
+      "preflight",
     ]);
     expect(tools).not.toContain("check_compatibility");
     expect(tools).not.toContain("context_pack");

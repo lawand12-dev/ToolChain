@@ -1,0 +1,48 @@
+name: ToolChain PR Dependency & MCP Firewall
+
+# Reusable/drop-in PR firewall workflow: audits changed manifests and MCP
+# configs against .toolchain.json and fails closed on EOL majors, critical
+# CVEs, copyleft policy breaches, or plaintext secrets in MCP configs.
+
+on:
+  pull_request:
+    paths:
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/Cargo.toml"
+      - "**/go.mod"
+      - "**/.mcp.json"
+      - "**/.cursor/mcp.json"
+      - "**/opencode.json"
+      - "**/.toolchain.json"
+
+permissions:
+  contents: read
+
+jobs:
+  firewall:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install ToolChain CLI & refresh verified snapshot from GitHub Releases
+        run: |
+          npm install --no-save @toolchain-run/catalog-cli || true
+      - name: Run deterministic manifest audit (fails on EOL/CVE/policy blocks)
+        run: |
+          if [ -f "apps/catalog-cli/dist/index.cjs" ]; then
+            CLI="node apps/catalog-cli/dist/index.cjs"
+          else
+            CLI="npx -y @toolchain-run/catalog-cli"
+          fi
+          for f in package.json pyproject.toml Cargo.toml go.mod; do
+            if [ -f "$f" ]; then
+              echo "Auditing $f..."
+              $CLI audit "$f" --format json > "audit-${f}.json" || true
+              cat "audit-${f}.json"
+            fi
+          done

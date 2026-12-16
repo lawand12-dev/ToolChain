@@ -12,7 +12,12 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
-import { materializeSymmetricEdges } from "@toolchain-run/catalog-core";
+import {
+  enrichCatalogRecords,
+  type McpHealthIndex,
+  type OsvAdvisoryIndex,
+  type TrapIntelligenceIndex,
+} from "@toolchain-run/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
@@ -40,6 +45,9 @@ const COLLECTIONS_DIR = "knowledge/collections";
 const PROBLEMS_DIR = "knowledge/problems";
 const REDIRECTS_FILE = "knowledge/redirects.json";
 const BRAND_ICONS_FILE = "knowledge/brand-icons.json";
+const OSV_ADVISORIES_FILE = "knowledge/osv-advisories.json";
+const TRAP_INTELLIGENCE_FILE = "knowledge/trap-intelligence.json";
+const MCP_HEALTH_FILE = "knowledge/mcp-health.json";
 const OUT_JSON = "generated/catalog.json";
 const INDEXES_DIR = "generated/indexes";
 const RESOURCES_JSON_DIR = "generated/resources";
@@ -586,7 +594,23 @@ function main(): void {
     }
   }
 
-  const materialized = materializeSymmetricEdges(outRecords);
+  let osvIndex: OsvAdvisoryIndex | null = null;
+  if (existsSync(OSV_ADVISORIES_FILE)) {
+    osvIndex = JSON.parse(readFileSync(OSV_ADVISORIES_FILE, "utf8")) as OsvAdvisoryIndex;
+  }
+  let trapIndex: TrapIntelligenceIndex | null = null;
+  if (existsSync(TRAP_INTELLIGENCE_FILE)) {
+    trapIndex = JSON.parse(readFileSync(TRAP_INTELLIGENCE_FILE, "utf8")) as TrapIntelligenceIndex;
+  }
+  let mcpHealthIndex: McpHealthIndex | null = null;
+  if (existsSync(MCP_HEALTH_FILE)) {
+    mcpHealthIndex = JSON.parse(readFileSync(MCP_HEALTH_FILE, "utf8")) as McpHealthIndex;
+  }
+  const materialized = enrichCatalogRecords(outRecords, {
+    osvIndex,
+    trapIndex,
+    mcpHealthIndex,
+  });
   materialized.sort((a, b) => a.id.localeCompare(b.id));
   mkdirSync("generated", { recursive: true });
   writeFileSync(OUT_JSON, `${JSON.stringify(materialized, null, 2)}\n`);

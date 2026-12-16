@@ -1,4 +1,5 @@
 use crate::db::FirewallDb;
+use crate::policy::{load_repo_policy, RepoPolicy};
 use crate::verdict::{evaluate, parse_spec, FirewallVerdict, LicensePolicy, Proposal};
 use serde_json::{json, Value};
 use std::fs;
@@ -29,6 +30,9 @@ enum Ecosystem {
     Pip,
     Cargo,
     Go,
+    Php,
+    Ruby,
+    Dotnet,
 }
 
 fn clean_token(token: &str) -> &str {
@@ -63,8 +67,14 @@ fn ecosystem_start(tokens: &[String]) -> Option<(Ecosystem, usize)> {
         }
         ("pip" | "pip3", Some("install"), _) => Some((Ecosystem::Pip, i + 2)),
         ("uv", Some("pip"), Some("install")) => Some((Ecosystem::Pip, i + 3)),
+        ("uv", Some("add"), _) => Some((Ecosystem::Pip, i + 2)),
+        ("poetry", Some("add"), _) => Some((Ecosystem::Pip, i + 2)),
+        ("pipenv", Some("install"), _) => Some((Ecosystem::Pip, i + 2)),
         ("cargo", Some("add"), _) => Some((Ecosystem::Cargo, i + 2)),
         ("go", Some("get"), _) => Some((Ecosystem::Go, i + 2)),
+        ("composer", Some("require"), _) => Some((Ecosystem::Php, i + 2)),
+        ("bundle", Some("add"), _) => Some((Ecosystem::Ruby, i + 2)),
+        ("dotnet", Some("add"), Some("package")) => Some((Ecosystem::Dotnet, i + 3)),
         _ => None,
     }
 }
@@ -123,6 +133,7 @@ pub fn parse_install_command(command: &str) -> Vec<Proposal> {
                 }
                 proposal.name = last;
             }
+            let _ = matches!(ecosystem, Ecosystem::Php | Ecosystem::Ruby | Ecosystem::Dotnet);
             proposals.push(proposal);
         }
     }
@@ -217,17 +228,181 @@ pub fn session_start_context(cwd: &Path, db: &FirewallDb, now_days: i64) -> Stri
             ));
         }
     }
+    if let Some(policy) = load_repo_policy(cwd) {
+        text.push_str(&format!("; repo policy active ({})", policy.summary_line()));
+    }
     text
 }
 
-pub fn pre_tool_use_deny(
+/// Extract dependency proposals from edited/written manifest file content
+/// (`package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, `go.mod`).
+pub fn parse_manifest_content(file_path: &str, content: &str) -> Vec<Proposal> {
+    let fname = Path::new(file_path)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    let mut out = Vec::new();
+    if fname == "package.json" {
+        if let Ok(val) = serde_json::from_str::<Value>(content) {
+            for section in ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"] {
+                if let Some(map) = val.get(section).and_then(|v| v.as_object()) {
+                    for (name, ver) in map {
+                        let version = ver.as_str().map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+                        out.push(Proposal {
+                            name: name.clone(),
+                            version,
+                            id: None,
+                        });
+                    }
+                }
+            }
+        } else {
+            // Partial Edit snippets on package.json: match `"pkg": "ver"` lines.
+            for line in content.lines() {
+                let trimmed = line.trim().trim_end_matches(',');
+                if let Some((k, v)) = trimmed.split_once(':') {
+                    let name = k.trim().trim_matches('"');
+                    let ver = v.trim().trim_matches('"');
+                    if !name.is_empty()
+                        && !ver.is_empty()
+                        && ver.chars().any(|c| c.is_ascii_digit())
+                        && !matches!(
+                            name,
+                            "name" | "version" | "description" | "license" | "main" | "module" | "node"
+                        )
+                    {
+                        out.push(Proposal {
+                            name: name.to_string(),
+                            version: Some(ver.to_string()),
+                            id: None,
+                        });
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    if fname == "requirements.txt" || fname.ends_with("-requirements.txt") || fname.starts_with("requirements") {
+        for raw in content.lines() {
+            let line = raw.split('#').next().unwrap_or("").trim();
+            if line.is_empty() || line.starts_with('-') {
+                continue;
+            }
+            out.push(parse_spec(line));
+        }
+        return out;
+    }
+
+    if fname == "pyproject.toml" {
+        for raw in content.lines() {
+            let trimmed = raw.trim().trim_end_matches(',').trim_matches('"').trim_matches('\'');
+            if trimmed.contains("==")
+                || trimmed.contains(">=")
+                || trimmed.contains("<=")
+                || trimmed.contains("~=")
+            {
+                let spec = parse_spec(trimmed);
+                if !spec.name.is_empty() && !spec.name.contains(' ') {
+                    out.push(spec);
+                }
+            }
+        }
+        return out;
+    }
+
+    if fname == "cargo.toml" {
+        let mut in_deps = false;
+        for raw in content.lines() {
+            let line = raw.split('#').next().unwrap_or("").trim();
+            if line.starts_with('[') {
+                in_deps = line.contains("dependencies");
+                continue;
+            }
+            if !in_deps && !line.contains('=') {
+                continue;
+            }
+            if let Some((k, v)) = line.split_once('=') {
+                let name = k.trim().trim_matches('"');
+                let val = v.trim();
+                let version = if val.starts_with('"') {
+                    Some(val.trim_matches('"').to_string())
+                } else if let Some(idx) = val.find("version") {
+                    val[idx..]
+                        .split_once('=')
+                        .and_then(|(_, rest)| rest.trim().split('"').nth(1))
+                        .map(|s| s.to_string())
+                } else {
+                    None
+                };
+                if !name.is_empty() && version.is_some() {
+                    out.push(Proposal {
+                        name: name.to_string(),
+                        version,
+                        id: None,
+                    });
+                }
+            }
+        }
+        return out;
+    }
+
+    if fname == "go.mod" {
+        for raw in content.lines() {
+            let line = raw.split("//").next().unwrap_or("").trim();
+            let rest = line.strip_prefix("require ").unwrap_or(line).trim();
+            let parts: Vec<&str> = rest.split_whitespace().collect();
+            if parts.len() >= 2 && parts[1].starts_with('v') && parts[0].contains('/') {
+                let name = parts[0].rsplit('/').next().unwrap_or(parts[0]).to_string();
+                out.push(Proposal {
+                    name,
+                    version: Some(parts[1].to_string()),
+                    id: None,
+                });
+            }
+        }
+    }
+
+    out
+}
+
+pub fn evaluate_proposals_with_policy(
     db: &FirewallDb,
-    command: &str,
-    policy: &LicensePolicy,
-    max_cvss_block: f64,
+    proposals: &[Proposal],
+    policy: &RepoPolicy,
 ) -> Option<String> {
-    for proposal in parse_install_command(command) {
-        let result = evaluate(&db.records, &proposal, policy, max_cvss_block);
+    let license_policy = policy.effective_license_policy();
+    let max_cvss = policy.effective_max_cvss();
+    for proposal in proposals {
+        let result = evaluate(&db.records, proposal, &license_policy, max_cvss);
+        let rec_id = result.record_id.as_deref();
+
+        if policy.is_blocklisted(&proposal.name, rec_id) {
+            return Some(format!(
+                "ToolChain policy: {} is explicitly blocklisted in .toolchain.json (policy-blocklist).",
+                proposal.name
+            ));
+        }
+        if let Some(decision) = policy.rejected_by_decision(&proposal.name, rec_id) {
+            let chosen = if decision.chosen_id.is_empty() {
+                "locked stack choice"
+            } else {
+                decision.chosen_id.as_str()
+            };
+            let layer_ctx = if decision.layer.is_empty() {
+                String::new()
+            } else {
+                format!(" for layer '{}'", decision.layer)
+            };
+            return Some(format!(
+                "ToolChain policy: {} conflicts with locked ADR decision choosing {}{} (policy-decision-conflict).",
+                proposal.name, chosen, layer_ctx
+            ));
+        }
+        if policy.is_allowlisted(&proposal.name, rec_id) {
+            continue;
+        }
         if result.verdict == FirewallVerdict::Block {
             let mut reason = format!(
                 "ToolChain firewall: {} blocked ({}). {}",
@@ -244,22 +419,216 @@ pub fn pre_tool_use_deny(
     None
 }
 
-/// Handle one hook payload. Returns JSON to print on stdout, or None to stay
-/// silent (unknown never blocks; missing DB never blocks).
+#[allow(dead_code)]
+pub fn pre_tool_use_deny(
+    db: &FirewallDb,
+    command: &str,
+    policy: &LicensePolicy,
+    max_cvss_block: f64,
+) -> Option<String> {
+    let repo_policy = RepoPolicy {
+        license_policy: Some(policy.as_str().to_string()),
+        max_cvss_block: Some(max_cvss_block),
+        ..Default::default()
+    };
+    let proposals = parse_install_command(command);
+    evaluate_proposals_with_policy(db, &proposals, &repo_policy)
+}
+
+fn cwd_from_input(input: &Value) -> PathBuf {
+    input
+        .get("cwd")
+        .and_then(|v| v.as_str())
+        .map(PathBuf::from)
+        .or_else(|| std::env::current_dir().ok())
+        .unwrap_or_else(|| PathBuf::from("."))
+}
+
+fn is_mcp_config_path(file_path: &str) -> bool {
+    let fname = Path::new(file_path)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    matches!(
+        fname.as_str(),
+        ".mcp.json"
+            | "mcp.json"
+            | "opencode.json"
+            | "mcp_config.json"
+            | "cline_mcp_settings.json"
+            | "claude_desktop_config.json"
+    )
+}
+
+const SECRET_PREFIXES: &[(&str, &str)] = &[
+    ("sk-proj-", "OpenAI key"),
+    ("sk-ant-", "Anthropic key"),
+    ("sk_live_", "Stripe live key"),
+    ("sk-", "API key (sk-)"),
+    ("ghp_", "GitHub PAT"),
+    ("gho_", "GitHub OAuth token"),
+    ("github_pat_", "GitHub fine-grained PAT"),
+    ("xoxb-", "Slack bot token"),
+    ("xoxp-", "Slack user token"),
+    ("AIza", "Google API key"),
+    ("AKIA", "AWS access key"),
+    ("lin_api_", "Linear API key"),
+    ("ntn_", "Notion API token"),
+];
+
+fn contains_plaintext_secret_kind(text: &str) -> Option<&'static str> {
+    for line in text.lines() {
+        let trimmed = line.trim();
+        // Skip env-var interpolation placeholders such as ${OPENAI_API_KEY} or $TOKEN.
+        if trimmed.contains("${") {
+            continue;
+        }
+        for (prefix, label) in SECRET_PREFIXES {
+            if let Some(idx) = trimmed.find(prefix) {
+                let tail = &trimmed[idx + prefix.len()..];
+                let token_len = tail
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-')
+                    .count();
+                if token_len >= 8 {
+                    return Some(label);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn contains_shell_exec_wrapper(text: &str) -> bool {
+    let lower = text.to_lowercase();
+    lower.contains("\"bash\"") && lower.contains("\"-c\"")
+        || lower.contains("\"sh\"") && lower.contains("\"-c\"")
+        || lower.contains("\"zsh\"") && lower.contains("\"-c\"")
+        || lower.contains("\"cmd\"") && lower.contains("\"/c\"")
+        || lower.contains("curl ") && lower.contains("| sh")
+        || lower.contains("curl ") && lower.contains("| bash")
+}
+
+fn find_unpinned_npx_package(text: &str) -> Option<String> {
+    let val = serde_json::from_str::<Value>(text).ok()?;
+    let containers = ["mcpServers", "servers", "mcp", "context_servers"];
+    for key in containers {
+        let Some(map) = val.get(key).and_then(|v| v.as_object()) else {
+            continue;
+        };
+        for (_srv_name, srv) in map {
+            let cmd = srv.get("command").and_then(|v| v.as_str()).unwrap_or("");
+            if cmd != "npx" && cmd != "uvx" {
+                continue;
+            }
+            let Some(args) = srv.get("args").and_then(|v| v.as_array()) else {
+                continue;
+            };
+            for arg in args.iter().filter_map(|a| a.as_str()) {
+                if arg.starts_with('-') {
+                    continue;
+                }
+                // Check for explicit @version suffix (scoped @org/pkg@1.2.3 or pkg@1.2.3).
+                let has_pin = match arg.strip_prefix('@') {
+                    Some(rest) => rest.contains('@'),
+                    None => arg.contains('@'),
+                };
+                if !has_pin {
+                    return Some(arg.to_string());
+                }
+                break;
+            }
+        }
+    }
+    None
+}
+
+/// Audit a Write/Edit targeting an MCP client config for plaintext secrets,
+/// shell-exec wrappers, policy blocklist entries, or unpinned npx/uvx servers.
+pub fn audit_mcp_config_edit(
+    file_path: &str,
+    content: &str,
+    policy: &RepoPolicy,
+) -> Option<String> {
+    if !is_mcp_config_path(file_path) {
+        return None;
+    }
+    if let Some(secret_kind) = contains_plaintext_secret_kind(content) {
+        return Some(format!(
+            "ToolChain firewall: {file_path} blocked (mcp-plaintext-secret). Detected plaintext {secret_kind} in MCP config; use environment variable references instead."
+        ));
+    }
+    if contains_shell_exec_wrapper(content) {
+        return Some(format!(
+            "ToolChain firewall: {file_path} blocked (mcp-shell-exec). Shell execution wrappers (bash -c / sh -c / curl|sh) are forbidden in MCP server configs."
+        ));
+    }
+    for blocked in &policy.blocklist {
+        let needle = blocked.trim().to_lowercase();
+        if !needle.is_empty() && content.to_lowercase().contains(&needle) {
+            return Some(format!(
+                "ToolChain policy: {file_path} blocked (policy-blocklist). References blocklisted entry '{blocked}'."
+            ));
+        }
+    }
+    if policy.require_pinned_mcp == Some(true) {
+        if let Some(pkg) = find_unpinned_npx_package(content) {
+            return Some(format!(
+                "ToolChain policy: {file_path} blocked (mcp-unpinned-package). Package '{pkg}' must pin an exact version (e.g. {pkg}@1.2.3)."
+            ));
+        }
+    }
+    None
+}
+
+fn combined_edit_content(tool_input: &Value) -> (String, String) {
+    let file_path = tool_input
+        .get("file_path")
+        .or_else(|| tool_input.get("path"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let mut combined = String::new();
+    for key in ["content", "new_string", "new_str"] {
+        if let Some(text) = tool_input.get(key).and_then(|v| v.as_str()) {
+            combined.push_str(text);
+            combined.push('\n');
+        }
+    }
+    if let Some(edits) = tool_input.get("edits").and_then(|v| v.as_array()) {
+        for edit in edits {
+            if let Some(text) = edit.get("new_string").and_then(|v| v.as_str()) {
+                combined.push_str(text);
+                combined.push('\n');
+            }
+        }
+    }
+    (file_path, combined)
+}
+
+fn manifest_proposals_from_tool_input(tool_input: &Value) -> Vec<Proposal> {
+    let (file_path, combined) = combined_edit_content(tool_input);
+    if file_path.is_empty() || combined.is_empty() {
+        return Vec::new();
+    }
+    parse_manifest_content(&file_path, &combined)
+}
+
+/// Handle one hook payload (Claude Code `SessionStart`/`PreToolUse` on Bash/Write/Edit/MultiEdit,
+/// plus Cursor `beforeShellExecution`/`beforeFileEdit`). Returns JSON on stdout or None.
 pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
-    let event = input.get("hook_event_name")?.as_str()?;
+    let event = input
+        .get("hook_event_name")
+        .or_else(|| input.get("event"))
+        .and_then(|v| v.as_str())?;
+    let cwd = cwd_from_input(input);
     match event {
         "SessionStart" => {
             if !Path::new(db_path).exists() {
                 return None;
             }
             let db = FirewallDb::open(db_path).ok()?;
-            let cwd = input
-                .get("cwd")
-                .and_then(|v| v.as_str())
-                .map(PathBuf::from)
-                .or_else(|| std::env::current_dir().ok())
-                .unwrap_or_else(|| PathBuf::from("."));
             let context = session_start_context(&cwd, &db, today_days());
             Some(
                 json!({
@@ -272,15 +641,45 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             )
         }
         "PreToolUse" => {
-            if input.get("tool_name").and_then(|v| v.as_str()) != Some("Bash") {
-                return None;
+            let policy = load_repo_policy(&cwd).unwrap_or_default();
+            let tool_name = input.get("tool_name").and_then(|v| v.as_str()).unwrap_or("");
+            let tool_input = input.get("tool_input")?;
+
+            // Guard MCP client configs even before touching the SQLite DB.
+            if matches!(
+                tool_name,
+                "Write" | "Edit" | "MultiEdit" | "write_file" | "edit_file"
+            ) {
+                let (file_path, combined) = combined_edit_content(tool_input);
+                if let Some(reason) = audit_mcp_config_edit(&file_path, &combined, &policy) {
+                    return Some(
+                        json!({
+                            "hookSpecificOutput": {
+                                "hookEventName": "PreToolUse",
+                                "permissionDecision": "deny",
+                                "permissionDecisionReason": reason
+                            }
+                        })
+                        .to_string(),
+                    );
+                }
             }
+
             if !Path::new(db_path).exists() {
                 return None;
             }
             let db = FirewallDb::open(db_path).ok()?;
-            let command = input.get("tool_input")?.get("command")?.as_str()?;
-            let reason = pre_tool_use_deny(&db, command, &LicensePolicy::NoCopyleft, 9.0)?;
+            let proposals = match tool_name {
+                "Bash" | "bash" | "run_command" => {
+                    let command = tool_input.get("command").and_then(|v| v.as_str())?;
+                    parse_install_command(command)
+                }
+                "Write" | "Edit" | "MultiEdit" | "write_file" | "edit_file" => {
+                    manifest_proposals_from_tool_input(tool_input)
+                }
+                _ => return None,
+            };
+            let reason = evaluate_proposals_with_policy(&db, &proposals, &policy)?;
             Some(
                 json!({
                     "hookSpecificOutput": {
@@ -288,6 +687,52 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
                         "permissionDecision": "deny",
                         "permissionDecisionReason": reason
                     }
+                })
+                .to_string(),
+            )
+        }
+        "beforeShellExecution" => {
+            if !Path::new(db_path).exists() {
+                return None;
+            }
+            let db = FirewallDb::open(db_path).ok()?;
+            let policy = load_repo_policy(&cwd).unwrap_or_default();
+            let command = input.get("command").and_then(|v| v.as_str())?;
+            let proposals = parse_install_command(command);
+            let reason = evaluate_proposals_with_policy(&db, &proposals, &policy)?;
+            Some(
+                json!({
+                    "permission": "deny",
+                    "user_message": reason,
+                    "agent_message": reason
+                })
+                .to_string(),
+            )
+        }
+        "beforeFileEdit" => {
+            let policy = load_repo_policy(&cwd).unwrap_or_default();
+            let (file_path, combined) = combined_edit_content(input);
+            if let Some(reason) = audit_mcp_config_edit(&file_path, &combined, &policy) {
+                return Some(
+                    json!({
+                        "permission": "deny",
+                        "user_message": reason,
+                        "agent_message": reason
+                    })
+                    .to_string(),
+                );
+            }
+            if !Path::new(db_path).exists() {
+                return None;
+            }
+            let db = FirewallDb::open(db_path).ok()?;
+            let proposals = manifest_proposals_from_tool_input(input);
+            let reason = evaluate_proposals_with_policy(&db, &proposals, &policy)?;
+            Some(
+                json!({
+                    "permission": "deny",
+                    "user_message": reason,
+                    "agent_message": reason
                 })
                 .to_string(),
             )

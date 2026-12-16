@@ -107,4 +107,17 @@ describe("agent install presets", () => {
   it("keeps the rules block short", () => {
     expect(AGENT_RULES.length).toBeLessThan(700);
   });
+
+  it("supports antigravity, cline, roo, goose, kiro, profile URLs, and --hooks", () => {
+    for (const target of ["antigravity", "cline", "roo", "goose", "kiro"] as const) {
+      const res = agentInstall(target, { profile: "firewall" });
+      expect(res.files.length).toBeGreaterThan(0);
+      const combined = [...res.files.map((f) => f.content), ...res.notes].join("\n");
+      expect(combined).toContain("https://toolchain.run/api/mcp/firewall");
+    }
+    const claudeHooks = agentInstall("claude", { hooks: true });
+    expect(claudeHooks.files.some((f) => f.path === ".claude/settings.json")).toBe(true);
+    const cursorHooks = agentInstall("cursor", { hooks: true });
+    expect(cursorHooks.files.some((f) => f.path === ".cursor/hooks.json")).toBe(true);
+  });
 });

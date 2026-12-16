@@ -208,7 +208,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aws",
+        "target_id": "mcp:aws-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:azure-mcp": {
     "outgoing": [
@@ -258,6 +268,15 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:azure",
+        "target_id": "mcp:azure-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -421,6 +440,15 @@
         "evidence_ids": []
       },
       {
+        "source_id": "tech:chrome-devtools",
+        "target_id": "mcp:chrome-devtools-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:devtools-protocol",
         "target_id": "mcp:chrome-devtools-mcp",
         "relation": "works_with",
@@ -471,7 +499,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:clickhouse",
+        "target_id": "mcp:clickhouse-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:cloudflare": {
     "outgoing": [
@@ -599,7 +637,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:databricks",
+        "target_id": "mcp:databricks-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:datadog-mcp": {
     "outgoing": [
@@ -647,6 +695,15 @@
         "version_constraint": null,
         "conditions": "Both expose observability data to MCP agents; Datadog MCP covers Datadog products, Grafana MCP covers Grafana dashboards and datasources.",
         "status": "conditional",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:datadog",
+        "target_id": "mcp:datadog-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
         "evidence_ids": []
       }
     ]
@@ -1066,6 +1123,15 @@
         "conditions": "Both fetch external context for agents; Firecrawl covers the open web, Context7 covers versioned library documentation.",
         "status": "verified",
         "evidence_ids": []
+      },
+      {
+        "source_id": "tech:firecrawl",
+        "target_id": "mcp:firecrawl-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1117,6 +1183,15 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "source_id": "tech:gcp",
+        "target_id": "mcp:gcp-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1156,7 +1231,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:git",
+        "target_id": "mcp:git",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:github-mcp-server": {
     "outgoing": [
@@ -1520,7 +1605,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:huggingface",
+        "target_id": "mcp:huggingface-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:intercom-mcp": {
     "outgoing": [
@@ -1608,7 +1703,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:kubernetes",
+        "target_id": "mcp:kubernetes-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:linear-mcp": {
     "outgoing": [
@@ -1772,6 +1877,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:grafana",
+        "target_id": "mcp:mcp-grafana",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1822,7 +1936,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:redis",
+        "target_id": "mcp:mcp-redis",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:memory": {
     "outgoing": [
@@ -2179,6 +2303,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:mongodb",
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2401,6 +2534,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:oracle",
+        "target_id": "mcp:oracle-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2736,6 +2878,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:paypal",
+        "target_id": "mcp:paypal-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2835,6 +2986,15 @@
         "version_constraint": null,
         "conditions": "Maintained successor path for browser automation MCP tooling (Playwright-based).",
         "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:puppeteer",
+        "target_id": "mcp:puppeteer",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
         "evidence_ids": []
       }
     ]
@@ -2969,7 +3129,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sentry",
+        "target_id": "mcp:sentry-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:sequential-thinking": {
     "outgoing": [
@@ -3045,7 +3215,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:shopify",
+        "target_id": "mcp:shopify-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:slack-mcp": {
     "outgoing": [
@@ -3167,6 +3347,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:snowflake",
+        "target_id": "mcp:snowflake-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -3206,7 +3395,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sqlite",
+        "target_id": "mcp:sqlite-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:storytold-craft-anything": {
     "outgoing": [
@@ -3356,7 +3555,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:supabase",
+        "target_id": "mcp:supabase-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:time": {
     "outgoing": [
@@ -3638,6 +3847,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:vercel",
+        "target_id": "mcp:vercel-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -31545,6 +31763,14 @@
         ]
       },
       {
+        "target_id": "mcp:aws-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:archil",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -34071,6 +34297,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:azure-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:oci",
@@ -36852,6 +37086,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:argon2",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -36895,6 +37137,17 @@
           "ev-003",
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:bcrypt",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cryptography",
@@ -38688,6 +38941,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:duckdb-node-api",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -38707,6 +38968,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:better-sqlite3",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:duckdb-node-api",
@@ -44788,6 +45060,22 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:vercel",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:fastq",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -44800,6 +45088,17 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:fastq",
         "target_id": "tech:bullmq",
         "relation": "alternative_to",
@@ -44810,6 +45109,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:vercel",
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ]
   },
@@ -52533,6 +52843,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:chrome-devtools-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -55516,6 +55834,14 @@
         ]
       },
       {
+        "target_id": "mcp:clickhouse-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:delta-lake",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -57106,6 +57432,166 @@
         ]
       },
       {
+        "target_id": "tech:sharp",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:bcrypt",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:fastify",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:hapi",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:koa",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:nestjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:kafka",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:rabbitmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:mongoose",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:prisma",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:sequelize",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:typeorm",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:better-sqlite3",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:aws-lambda",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -57148,6 +57634,33 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:bcrypt",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot run in Cloudflare Workers; use Web Crypto PBKDF2/scrypt or Argon2 WASM.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native C++ addon cannot load in Cloudflare Workers V8 isolates; use Cloudflare D1 or Turso/libSQL.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:bullmq",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ requires persistent TCP Redis connections and long-running worker loops incompatible with Cloudflare Workers.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cloudflare-pages",
@@ -57215,6 +57728,33 @@
         ]
       },
       {
+        "source_id": "tech:express",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:fastify",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:hapi",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:hono",
         "target_id": "tech:cloudflare-workers",
         "relation": "works_with",
@@ -57225,6 +57765,51 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:kafka",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:koa",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:mongodb",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:nestjs",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:nodemailer",
@@ -57269,6 +57854,24 @@
         ]
       },
       {
+        "source_id": "tech:prisma",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:rabbitmq",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:resend",
         "target_id": "tech:cloudflare-workers",
         "relation": "integrates_with",
@@ -57279,6 +57882,24 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:sequelize",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:sharp",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:stripe-node",
@@ -57301,6 +57922,15 @@
         "version_constraint": null,
         "conditions": "Workers plus D1/R2/Queues provides an edge-native serverless backend alternative to Postgres-centered BaaS hosting.",
         "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:typeorm",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
         "evidence_ids": []
       },
       {
@@ -73446,6 +74076,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:databricks-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -73680,6 +74318,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:datadog-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:incident-io",
@@ -98554,6 +99200,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:elysia",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -98705,6 +99359,17 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:express",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Express requires Node HTTP server streams and is not compatible with standard Cloudflare Workers fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:compression",
@@ -102139,6 +102804,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:multer",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -102160,6 +102833,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:fastify",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Fastify targets Node HTTP servers rather than WinterCG fetch-only edge runtimes.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:debug",
         "target_id": "tech:fastify",
@@ -104793,6 +105477,14 @@
         "evidence_ids": [
           "ev-016"
         ]
+      },
+      {
+        "target_id": "mcp:firecrawl-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:scrapfly",
@@ -111813,6 +112505,14 @@
         ]
       },
       {
+        "target_id": "mcp:gcp-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:azure",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -114119,6 +114819,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:git",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:mercurial",
@@ -121747,6 +122455,14 @@
         ]
       },
       {
+        "target_id": "mcp:mcp-grafana",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:incident-io",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -126851,6 +127567,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:restify",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -126871,6 +127595,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:hapi",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:express",
@@ -133353,6 +134088,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:huggingface-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:workers-ai",
@@ -146338,6 +147081,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:mqtt",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -146490,6 +147241,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:kafka",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:confluent",
@@ -149636,6 +150398,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:polka",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -149657,6 +150427,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:koa",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:express",
         "target_id": "tech:koa",
@@ -151178,6 +151959,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:kubernetes-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:balena",
@@ -178290,6 +179079,22 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:arangodb",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -178454,6 +179259,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:mongodb",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cosmosdb",
@@ -178773,9 +179589,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:mongoose",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:mongodb-memory-server",
         "target_id": "tech:mongoose",
@@ -185666,6 +186501,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:foal",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -185707,6 +186550,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:nestjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:foal",
         "target_id": "tech:nestjs",
@@ -186834,6 +187688,22 @@
         ]
       },
       {
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:remix",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:analogjs",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -186961,6 +187831,16 @@
         "version_constraint": null,
         "conditions": "Next.js is the mature batteries-included RSC framework; Waku is a minimal RSC-focused alternative.",
         "status": "conditional",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:react-router",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "status": "verified",
         "evidence_ids": []
       }
     ],
@@ -187276,6 +188156,15 @@
         ]
       },
       {
+        "source_id": "tech:react-router",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:redwoodjs",
         "target_id": "tech:nextjs",
         "relation": "alternative_to",
@@ -187284,6 +188173,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:remix",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:resend",
@@ -187524,6 +188424,17 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:vite",
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:vitest",
@@ -207168,6 +208079,14 @@
         ]
       },
       {
+        "target_id": "mcp:oracle-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:db2",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -215084,6 +216003,14 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "mcp:paypal-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:chargebee",
@@ -228923,6 +229850,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:bookshelf",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -228985,6 +229920,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:prisma",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:drizzle-orm",
@@ -233356,6 +234302,14 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "mcp:puppeteer",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:kernel",
@@ -251618,6 +252572,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:activemq",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -251790,6 +252752,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:rabbitmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:kafka",
@@ -259143,6 +260116,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -259164,6 +260145,17 @@
         "evidence_ids": [
           "ev-017"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:react-router",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js App Router owns routing; do not install React Router inside a Next.js app.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:remix",
@@ -260018,6 +261010,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:mcp-redis",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:mqtt",
@@ -262213,6 +263213,16 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "status": "verified",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -262226,6 +263236,15 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:remix",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Competing full-stack React meta-frameworks cannot share the same app router runtime.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:solidity",
@@ -276840,6 +277859,14 @@
         ]
       },
       {
+        "target_id": "mcp:sentry-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:better-stack",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -277432,6 +278459,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:waterline",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -277443,6 +278478,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:sequelize",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:waterline",
         "target_id": "tech:sequelize",
@@ -279407,6 +280453,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:napi-rs-canvas",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -279418,6 +280472,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:sharp",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Native libvips binary cannot run inside Cloudflare Workers edge isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:huggingface-transformers",
         "target_id": "tech:sharp",
@@ -279661,6 +280726,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:shopify-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:woocommerce",
@@ -282360,6 +283433,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:snowflake-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:databricks",
@@ -288151,6 +289232,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:sqlite-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:arrow",
@@ -293973,6 +295062,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:supabase-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:convex",
@@ -314623,9 +315720,28 @@
         "evidence_ids": [
           "ev-009"
         ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:typeorm",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:dedent",
         "target_id": "tech:typeorm",
@@ -324468,6 +325584,24 @@
         ]
       },
       {
+        "target_id": "mcp:vercel-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:bullmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:akamai",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -324542,6 +325676,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:bullmq",
+        "target_id": "tech:vercel",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "BullMQ long-running workers cannot stay resident inside stateless Vercel Serverless Functions.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cloudflare-pages",
@@ -326556,6 +327699,16 @@
         ]
       },
       {
+        "target_id": "tech:nextjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "resource:create-react-app",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -326839,6 +327992,15 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:vite",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Next.js ships its own Turbopack/Webpack build pipeline and cannot be bundled by Vite.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:ol",

@@ -100,6 +100,12 @@ for (const record of records) {
       warnings.push(`${record.id}: ${major.major} is ${major.status} without a version delta`);
     }
   }
+  const recVer = record.versions?.recommended_version;
+  if (typeof recVer === "string" && /[\s;()]/.test(recVer.trim())) {
+    warnings.push(
+      `${record.id}: prose recommended_version "${recVer}" is not a machine-parseable SemVer pin`,
+    );
+  }
   if ((record.relationships ?? []).length === 0) warnings.push(`${record.id}: no relationships`);
   // subcategoryCount is a running tally inside this loop, so the sole-record
   // check must run after the loop against final counts (see below).

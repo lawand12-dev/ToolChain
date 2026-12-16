@@ -24,6 +24,7 @@ import {
 } from "./payload";
 import type { CatalogSource } from "./source";
 import {
+  analyzeStackHealthTool,
   auditMcpConfigsTool,
   auditProjectManifestTool,
   changesSinceTool,
@@ -31,7 +32,9 @@ import {
   checkDependenciesTool,
   compareResourcesTool,
   contextPackTool,
+  estimateStackCostTool,
   evidenceRefs,
+  generateAdrTool,
   getCollectionTool,
   getCompatibilityTool,
   getDocsHandoffTool,
@@ -39,11 +42,15 @@ import {
   getPlaybookTool,
   getResource,
   getResources,
+  getStackRecipeTool,
   getVersionDeltaTool,
   listTaxonomyTool,
   neverUseForTool,
   pinForTool,
+  planMigrationTool,
+  preflightTool,
   prepareProjectBlueprintTool,
+  recordById,
   resolveEntityTool,
   searchFilterHash,
   searchResources,
@@ -71,6 +78,7 @@ const FULL_CARD_ONLY_FIELDS = new Set([
 
 /** Tools kept in the slim `TOOLCHAIN_PROFILE=core` registration. */
 export const CORE_TOOL_NAMES = [
+  "preflight",
   "search_resources",
   "get_resource",
   "compare_resources",
@@ -78,6 +86,34 @@ export const CORE_TOOL_NAMES = [
   "select_stack",
   "pin_for",
   "never_use_for",
+] as const;
+
+/** Guard-focused profile for CI/firewall/security-sensitive coding sessions. */
+export const FIREWALL_TOOL_NAMES = [
+  "preflight",
+  "check_dependencies",
+  "pin_for",
+  "audit_project_manifest",
+  "never_use_for",
+  "vet_mcp",
+  "audit_mcp_configs",
+  "verify_completion",
+] as const;
+
+/** Architecture & founder/CTO decision profile (stack, TCO, migration, ADR, compat). */
+export const ARCHITECT_TOOL_NAMES = [
+  "preflight",
+  "search_resources",
+  "get_resource",
+  "compare_resources",
+  "select_stack",
+  "prepare_project_blueprint",
+  "get_compatibility",
+  "get_ecosystem",
+  "estimate_stack_cost",
+  "plan_migration",
+  "generate_adr",
+  "get_stack_recipe",
 ] as const;
 
 /**
@@ -88,26 +124,34 @@ export const ALL_TOOL_NAMES: readonly string[] = [
   ...new Set<string>([...MCP_TOOL_NAMES, "check_compatibility"]),
 ];
 
-export type ToolchainProfile = "core" | "full";
+export type ToolchainProfile = "core" | "firewall" | "architect" | "full";
+
+const PROFILE_SET = new Set<ToolchainProfile>(["core", "firewall", "architect", "full"]);
+
+/** Parse a profile name (`core | firewall | architect | full`), or null if invalid. */
+export function parseToolProfile(raw: string | null | undefined): ToolchainProfile | null {
+  if (!raw) return null;
+  const v = raw.trim().toLowerCase() as ToolchainProfile;
+  return PROFILE_SET.has(v) ? v : null;
+}
 
 /**
- * Resolve the tool profile from the environment. `TOOLCHAIN_PROFILE=full|core`
- * always wins. Without env, the transport decides: both stdio and remote HTTP
- * default to the slim core profile (~half the tools/list schema bytes);
- * `TOOLCHAIN_PROFILE=full` opts into the full profile.
+ * Resolve the tool profile from the environment. `TOOLCHAIN_PROFILE` always wins.
+ * Without env, the transport decides (both stdio and remote HTTP default to core).
  */
 export function resolveToolProfile(
   env: Record<string, string | undefined> = process.env,
   transportDefault: ToolchainProfile = "core",
 ): ToolchainProfile {
-  const value = env["TOOLCHAIN_PROFILE"]?.trim().toLowerCase();
-  if (value === "full" || value === "core") return value;
-  return transportDefault;
+  return parseToolProfile(env["TOOLCHAIN_PROFILE"]) ?? transportDefault;
 }
 
 /** Tool names registered for a profile. Resources and prompts are unaffected. */
 export function toolNamesForProfile(profile: ToolchainProfile): readonly string[] {
-  return profile === "core" ? CORE_TOOL_NAMES : ALL_TOOL_NAMES;
+  if (profile === "core") return CORE_TOOL_NAMES;
+  if (profile === "firewall") return FIREWALL_TOOL_NAMES;
+  if (profile === "architect") return ARCHITECT_TOOL_NAMES;
+  return ALL_TOOL_NAMES;
 }
 
 const READ_ONLY_ANNOTATIONS = {
@@ -328,7 +372,7 @@ export function registerTools(
 ): void {
   const catalog = catalogMeta(source);
   const decorate = (out: Record<string, unknown>) => withCatalog(out, catalog);
-  const resourceIds = source.records.map((r) => r.id);
+  const resourceIds = source.recordIds ? source.recordIds() : source.records.map((r) => r.id);
   const collectionSlugs = source.collections.map((c) => c.slug);
   const playbookSlugs = source.playbooks.map((p) => p.slug);
   const enabledTools = new Set(toolNamesForProfile(opts.profile ?? resolveToolProfile(opts.env)));
@@ -1236,6 +1280,135 @@ export function registerTools(
     },
   );
 
+  registerTool(
+    "estimate_stack_cost",
+    {
+      description: "Forecast monthly stack TCO and pricing cliffs across solo/seed/growth.",
+      inputSchema: {
+        ids: z.array(z.string().max(120)).min(1).max(20),
+        seats: z.number().int().min(1).max(10000).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = estimateStackCostTool(source, args.ids, { seats: args.seats });
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "plan_migration",
+    {
+      description: "Cross-tool exit and migration plan (lock-in, importers, dual-run traps).",
+      inputSchema: {
+        from_id: z.string().max(120),
+        to_id: z.string().max(120),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = planMigrationTool(source, args.from_id, args.to_id);
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "generate_adr",
+    {
+      description: "Emit an evidence-cited Markdown ADR comparing chosen tool vs alternatives.",
+      inputSchema: {
+        chosen_id: z.string().max(120),
+        alternative_ids: z.array(z.string().max(120)).max(8).optional(),
+        rationale: z.string().min(3).max(500),
+        date: z.string().max(20).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = generateAdrTool(source, {
+        chosenId: args.chosen_id,
+        alternativeIds: args.alternative_ids,
+        rationale: args.rationale,
+        date: args.date,
+      });
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "get_stack_recipe",
+    {
+      description: "List or resolve stage-aware full-stack recipes (MVP, Seed, SOC2, Rust).",
+      inputSchema: {
+        slug: z.string().max(120).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = getStackRecipeTool(source, args.slug);
+      return {
+        ...(out && "found" in out && out.found === false
+          ? renderErrorPayload(out as unknown as Record<string, unknown>)
+          : finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens)),
+      };
+    },
+  );
+
+  registerTool(
+    "analyze_stack_health",
+    {
+      description: "Audit a tool list for EOL majors, CVEs, copyleft, MCP gaps, and lock-in.",
+      inputSchema: {
+        ids: z.array(z.string().max(120)).min(1).max(40),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = analyzeStackHealthTool(source, args.ids);
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "preflight",
+    {
+      description:
+        "One-call task preflight: audit manifest, pin stack, flag traps/conflicts, hand off Context7 IDs.",
+      inputSchema: {
+        task: z.string().min(3).max(500),
+        ecosystem: z.string().max(80).optional(),
+        runtime_target: z.string().max(80).optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        stack_ids: z.array(z.string().max(120)).max(20).optional(),
+        manifest_filename: z.string().max(120).optional(),
+        manifest_content: z.string().max(200_000).optional(),
+        max_candidates: z.number().int().min(1).max(12).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const manifests = args.manifest_content
+        ? [{ filename: args.manifest_filename, content: args.manifest_content }]
+        : undefined;
+      const out = preflightTool(source, {
+        task: args.task,
+        ecosystem: args.ecosystem,
+        runtime_target: args.runtime_target,
+        license_policy: args.license_policy,
+        stack_ids: args.stack_ids,
+        manifests,
+        max_candidates: args.max_candidates,
+      });
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
   // 7 URI Resource Templates (including Skills-over-MCP) with argument completions
   server.registerResource(
     "taxonomy",
@@ -1288,7 +1461,7 @@ export function registerTools(
         id: (value) => prefixComplete(resourceIds, value),
         section: (value, ctx) => {
           const rid = ctx?.arguments?.["id"];
-          const rec = rid ? source.records.find((r) => r.id === rid) : undefined;
+          const rec = rid ? recordById(source, rid) : undefined;
           const names = (rec?._sections ?? []).map((s) => s.name);
           return prefixComplete(
             names.length > 0

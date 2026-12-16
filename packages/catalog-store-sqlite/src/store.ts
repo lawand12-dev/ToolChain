@@ -28,10 +28,13 @@ export type CatalogDb = {
   /** Per-handle caches. The snapshot is read-only, so cached parses stay valid. */
   cache?: {
     records?: CatalogRecord[];
+    searchRecords?: CatalogRecord[];
     byId?: Map<string, CatalogRecord>;
     /** Parsed record objects by requested id, so repeat subset loads reuse
      *  identities (core WeakMap caches key on object identity). */
     parsedById?: Map<string, CatalogRecord>;
+    /** Lightweight search-only records (no sections/snapshots/full evidence). */
+    searchById?: Map<string, CatalogRecord>;
     /** FTS bm25 id lists by `${limit}\u0001${query}`; snapshot is immutable. */
     ftsByQuery?: Map<string, string[]>;
     /** Whole-JSON LIKE id lists by joined segments; snapshot is immutable. */
@@ -39,6 +42,11 @@ export type CatalogDb = {
     stmts: Map<string, ReturnType<DatabaseSyncType["prepare"]>>;
     tables: Set<string>;
     compatNormalized?: boolean;
+    ftsHasExtra?: boolean;
+    hasSectionFile?: boolean;
+    hasSnapshotExtras?: boolean;
+    hasResourceMetaCols?: boolean;
+    hasBodyCol?: boolean;
   };
 };
 
@@ -117,12 +125,349 @@ export function resolveRedirectId(
   return { canonicalId: id, redirectedFrom: null };
 }
 
-/** Full canonical records (from the stored JSON), ordered by id. Cached per handle. */
+function hasBodyColumn(c: CatalogDb): boolean {
+  const cache = cacheOf(c);
+  if (cache.hasBodyCol === undefined) {
+    const cols = stmt(c, "PRAGMA table_info(resources)").all() as { name: string }[];
+    cache.hasBodyCol = cols.some((col) => col.name === "body");
+  }
+  return cache.hasBodyCol;
+}
+
+function hasResourceMetaColumns(c: CatalogDb): boolean {
+  const cache = cacheOf(c);
+  if (cache.hasResourceMetaCols === undefined) {
+    const cols = stmt(c, "PRAGMA table_info(resources)").all() as { name: string }[];
+    cache.hasResourceMetaCols = cols.some((col) => col.name === "record_revision");
+  }
+  return cache.hasResourceMetaCols;
+}
+
+function hasFtsExtraColumn(c: CatalogDb): boolean {
+  const cache = cacheOf(c);
+  if (cache.ftsHasExtra === undefined) {
+    if (!tableExists(c, "resources_fts")) {
+      cache.ftsHasExtra = false;
+    } else {
+      const cols = stmt(c, "PRAGMA table_info(resources_fts)").all() as { name: string }[];
+      cache.ftsHasExtra = cols.some((col) => col.name === "extra");
+    }
+  }
+  return cache.ftsHasExtra;
+}
+
+function hasSectionFileColumn(c: CatalogDb): boolean {
+  const cache = cacheOf(c);
+  if (cache.hasSectionFile === undefined) {
+    const cols = stmt(c, "PRAGMA table_info(sections)").all() as { name: string }[];
+    cache.hasSectionFile = cols.some((col) => col.name === "file");
+  }
+  return cache.hasSectionFile;
+}
+
+function hasSnapshotExtraColumns(c: CatalogDb): boolean {
+  const cache = cacheOf(c);
+  if (cache.hasSnapshotExtras === undefined) {
+    if (!tableExists(c, "version_snapshots")) {
+      cache.hasSnapshotExtras = false;
+    } else {
+      const cols = stmt(c, "PRAGMA table_info(version_snapshots)").all() as { name: string }[];
+      cache.hasSnapshotExtras = cols.some((col) => col.name === "superseded_by_major");
+    }
+  }
+  return cache.hasSnapshotExtras;
+}
+
+type EvidenceRow = {
+  id: string;
+  resource_id: string;
+  claim: string;
+  source_url: string;
+  source_type: string;
+  observed_at: string;
+  verification: string;
+  confidence: string;
+  json: string;
+};
+
+function rowToEvidence(row: EvidenceRow): CatalogRecord["evidence"][number] {
+  const extra = row.json ? (JSON.parse(row.json) as Record<string, unknown>) : {};
+  // Legacy DBs stored the full EvidenceEntry in `evidence.json`.
+  if (typeof extra["id"] === "string" && typeof extra["claim"] === "string") {
+    return extra as unknown as CatalogRecord["evidence"][number];
+  }
+  const entry: Record<string, unknown> = {
+    id: row.id,
+    claim: row.claim,
+    source_url: row.source_url,
+    source_type: row.source_type,
+  };
+  if ("scope" in extra) entry["scope"] = extra["scope"];
+  entry["observed_at"] = row.observed_at;
+  entry["verification"] = row.verification;
+  entry["confidence"] = row.confidence;
+  for (const [k, v] of Object.entries(extra)) {
+    if (k !== "scope") entry[k] = v;
+  }
+  return entry as unknown as CatalogRecord["evidence"][number];
+}
+
+type RawSectionRow = {
+  resource_id: string;
+  name: string;
+  body: string;
+  file?: string | null;
+};
+
+type RawSnapshotRow = {
+  resource_id: string;
+  applies_to_major: string;
+  status: string;
+  migration_url: string | null;
+  last_verified_at: string;
+  body: string;
+  path?: string | null;
+  superseded_by_major?: string | null;
+};
+
+function rowToSnapshot(
+  row: RawSnapshotRow,
+): NonNullable<CatalogRecord["_version_snapshots"]>[number] {
+  const snap: Record<string, unknown> = {
+    resource_id: row.resource_id,
+    applies_to_major: row.applies_to_major,
+    status: row.status,
+  };
+  if (row.superseded_by_major !== undefined && row.superseded_by_major !== null) {
+    snap["superseded_by_major"] = row.superseded_by_major;
+  }
+  if (row.migration_url !== null) snap["migration_url"] = row.migration_url;
+  else snap["migration_url"] = null;
+  snap["last_verified_at"] = row.last_verified_at;
+  snap["body"] = row.body;
+  if (row.path !== undefined && row.path !== null) snap["path"] = row.path;
+  return snap as unknown as NonNullable<CatalogRecord["_version_snapshots"]>[number];
+}
+
+function hydrateProfileCompatibility(parsed: Record<string, unknown>): void {
+  const profile = parsed["profile"];
+  if (!profile || typeof profile !== "object") return;
+  const p = profile as Record<string, unknown>;
+  const marker = p["compatibility"];
+  if (typeof marker !== "string") return;
+  const rels = Array.isArray(parsed["relationships"])
+    ? (parsed["relationships"] as Record<string, unknown>[])
+    : [];
+  if (marker === "__rel_exact__") {
+    p["compatibility"] = rels.map((e) => ({ ...e }));
+  } else if (marker === "__rel_vc_null__") {
+    p["compatibility"] = rels.map((e) =>
+      "version_constraint" in e ? { ...e } : { ...e, version_constraint: null },
+    );
+  }
+}
+
+/**
+ * Lightweight record parser for search/ranking/filtering: parses ONLY `resources.json`
+ * and attaches `_body` + lightweight `evidence` ID stubs (`_ev_ids`), avoiding all
+ * `evidence`/`sections`/`version_snapshots` table queries on hot search paths.
+ */
+function parseSearchRecord(rawJson: string, body: string | null): CatalogRecord {
+  const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+  if (parsed["evidence"] === null) {
+    const ids = Array.isArray(parsed["_ev_ids"]) ? (parsed["_ev_ids"] as string[]) : [];
+    parsed["evidence"] = ids.map((id) => ({ id }));
+  }
+  if ("_ev_ids" in parsed) delete parsed["_ev_ids"];
+  if ("_body" in parsed && parsed["_body"] === null) {
+    parsed["_body"] = body ?? "";
+  }
+  hydrateProfileCompatibility(parsed);
+  return parsed as unknown as CatalogRecord;
+}
+
+function allSearchRecords(c: CatalogDb): CatalogRecord[] {
+  const cache = cacheOf(c);
+  if (cache.records) return cache.records;
+  if (!cache.searchRecords) {
+    const sql = hasBodyColumn(c)
+      ? "SELECT id, body, json FROM resources ORDER BY id"
+      : "SELECT id, NULL AS body, json FROM resources ORDER BY id";
+    const rows = stmt(c, sql).all() as { id: string; body: string | null; json: string }[];
+    cache.searchById ??= new Map();
+    cache.searchRecords = rows.map((r) => {
+      const hit = cache.searchById?.get(r.id);
+      if (hit) return hit;
+      const rec = parseSearchRecord(r.json, r.body);
+      cache.searchById?.set(r.id, rec);
+      return rec;
+    });
+  }
+  return cache.searchRecords;
+}
+
+/** Hydrate a single slim resource row from its normalized tables (backward-compatible with legacy DBs). */
+function hydrateRecord(c: CatalogDb, rawJson: string, body: string | null): CatalogRecord {
+  const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+  const id = String(parsed["id"] ?? "");
+  if ("_ev_ids" in parsed) delete parsed["_ev_ids"];
+  hydrateProfileCompatibility(parsed);
+
+  if (parsed["evidence"] === null) {
+    const evRows = stmt(
+      c,
+      "SELECT id, resource_id, claim, source_url, source_type, observed_at, verification, confidence, json FROM evidence WHERE resource_id = ? ORDER BY rowid",
+    ).all(id) as EvidenceRow[];
+    parsed["evidence"] = evRows.map(rowToEvidence);
+  }
+  if ("_body" in parsed && parsed["_body"] === null) {
+    parsed["_body"] = body ?? "";
+  }
+  if ("_sections" in parsed && parsed["_sections"] === null) {
+    const secSql = hasSectionFileColumn(c)
+      ? "SELECT resource_id, name, body, file FROM sections WHERE resource_id = ? ORDER BY rowid"
+      : "SELECT resource_id, name, body FROM sections WHERE resource_id = ? ORDER BY rowid";
+    const secRows = stmt(c, secSql).all(id) as RawSectionRow[];
+    parsed["_sections"] = secRows.map((s) =>
+      s.file !== undefined && s.file !== null
+        ? { name: s.name, file: s.file, body: s.body }
+        : { name: s.name, body: s.body },
+    );
+  }
+  if ("_version_snapshots" in parsed && parsed["_version_snapshots"] === null) {
+    if (tableExists(c, "version_snapshots")) {
+      const snapSql = hasSnapshotExtraColumns(c)
+        ? "SELECT resource_id, applies_to_major, status, migration_url, last_verified_at, body, path, superseded_by_major FROM version_snapshots WHERE resource_id = ? ORDER BY rowid"
+        : "SELECT resource_id, applies_to_major, status, migration_url, last_verified_at, body FROM version_snapshots WHERE resource_id = ? ORDER BY rowid";
+      const snapRows = stmt(c, snapSql).all(id) as RawSnapshotRow[];
+      parsed["_version_snapshots"] = snapRows.map(rowToSnapshot);
+    } else {
+      parsed["_version_snapshots"] = [];
+    }
+  }
+  return parsed as unknown as CatalogRecord;
+}
+
+/** O(1) indexed record count without deserializing JSON blobs. */
+export function recordCount(c: CatalogDb): number {
+  const row = stmt(c, "SELECT COUNT(*) AS n FROM resources").get() as { n: number };
+  return row.n;
+}
+
+/** Indexed resource IDs in canonical order without deserializing JSON blobs. */
+export function listRecordIds(c: CatalogDb): string[] {
+  const rows = stmt(c, "SELECT id FROM resources ORDER BY id").all() as { id: string }[];
+  return rows.map((r) => r.id);
+}
+
+/** Indexed (id, record_revision) pairs for O(1) catalog version hashing without parsing records. */
+export function listRecordRevisions(c: CatalogDb): { id: string; record_revision: number }[] {
+  const sql = hasResourceMetaColumns(c)
+    ? "SELECT id, record_revision FROM resources ORDER BY id"
+    : "SELECT id, COALESCE(json_extract(json, '$.record_revision'), 1) AS record_revision FROM resources ORDER BY id";
+  return stmt(c, sql).all() as { id: string; record_revision: number }[];
+}
+
+/** Subcategory record counts computed in SQL without deserializing JSON blobs. */
+export function listSubcategoryCounts(c: CatalogDb): Map<string, number> {
+  const sql = hasResourceMetaColumns(c)
+    ? "SELECT subcategory, COUNT(*) AS n FROM resources WHERE subcategory IS NOT NULL GROUP BY subcategory"
+    : "SELECT json_extract(json, '$.subcategory') AS subcategory, COUNT(*) AS n FROM resources WHERE json_extract(json, '$.subcategory') IS NOT NULL GROUP BY subcategory";
+  const rows = stmt(c, sql).all() as { subcategory: string; n: number }[];
+  return new Map(rows.map((r) => [r.subcategory, r.n]));
+}
+
+/** Latest lifecycle_checked_at date (YYYY-MM-DD) computed directly in SQL. */
+export function latestCheckedAt(c: CatalogDb): string {
+  const row = stmt(
+    c,
+    "SELECT MAX(substr(lifecycle_checked_at, 1, 10)) AS d FROM resources",
+  ).get() as { d: string | null } | undefined;
+  return row?.d || "1970-01-01";
+}
+
+/** Full canonical records (hydrated in bulk with 0 N+1 queries), ordered by id. Cached per handle. */
 export function allRecords(c: CatalogDb): CatalogRecord[] {
   const cache = cacheOf(c);
   if (!cache.records) {
-    const rows = stmt(c, "SELECT json FROM resources ORDER BY id").all() as { json: string }[];
-    cache.records = rows.map((r) => JSON.parse(r.json) as CatalogRecord);
+    const selectSql = hasBodyColumn(c)
+      ? "SELECT id, body, json FROM resources ORDER BY id"
+      : "SELECT id, NULL AS body, json FROM resources ORDER BY id";
+    const rows = stmt(c, selectSql).all() as {
+      id: string;
+      body: string | null;
+      json: string;
+    }[];
+    const parsedList = rows.map((r) => {
+      const rec = JSON.parse(r.json) as Record<string, unknown>;
+      if ("_ev_ids" in rec) delete rec["_ev_ids"];
+      hydrateProfileCompatibility(rec);
+      return { body: r.body, rec };
+    });
+    const needsEvidence = parsedList.some((p) => p.rec["evidence"] === null);
+    const needsSections = parsedList.some(
+      (p) => "_sections" in p.rec && p.rec["_sections"] === null,
+    );
+    const needsSnapshots = parsedList.some(
+      (p) => "_version_snapshots" in p.rec && p.rec["_version_snapshots"] === null,
+    );
+
+    const evByRes = new Map<string, CatalogRecord["evidence"]>();
+    if (needsEvidence) {
+      const evRows = stmt(
+        c,
+        "SELECT id, resource_id, claim, source_url, source_type, observed_at, verification, confidence, json FROM evidence ORDER BY rowid",
+      ).all() as EvidenceRow[];
+      for (const row of evRows) {
+        const list = evByRes.get(row.resource_id);
+        const ev = rowToEvidence(row);
+        if (list) list.push(ev);
+        else evByRes.set(row.resource_id, [ev]);
+      }
+    }
+
+    const secByRes = new Map<string, NonNullable<CatalogRecord["_sections"]>>();
+    if (needsSections) {
+      const secSql = hasSectionFileColumn(c)
+        ? "SELECT resource_id, name, body, file FROM sections ORDER BY rowid"
+        : "SELECT resource_id, name, body FROM sections ORDER BY rowid";
+      const secRows = stmt(c, secSql).all() as RawSectionRow[];
+      for (const s of secRows) {
+        const item =
+          s.file !== undefined && s.file !== null
+            ? { name: s.name, file: s.file, body: s.body }
+            : { name: s.name, body: s.body };
+        const list = secByRes.get(s.resource_id);
+        if (list) list.push(item as NonNullable<CatalogRecord["_sections"]>[number]);
+        else secByRes.set(s.resource_id, [item as NonNullable<CatalogRecord["_sections"]>[number]]);
+      }
+    }
+
+    const snapByRes = new Map<string, NonNullable<CatalogRecord["_version_snapshots"]>>();
+    if (needsSnapshots && tableExists(c, "version_snapshots")) {
+      const snapSql = hasSnapshotExtraColumns(c)
+        ? "SELECT resource_id, applies_to_major, status, migration_url, last_verified_at, body, path, superseded_by_major FROM version_snapshots ORDER BY rowid"
+        : "SELECT resource_id, applies_to_major, status, migration_url, last_verified_at, body FROM version_snapshots ORDER BY rowid";
+      const snapRows = stmt(c, snapSql).all() as RawSnapshotRow[];
+      for (const s of snapRows) {
+        const snap = rowToSnapshot(s);
+        const list = snapByRes.get(s.resource_id);
+        if (list) list.push(snap);
+        else snapByRes.set(s.resource_id, [snap]);
+      }
+    }
+
+    cache.records = parsedList.map(({ rec, body }) => {
+      const id = String(rec["id"] ?? "");
+      if (rec["evidence"] === null) rec["evidence"] = evByRes.get(id) ?? [];
+      if ("_body" in rec && rec["_body"] === null) rec["_body"] = body ?? "";
+      if ("_sections" in rec && rec["_sections"] === null)
+        rec["_sections"] = secByRes.get(id) ?? [];
+      if ("_version_snapshots" in rec && rec["_version_snapshots"] === null) {
+        rec["_version_snapshots"] = snapByRes.get(id) ?? [];
+      }
+      return rec as unknown as CatalogRecord;
+    });
     cache.byId = new Map(cache.records.map((r) => [r.id, r]));
     cache.parsedById = new Map(cache.byId);
   }
@@ -135,19 +480,20 @@ export function getResource(c: CatalogDb, id: string): CatalogRecord | null {
   const hit = cache.parsedById.get(id) ?? cache.byId?.get(id);
   if (hit) return hit;
 
+  const selectOneSql = hasBodyColumn(c)
+    ? "SELECT body, json FROM resources WHERE id = ?"
+    : "SELECT NULL AS body, json FROM resources WHERE id = ?";
   let record: CatalogRecord | null = null;
-  const direct = stmt(c, "SELECT json FROM resources WHERE id = ?").get(id) as
-    | { json: string }
-    | undefined;
+  const direct = stmt(c, selectOneSql).get(id) as { body: string | null; json: string } | undefined;
   if (direct) {
-    record = JSON.parse(direct.json) as CatalogRecord;
+    record = hydrateRecord(c, direct.json, direct.body);
   } else {
     const { canonicalId } = resolveRedirectId(c, id);
     if (canonicalId !== id) {
-      const aliased = stmt(c, "SELECT json FROM resources WHERE id = ?").get(canonicalId) as
-        | { json: string }
+      const aliased = stmt(c, selectOneSql).get(canonicalId) as
+        | { body: string | null; json: string }
         | undefined;
-      record = aliased ? (JSON.parse(aliased.json) as CatalogRecord) : null;
+      record = aliased ? hydrateRecord(c, aliased.json, aliased.body) : null;
     }
   }
   if (record) cache.parsedById.set(id, record);
@@ -423,6 +769,34 @@ function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[]
   const segments = ftsSegments(filters.query);
   if (!segments || !tableExists(c, "resources_fts")) return null;
   const cap = Math.max((filters.limit ?? 5) * 20, 1000);
+  // When resources_fts has the `extra` column (migration 006+), FTS5 indexes
+  // every candidate field (aliases, tags, subcategory, fit, external_ids), so
+  // one JOIN fetches lightweight search records with zero evidence/section queries.
+  if (hasFtsExtraColumn(c)) {
+    const q = toFtsQuery(filters.query ?? "");
+    if (!q) return null;
+    const cache = cacheOf(c);
+    cache.searchById ??= new Map();
+    const bodyExpr = hasBodyColumn(c) ? "r.body" : "NULL AS body";
+    let rows: { id: string; body: string | null; json: string }[];
+    try {
+      rows = stmt(
+        c,
+        `SELECT r.id AS id, ${bodyExpr}, r.json AS json FROM resources r JOIN (SELECT rowid AS rid FROM resources_fts WHERE resources_fts MATCH ? ORDER BY bm25(resources_fts) LIMIT ?) f ON f.rid = r.rowid ORDER BY r.id`,
+      ).all(q, cap + 1) as { id: string; body: string | null; json: string }[];
+    } catch {
+      return null;
+    }
+    if (rows.length > cap) return null;
+    if (rows.length === 0) return [];
+    return rows.map((row) => {
+      const cached = cache.records ? cache.byId?.get(row.id) : cache.searchById?.get(row.id);
+      if (cached) return cached;
+      const rec = parseSearchRecord(row.json, row.body);
+      cache.searchById?.set(row.id, rec);
+      return rec;
+    });
+  }
   let ftsIds: string[];
   try {
     // Fetch one past the cap so truncation is detectable.
@@ -472,11 +846,14 @@ export function searchCatalogWithMeta(
     // Zero-hit diagnostics are defined over the full candidate set; this
     // recompute runs only on zero hits, never on the hot path.
     if (result.total === 0) {
-      result.diagnostics = zeroHitDiagnostics(candidateRecords(allRecords(c), query), filters);
+      result.diagnostics = zeroHitDiagnostics(
+        candidateRecords(allSearchRecords(c), query),
+        filters,
+      );
     }
     return result;
   }
-  const all = allRecords(c);
+  const all = allSearchRecords(c);
   const candidates = candidateRecords(all, query);
   const hardFiltered = filterResources(candidates, rest);
   const ranked = rankResources(hardFiltered, query);

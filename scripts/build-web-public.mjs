@@ -56,6 +56,9 @@ if (existsSync("site-data/llms.txt")) {
 if (existsSync("site-data/llms-full.txt")) {
   cpSync("site-data/llms-full.txt", join(PUBLIC, "llms-full.txt"));
 }
+if (existsSync("scripts/install-hook.sh")) {
+  cpSync("scripts/install-hook.sh", join(PUBLIC, "install.sh"));
+}
 
 // OpenSearch XML for browser address-bar catalog search
 writeFileSync(
@@ -210,7 +213,30 @@ if (existsSync("server.json")) {
       "resolve_entity",
       "audit_project_manifest",
       "changes_since",
+      "check_compatibility",
+      "get_version_delta",
+      "get_docs_handoff",
+      "check_dependencies",
+      "pin_for",
+      "never_use_for",
+      "context_pack",
+      "vet_mcp",
+      "verify_completion",
+      "audit_mcp_configs",
+      "get_ecosystem",
+      "estimate_stack_cost",
+      "plan_migration",
+      "generate_adr",
+      "get_stack_recipe",
+      "analyze_stack_health",
+      "preflight",
     ],
+    profiles: {
+      core: "https://toolchain.run/api/mcp",
+      firewall: "https://toolchain.run/api/mcp/firewall",
+      architect: "https://toolchain.run/api/mcp/architect",
+      full: "https://toolchain.run/api/mcp/full",
+    },
     prompts: ["audit-stack", "prepare-project", "compare-candidates"],
     resources: [
       "toolchain://taxonomy",
@@ -234,6 +260,236 @@ if (existsSync("server.json")) {
   const serializedCard = `${JSON.stringify(serverCard, null, 2)}\n`;
   writeFileSync(join(wellKnownMcp, "server-card.json"), serializedCard);
   writeFileSync(join(PUBLIC, ".well-known/mcp.json"), serializedCard);
+
+  // OpenAPI 3.1 contract for /api/v1/* (ChatGPT Actions, LangGraph, Vercel AI SDK, curl)
+  const openApi = {
+    openapi: "3.1.0",
+    info: {
+      title: "ToolChain REST API",
+      version: serverCard.version ?? "2.1.0",
+      description:
+        "Deterministic, read-only engineering knowledge, dependency firewall, and stack audit API.",
+    },
+    servers: [{ url: "https://toolchain.run" }],
+    paths: {
+      "/api/v1/search": {
+        get: {
+          operationId: "searchResources",
+          summary: "Search verified engineering tools with hard filters",
+          parameters: [
+            { name: "q", in: "query", schema: { type: "string" } },
+            { name: "category", in: "query", schema: { type: "string" } },
+            { name: "ecosystem", in: "query", schema: { type: "string" } },
+            { name: "license_spdx", in: "query", schema: { type: "string" } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 5 } },
+          ],
+          responses: { 200: { description: "Ranked search results with metadata" } },
+        },
+      },
+      "/api/v1/resource/{id}": {
+        get: {
+          operationId: "getResource",
+          summary: "Fetch a canonical resource record (summary, decision, or full)",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string" } },
+            { name: "detail", in: "query", schema: { type: "string", default: "summary" } },
+            { name: "installed_version", in: "query", schema: { type: "string" } },
+          ],
+          responses: {
+            200: { description: "Canonical resource payload" },
+            404: { description: "Resource not found" },
+          },
+        },
+      },
+      "/api/v1/pin/{id}": {
+        get: {
+          operationId: "pinFor",
+          summary: "Get verified version pin and manifest snippet",
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string" } },
+            {
+              name: "license_policy",
+              in: "query",
+              schema: { type: "string", default: "no-copyleft" },
+            },
+            { name: "desired_version", in: "query", schema: { type: "string" } },
+          ],
+          responses: { 200: { description: "Firewall-gated pin verdict" } },
+        },
+      },
+      "/api/v1/ecosystem/{slug}": {
+        get: {
+          operationId: "getEcosystem",
+          summary: "List ecosystem-scoped tools grouped by layer",
+          parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string" } }],
+          responses: { 200: { description: "Ecosystem map" } },
+        },
+      },
+      "/api/v1/recipes": {
+        get: {
+          operationId: "listStackRecipes",
+          summary: "List stage-aware full-stack recipes",
+          responses: { 200: { description: "Recipe catalog" } },
+        },
+      },
+      "/api/v1/compare": {
+        get: {
+          operationId: "compareResources",
+          summary: "Compare 2-5 technologies side-by-side without declaring a winner",
+          parameters: [
+            { name: "ids", in: "query", required: true, schema: { type: "string" } },
+            { name: "format", in: "query", schema: { type: "string", enum: ["json", "human"] } },
+          ],
+          responses: { 200: { description: "Factual comparison matrix" } },
+        },
+      },
+      "/api/v1/compat/{id}": {
+        get: {
+          operationId: "getCompatibility",
+          summary: "Inspect verified compatibility and incompatibility edges",
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          responses: { 200: { description: "Compatibility edges" } },
+        },
+      },
+      "/api/v1/mcp-health": {
+        get: {
+          operationId: "getMcpHealth",
+          summary:
+            "Inspect live canary health status and rug-pull definition hashes for MCP servers",
+          responses: { 200: { description: "MCP server health summary" } },
+        },
+      },
+      "/api/v1/preflight": {
+        post: {
+          operationId: "preflightTask",
+          summary:
+            "One-call preflight: manifest audit, stack pins, traps, conflicts, Context7 handoff",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["task"],
+                  properties: {
+                    task: { type: "string" },
+                    ecosystem: { type: "string" },
+                    runtime_target: { type: "string" },
+                    manifest_filename: { type: "string" },
+                    manifest_content: { type: "string" },
+                    stack_ids: { type: "array", items: { type: "string" } },
+                  },
+                },
+              },
+            },
+          },
+          responses: { 200: { description: "One-call preflight dossier" } },
+        },
+      },
+      "/api/v1/cost": {
+        post: {
+          operationId: "estimateStackCost",
+          summary: "Forecast monthly stack TCO and pricing cliffs",
+          responses: { 200: { description: "TCO forecast" } },
+        },
+      },
+      "/api/v1/migrate": {
+        post: {
+          operationId: "planMigration",
+          summary: "Build cross-tool exit and migration plan",
+          responses: { 200: { description: "Migration plan" } },
+        },
+      },
+      "/api/v1/health": {
+        post: {
+          operationId: "analyzeStackHealth",
+          summary: "Audit stack EOL, CVE, copyleft, MCP gaps, and concentration",
+          responses: { 200: { description: "Stack health report" } },
+        },
+      },
+      "/api/v1/check": {
+        post: {
+          operationId: "checkDependencies",
+          summary: "Run deterministic dependency firewall verdicts on proposed packages",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["proposals"],
+                  properties: {
+                    proposals: { type: "array", items: { type: "object" } },
+                    license_policy: { type: "string" },
+                    max_cvss_block: { type: "number" },
+                  },
+                },
+              },
+            },
+          },
+          responses: { 200: { description: "Firewall verdicts" } },
+        },
+      },
+      "/api/v1/audit": {
+        post: {
+          operationId: "auditProjectManifest",
+          summary:
+            "Audit package.json/pyproject.toml/Cargo.toml/go.mod for EOL, CVEs, and licenses",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    filename: { type: "string" },
+                    content: { type: "string" },
+                    dependencies: { type: "object" },
+                    only: { type: "string", enum: ["all", "problems"] },
+                  },
+                },
+              },
+            },
+          },
+          responses: { 200: { description: "Manifest audit report" } },
+        },
+      },
+    },
+  };
+  writeFileSync(join(PUBLIC, ".well-known/openapi.json"), `${JSON.stringify(openApi, null, 2)}\n`);
+
+  // SEP-2127 AI Catalog discovery document
+  const aiCatalog = {
+    schema_version: "1.0.0",
+    name: "ToolChain",
+    description:
+      "Evidence-first engineering knowledge catalog, dependency firewall, and stack decision infrastructure.",
+    homepage: "https://toolchain.run",
+    interfaces: {
+      mcp: {
+        default: "https://toolchain.run/api/mcp",
+        profiles: serverCard.profiles,
+        server_card: "https://toolchain.run/.well-known/mcp/server-card.json",
+      },
+      rest: {
+        base_url: "https://toolchain.run/api/v1",
+        openapi: "https://toolchain.run/.well-known/openapi.json",
+      },
+      cli: {
+        npm: "@toolchain-run/catalog-cli",
+        command: "npx @toolchain-run/catalog-cli",
+      },
+      offline_snapshot: {
+        sqlite: "https://toolchain.run/downloads/latest/catalog.sqlite",
+        llms_txt: "https://toolchain.run/llms.txt",
+      },
+      skills: serverCard.skills,
+    },
+  };
+  writeFileSync(
+    join(PUBLIC, ".well-known/ai-catalog.json"),
+    `${JSON.stringify(aiCatalog, null, 2)}\n`,
+  );
 }
 
 process.stdout.write(

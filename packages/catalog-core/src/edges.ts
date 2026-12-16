@@ -93,3 +93,93 @@ export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogReco
     };
   });
 }
+
+const MCP_CLIENT_SLUGS = new Set([
+  "cursor",
+  "claude-code",
+  "windsurf",
+  "zed",
+  "vscode",
+  "opencode",
+  "codex",
+  "cline",
+  "roo-code",
+  "continue",
+  "aider",
+  "github-copilot",
+]);
+
+function mcpBaseSlug(id: string): string {
+  const raw = id.includes(":") ? (id.split(":")[1] ?? "") : id;
+  return raw
+    .replace(/-mcp-server$/, "")
+    .replace(/-mcp$/, "")
+    .replace(/^mcp-/, "")
+    .replace(/-server$/, "");
+}
+
+/**
+ * Deterministically derive `controlled_by_mcp` edges and `agent_access.mcp_server_id`
+ * by matching canonical `mcp:*` records to their corresponding target tool by exact
+ * normalized slug (excluding MCP host clients). Never overwrites authored fields.
+ */
+export function deriveMcpControlLinks(records: CatalogRecord[]): CatalogRecord[] {
+  const nonMcpBySlug = new Map<string, CatalogRecord>();
+  for (const rec of records) {
+    if (rec.kind === "mcp_server" || rec.id.startsWith("mcp:")) continue;
+    const slug = rec.id.includes(":") ? (rec.id.split(":")[1] ?? "") : rec.id;
+    if (!slug || MCP_CLIENT_SLUGS.has(slug)) continue;
+    if (!nonMcpBySlug.has(slug)) nonMcpBySlug.set(slug, rec);
+  }
+
+  const mcpForTarget = new Map<string, CatalogRecord>();
+  for (const rec of records) {
+    if (rec.kind !== "mcp_server" && !rec.id.startsWith("mcp:")) continue;
+    const base = mcpBaseSlug(rec.id);
+    if (!base || MCP_CLIENT_SLUGS.has(base)) continue;
+    const target = nonMcpBySlug.get(base);
+    if (target && !mcpForTarget.has(target.id)) {
+      mcpForTarget.set(target.id, rec);
+    }
+  }
+
+  if (mcpForTarget.size === 0) return records;
+
+  return records.map((rec) => {
+    const mcp = mcpForTarget.get(rec.id);
+    if (!mcp) return rec;
+    const existingEdges = recordEdges(rec);
+    const hasEdge = existingEdges.some(
+      (e) => e.relation === "controlled_by_mcp" && e.target_id === mcp.id,
+    );
+    const edge: Compatibility = {
+      target_id: mcp.id,
+      relation: "controlled_by_mcp",
+      status: "verified",
+      version_constraint: null,
+      conditions: "Matched canonical catalog MCP server record by slug",
+      evidence_ids: [],
+    };
+    const nextRelationships = hasEdge ? rec.relationships : [...(rec.relationships ?? []), edge];
+    const nextCompat = hasEdge
+      ? rec.profile?.compatibility
+      : [...(rec.profile?.compatibility ?? []), edge];
+    const existingAccess = rec.agent_access;
+    const nextAccess = existingAccess?.mcp_server_id
+      ? existingAccess
+      : {
+          ...(existingAccess ?? {}),
+          mcp_server_id: mcp.id,
+          mcp_official: existingAccess?.mcp_official ?? null,
+        };
+    return {
+      ...rec,
+      agent_access: nextAccess,
+      ...(nextRelationships ? { relationships: nextRelationships } : {}),
+      profile: {
+        ...rec.profile,
+        ...(nextCompat ? { compatibility: nextCompat } : {}),
+      },
+    };
+  });
+}
