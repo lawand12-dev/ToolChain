@@ -1,0 +1,32 @@
+name: Weekly MCP Health & OSV Canary
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build:packages && npx tsx scripts/build-catalog.ts
+      - name: Probe remote MCP servers (read-only initialize + tools/list)
+        run: npx tsx scripts/probe-mcp-health.ts --out knowledge/mcp-health.json
+      - name: Hydrate version-scoped OSV advisories
+        run: npx tsx scripts/hydrate-osv.ts --out knowledge/osv-advisories.json
+      - name: Upload canary snapshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: canary-snapshots
+          path: |
+            knowledge/mcp-health.json
+            knowledge/osv-advisories.json

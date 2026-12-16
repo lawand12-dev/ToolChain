@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-16T19:40:39.644Z",
+  "probed": 19,
+  "counts": {
+    "healthy": 3,
+    "degraded": 1,
+    "broken": 0,
+    "auth_gated_untested": 15,
+    "unknown": 0
+  },
+  "records": {
+    "mcp:asana-mcp": {
+      "remote_url": "https://mcp.asana.com/v2/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 648
+    },
+    "mcp:atlassian-mcp": {
+      "remote_url": "https://mcp.atlassian.com/v2/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 887
+    },
+    "mcp:canva-mcp": {
+      "remote_url": "https://mcp.canva.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 232
+    },
+    "mcp:cloudflare": {
+      "remote_url": "https://mcp.cloudflare.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 274
+    },
+    "mcp:figma-mcp": {
+      "remote_url": "https://mcp.figma.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 542
+    },
+    "mcp:firecrawl-mcp-server": {
+      "remote_url": "https://mcp.firecrawl.dev/v2/mcp",
+      "health_status": "healthy",
+      "auth_required": false,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "approved_definition_hash": "sha256:3243fdd712879be9fa45d7965507b1dbcf645371aad164b6640f793002a3b92a",
+      "tool_count": 3,
+      "latency_ms": 827
+    },
+    "mcp:github-mcp-server": {
+      "remote_url": "https://api.githubcopilot.com/mcp/",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 679
+    },
+    "mcp:huggingface-mcp": {
+      "remote_url": "https://huggingface.co/mcp",
+      "health_status": "healthy",
+      "auth_required": false,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "approved_definition_hash": "sha256:16dab9ff907a73366a90ab2239d097396011177c3703d7952861dead3dcc12e0",
+      "tool_count": 3,
+      "latency_ms": 349
+    },
+    "mcp:intercom-mcp": {
+      "remote_url": "https://mcp.intercom.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 135
+    },
+    "mcp:linear-mcp": {
+      "remote_url": "https://mcp.linear.app/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 209
+    },
+    "mcp:miro-mcp": {
+      "remote_url": "https://mcp.miro.com/",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 368
+    },
+    "mcp:notion": {
+      "remote_url": "https://mcp.notion.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 387
+    },
+    "mcp:paypal-mcp": {
+      "remote_url": "https://mcp.paypal.com",
+      "health_status": "degraded",
+      "auth_required": null,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 203
+    },
+    "mcp:sentry-mcp": {
+      "remote_url": "https://mcp.sentry.dev/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 623
+    },
+    "mcp:slack-mcp": {
+      "remote_url": "https://mcp.slack.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 409
+    },
+    "mcp:stripe": {
+      "remote_url": "https://mcp.stripe.com",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 650
+    },
+    "mcp:supabase-mcp": {
+      "remote_url": "https://mcp.supabase.com/mcp",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 382
+    },
+    "mcp:upstash-context7": {
+      "remote_url": "https://mcp.context7.com/mcp",
+      "health_status": "healthy",
+      "auth_required": false,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "approved_definition_hash": "sha256:ff64d58d941b29c1e13e62eb08772a4b9fe43afa6642c6c7bcbdda781f2b6073",
+      "tool_count": 2,
+      "latency_ms": 984
+    },
+    "mcp:vercel-mcp": {
+      "remote_url": "https://mcp.vercel.com",
+      "health_status": "auth_gated_untested",
+      "auth_required": true,
+      "verification_method": "handshake_only",
+      "last_health_check_at": "2026-12-16",
+      "latency_ms": 626
+    }
+  }
+}
