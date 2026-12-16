@@ -109,6 +109,26 @@ describe("classifyRecord", () => {
     expect(result.gaps).toEqual(["evidence_not_all_tier1"]);
   });
 
+  it("stops at strict when evidence violates source trust rules (ST-01..ST-07)", () => {
+    const denied = [
+      tier1(1),
+      { ...tier1(2), source_url: "https://www.ycombinator.com/companies/example" },
+      tier1(3),
+    ];
+    const deniedRes = classifyRecord(eliteRecord({ evidence: denied }));
+    expect(deniedRes.tier).toBe("strict");
+    expect(deniedRes.gaps).toContain("evidence_trust_errors");
+
+    const registryTier1 = [
+      tier1(1),
+      { ...tier1(2), source_url: "https://www.npmjs.com/package/example" },
+      tier1(3),
+    ];
+    const regRes = classifyRecord(eliteRecord({ evidence: registryTier1 }));
+    expect(regRes.tier).toBe("strict");
+    expect(regRes.gaps).toContain("evidence_trust_errors");
+  });
+
   it("stops at core when the docs link is missing", () => {
     const result = classifyRecord(
       eliteRecord({ links: { repository: "https://github.com/example/tool" } }),

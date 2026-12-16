@@ -6,6 +6,7 @@
  * records agents actually use first. Moved from `scripts/report-perfect.ts`
  * so the maintainer report and the `catalog perfect` CLI share one source.
  */
+import { auditEvidenceTrust } from "@toolchain-run/catalog-schema";
 import type { CatalogRecord } from "./types.js";
 
 export type PerfectTier = "thin" | "core" | "strict" | "elite";
@@ -80,6 +81,10 @@ export function classifyRecord(record: CatalogRecord): RecordClassification {
     !evidence.every((item) => item.source_tier === "tier1_official_primary")
   ) {
     gaps.push("evidence_not_all_tier1");
+  }
+  const trustErrors = auditEvidenceTrust(record).filter((issue) => issue.severity === "error");
+  if (trustErrors.length > 0) {
+    gaps.push("evidence_trust_errors");
   }
 
   const isElite = isStrict && gaps.length === coreGaps;

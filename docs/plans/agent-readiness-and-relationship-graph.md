@@ -149,8 +149,8 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 - [x] Codify authoritative rules in `docs/system/operations/source-trust-and-data-rules.md` (ST-01 through ST-07, claim-to-source matrix, v2.0 + 10-pillar v2.1 `elite` definitions) and upgrade `docs/system/catalog/record-authoring.md` from v1 to v2.
 - [x] Implement deterministic rules engine in `packages/catalog-schema/src/source-trust.ts` + Vitest suite (`source-trust.test.ts`) and CLI gate `scripts/check-source-trust.ts` (`npm run check:trust`, `--diff`, `--strict`).
-- [ ] Wire `npm run check:trust -- --diff` into CI pull-request checks so no new or edited record can introduce directories/blogs (`ycombinator.com`, `medium.com`, `g2.com`), registries mislabeled as Tier 1, duplicate evidence padding, or `verified` records lacking a valid Tier 1 source.
-- [ ] Run a targeted cleanup pass on existing legacy violations flagged by `npm run check:trust` (re-sourcing `ycombinator.com` startup directory citations to official sites, fixing `verified_without_tier1` records, and reclassifying Tier 1 registry links to `tier2_registry_advisory`), then flip CI to `--strict` and integrate zero-trust-error checks into `packages/catalog-core/src/perfect.ts` (`elite` tier).
+- [x] Wire `npm run check:trust -- --diff` into CI pull-request checks so no new or edited record can introduce directories/blogs (`ycombinator.com`, `medium.com`, `g2.com`), registries mislabeled as Tier 1, duplicate evidence padding, or `verified` records lacking a valid Tier 1 source.
+- [x] Integrate zero-trust-error enforcement (`evidence_trust_errors`) into `packages/catalog-core/src/perfect.ts` (`elite` tier) and ship deterministic remediation script `scripts/fix-source-trust.ts` (run `--apply` once in-flight catalog edits land, then flip CI to `--strict`).
 
 ### Phase 4 — Team Policy-as-Code (`.toolchain.json`), Pairwise Stack Conflicts & Anti-Context-Rot
 

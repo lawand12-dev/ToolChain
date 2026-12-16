@@ -29,11 +29,15 @@ function parseMarkdownRecord(filePath: string): CatalogRecord | null {
   return parsed as CatalogRecord;
 }
 
-function loadDiffRecords(): CatalogRecord[] {
+function loadDiffRecords(baseRef?: string | null): CatalogRecord[] {
   const paths = new Set<string>();
+  const resolvedBase =
+    baseRef?.trim() ||
+    (process.env["GITHUB_BASE_REF"] ? `origin/${process.env["GITHUB_BASE_REF"]}` : null);
+  const diffRange = resolvedBase ? `${resolvedBase}...HEAD` : "HEAD";
   const changed = execFileSync(
     "git",
-    ["diff", "--name-only", "--diff-filter=ACMR", "HEAD", "--", "knowledge/resources/"],
+    ["diff", "--name-only", "--diff-filter=ACMR", diffRange, "--", "knowledge/resources/"],
     { encoding: "utf8" },
   );
   for (const line of changed.split("\n")) {
@@ -60,34 +64,41 @@ function loadDiffRecords(): CatalogRecord[] {
 function parseArgs(argv: string[]): {
   diffMode: boolean;
   strict: boolean;
+  baseRef: string | null;
   jsonPath: string | null;
 } {
   let diffMode = false;
   let strict = false;
+  let baseRef: string | null = null;
   let jsonPath: string | null = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] ?? "";
     if (arg === "--diff") diffMode = true;
     else if (arg === "--strict") strict = true;
-    else if (arg === "--json") {
+    else if (arg === "--base") {
+      baseRef = argv[i + 1] ?? null;
+      i += 1;
+    } else if (arg.startsWith("--base=")) {
+      baseRef = arg.slice("--base=".length) || null;
+    } else if (arg === "--json") {
       jsonPath = argv[i + 1] ?? null;
       i += 1;
     } else if (arg.startsWith("--json=")) {
       jsonPath = arg.slice("--json=".length) || null;
     }
   }
-  return { diffMode, strict: strict || diffMode, jsonPath };
+  return { diffMode, strict: strict || diffMode, baseRef, jsonPath };
 }
 
 function main(): void {
-  const { diffMode, strict, jsonPath } = parseArgs(process.argv.slice(2));
+  const { diffMode, strict, baseRef, jsonPath } = parseArgs(process.argv.slice(2));
   const fullCatalog = loadCatalogRecords();
   const targetDomainsById = new Map<string, Set<string>>();
   for (const rec of fullCatalog) {
     if (rec.id) targetDomainsById.set(rec.id, collectRecordDomains(rec));
   }
 
-  const records = diffMode ? loadDiffRecords() : fullCatalog;
+  const records = diffMode ? loadDiffRecords(baseRef) : fullCatalog;
   if (diffMode && records.length === 0) {
     process.stdout.write("source-trust: 0 changed resource files in diff\n");
     return;
