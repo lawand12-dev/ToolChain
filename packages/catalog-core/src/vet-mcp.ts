@@ -38,7 +38,7 @@
  * `formatToolchainLockJson` (onboarding.ts) embeds them as `tool_pins`
  * when supplied.
  */
-import { canonicalJson } from "@toolchain-run/catalog-schema";
+import { canonicalJson } from "@toolchain-run/catalog-schema/security";
 import { buildVetting } from "./firewall.js";
 import type { CatalogRecord } from "./types.js";
 

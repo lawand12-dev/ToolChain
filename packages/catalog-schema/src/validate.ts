@@ -13,8 +13,14 @@ import type {
   SoftwareStatusState,
 } from "./types.js";
 
-const ajvV1 = new Ajv({ strict: false, allErrors: true });
-const validateV1 = ajvV1.compile(schemaV1);
+// Lazy: compiling at module load uses `new Function` (eval), which the
+// production CSP blocks. This module is reachable from the web bundle via
+// the package barrel, so the compile must not run at import time.
+let validateV1: ValidateFunction | null = null;
+function getValidateV1(): ValidateFunction {
+  validateV1 ??= new Ajv({ strict: false, allErrors: true }).compile(schemaV1);
+  return validateV1;
+}
 
 const ajv2020 = new Ajv2020({ strict: false, allErrors: true });
 
@@ -104,8 +110,9 @@ export function validateResource(obj: unknown): ValidationResult {
       return validateResourceV2(obj);
     }
   }
-  const valid = validateV1(obj) as boolean;
-  return { valid, errors: formatErrors(validateV1.errors) };
+  const validate = getValidateV1();
+  const valid = validate(obj) as boolean;
+  return { valid, errors: formatErrors(validate.errors) };
 }
 
 export function validateCollection(obj: unknown): ValidationResult {

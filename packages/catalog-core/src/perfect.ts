@@ -6,7 +6,7 @@
  * records agents actually use first. Moved from `scripts/report-perfect.ts`
  * so the maintainer report and the `catalog perfect` CLI share one source.
  */
-import { auditEvidenceTrust } from "@toolchain-run/catalog-schema";
+import { auditEvidenceTrust } from "@toolchain-run/catalog-schema/source-trust";
 import type { CatalogRecord } from "./types.js";
 
 export type PerfectTier = "thin" | "core" | "strict" | "elite";

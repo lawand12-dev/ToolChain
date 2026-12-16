@@ -12,7 +12,9 @@
     "./security": "./src/security.ts",
     "./semver": "./src/semver.ts",
     "./types": "./src/types.ts",
-    "./freshness": "./src/freshness.ts"
+    "./freshness": "./src/freshness.ts",
+    "./source-trust": "./src/source-trust.ts",
+    "./validate": "./src/validate.ts"
   },
   "files": [
     "src/",
