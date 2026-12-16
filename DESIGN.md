@@ -12,22 +12,20 @@ ToolChain follows a disciplined black-and-white monochrome design language deriv
 
 This aligns directly with the monochrome black-and-white ToolChain gear-and-T logo (`assets/brand/`).
 
-- **Antislop dials:** `ENERGY 2 (Balanced)` / `RHYTHM 2 (Consistent hairline grid with deliberate full-width and split breaks)` / `MOTION 1 (Tactile 120ms hover/focus/active transitions only, zero decorative loops)`.
+- **Antislop dials:** `ENERGY 2 (Balanced)` / `RHYTHM 3 (Varied editorial sections: asymmetric split hero, hairline metrics ledger, two-layer comparison, dense 10-record live table, tabbed install hub)` / `MOTION 2 (Purposeful hero resolution choreography with play/pause control and Base UI sliding tab indicators, respecting prefers-reduced-motion)`.
 - **Theme default:** Dark-first default (`#08090a`) for a developer engineering instrument, paired with a complete, high-contrast light mode (`#fafafa`) toggle that works across every component, logo lockup, and breakpoint.
-- **No decorative color:** Monochrome black, white, and calibrated neutral grays carry all layout, typography, borders, and primary actions. Functional semantic colors (green/amber/red/blue) appear ONLY on real verification/lifecycle states paired with explicit text and icons.
-- **Typography:** Self-hosted variable `Geist` (`@fontsource-variable/geist`) for crisp UI legibility, tight negative display tracking (`-0.042em` on hero H1), and OpenType `"cv01", "ss03"`. Self-hosted variable `Geist Mono` (`@fontsource-variable/geist-mono`) is reserved strictly for resource IDs, versions, commands, package names, transports, and JSON/MCP schemas.
+- **Restrained color + one deliberate accent:** Monochrome black, white, and calibrated neutral grays carry layout, typography, borders, and primary actions. One deliberate Linear-inspired precision indigo accent (`#8b8aff` dark, `#4f46e5` light; both >6:1 WCAG AA on every surface) marks active focus rings, active tab indicators, and the live verification signal in the hero. Functional semantic colors (green/amber/red/blue) appear ONLY on real verification/lifecycle verdicts paired with explicit text and icons.
+- **Typography:** Self-hosted variable `Geist` (`@fontsource-variable/geist`) for crisp UI legibility, tight negative display tracking (`-0.044em` on hero H1), and OpenType `"cv01", "ss03"`. Self-hosted variable `Geist Mono` (`@fontsource-variable/geist-mono`) is reserved strictly for resource IDs, versions, commands, package names, transports, and JSON/MCP schemas.
 - **Elevation & radii:** Flat architectural surfaces separated by `1px` hairline borders rather than heavy drop shadows. Controls and buttons use `6px` (`rounded-md`); panels and dialogs use `8px–10px`. Backdrop blur is capped strictly to the single sticky navigation header (R-10).
 
-## Product structure
+## Product structure (Option 1 marketing and onboarding site)
 
 Top-level navigation:
 
-- **Browse** (`/browse`): search, filter, and explore all canonical records.
-- **Prepare** (`/prepare`): deterministic, zero-LLM Engineering Project Preparation Blueprint generator with Markdown and JSON export.
-- **Compare** (`/compare`): compare 2 to 5 selected records side by side across factual dimensions.
-- **Stacks** (`/collections`): curated reference stacks and workflow kits hydrated from canonical IDs.
-- **Choices** (`/choices`): locally stored architecture choices and evidence-change alerts.
-- **Docs & MCP** (`/docs`): live `/api/mcp` probe, 7-tool MCP reference, CLI examples, and static export links.
+- **Why ToolChain** (`/#problem`): the pre-coding problem and how ToolChain pairs with Context7.
+- **10 Examples** (`/#examples`): live interactive table and evidence inspector of 10 curated canonical records.
+- **Connect** (`/#install`): 30-second client setup tabs for Claude Code, Cursor, Codex, OpenCode, VS Code, and CLI.
+- **Docs & MCP** (`/docs`): live `/api/mcp` probe, full 24-tool MCP reference, CLI examples, and static export links.
 
 ## Semantic tokens (WCAG 2.2 AA verified)
 

@@ -102,26 +102,53 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [];
 
 // 1. Home (/)
+const SHOWCASE_IDS = [
+  "tech:nextjs",
+  "tech:postgresql",
+  "tech:drizzle-orm",
+  "tech:prisma",
+  "tech:react",
+  "tech:base-ui",
+  "tech:motion",
+  "tech:tailwindcss",
+  "tech:rust",
+  "mcp:github-mcp-server",
+];
+const showcaseRecords = SHOWCASE_IDS.map((id) => records.find((r) => r.id === id)).filter(Boolean);
+
 writeRoute(
   "index.html",
   renderPage({
-    title: "ToolChain - Engineering Intelligence Infrastructure",
-    description: `Evidence-first engineering catalog of ${records.length} verified tools, frameworks, databases, AI models, and ${playbooks.length} problem playbooks across 85 subcategories. Accessible via Web, CLI, SQLite, and MCP.`,
+    title: "ToolChain: Pre-Coding Stack Verification for AI Agents",
+    description: `Open-source pre-coding knowledge layer for AI coding agents and developers. Verify versions, SPDX licenses, trade-offs, and compatibility across ${records.length} records and ${categoriesIndex.total_verified_edges ?? 0} edges via MCP and CLI.`,
     canonicalPath: "/",
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "ToolChain",
-      url: SITE,
-      description:
-        "Open-source, evidence-first engineering knowledge catalog, problem playbooks, CLI, and read-only MCP server.",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE}/browse?query={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
+      "@graph": [
+        {
+          "@type": "WebSite",
+          name: "ToolChain",
+          url: SITE,
+          description:
+            "Deterministic, read-only MCP server and CLI for verifying versions, licenses, trade-offs, and compatibility before coding agents install dependencies.",
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: "ToolChain MCP Server & CLI",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Linux, macOS, Windows",
+          license: "https://opensource.org/licenses/MIT",
+          url: SITE,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          description: `Read-only Streamable HTTP and offline stdio MCP server exposing ${records.length} verified engineering records, ${collections.length} reference stacks, and ${playbooks.length} problem playbooks.`,
+        },
+      ],
     },
-    bodyHtml: `<h1>ToolChain Engineering Knowledge Catalog</h1><p>${records.length} verified engineering resources across ${categoriesIndex.categories.length} categories, ${collections.length} curated reference stacks, and ${playbooks.length} engineering problem playbooks.</p><ul>${categoriesIndex.categories.map((c) => `<li><a href="/browse?category=${encodeURIComponent(c.slug)}">${escapeHtml(c.label)} (${c.count})</a>: ${escapeHtml(c.description)}</li>`).join("")}</ul>`,
+    bodyHtml: `<h1>Stop coding agents from guessing your stack</h1><p>ToolChain is an open-source, deterministic pre-coding knowledge layer serving ${records.length} verified engineering records, ${categoriesIndex.total_verified_edges ?? 0} compatibility edges, ${collections.length} reference stacks, and ${playbooks.length} playbooks via Streamable HTTP MCP (https://toolchain.run/api/mcp), offline stdio MCP, and CLI.</p><h2>10 verified catalog examples</h2><ul>${showcaseRecords.map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.id)}, v${escapeHtml(r.versions?.latest_stable ?? "unknown")}, ${escapeHtml(r.license?.spdx ?? "unknown")}): ${escapeHtml(r.summary)}</li>`).join("")}</ul>`,
   }),
 );
 sitemapUrls.push({ loc: `${SITE}/`, lastmod: today, priority: "1.0" });
