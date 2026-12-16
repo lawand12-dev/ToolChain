@@ -10,7 +10,9 @@ import type {
   Compatibility,
   PlaybookRecord,
 } from "@toolchain-run/catalog-schema/types";
+import { matchesEcosystem } from "./ecosystems.js";
 import { recordEdges } from "./edges.js";
+import type { RepoPolicy } from "./policy.js";
 
 export type GraphHop = {
   depth: number;
@@ -40,7 +42,10 @@ export type StackConflict = {
     | "missing_required_dependency"
     | "duplicate_subcategory_capability"
     | "deprecated_or_unavailable_resource"
-    | "copyleft_license_review";
+    | "copyleft_license_review"
+    | "runtime_target_incompatibility"
+    | "ecosystem_mismatch"
+    | "policy_violation";
   resource_ids: string[];
   detail: string;
   evidence_ids: string[];
@@ -194,11 +199,14 @@ export function findDependencyPath(
   return null;
 }
 
-/** Detect version, dependency, capability-overlap, lifecycle, and license conflicts in a stack. */
+const EDGE_RUNTIMES = new Set(["cloudflare-workers", "vercel-edge", "wasm", "browser"]);
+
+/** Detect version, dependency, capability-overlap, lifecycle, ecosystem, runtime, policy, and license conflicts in a stack. */
 export function detectStackConflicts(
   records: CatalogRecord[],
   stackIds: string[],
   installedVersions?: Record<string, string>,
+  opts?: { ecosystem?: string; runtimeTarget?: string; policy?: RepoPolicy },
 ): StackConflict[] {
   const byId = new Map(records.map((r) => [r.id, r]));
   const selectedIds = new Set(stackIds);
@@ -301,6 +309,68 @@ export function detectStackConflicts(
         kind: "duplicate_subcategory_capability",
         resource_ids: ids.sort(),
         detail: `Multiple candidates selected in subcategory "${sub}" (${ids.join(", ")}); confirm whether dual adoption is intentional.`,
+        evidence_ids: [],
+      });
+    }
+  }
+
+  const ecosystemLock = opts?.ecosystem ?? opts?.policy?.ecosystem;
+  const runtimeLock = opts?.runtimeTarget ?? opts?.policy?.runtime_target;
+  const blocklistSet = new Set(
+    (opts?.policy?.blocklist ?? []).map((item) => item.trim().toLowerCase()),
+  );
+  const rejectedDecisionIds = new Set(
+    (opts?.policy?.decisions ?? []).flatMap((d) =>
+      (d.rejected_ids ?? []).map((id) => id.trim().toLowerCase()),
+    ),
+  );
+
+  for (const rec of selected) {
+    if (ecosystemLock && !matchesEcosystem(rec, ecosystemLock)) {
+      conflicts.push({
+        severity: "error",
+        kind: "ecosystem_mismatch",
+        resource_ids: [rec.id],
+        detail: `${rec.name} (${rec.id}) does not serve declared ecosystem "${ecosystemLock}".`,
+        evidence_ids: [],
+      });
+    }
+    if (runtimeLock) {
+      const target = runtimeLock.toLowerCase();
+      const declared = (rec.runtime_targets ?? []).map((t) => t.toLowerCase());
+      if (declared.length > 0 && !declared.includes(target)) {
+        conflicts.push({
+          severity: "error",
+          kind: "runtime_target_incompatibility",
+          resource_ids: [rec.id],
+          detail: `${rec.name} (${rec.id}) supports [${declared.join(", ")}] and is incompatible with runtime_target "${runtimeLock}".`,
+          evidence_ids: [],
+        });
+      } else if (EDGE_RUNTIMES.has(target) && rec.security?.requires_native_build === true) {
+        conflicts.push({
+          severity: "error",
+          kind: "runtime_target_incompatibility",
+          resource_ids: [rec.id],
+          detail: `${rec.name} (${rec.id}) requires native builds and cannot run on edge/Wasm runtime "${runtimeLock}".`,
+          evidence_ids: [],
+        });
+      }
+    }
+    if (blocklistSet.has(rec.id.toLowerCase()) || blocklistSet.has(rec.name.toLowerCase())) {
+      conflicts.push({
+        severity: "error",
+        kind: "policy_violation",
+        resource_ids: [rec.id],
+        detail: `${rec.name} (${rec.id}) is blocked by .toolchain.json blocklist.`,
+        evidence_ids: [],
+      });
+    }
+    if (rejectedDecisionIds.has(rec.id.toLowerCase())) {
+      conflicts.push({
+        severity: "error",
+        kind: "policy_violation",
+        resource_ids: [rec.id],
+        detail: `${rec.name} (${rec.id}) contradicts a locked decision in .toolchain.json decisions[].`,
         evidence_ids: [],
       });
     }

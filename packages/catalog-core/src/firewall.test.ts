@@ -754,4 +754,60 @@ describe("buildPreflightReceipt", () => {
     expect(check?.max_cvss).toBe(0);
     expect(check?.advisories_checked_at).toBe("2026-12-16");
   });
+
+  it("enforces .toolchain.json blocklist, ecosystem, runtime_target, AI training, official MCP, and locked decisions", () => {
+    const nodeNative = cleanRecord({
+      id: "tech:sharp-like",
+      name: "Sharp Like",
+      target_ecosystems: ["javascript-typescript"],
+      runtime_targets: ["node"],
+      security: { requires_native_build: true },
+    });
+    const noMcpTrains = cleanRecord({
+      id: "tech:leaky-saas",
+      name: "Leaky SaaS",
+      target_ecosystems: ["polyglot"],
+      agent_access: { mcp_official: false },
+      operations: { ai_training_opt_out: "trains_by_default" },
+    });
+    const rejectedTool = cleanRecord({
+      id: "tech:jira",
+      name: "Jira",
+      target_ecosystems: ["polyglot"],
+    });
+
+    const policy = {
+      ecosystem: "rust",
+      runtime_target: "cloudflare-workers",
+      require_official_mcp: true,
+      block_ai_training_default: true,
+      blocklist: ["banned-pkg"],
+      decisions: [{ layer: "tracking", chosen_id: "tech:linear", rejected_ids: ["tech:jira"] }],
+    };
+
+    const checks = evaluateDependencyProposals(
+      [nodeNative, noMcpTrains, rejectedTool],
+      [
+        { name: "banned-pkg" },
+        { id: "tech:sharp-like", name: "Sharp Like" },
+        { id: "tech:leaky-saas", name: "Leaky SaaS" },
+        { id: "tech:jira", name: "Jira" },
+      ],
+      { licensePolicy: "any", policy },
+    );
+
+    expect(checks[0]?.verdict).toBe("block");
+    expect(checks[0]?.reason_codes).toContain("policy-blocklist");
+
+    expect(checks[1]?.verdict).toBe("block");
+    expect(checks[1]?.reason_codes).toContain("policy-ecosystem");
+    expect(checks[1]?.reason_codes).toContain("policy-runtime-target");
+
+    expect(checks[2]?.verdict).toBe("block");
+    expect(checks[2]?.reason_codes).toContain("policy-ai-training");
+    expect(checks[2]?.reason_codes).toContain("policy-official-mcp");
+
+    expect(checks[3]?.verdict).toBe("block");
+    expect(checks[3]?.reason_codes).toContain("policy-decision-conflict");
+  });
 });

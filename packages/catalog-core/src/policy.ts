@@ -11,6 +11,15 @@
  * and a field with the wrong type reports an error and is ignored.
  */
 
+export type PolicyDecision = {
+  layer: string;
+  chosen_id: string;
+  rejected_ids?: string[];
+  rationale?: string;
+  decided_at?: string;
+  adr_path?: string;
+};
+
 export type RepoPolicy = {
   license_policy?: "permissive-only" | "no-copyleft" | "any";
   max_cvss_block?: number;
@@ -23,6 +32,20 @@ export type RepoPolicy = {
    * than this many days. Default 0 disables the check.
    */
   release_cooldown_days?: number;
+  /** Team ecosystem lock (e.g. "rust", "javascript-typescript", "python", "go"). */
+  ecosystem?: string;
+  /** Team runtime target lock (e.g. "cloudflare-workers", "vercel-edge", "node"). */
+  runtime_target?: string;
+  /** Require tools with agent_access metadata to expose an official MCP server. */
+  require_official_mcp?: boolean;
+  /** Block SaaS tools that train models on customer data by default. */
+  block_ai_training_default?: boolean;
+  /** Explicitly approved resource IDs or package names. */
+  allowlist?: string[];
+  /** Explicitly banned resource IDs or package names (fail-closed). */
+  blocklist?: string[];
+  /** Locked architectural decisions preventing agent context-rot reversals. */
+  decisions?: PolicyDecision[];
 };
 
 export type RepoPolicyParseResult = {
@@ -41,6 +64,13 @@ const KNOWN_KEYS = new Set([
   "install_scripts",
   "min_package_age_days",
   "release_cooldown_days",
+  "ecosystem",
+  "runtime_target",
+  "require_official_mcp",
+  "block_ai_training_default",
+  "allowlist",
+  "blocklist",
+  "decisions",
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -104,7 +134,12 @@ export function validatePolicy(policy: RepoPolicy): string[] {
   ) {
     errors.push("release_cooldown_days: must be a non-negative number");
   }
-  for (const key of ["allowed_registries", "forbidden_categories"] as const) {
+  for (const key of [
+    "allowed_registries",
+    "forbidden_categories",
+    "allowlist",
+    "blocklist",
+  ] as const) {
     const value = policy[key];
     if (value === undefined) continue;
     if (
@@ -112,6 +147,35 @@ export function validatePolicy(policy: RepoPolicy): string[] {
       value.some((entry) => typeof entry !== "string" || !entry.trim())
     ) {
       errors.push(`${key}: must be an array of non-empty strings`);
+    }
+  }
+  for (const key of ["ecosystem", "runtime_target"] as const) {
+    const value = policy[key];
+    if (value !== undefined && (typeof value !== "string" || !value.trim())) {
+      errors.push(`${key}: must be a non-empty string`);
+    }
+  }
+  for (const key of ["require_official_mcp", "block_ai_training_default"] as const) {
+    const value = policy[key];
+    if (value !== undefined && typeof value !== "boolean") {
+      errors.push(`${key}: must be a boolean`);
+    }
+  }
+  if (policy.decisions !== undefined) {
+    if (!Array.isArray(policy.decisions)) {
+      errors.push("decisions: must be an array of decision objects");
+    } else {
+      for (const [idx, d] of policy.decisions.entries()) {
+        if (
+          !isPlainObject(d) ||
+          typeof d.layer !== "string" ||
+          !d.layer.trim() ||
+          typeof d.chosen_id !== "string" ||
+          !d.chosen_id.trim()
+        ) {
+          errors.push(`decisions[${idx}]: must have non-empty string layer and chosen_id`);
+        }
+      }
     }
   }
   return errors;
@@ -189,6 +253,74 @@ export function parseRepoPolicy(text: string): RepoPolicyParseResult {
       policy.release_cooldown_days = value;
     } else {
       errors.push("release_cooldown_days: must be a non-negative number");
+    }
+  }
+
+  for (const key of ["ecosystem", "runtime_target"] as const) {
+    if (raw[key] !== undefined) {
+      const value = raw[key];
+      if (typeof value === "string" && value.trim()) {
+        policy[key] = value.trim();
+      } else {
+        errors.push(`${key}: must be a non-empty string`);
+      }
+    }
+  }
+
+  for (const key of ["require_official_mcp", "block_ai_training_default"] as const) {
+    if (raw[key] !== undefined) {
+      const value = raw[key];
+      if (typeof value === "boolean") {
+        policy[key] = value;
+      } else {
+        errors.push(`${key}: must be a boolean`);
+      }
+    }
+  }
+
+  const allowlist = stringArrayField(raw, "allowlist", errors);
+  if (allowlist !== null) policy.allowlist = allowlist;
+  const blocklist = stringArrayField(raw, "blocklist", errors);
+  if (blocklist !== null) policy.blocklist = blocklist;
+
+  if (raw["decisions"] !== undefined) {
+    const value = raw["decisions"];
+    if (!Array.isArray(value)) {
+      errors.push("decisions: must be an array of decision objects");
+    } else {
+      const parsedDecisions: PolicyDecision[] = [];
+      for (const [idx, item] of value.entries()) {
+        if (
+          !isPlainObject(item) ||
+          typeof item["layer"] !== "string" ||
+          !item["layer"].trim() ||
+          typeof item["chosen_id"] !== "string" ||
+          !item["chosen_id"].trim()
+        ) {
+          errors.push(`decisions[${idx}]: must have non-empty string layer and chosen_id`);
+          continue;
+        }
+        const entry: PolicyDecision = {
+          layer: item["layer"].trim(),
+          chosen_id: item["chosen_id"].trim(),
+        };
+        if (Array.isArray(item["rejected_ids"])) {
+          entry.rejected_ids = item["rejected_ids"]
+            .filter((r): r is string => typeof r === "string" && Boolean(r.trim()))
+            .map((r) => r.trim());
+        }
+        if (typeof item["rationale"] === "string" && item["rationale"].trim()) {
+          entry.rationale = item["rationale"].trim();
+        }
+        if (typeof item["decided_at"] === "string" && item["decided_at"].trim()) {
+          entry.decided_at = item["decided_at"].trim();
+        }
+        if (typeof item["adr_path"] === "string" && item["adr_path"].trim()) {
+          entry.adr_path = item["adr_path"].trim();
+        }
+        parsedDecisions.push(entry);
+      }
+      policy.decisions = parsedDecisions;
     }
   }
 

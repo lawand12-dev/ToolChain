@@ -163,7 +163,7 @@ export type {
   PinResult,
 } from "./pin.js";
 export { neverUseFor, pinFor } from "./pin.js";
-export type { RepoPolicy, RepoPolicyParseResult } from "./policy.js";
+export type { PolicyDecision, RepoPolicy, RepoPolicyParseResult } from "./policy.js";
 export { parseRepoPolicy, validatePolicy } from "./policy.js";
 export type { MatchClassifier, MatchConfidence } from "./rank.js";
 export {

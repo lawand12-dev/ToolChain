@@ -5,6 +5,7 @@
  * "unknown" means the catalog cannot vouch for the proposal; it is NOT safe.
  * A "pass" only means no catalog fact blocked it — review before installing.
  */
+import { matchesEcosystem } from "./ecosystems.js";
 import type { RepoPolicy } from "./policy.js";
 import type { CatalogRecord } from "./types.js";
 import { extractMajorVersion } from "./version.js";
@@ -388,6 +389,15 @@ function proposalPolicyCodes(
     }
   }
 
+  const blockedNames = new Set((policy.blocklist ?? []).map((b) => b.trim().toLowerCase()));
+  if (
+    blockedNames.size > 0 &&
+    (blockedNames.has(normKey(proposal.name)) ||
+      (proposal.id ? blockedNames.has(normKey(proposal.id)) : false))
+  ) {
+    blockCodes.push("policy-blocklist");
+  }
+
   return { blockCodes, unknownCodes };
 }
 
@@ -501,6 +511,46 @@ function checkResolved(
   const proposalCodes = proposalPolicyCodes(proposal, policy, nowTime);
   blockCodes.push(...proposalCodes.blockCodes);
 
+  if (policy) {
+    const blockedSet = new Set((policy.blocklist ?? []).map((b) => b.trim().toLowerCase()));
+    if (
+      !blockCodes.includes("policy-blocklist") &&
+      (blockedSet.has(record.id.toLowerCase()) || blockedSet.has(record.name.toLowerCase()))
+    ) {
+      blockCodes.push("policy-blocklist");
+    }
+    if (policy.ecosystem && !matchesEcosystem(record, policy.ecosystem)) {
+      blockCodes.push("policy-ecosystem");
+    }
+    if (policy.runtime_target) {
+      const target = policy.runtime_target.toLowerCase();
+      const edgeRuntimes = new Set(["cloudflare-workers", "vercel-edge", "wasm", "browser"]);
+      const declaredTargets = (record.runtime_targets ?? []).map((t) => t.toLowerCase());
+      if (
+        (declaredTargets.length > 0 && !declaredTargets.includes(target)) ||
+        (edgeRuntimes.has(target) && record.security?.requires_native_build === true)
+      ) {
+        blockCodes.push("policy-runtime-target");
+      }
+    }
+    if (policy.block_ai_training_default === true) {
+      const training =
+        record.operations?.ai_training_opt_out ?? record.security?.ai_training_opt_out;
+      if (training === "trains_by_default") {
+        blockCodes.push("policy-ai-training");
+      }
+    }
+    if (policy.require_official_mcp === true && record.agent_access?.mcp_official === false) {
+      blockCodes.push("policy-official-mcp");
+    }
+    const rejectedByDecision = (policy.decisions ?? []).some((d) =>
+      (d.rejected_ids ?? []).some((rid) => rid.toLowerCase() === record.id.toLowerCase()),
+    );
+    if (rejectedByDecision) {
+      blockCodes.push("policy-decision-conflict");
+    }
+  }
+
   const unknownCodes: string[] = [...proposalCodes.unknownCodes];
   if (licensePolicy !== "any" && !spdx) {
     unknownCodes.push("license-unknown");
@@ -558,6 +608,18 @@ function checkResolved(
       detail = "package has install scripts, blocked by repo policy";
     } else if (top === "fresh-release") {
       detail = freshReleaseDetail(proposal, policy);
+    } else if (top === "policy-blocklist") {
+      detail = `${record.id} is explicitly blocked in .toolchain.json blocklist`;
+    } else if (top === "policy-ecosystem") {
+      detail = `${record.id} does not serve repo policy ecosystem "${policy?.ecosystem}"`;
+    } else if (top === "policy-runtime-target") {
+      detail = `${record.id} is incompatible with repo policy runtime_target "${policy?.runtime_target}"`;
+    } else if (top === "policy-ai-training") {
+      detail = `${record.id} trains AI models on workspace data by default`;
+    } else if (top === "policy-official-mcp") {
+      detail = `${record.id} does not ship an official MCP server (required by policy)`;
+    } else if (top === "policy-decision-conflict") {
+      detail = `${record.id} was previously rejected in .toolchain.json decisions[]`;
     } else {
       detail = `license ${spdx} violates ${licensePolicy} policy`;
     }

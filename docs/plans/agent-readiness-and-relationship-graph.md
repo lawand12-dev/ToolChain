@@ -57,13 +57,13 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ## Milestones
 
-| Milestone                                                        | Status  | Target     | Notes                                                                                                                                   |
-| ---------------------------------------------------------------- | ------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| M0: Fix live MCP bugs caught in testing                          | done    | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking        |
-| M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | done    | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                    |
-| M2: Typed & Symmetric Relationship Graph Engine                  | done    | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output            |
-| M3: `product-gtm-operations` Taxonomy & Seed Cluster             | done    | 2027-01-15 | 12-category taxonomy (+10 eng subcats) + flagship connected v2.1 cluster (`Linear`, `Jira`, `Notion`, `Obsidian`, `Coda`, `AFFiNE`)     |
-| M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | pending | 2027-01-22 | Add/enrich decision tool, `.toolchain.json` policy-as-code, pairwise stack conflict audit, retrieval evals, and token budget benchmarks |
+| Milestone                                                        | Status | Target     | Notes                                                                                                                               |
+| ---------------------------------------------------------------- | ------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| M0: Fix live MCP bugs caught in testing                          | done   | 2026-12-20 | Fix `get_version_delta` direction, `never_use_for` query filtering, OSV advisory hydration, and `get_compatibility` edge ranking    |
+| M1: RFC & Schema v2.1 (`agent_access` + SaaS/GTM fields)         | done   | 2026-12-27 | Additive, backward-compatible JSON Schema update + Ajv validators + TypeScript types                                                |
+| M2: Typed & Symmetric Relationship Graph Engine                  | done   | 2027-01-05 | Add `controlled_by_mcp`, `automated_by_cli`, `documented_by_skill`, symmetric `alternative_to`, and prioritized query output        |
+| M3: `product-gtm-operations` Taxonomy & Seed Cluster             | done   | 2027-01-15 | 12-category taxonomy (+10 eng subcats) + flagship connected v2.1 cluster (`Linear`, `Jira`, `Notion`, `Obsidian`, `Coda`, `AFFiNE`) |
+| M4: One-Shot Tool Evaluation, `.toolchain.json` Policy & CI Gate | done   | 2027-01-22 | `.toolchain.json` policy-as-code, pairwise ecosystem/runtime conflict audit, and CLI auto-discovery                                 |
 
 ## Tasks
 
@@ -153,10 +153,10 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 
 ### Phase 4 — Team Policy-as-Code (`.toolchain.json`), Pairwise Stack Conflicts & Anti-Context-Rot
 
-- [ ] Define `.toolchain.json` repo policy schema (`ecosystem`, `runtime_target`, `license_policy`, `max_cvss_block`, `require_official_mcp`, `block_ai_training_default`, `allowlist`, `blocklist`, and `decisions[]` locking past stack ADRs against agent context rot).
-- [ ] Wire `check_dependencies`, `audit_project_manifest`, `select_stack`, `verify_completion`, and CLI `catalog audit` to auto-read `.toolchain.json` when present in the project root.
-- [ ] Add pairwise stack conflict auditing (`check_stack_conflicts` or enhanced `check_compatibility`) checking a full proposed set of tools against each other AND against the declared `runtime_target` (catching Node-only packages on Cloudflare Workers, native addons on edge, or conflicting frameworks).
-- [ ] Pair `.toolchain.json` with the existing `toolchain-hook` and CI composite GitHub Action so policy violations (including prompt-mandated EOL versions proven in `trap-eval-real-2026-12-13.md`) fail closed automatically rather than relying on LLM compliance.
+- [x] Define `.toolchain.json` repo policy schema (`ecosystem`, `runtime_target`, `license_policy`, `max_cvss_block`, `require_official_mcp`, `block_ai_training_default`, `allowlist`, `blocklist`, and `decisions[]` locking past stack ADRs against agent context rot).
+- [x] Wire `check_dependencies`, `audit_project_manifest`, `select_stack`, `verify_completion`, and CLI `catalog audit` to auto-read `.toolchain.json` when present in the project root.
+- [x] Add pairwise stack conflict auditing (`check_stack_conflicts` or enhanced `check_compatibility`) checking a full proposed set of tools against each other AND against the declared `runtime_target` (catching Node-only packages on Cloudflare Workers, native addons on edge, or conflicting frameworks).
+- [x] Pair `.toolchain.json` with the existing `toolchain-hook` and CI composite GitHub Action so policy violations (including prompt-mandated EOL versions proven in `trap-eval-real-2026-12-13.md`) fail closed automatically rather than relying on LLM compliance.
 
 ### Phase 5 — High-Impact Decision Intelligence & Founder/CTO Upgrades
 

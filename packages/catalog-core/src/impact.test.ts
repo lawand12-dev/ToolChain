@@ -172,6 +172,44 @@ describe("detectStackConflicts", () => {
     expect(kinds).toContain("duplicate_subcategory_capability");
     expect(kinds).toContain("copyleft_license_review");
   });
+
+  it("flags ecosystem mismatches, edge/native runtime incompatibilities, and .toolchain.json policy violations", () => {
+    const pool = [
+      makeTestRecord({
+        id: "tech:npm",
+        name: "npm",
+        target_ecosystems: ["javascript-typescript"],
+        runtime_targets: ["node"],
+      }),
+      makeTestRecord({
+        id: "tech:native-addon",
+        name: "Native Addon",
+        target_ecosystems: ["polyglot"],
+        security: { requires_native_build: true },
+      }),
+      makeTestRecord({
+        id: "tech:jira",
+        name: "Jira",
+        target_ecosystems: ["polyglot"],
+      }),
+    ];
+    const conflicts = detectStackConflicts(
+      pool,
+      ["tech:npm", "tech:native-addon", "tech:jira"],
+      undefined,
+      {
+        ecosystem: "rust",
+        runtimeTarget: "cloudflare-workers",
+        policy: {
+          decisions: [{ layer: "tracking", chosen_id: "tech:linear", rejected_ids: ["tech:jira"] }],
+        },
+      },
+    );
+    const kinds = conflicts.map((c) => c.kind);
+    expect(kinds).toContain("ecosystem_mismatch");
+    expect(kinds).toContain("runtime_target_incompatibility");
+    expect(kinds).toContain("policy_violation");
+  });
 });
 
 describe("analyzeChangeImpact", () => {

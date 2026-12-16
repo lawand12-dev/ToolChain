@@ -173,4 +173,34 @@ describe("validatePolicy", () => {
       "forbidden_categories: must be an array of non-empty strings",
     ]);
   });
+
+  it("parses and validates .toolchain.json team policy-as-code fields and locked decisions", () => {
+    const raw = JSON.stringify({
+      ecosystem: "rust",
+      runtime_target: "cloudflare-workers",
+      require_official_mcp: true,
+      block_ai_training_default: true,
+      allowlist: ["tech:tokio", "tech:serde"],
+      blocklist: ["tech:legacy-orm"],
+      decisions: [
+        {
+          layer: "issue-project-tracking",
+          chosen_id: "tech:linear",
+          rejected_ids: ["tech:jira"],
+          rationale: "Fast startup workflow with zero admin overhead.",
+          decided_at: "2026-12-16",
+          adr_path: "docs/adr/20261216-choose-linear-over-jira.md",
+        },
+      ],
+    });
+    const { policy, errors } = parseRepoPolicy(raw);
+    expect(errors).toEqual([]);
+    expect(policy.ecosystem).toBe("rust");
+    expect(policy.runtime_target).toBe("cloudflare-workers");
+    expect(policy.require_official_mcp).toBe(true);
+    expect(policy.block_ai_training_default).toBe(true);
+    expect(policy.blocklist).toEqual(["tech:legacy-orm"]);
+    expect(policy.decisions?.[0]?.rejected_ids).toEqual(["tech:jira"]);
+    expect(validatePolicy(policy)).toEqual([]);
+  });
 });

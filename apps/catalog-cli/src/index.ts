@@ -170,8 +170,8 @@ function out(text: string): void {
 }
 
 /**
- * Load a `.toolchain/policy.json` repo policy file (JSON only in v1).
- * Returns null after writing to stderr when the file is missing or invalid;
+ * Load a `.toolchain.json` or `.toolchain/policy.json` repo policy file.
+ * Returns null after writing to stderr when the explicit file is missing or invalid;
  * the caller aborts with exit code 1, mirroring `--lock` handling.
  */
 function loadRepoPolicyFile(path: string): RepoPolicy | null {
@@ -185,6 +185,15 @@ function loadRepoPolicyFile(path: string): RepoPolicy | null {
     return null;
   }
   return policy;
+}
+
+/** Auto-detect root `.toolchain.json` or `.toolchain/policy.json` when no --policy flag was given. */
+function autoDiscoverRepoPolicy(explicitPath?: string): RepoPolicy | null | undefined {
+  if (explicitPath) return loadRepoPolicyFile(explicitPath);
+  for (const candidate of [".toolchain.json", ".toolchain/policy.json"]) {
+    if (existsSync(candidate)) return loadRepoPolicyFile(candidate);
+  }
+  return undefined;
 }
 
 const CLI_VERSION: string = pkg.version;
@@ -604,15 +613,12 @@ program
       }
       lockJson = readFileSync(opts.lock, "utf8");
     }
-    let repoPolicy: RepoPolicy | undefined;
-    if (opts.policy) {
-      const loaded = loadRepoPolicyFile(opts.policy);
-      if (loaded === null) {
-        process.exitCode = 1;
-        return;
-      }
-      repoPolicy = loaded;
+    const loadedPolicy = autoDiscoverRepoPolicy(opts.policy);
+    if (loadedPolicy === null) {
+      process.exitCode = 1;
+      return;
     }
+    const repoPolicy: RepoPolicy | undefined = loadedPolicy;
     const c = db();
     const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs, {
       ...(lockJson !== undefined ? { lockJson } : {}),
@@ -747,15 +753,12 @@ program
       process.exitCode = 1;
       return;
     }
-    let repoPolicy: RepoPolicy | undefined;
-    if (opts.policyFile) {
-      const loaded = loadRepoPolicyFile(opts.policyFile);
-      if (loaded === null) {
-        process.exitCode = 1;
-        return;
-      }
-      repoPolicy = loaded;
+    const loadedPolicy = autoDiscoverRepoPolicy(opts.policyFile);
+    if (loadedPolicy === null) {
+      process.exitCode = 1;
+      return;
     }
+    const repoPolicy: RepoPolicy | undefined = loadedPolicy;
     const parsed = proposals.map((raw) => {
       const at = raw.lastIndexOf("@");
       return at > 0
