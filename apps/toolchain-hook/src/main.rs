@@ -1,5 +1,6 @@
 mod db;
 mod hook;
+mod policy;
 mod verdict;
 
 use clap::{Parser, Subcommand};
@@ -66,10 +67,16 @@ fn main() {
                     verdict::evaluate(&db.records, &proposal, &license_policy, max_cvss)
                 })
                 .collect();
+            let any_blocked = results
+                .iter()
+                .any(|r| r.verdict == verdict::FirewallVerdict::Block);
             println!(
                 "{}",
                 serde_json::to_string_pretty(&results).unwrap_or_else(|_| "[]".to_string())
             );
+            if any_blocked {
+                process::exit(2);
+            }
         }
         None => {
             let mut input = String::new();
