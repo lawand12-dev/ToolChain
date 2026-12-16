@@ -125,6 +125,7 @@ describe("route lists", () => {
     expect(STATIC_ROUTES).toEqual([
       "/catalog.json",
       "/server.json",
+      "/install.sh",
       "/llms.txt",
       "/llms-full.txt",
       "/opensearch.xml",
@@ -139,8 +140,8 @@ describe("route lists", () => {
     expect(BINARY_ROUTES).toEqual([]);
   });
 
-  it("API_ROUTES contains only /api/mcp", () => {
-    expect(API_ROUTES).toEqual(["/api/mcp"]);
+  it("API_ROUTES lists MCP and REST v1 smoke endpoints", () => {
+    expect(API_ROUTES).toEqual(["/api/mcp", "/api/mcp/full", "/api/v1/search"]);
   });
 });
 
@@ -171,7 +172,7 @@ describe("buildRouteChecks", () => {
       expect(checks.some((check) => check.path.startsWith("/api/"))).toBe(false);
       expect(checks).toHaveLength(HTML_ROUTES.length + STATIC_ROUTES.length + BINARY_ROUTES.length);
     }
-    expect(API_ROUTES).toEqual(["/api/mcp"]);
+    expect(API_ROUTES).toEqual(["/api/mcp", "/api/mcp/full", "/api/v1/search"]);
   });
 
   it("omits every API route when skipApi is true", () => {
