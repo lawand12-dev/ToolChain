@@ -130,27 +130,24 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
   - For **agents:** compact JSON dossier with core facts, `agent_access`, `target_ecosystems`, linked MCP/CLI/Skills, competitors, `avoid_when`, and playbooks.
   - For **humans:** clean executive/team brief contrasting team-size fit, admin overhead, learning curve, pricing traps (`sso_tax`, `seat_tier_cliff`), bidirectional _"Choose A over B when... / Choose B over A when..."_ switch rules, official importers, and explicit unknowns.
 
-### Phase 3 — Taxonomy Upgrade (Engineering Depth + `product-gtm-operations`)
+### Phase 3 — Taxonomy Upgrade (9 -> 12 Top-Level Categories + 10 Engineering Subcategories)
 
-- [ ] Expand engineering subcategories in `knowledge/taxonomy/categories.yaml` to cover deep language-ecosystem libraries cleanly (currently Rust has 126 records skewed toward CLI apps rather than crate layers):
-  - Under `application-engineering`: add `cli-tui-frameworks` (Clap, Ratatui, Bubble Tea, Cobra, Commander, Ink), `validation-serialization` (Serde, Zod, Pydantic, Valibot, Protobuf), and `async-concurrency-runtimes` (Tokio, Rayon, Asyncio).
+- [ ] Add 10 missing engineering subcategories inside the existing 9 categories in `knowledge/taxonomy/categories.yaml` (closing Rust, Go, Python, infra, and API blind spots):
+  - Under `application-engineering`: `cli-tui-frameworks` (Clap, Ratatui, Bubble Tea, Cobra, Commander, Ink), `validation-serialization` (Serde, Zod, Pydantic, Valibot, Protobuf), `async-concurrency` (Tokio, Rayon, Asyncio), `media-document-apis` (Mux, Cloudinary, Typst, Sharp, React-PDF), `maps-geospatial` (Mapbox, MapLibre, PostGIS), `i18n-localization` (i18next, Paraglide, Tolgee, Crowdin).
+  - Under `data-systems`: `object-file-storage` (Cloudflare R2, AWS S3, MinIO, Tigris, UploadThing), `background-jobs-queues` (Trigger.dev, Inngest, BullMQ, Celery, River, Sidekiq).
+  - Under `infrastructure-ops`: `dns-domains-email-infra` (Cloudflare DNS, Route53, SES, Porkbun), `internal-tools-admin` (Retool, Appsmith, Refine, Directus).
   - Audit and backfill core ecosystem libraries per major language (Rust, Go, Python, TypeScript/JS, Java/JVM) so `get_ecosystem("rust")` returns complete coverage across package manager, web, async, DB/ORM, serialization, CLI/TUI, testing, and linting.
-- [ ] Add 10th top-level category `product-gtm-operations` to `knowledge/taxonomy/categories.yaml` and `resource.base.schema.json` with 8 focused subcategories:
-  - `docs-knowledge-workspaces` (Notion, Coda, Obsidian, Affine, Outline, Confluence)
-  - `issue-project-tracking` (Linear, Jira, Plane, GitHub Projects)
-  - `crm-sales` (HubSpot, Attio, Twenty, Salesforce, Pipedrive)
-  - `product-analytics-experimentation` (PostHog, Amplitude, Mixpanel, Statsig)
-  - `email-lifecycle-marketing` (Resend, Loops, Customer.io, Brevo)
-  - `customer-support-feedback` (Intercom, Plain, Zendesk, Crisp)
-  - `billing-payments` (Stripe, Polar, Paddle, Lemon Squeezy)
-  - `design-prototyping` (Figma, Penpot, Framer)
-- [ ] Author and verify the first flagship connected cluster (`Notion` + `Obsidian` + `Linear` + `Coda` + `Affine` + their official/community MCP servers) with full `agent_access`, `alternative_to` switch rules, `pricing_traps`, and `lock_in` portability data.
+- [ ] Add 3 new top-level categories (17 subcategories) to `knowledge/taxonomy/categories.yaml` and `resource.base.schema.json` covering the full startup and company stack:
+  - **10. `product-collaboration`** (6 subcategories): `issue-project-tracking` (Linear, Jira, Plane, Shortcut, GitHub Projects), `docs-knowledge-workspaces` (Notion, Obsidian, Coda, Affine, Outline, Confluence), `design-prototyping-media` (Figma, Penpot, Framer, Excalidraw, Rive, Loom), `team-communication-async` (Slack, Discord, Mattermost, Zulip), `product-analytics-feedback` (PostHog, Amplitude, Mixpanel, Statsig, Canny), `workflow-automation-nocode` (n8n, Zapier, Make, Windmill, Pipedream).
+  - **11. `growth-gtm-support`** (6 subcategories): `crm-revenue-ops` (HubSpot, Attio, Twenty, Salesforce, Pipedrive, Clay), `email-messaging-notifications` (Resend, Postmark, Loops, Customer.io, Brevo, Knock, Twilio), `customer-support-helpdesk` (Intercom, Plain, Zendesk, Crisp, Chatwoot), `web-analytics-seo` (Plausible, Umami, Fathom, Ahrefs, Cloudflare Analytics), `forms-surveys-scheduling` (Cal.com, Calendly, Tally, Typeform, Formbricks), `links-attribution-cdp` (Dub.co, Segment, RudderStack, Rewardful).
+  - **12. `commerce-finance-compliance`** (5 subcategories): `payments-billing-mor` (Stripe, Polar, Paddle, Lemon Squeezy, Lago, Adyen), `compliance-grc-trust` (Vanta, Drata, Secureframe, Sprinto, OneTrust), `fraud-kyc-bot-protection` (Cloudflare Turnstile, Arcjet, Persona, Fingerprint, Stripe Identity), `accounting-treasury-equity` (Mercury, Ramp, Puzzle, Carta, Pulley, Xero), `esignature-legal-ops` (Documenso, DocuSign, PandaDoc).
+- [ ] Author and verify the first flagship connected cluster (`Notion` + `Obsidian` + `Linear` + `Jira` + `Coda` + `Affine` + their official/community MCP servers) against the 10-pillar Elite v2.1 standard in `docs/system/operations/source-trust-and-data-rules.md`.
 - [ ] Backfill `controlled_by_mcp` and `agent_access` links for existing MCP servers already in `knowledge/resources/agent-ecosystem/mcp-servers/` (such as GitHub, Stripe, HubSpot, Figma, Intercom, Miro, Airtable, Vercel, Supabase).
 - [ ] Close the existing `ROADMAP.md` graph-density gap (`relationships_lt_3: 2245`, `no_relationships: 498`) by backfilling `belongs_to_ecosystem`, `controlled_by_mcp`, and symmetric `alternative_to` edges via staging draft lanes.
 
 ### Phase 0.5 — Source Trustworthiness & Elite Completeness Rules (Enforceable Gate)
 
-- [x] Codify authoritative rules in `docs/system/operations/source-trust-and-data-rules.md` (ST-01 through ST-07, claim-to-source matrix, v2.0 + v2.1 `elite` definitions) and upgrade `docs/system/catalog/record-authoring.md` from v1 to v2.
+- [x] Codify authoritative rules in `docs/system/operations/source-trust-and-data-rules.md` (ST-01 through ST-07, claim-to-source matrix, v2.0 + 10-pillar v2.1 `elite` definitions) and upgrade `docs/system/catalog/record-authoring.md` from v1 to v2.
 - [x] Implement deterministic rules engine in `packages/catalog-schema/src/source-trust.ts` + Vitest suite (`source-trust.test.ts`) and CLI gate `scripts/check-source-trust.ts` (`npm run check:trust`, `--diff`, `--strict`).
 - [ ] Wire `npm run check:trust -- --diff` into CI pull-request checks so no new or edited record can introduce directories/blogs (`ycombinator.com`, `medium.com`, `g2.com`), registries mislabeled as Tier 1, duplicate evidence padding, or `verified` records lacking a valid Tier 1 source.
 - [ ] Run a targeted cleanup pass on existing legacy violations flagged by `npm run check:trust` (re-sourcing `ycombinator.com` startup directory citations to official sites, fixing `verified_without_tier1` records, and reclassifying Tier 1 registry links to `tier2_registry_advisory`), then flip CI to `--strict` and integrate zero-trust-error checks into `packages/catalog-core/src/perfect.ts` (`elite` tier).
@@ -161,6 +158,19 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 - [ ] Wire `check_dependencies`, `audit_project_manifest`, `select_stack`, `verify_completion`, and CLI `catalog audit` to auto-read `.toolchain.json` when present in the project root.
 - [ ] Add pairwise stack conflict auditing (`check_stack_conflicts` or enhanced `check_compatibility`) checking a full proposed set of tools against each other AND against the declared `runtime_target` (catching Node-only packages on Cloudflare Workers, native addons on edge, or conflicting frameworks).
 - [ ] Pair `.toolchain.json` with the existing `toolchain-hook` and CI composite GitHub Action so policy violations (including prompt-mandated EOL versions proven in `trap-eval-real-2026-12-13.md`) fail closed automatically rather than relying on LLM compliance.
+
+### Phase 5 — High-Impact Decision Intelligence & Founder/CTO Upgrades
+
+- [ ] **AI-Coding-Ergonomics Signal (`ai_coding_fit`):** Add structured schema fields capturing how well coding agents actually write code in a framework/language — API stability vs churn, compile-time/type-checker feedback loop, `llms.txt`/MCP docs coverage, and concrete `llm_hallucination_traps[]` (e.g. Next.js Pages vs App Router, Tailwind v3 vs v4, Pydantic v1 vs v2).
+- [ ] **Stack Cost & Scale TCO Estimator (`estimate_stack_cost` / `catalog cost`):** Deterministic calculator over `pricing.tiers[]` and `pricing_traps[]` taking `(tools[], seats, mau/traffic)` to forecast monthly cost at Solo/MVP, Seed (10 seats), and Growth (50 seats) and flag which tool hits a pricing cliff (`sso_tax`, `seat_tier_cliff`, `bandwidth_egress_cliff`) first.
+- [ ] **Cross-Tool Migration & Exit Planner (`plan_migration` / `catalog migrate`):** Answer _"How do I move from A to B?"_ (e.g. Jira -> Linear, Prisma -> Drizzle, Redis -> Valkey, Supabase -> Neon + Better Auth) using `migrates_from` edges, `lock_in` portability, official importers, incremental vs big-bang risk, and dual-run traps.
+- [ ] **One-Command ADR Generator (`generate_adr` / `catalog adr`):** Emit a ready-to-commit `docs/adr/YYYYMMDD-choose-<a>-over-<b>.md` pre-filled with candidates, evidence-backed decision, pricing/lock-in trade-offs, exit triggers, and cited URLs, while writing the locked choice into `.toolchain.json`.
+- [ ] **Stage-Aware End-to-End Stack Recipes (`get_stack_recipe`):** Curated full-company blueprints (e.g. _Solo SaaS MVP <$50/mo_, _AI Agent Startup Seed_, _SOC 2 B2B Enterprise_, _Zero-Lock-in Self-Hosted_, _Rust Backend + CLI_) spanning both code and product/GTM/billing tools with verified compatibility and total estimated cost.
+- [ ] **MCP Privilege-Ring & Tool-Poisoning Audit (upgraded `vet_mcp`):** Grade every `mcp:*` record by privilege ring (`read_only_local`, `read_only_remote`, `write_workspace`, `write_external_saas`, `shell_or_secrets_exec`), tool-description injection check, publisher match, and least-privilege scopes.
+- [ ] **Stack Health & Concentration Report (`catalog health`):** Scan repo manifests + `.toolchain.json` + MCP configs for EOL majors, CVEs, copyleft conflicts, rug-pull/relicense risk, unpinned MCP servers, and single-vendor concentration / lock-in score.
+- [ ] **Stack Watchlist / Radar (`catalog watch` on `changes_since`):** Diff a project's `toolchain.lock.json` / `.toolchain.json` against the latest catalog to report only newly relevant changes: major releases, new EOL dates, CVEs, license/pricing changes, or newly launched official MCP servers for tools already in the stack.
+- [ ] **Ecosystem Health & Bus-Factor Signals (`ecosystem_health`):** Objective, verifiable longevity metadata (`bus_factor_risk`, foundation/company backing, governance model, release cadence, public survey adoption signals) without synthetic scores.
+- [ ] **Shareable `STACK.md` Generator (`catalog export --format markdown|json|adr`):** Export any repo's verified stack as a clean, evidence-cited `STACK.md` table (tool, pinned version, license, tier, official MCP status, exit path) kept synced in Git for onboarding, investors, and coding agents.
 
 ## Risks / dependencies
 
