@@ -144,4 +144,35 @@ describe("Phase 2 deterministic enrichment & pin hygiene", () => {
     expect(outMcp?.spec?.["health_status"]).toBe("healthy");
     expect(outMcp?.spec?.["approved_definition_hash"]).toBe("sha256:abc123");
   });
+
+  it("skips trap incompatible_with when target already has a reverse edge to source", () => {
+    const a = makeTestRecord({ id: "tech:alpha", name: "Alpha" });
+    const b = makeTestRecord({
+      id: "tech:beta",
+      name: "Beta",
+      relationships: [
+        {
+          target_id: "tech:alpha",
+          relation: "alternative_to",
+          status: "verified",
+          version_constraint: null,
+          conditions: null,
+          evidence_ids: [],
+        },
+      ],
+    });
+    const out = enrichCatalogRecords([a, b], {
+      trapIndex: {
+        records: {
+          "tech:alpha": {
+            source_url: "https://example.com",
+            incompatible_with: [{ target_id: "tech:beta", conditions: "Should be skipped." }],
+          },
+        },
+      },
+    });
+    const outA = out.find((r) => r.id === "tech:alpha");
+    expect(outA?.relationships?.some((e) => e.relation === "incompatible_with")).toBe(false);
+    expect(outA?.relationships?.some((e) => e.relation === "alternative_to")).toBe(true);
+  });
 });

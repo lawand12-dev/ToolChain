@@ -57472,6 +57472,36 @@
         "evidence_ids": []
       },
       {
+        "target_id": "tech:hapi",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:koa",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:nestjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:bullmq",
         "relation": "incompatible_with",
         "source_version_range": null,
@@ -57482,12 +57512,72 @@
         "evidence_ids": []
       },
       {
+        "target_id": "tech:kafka",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:rabbitmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:mongoose",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:prisma",
         "relation": "incompatible_with",
         "source_version_range": null,
         "target_version_range": null,
         "version_constraint": null,
         "conditions": "Standard Prisma native query engine cannot run on Cloudflare Workers without driverAdapters or Prisma Accelerate.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:sequelize",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "target_id": "tech:typeorm",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
         "status": "verified",
         "evidence_ids": []
       },
@@ -57656,6 +57746,15 @@
         "evidence_ids": []
       },
       {
+        "source_id": "tech:hapi",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:hono",
         "target_id": "tech:cloudflare-workers",
         "relation": "works_with",
@@ -57666,6 +57765,51 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:kafka",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:koa",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:mongodb",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:nestjs",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:nodemailer",
@@ -57719,6 +57863,15 @@
         "evidence_ids": []
       },
       {
+        "source_id": "tech:rabbitmq",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:resend",
         "target_id": "tech:cloudflare-workers",
         "relation": "integrates_with",
@@ -57729,6 +57882,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:sequelize",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:sharp",
@@ -57760,6 +57922,15 @@
         "version_constraint": null,
         "conditions": "Workers plus D1/R2/Queues provides an edge-native serverless backend alternative to Postgres-centered BaaS hosting.",
         "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:typeorm",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
         "evidence_ids": []
       },
       {
@@ -127396,6 +127567,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:restify",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -127416,6 +127595,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:hapi",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:express",
@@ -146891,6 +147081,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:mqtt",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -147043,6 +147241,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:kafka",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:confluent",
@@ -150189,6 +150398,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:polka",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -150210,6 +150427,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:koa",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:express",
         "target_id": "tech:koa",
@@ -178851,6 +179079,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "mcp:mongodb-mcp-server",
         "relation": "controlled_by_mcp",
         "status": "verified",
@@ -179023,6 +179259,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:mongodb",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:cosmosdb",
@@ -179342,9 +179589,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:mongoose",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:mongodb-memory-server",
         "target_id": "tech:mongoose",
@@ -186235,6 +186501,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:foal",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -186276,6 +186550,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:nestjs",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:foal",
         "target_id": "tech:nestjs",
@@ -252287,6 +252572,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:activemq",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -252459,6 +252752,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:rabbitmq",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates.",
+        "status": "verified",
+        "evidence_ids": []
       },
       {
         "source_id": "tech:kafka",
@@ -278155,6 +278459,14 @@
         ]
       },
       {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:waterline",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -278166,6 +278478,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:sequelize",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:waterline",
         "target_id": "tech:sequelize",
@@ -315397,9 +315720,28 @@
         "evidence_ids": [
           "ev-009"
         ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "incompatible_with",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
+        "evidence_ids": []
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:typeorm",
+        "relation": "incompatible_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "version_constraint": null,
+        "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates.",
+        "status": "verified",
+        "evidence_ids": []
+      },
       {
         "source_id": "tech:dedent",
         "target_id": "tech:typeorm",

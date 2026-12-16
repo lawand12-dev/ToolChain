@@ -82,6 +82,13 @@ export function enrichCatalogRecords(
   const trapRecords = opts.trapIndex?.records ?? {};
   const healthRecords = opts.mcpHealthIndex?.records ?? {};
   const validIds = new Set(records.map((r) => r.id));
+  const existingPairs = new Set<string>();
+  for (const r of records) {
+    for (const e of recordEdges(r)) {
+      existingPairs.add(`${r.id}\0${e.target_id}`);
+      existingPairs.add(`${e.target_id}\0${r.id}`);
+    }
+  }
 
   const withDerived = records.map((rec) => {
     const targetEcosystems =
@@ -132,12 +139,13 @@ export function enrichCatalogRecords(
         };
       }
       if (trap.incompatible_with?.length) {
-        const existing = recordEdges(rec);
         const added: Compatibility[] = [];
         for (const inc of trap.incompatible_with) {
-          if (!validIds.has(inc.target_id)) continue;
-          const dup = existing.some((e) => e.target_id === inc.target_id);
-          if (dup) continue;
+          if (!validIds.has(inc.target_id) || inc.target_id === rec.id) continue;
+          const pairKey = `${rec.id}\0${inc.target_id}`;
+          if (existingPairs.has(pairKey)) continue;
+          existingPairs.add(pairKey);
+          existingPairs.add(`${inc.target_id}\0${rec.id}`);
           added.push({
             target_id: inc.target_id,
             relation: "incompatible_with",

@@ -739,6 +739,1023 @@
           "PodSecurityPolicy (policy/v1beta1) and extensions/v1beta1 Ingress were removed; use Pod Security Admission and networking.k8s.io/v1 Ingress or Gateway API."
         ]
       }
+    },
+    "tech:vue": {
+      "source_url": "https://vuejs.org/guide/extras/composition-api-faq.html",
+      "runtime_targets": ["browser", "node", "bun", "deno", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Vue 3 uses createApp() and <script setup lang='ts'> with Composition API; do not generate Vue 2 new Vue(), filters, $listeners, or v-model value/input props (Vue 3 uses modelValue/update:modelValue).",
+          "In Vue 3.4+, use defineModel() macro for two-way v-model bindings instead of boilerplate defineProps + defineEmits."
+        ]
+      }
+    },
+    "tech:angular": {
+      "source_url": "https://angular.dev/update-guide",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Angular 17+ defaults to standalone components (no NgModules needed in v19+) and built-in control flow (@if, @for with mandatory track, @switch) instead of *ngIf/*ngFor.",
+          "Prefer signal(), computed(), input(), and output() over legacy @Input()/@Output() decorators and BehaviorSubject boilerplate."
+        ]
+      }
+    },
+    "tech:svelte": {
+      "source_url": "https://svelte.dev/docs/svelte/v5-migration-guide",
+      "runtime_targets": ["browser", "node", "bun", "deno", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Svelte 5 replaced `export let`, `$:` reactive statements, `on:click`, and `<slot>` with runes (`$props()`, `$state()`, `$derived()`, `$effect()`), `onclick`, and `{@render children()}` snippets.",
+          "Never mix Svelte 4 `createEventDispatcher` with Svelte 5 callback props in new runes-mode components."
+        ]
+      }
+    },
+    "tech:solidjs": {
+      "source_url": "https://docs.solidjs.com/concepts/reactivity",
+      "runtime_targets": ["browser", "node", "bun", "cloudflare-workers"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Never destructure component props in SolidJS (`function Comp({ count })`); destructuring breaks fine-grained reactivity — read `props.count` or use `splitProps`/`mergeProps`.",
+          "Component functions run once in SolidJS (no re-render loop); call signal getters `count()` inside JSX or `createEffect` instead of reading bare values."
+        ]
+      }
+    },
+    "tech:remix": {
+      "source_url": "https://reactrouter.com/upgrading/remix",
+      "runtime_targets": ["node", "bun", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Remix v2 merged into React Router v7 framework mode; `json()` and `defer()` helpers are deprecated in favor of returning raw objects or `data()`.",
+          "Verify whether the project uses `@remix-run/*` (v2) or `react-router` (v7) before importing `LoaderFunctionArgs` or `useLoaderData`."
+        ]
+      }
+    },
+    "tech:webpack": {
+      "source_url": "https://webpack.js.org/migrate/5/",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Webpack 5 removed automatic Node.js core polyfills (buffer, crypto, stream, path) in browser builds; configure `resolve.fallback` explicitly instead of assuming Node globals.",
+          "Use built-in Asset Modules (`type: 'asset/resource'`) in Webpack 5 instead of deprecated `file-loader`, `url-loader`, and `raw-loader`."
+        ]
+      }
+    },
+    "tech:turbopack": {
+      "source_url": "https://nextjs.org/docs/app/api-reference/turbopack",
+      "runtime_targets": ["native-binary", "node"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Next.js 15.3+ moved `experimental.turbo` to top-level `turbopack` in next.config; custom Webpack plugins do not run under Turbopack without loader rules."
+        ]
+      }
+    },
+    "tech:esbuild": {
+      "source_url": "https://esbuild.github.io/api/",
+      "runtime_targets": ["native-binary", "node", "bun", "deno"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "esbuild strips TypeScript types without running typechecking and does not emit `.d.ts` declarations; run `tsc --noEmit` separately.",
+          "esbuild v0.17+ replaced `watch` and `serve` options on `build()` with `esbuild.context()` followed by `ctx.watch()` or `ctx.serve()`."
+        ]
+      }
+    },
+    "tech:swc": {
+      "source_url": "https://swc.rs/docs/configuration/compilation",
+      "runtime_targets": ["native-binary", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "SWC transpiles TypeScript without typechecking and requires `jsc.transform.legacyDecorator` + `decoratorMetadata` explicitly for NestJS/TypeORM reflect-metadata decorators."
+        ]
+      }
+    },
+    "tech:pnpm": {
+      "source_url": "https://pnpm.io/pnpm-workspace_yaml",
+      "runtime_targets": ["node", "native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "pnpm enforces strict non-hoisted `node_modules`; phantom dependencies imported without being declared in `package.json` fail at runtime unlike npm/Yarn Classic.",
+          "pnpm v10 blocks dependency lifecycle scripts (`postinstall`) by default unless approved in `onlyBuiltDependencies`."
+        ]
+      }
+    },
+    "tech:yarn": {
+      "source_url": "https://yarnpkg.com/migration/guide",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Yarn Berry (v2-v4) uses `.yarnrc.yml` and Plug'n'Play (PnP) by default; many Yarn v1 flags (`--frozen-lockfile`, `--ignore-engines`) were replaced by `--immutable`."
+        ]
+      }
+    },
+    "tech:turborepo": {
+      "source_url": "https://turbo.build/repo/docs/crafting-your-repository/upgrading",
+      "runtime_targets": ["native-binary", "node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Turborepo v2 renamed `pipeline` to `tasks` in `turbo.json` and requires explicit `env` / `globalEnv` declarations because strict env mode strips undeclared environment variables."
+        ]
+      }
+    },
+    "tech:storybook": {
+      "source_url": "https://storybook.js.org/docs/writing-stories",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Storybook v7/v8 uses CSF3 object stories (`export const Primary: Story = { args: ... }`) and `satisfies Meta<typeof Comp>`; avoid legacy CSF2 `Template.bind({})` and `@storybook/jest` (use `@storybook/test`)."
+        ]
+      }
+    },
+    "tech:github-actions": {
+      "source_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "runtime_targets": ["cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "GitHub Actions removed `::set-output` and `::save-state` workflow commands; write to `$GITHUB_OUTPUT` and `$GITHUB_ENV` instead.",
+          "Never interpolate untrusted `${{ github.event.issue.title }}` or PR titles directly inside `run:` shell commands (script injection); pass them via `env:`.",
+          "Always declare minimal `permissions:` and prefer pinning third-party actions to full commit SHAs."
+        ]
+      }
+    },
+    "tech:typeorm": {
+      "source_url": "https://typeorm.io/data-source",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "TypeORM v0.3 removed `createConnection()`, `getRepository()`, and `ormconfig.json`; always instantiate `new DataSource(...)`, call `initialize()`, and use `dataSource.getRepository(Entity)`.",
+          "Never enable `synchronize: true` in production — it can drop columns/tables automatically; use explicit migrations."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "TypeORM depends on Node.js TCP drivers and reflect-metadata patterns incompatible with Cloudflare Workers V8 isolates."
+        }
+      ]
+    },
+    "tech:sequelize": {
+      "source_url": "https://sequelize.org/docs/v6/getting-started/",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Sequelize v5+ removed string operator aliases (`$gt`, `$like`); always import typed `Op` symbols from `sequelize` to prevent operator injection.",
+          "Sequelize v7 alpha introduces breaking decorator/import changes (`@sequelize/core`); check installed major version before mixing v6 and v7 APIs."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Sequelize relies on Node.js TCP database drivers and cannot run directly in Cloudflare Workers."
+        }
+      ]
+    },
+    "tech:mongoose": {
+      "source_url": "https://mongoosejs.com/docs/migrating_to_8.html",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Mongoose v7+ removed callback support on queries (`Model.find({}, cb)`) and `Model.remove()`; always await Promises and use `deleteOne()` / `deleteMany()`.",
+          "Mongoose v8 dropped deprecated connection options `useNewUrlParser` and `useUnifiedTopology`."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Mongoose uses the native Node.js MongoDB TCP driver and does not run in Cloudflare Workers isolates."
+        }
+      ]
+    },
+    "tech:kysely": {
+      "source_url": "https://kysely.dev/docs/getting-started",
+      "runtime_targets": ["node", "bun", "deno", "cloudflare-workers", "vercel-edge", "aws-lambda"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Kysely is a type-safe SQL query builder, not an ORM; it does not auto-generate schemas or relations without explicit `Database` interface definitions (e.g., via `kysely-codegen`).",
+          "Use `Generated<T>` and `ColumnType<Select, Insert, Update>` in table interfaces so insert/update types remain accurate."
+        ]
+      }
+    },
+    "tech:mikro-orm": {
+      "source_url": "https://mikro-orm.io/docs/upgrading-v5-to-v6",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "MikroORM v6 moved `MikroORM` initialization to driver-specific packages (`@mikro-orm/postgresql`, `@mikro-orm/sqlite`) and requires per-request `RequestContext` / forked `EntityManager` to prevent identity-map leaks."
+        ]
+      }
+    },
+    "tech:alembic": {
+      "source_url": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Alembic `autogenerate` cannot detect table/column renames or unnamed constraints reliably; always set a `MetaData(naming_convention=...)` and review generated migrations before running `alembic upgrade head`.",
+          "With SQLite, use `render_as_batch=True` in `env.py` because SQLite lacks native `ALTER TABLE DROP/ALTER COLUMN` support for many operations."
+        ]
+      }
+    },
+    "tech:diesel": {
+      "source_url": "https://diesel.rs/guides/migration_guide.html",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Diesel 2.x requires mutable `&mut PgConnection` / `&mut SqliteConnection` references on `.load(&mut conn)` instead of Diesel 1.x immutable `&conn`.",
+          "Diesel is synchronous by default; use `diesel-async` or `tokio::task::spawn_blocking` rather than calling blocking queries directly inside Tokio async tasks."
+        ]
+      }
+    },
+    "tech:mongodb": {
+      "source_url": "https://www.mongodb.com/docs/drivers/node/current/whats-new/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "MongoDB Server is licensed under SSPL (not OSI open source); verify licensing constraints before self-hosting as a managed service.",
+          "MongoDB Node driver v5/v6 dropped callback APIs and `useUnifiedTopology`/`useNewUrlParser`; always sanitize user JSON objects to prevent `$ne`/`$gt` NoSQL operator injection."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "MongoDB's wire protocol requires persistent TCP sockets unsupported by standard Cloudflare Workers without an HTTP proxy."
+        }
+      ]
+    },
+    "tech:sqlite": {
+      "source_url": "https://www.sqlite.org/wal.html",
+      "runtime_targets": ["native-binary", "node", "bun", "deno", "cpython", "wasm"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "SQLite disables foreign key enforcement by default on every connection; run `PRAGMA foreign_keys = ON;` and `PRAGMA journal_mode = WAL;` explicitly.",
+          "SQLite allows only one writer at a time per database file; configure `PRAGMA busy_timeout` to avoid immediate `SQLITE_BUSY` failures under concurrency."
+        ]
+      }
+    },
+    "tech:mysql": {
+      "source_url": "https://dev.mysql.com/doc/refman/8.4/en/upgrading-from-previous-series.html",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "Always use `utf8mb4` (never legacy 3-byte `utf8`/`utf8mb3`) for full Unicode/emoji support.",
+          "MySQL 8.4 removed `mysql_native_password` by default in favor of `caching_sha2_password`; older clients may fail authentication unless upgraded."
+        ]
+      }
+    },
+    "tech:mariadb": {
+      "source_url": "https://mariadb.com/kb/en/incompatibilities-and-feature-differences-between-mariadb-and-mysql/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "MariaDB is no longer a drop-in binary equivalent of MySQL 8+: `JSON` is an alias for `LONGTEXT` with a CHECK constraint, and authentication/GTID syntax diverges from MySQL 8."
+        ]
+      }
+    },
+    "tech:clickhouse": {
+      "source_url": "https://clickhouse.com/docs/en/guides/best-practices",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "ClickHouse is an OLAP columnar store optimized for large batch inserts (1,000+ rows); never run high-frequency single-row `INSERT` or OLTP `UPDATE`/`DELETE` mutations (`ALTER TABLE ... UPDATE` is async and heavy).",
+          "`ReplacingMergeTree` deduplicates asynchronously during background merges; query with `FINAL` or aggregate if exact deduplication is required immediately."
+        ]
+      }
+    },
+    "tech:duckdb": {
+      "source_url": "https://duckdb.org/docs/api/overview",
+      "runtime_targets": ["native-binary", "node", "cpython", "wasm"],
+      "requires_native_build": true,
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "DuckDB uses single-process write locking; do not open the same `.duckdb` file for writing from multiple OS processes simultaneously.",
+          "In Node.js, prefer `@duckdb/node-api` (Neo client) over the legacy `duckdb` package for modern async support."
+        ]
+      }
+    },
+    "tech:cassandra": {
+      "source_url": "https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html",
+      "runtime_targets": ["jvm", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Cassandra CQL has no server-side JOINs; model tables around query partition keys and avoid `ALLOW FILTERING` in production as it triggers full cluster scans."
+        ]
+      }
+    },
+    "tech:qdrant": {
+      "source_url": "https://qdrant.tech/documentation/concepts/search/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Qdrant 1.10+ introduced the unified `query_points()` API replacing deprecated `search()`/`search_batch()` in newer SDKs; always pass explicit payload indexes for filtered vector search at scale."
+        ]
+      }
+    },
+    "tech:pinecone": {
+      "source_url": "https://docs.pinecone.io/guides/get-started/quickstart",
+      "runtime_targets": ["cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Pinecone SDK v3+ removed `pinecone.init()` and `pinecone.Index()`; instantiate `pc = Pinecone(api_key=...)` and `pc.Index(host=...)` (Python) or `new Pinecone()` (TS).",
+          "Install `pinecone` (not deprecated `pinecone-client`) in Python environments."
+        ]
+      }
+    },
+    "tech:weaviate": {
+      "source_url": "https://weaviate.io/developers/weaviate/client-libraries/python/v3_v4_migration",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Weaviate Python client v4 completely replaced v3 `weaviate.Client()` and `.query.get()` with `weaviate.connect_to_local()`/`connect_to_weaviate_cloud()` and `client.collections.get(...).query.near_text(...)`; always close the gRPC client."
+        ]
+      }
+    },
+    "tech:milvus": {
+      "source_url": "https://milvus.io/docs/use-PyMilvus.md",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "PyMilvus 2.4+ recommends the high-level `MilvusClient(uri=...)` API over legacy `connections.connect()` + `Collection()` boilerplate, and collections must be loaded into memory before search."
+        ]
+      }
+    },
+    "tech:elasticsearch": {
+      "source_url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/migrating-8.0.html",
+      "runtime_targets": ["jvm", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Elasticsearch 8+ removed document mapping types (`_doc` type parameter in URLs) and enables TLS + security authentication by default.",
+          "In `@elastic/elasticsearch` v8+, responses return the body directly (`const res = await client.search(...)`) rather than wrapping in `res.body`."
+        ]
+      }
+    },
+    "tech:meilisearch": {
+      "source_url": "https://www.meilisearch.com/docs/learn/async/asynchronous_operations",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "All Meilisearch indexing and settings mutations are asynchronous and return a `taskUid`; await `waitForTask(taskUid)` in tests/scripts before querying immediately."
+        ]
+      }
+    },
+    "tech:typesense": {
+      "source_url": "https://typesense.org/docs/latest/api/collections.html",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Typesense holds indexes in RAM; size memory to ~2-3x indexed dataset size and set `facet: true` / `sort: true` in the collection schema upfront for filtered/sorted fields."
+        ]
+      }
+    },
+    "tech:kafka": {
+      "source_url": "https://kafka.apache.org/documentation/",
+      "runtime_targets": ["jvm", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "Apache Kafka 4.0 removed ZooKeeper completely; always configure KRaft mode (`process.roles`, `controller.quorum.voters`) in Docker/Kubernetes setups.",
+          "Auto-commit (`enable.auto.commit=true`) risks message loss on consumer crash before processing finishes; commit offsets manually after durable processing."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Standard Kafka brokers use long-lived binary TCP connections unsupported in Cloudflare Workers isolates without an HTTP/REST proxy."
+        }
+      ]
+    },
+    "tech:rabbitmq": {
+      "source_url": "https://www.rabbitmq.com/docs/quorum-queues",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "RabbitMQ 4.0 removed classic mirrored queues (`ha-mode`); use Quorum Queues (`x-queue-type: quorum`) for durable replicated workloads.",
+          "Always set `prefetch` (`basic.qos`) on consumers so one worker does not buffer unbounded unacknowledged messages in memory."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "AMQP 0-9-1/1.0 persistent TCP channels cannot be held open inside stateless Cloudflare Workers isolates."
+        }
+      ]
+    },
+    "tech:celery": {
+      "source_url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "Never pass ORM model instances or non-JSON-serializable objects as Celery task arguments; pass primary keys and re-fetch inside the task.",
+          "Set `acks_late=True` only on idempotent tasks, and avoid calling `.get()` synchronously inside another task (deadlocks worker pools)."
+        ]
+      }
+    },
+    "tech:flask": {
+      "source_url": "https://flask.palletsprojects.com/en/stable/changes/",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "Flask 2.3/3.0 removed `@app.before_first_request`, `app.env`, and `flask.Markup` / `flask.escape` (import `Markup` from `markupsafe`).",
+          "Never deploy Flask's built-in `app.run()` dev server in production; front with Gunicorn or uWSGI."
+        ]
+      }
+    },
+    "tech:pytest": {
+      "source_url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "runtime_only",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Do not call fixture functions directly in pytest; inject them as test function parameters.",
+          "Async tests require `pytest-asyncio` with explicit `asyncio_mode = 'auto'` (or `@pytest.mark.asyncio`); plain `async def test_*` functions are skipped or fail without it."
+        ]
+      }
+    },
+    "tech:langgraph": {
+      "source_url": "https://langchain-ai.github.io/langgraph/concepts/low_level/",
+      "runtime_targets": ["cpython", "node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "LangGraph state updates overwrite fields by default unless annotated with a reducer (e.g., `Annotated[list, add_messages]`); omitting the reducer wipes conversation history on each node step.",
+          "Checkpointed graphs require passing `config={'configurable': {'thread_id': '...'}}` at invoke/stream time."
+        ]
+      }
+    },
+    "tech:crewai": {
+      "source_url": "https://docs.crewai.com/en/introduction",
+      "runtime_targets": ["cpython"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "CrewAI dropped LangChain as its core runtime dependency in newer versions and uses LiteLLM-style `LLM(model='...')` strings; avoid passing legacy LangChain `ChatOpenAI` instances unless verified for the installed version."
+        ]
+      }
+    },
+    "tech:nestjs": {
+      "source_url": "https://docs.nestjs.com/migration-guide",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "NestJS dependency injection requires `experimentalDecorators: true` and `emitDecoratorMetadata: true` in `tsconfig.json` — standard esbuild/tsx without metadata emission breaks constructor DI.",
+          "NestJS v11 migrated to Express v5 / Fastify v5 route wildcard syntax (`*splat` instead of bare `*`)."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "NestJS wraps Node.js Express/Fastify HTTP servers and metadata-heavy DI unsuitable for Cloudflare Workers V8 isolates."
+        }
+      ]
+    },
+    "tech:koa": {
+      "source_url": "https://koajs.com/",
+      "runtime_targets": ["node", "bun"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Koa middleware MUST `await next()` (not omit `await` or call `next()` like Express) or downstream async handlers complete after the response is already sent.",
+          "Koa ships no built-in router or body parser; mount `@koa/router` and `koa-bodyparser` explicitly."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "Koa binds Node.js http.IncomingMessage/ServerResponse and does not run natively on Cloudflare Workers Fetch handlers."
+        }
+      ]
+    },
+    "tech:hapi": {
+      "source_url": "https://hapi.dev/api/",
+      "runtime_targets": ["node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "hapi v19+ moved core packages under the `@hapi/*` npm scope (`@hapi/hapi`, `@hapi/boom`, `@hapi/inert`); never install unscoped legacy `hapi`."
+        ]
+      },
+      "incompatible_with": [
+        {
+          "target_id": "tech:cloudflare-workers",
+          "conditions": "hapi requires Node.js HTTP server internals and is incompatible with Cloudflare Workers."
+        }
+      ]
+    },
+    "tech:elysia": {
+      "source_url": "https://elysiajs.com/essential/best-practice.html",
+      "runtime_targets": ["bun", "cloudflare-workers", "node"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "ElysiaJS relies on chained method calls (`new Elysia().get(...).post(...)`) to preserve Eden end-to-end TypeScript inference; breaking the chain drops route types.",
+          "Elysia is Bun-first; running on Node.js requires `@elysiajs/node` adapter."
+        ]
+      }
+    },
+    "tech:fiber": {
+      "source_url": "https://docs.gofiber.io/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Fiber is built on `fasthttp`, NOT Go's `net/http`; values returned by `c.Params()`, `c.Body()`, and `c.Query()` are zero-allocation views invalidated after the handler returns unless copied (`utils.CopyString` or `Immutable: true`).",
+          "Fiber v3 changes `fiber.Ctx` to an interface and updates middleware signatures; check `go.mod` for v2 vs v3."
+        ]
+      }
+    },
+    "tech:echo": {
+      "source_url": "https://echo.labstack.com/docs",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Always import `github.com/labstack/echo/v4` (with `/v4` suffix) instead of unversioned v1/v3 paths, and return the error from `c.JSON(...)` so Echo's centralized HTTPErrorHandler runs."
+        ]
+      }
+    },
+    "tech:graphql": {
+      "source_url": "https://graphql.org/learn/best-practices/",
+      "runtime_targets": [
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "browser",
+        "cpython",
+        "jvm",
+        "native-binary"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Nested GraphQL resolvers cause N+1 database queries unless batched per-request with DataLoader.",
+          "Always enforce query depth/complexity limits and disable introspection in public production APIs where schema exposure is unwanted."
+        ]
+      }
+    },
+    "tech:grpc": {
+      "source_url": "https://grpc.io/docs/what-is-grpc/core-concepts/",
+      "runtime_targets": ["native-binary", "node", "cpython", "jvm"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Browsers cannot speak raw HTTP/2 gRPC with trailers directly; use gRPC-Web, Connect-Web, or Envoy transcoding for browser clients.",
+          "In Node.js, use `@grpc/grpc-js` (pure JS); the legacy C++ `grpc` package is deprecated."
+        ]
+      }
+    },
+    "tech:protobuf": {
+      "source_url": "https://protobuf.dev/programming-guides/proto3/",
+      "runtime_targets": ["native-binary", "node", "cpython", "jvm", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Never reuse deleted Protobuf field numbers or change wire types in place; mark removed numbers with `reserved` to prevent silent wire corruption.",
+          "In proto3, scalar fields default to zero values and cannot distinguish unset vs zero unless declared `optional` or wrapped."
+        ]
+      }
+    },
+    "tech:inngest": {
+      "source_url": "https://www.inngest.com/docs/guides/writing-logic-that-runs-reliably",
+      "runtime_targets": [
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "vercel-edge",
+        "aws-lambda",
+        "cpython"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Inngest replays function bodies from the top on every step resume; wrap non-deterministic code, DB writes, and external API calls inside `step.run('id', ...)` with deterministic step IDs."
+        ]
+      }
+    },
+    "tech:clerk": {
+      "source_url": "https://clerk.com/docs/upgrade-guides/nextjs/v6",
+      "runtime_targets": [
+        "node",
+        "bun",
+        "cloudflare-workers",
+        "vercel-edge",
+        "browser",
+        "cloud-saas"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Clerk Next.js v5/v6 replaced `authMiddleware()` with `clerkMiddleware()` (which does NOT protect routes by default — call `await auth.protect()` explicitly) and made `auth()` async in v6."
+        ]
+      }
+    },
+    "tech:authjs": {
+      "source_url": "https://authjs.dev/getting-started/migrating-to-v5",
+      "runtime_targets": ["node", "bun", "cloudflare-workers", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "churning",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Auth.js v5 (`next-auth@5`) replaced `getServerSession(authOptions)` with universal `await auth()` exported from `auth.ts`, and renamed `NEXTAUTH_*` env vars to `AUTH_*` (`AUTH_SECRET`).",
+          "Keep Prisma/database adapters out of Edge middleware by splitting edge-safe `auth.config.ts` from full `auth.ts`."
+        ]
+      }
+    },
+    "tech:resend": {
+      "source_url": "https://resend.com/docs/send-with-nodejs",
+      "runtime_targets": [
+        "node",
+        "bun",
+        "deno",
+        "cloudflare-workers",
+        "vercel-edge",
+        "cpython",
+        "cloud-saas"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Resend SDK v3+ returns `{ data, error }` rather than throwing on API errors; always inspect `error` explicitly, and verify your sending domain before using non-`onboarding@resend.dev` `from` addresses."
+        ]
+      }
+    },
+    "tech:posthog": {
+      "source_url": "https://posthog.com/docs/libraries/node",
+      "runtime_targets": ["browser", "node", "bun", "cloudflare-workers", "cpython", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "In serverless/edge functions (`posthog-node`), set `flushAt: 1, flushInterval: 0` and call `await client.shutdown()` before returning or queued events are silently dropped when the lambda/worker freezes."
+        ]
+      }
+    },
+    "tech:sentry": {
+      "source_url": "https://docs.sentry.io/platforms/javascript/migration/v7-to-v8/",
+      "runtime_targets": [
+        "browser",
+        "node",
+        "bun",
+        "cloudflare-workers",
+        "cpython",
+        "jvm",
+        "native-binary",
+        "cloud-saas"
+      ],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Sentry JS SDK v8+ removed `Sentry.configureScope`, `startTransaction`, `getCurrentHub`, and `new Sentry.Integrations.*`; use `Sentry.startSpan()`, `Sentry.getCurrentScope()`, and functional integrations like `browserTracingIntegration()`.",
+          "In Next.js App Router, initialize Sentry in `instrumentation.ts` (`register()`) rather than deprecated `sentry.server.config.js` alone."
+        ]
+      }
+    },
+    "tech:opentelemetry": {
+      "source_url": "https://opentelemetry.io/docs/languages/js/getting-started/nodejs/",
+      "runtime_targets": ["node", "cpython", "jvm", "native-binary", "browser"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Node.js OpenTelemetry auto-instrumentation must be loaded BEFORE application imports (via `--import ./instrumentation.mjs` or `--require`); importing `http`/`express`/`pg` first skips monkey-patching.",
+          "Prefer OTLP (`@opentelemetry/exporter-trace-otlp-http` or `grpc`) over deprecated Jaeger/Zipkin native exporters."
+        ]
+      }
+    },
+    "tech:prometheus": {
+      "source_url": "https://prometheus.io/docs/practices/naming/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Never attach unbounded high-cardinality values (user IDs, request UUIDs, full URLs with query strings) as Prometheus metric labels — it causes TSDB memory explosion.",
+          "Use `rate()` only on counters (with `_total` suffix) over a window at least 4x the scrape interval, never on gauges."
+        ]
+      }
+    },
+    "tech:grafana": {
+      "source_url": "https://grafana.com/docs/grafana/latest/administration/provisioning/",
+      "runtime_targets": ["native-binary", "cloud-saas"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Grafana replaced legacy dashboard alerts with Unified Alerting (rule groups + contact points); do not generate legacy dashboard `alert:` JSON blocks."
+        ]
+      }
+    },
+    "tech:terraform": {
+      "source_url": "https://developer.hashicorp.com/terraform/language",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Terraform 1.6+ uses BSL 1.1 (source-available, not OSI open source); check license requirements or evaluate OpenTofu if MPL-2.0 is mandatory.",
+          "Always pin `required_providers` version constraints and never commit `.tfstate` files (they contain plaintext secrets)."
+        ]
+      }
+    },
+    "tech:opentofu": {
+      "source_url": "https://opentofu.org/docs/intro/migration/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "OpenTofu CLI binary is `tofu` (MPL-2.0 Linux Foundation fork) and supports native client-side state encryption (`encryption {}` block) unavailable in Terraform OSS."
+        ]
+      }
+    },
+    "tech:nginx": {
+      "source_url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "Defining `add_header` inside a `location` block silently overrides ALL `add_header` directives inherited from parent `server`/`http` blocks.",
+          "WebSocket and SSE reverse proxying requires `proxy_http_version 1.1;`, `Upgrade`/`Connection` headers, and `proxy_buffering off;` (for SSE)."
+        ]
+      }
+    },
+    "tech:caddy": {
+      "source_url": "https://caddyserver.com/docs/caddyfile",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Caddy v2 replaced v1 directives (`proxy`, `gzip`, `rewrite`) with `reverse_proxy`, `encode zstd gzip`, and `handle`/`handle_path`; never generate Caddy v1 Caddyfile syntax."
+        ]
+      }
+    },
+    "tech:traefik": {
+      "source_url": "https://doc.traefik.io/traefik/migration/v2-to-v3/",
+      "runtime_targets": ["native-binary"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "none",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Traefik v3 changed router rule syntax: `Host()` takes a single hostname (combine with `||` instead of comma-separated args) and `PathPrefix` no longer accepts multiple comma arguments."
+        ]
+      }
+    },
+    "tech:vercel": {
+      "source_url": "https://vercel.com/docs/functions/limitations",
+      "runtime_targets": ["cloud-saas", "node", "vercel-edge"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "static_typed",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Vercel Functions have a read-only filesystem outside `/tmp` and bounded execution duration; never write persistent SQLite files or run in-memory cron/WebSocket servers inside Vercel Functions."
+        ]
+      }
+    },
+    "tech:zustand": {
+      "source_url": "https://zustand.docs.pmnd.rs/migrations/migrating-to-v5",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "llmstxt_only",
+        "llm_hallucination_traps": [
+          "Zustand v5 removed the custom equality function second argument on `useStore(selector, shallow)`; wrap object/array selectors with `useShallow` from `zustand/react/shallow` to avoid infinite React 18/19 render loops.",
+          "In TypeScript, use curried `create<State>()((set) => ...)` (note extra `()`) especially when combining middlewares like `persist` or `immer`."
+        ]
+      }
+    },
+    "tech:redux-toolkit": {
+      "source_url": "https://redux-toolkit.js.org/usage/migrating-rtk-2",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Redux Toolkit v2 removed the object form of `extraReducers` (must use builder callback `extraReducers: (builder) => ...`) and requires callback form for `middleware: (getDefaultMiddleware) => ...`."
+        ]
+      }
+    },
+    "tech:jotai": {
+      "source_url": "https://jotai.org/docs/guides/migrating-to-v2-api",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Jotai v2 removed `useUpdateAtom` and `useAtomValue` from `jotai/utils` (now `useSetAtom` / `useAtomValue` live in root `jotai`) and requires `<Provider>` per SSR request to avoid cross-request state leaks."
+        ]
+      }
+    },
+    "tech:react-hook-form": {
+      "source_url": "https://react-hook-form.com/docs/useform",
+      "runtime_targets": ["browser"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "React Hook Form v7+ uses `{...register('field')}` (not v6 `ref={register}`) and wraps controlled UI components (Radix/shadcn Select, DatePicker) in `<Controller>`.",
+          "Always provide `defaultValues` in `useForm()` so `reset()`, `isDirty`, and Zod resolvers behave predictably."
+        ]
+      }
+    },
+    "tech:threejs": {
+      "source_url": "https://threejs.org/docs/",
+      "runtime_targets": ["browser"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "Three.js r152+ replaced `renderer.outputEncoding = THREE.sRGBEncoding` with `renderer.outputColorSpace = THREE.SRGBColorSpace` and removed `examples/js/` (import addons from `three/addons/...`).",
+          "Always call `.dispose()` on geometries, materials, textures, and renderers on unmount to prevent WebGL GPU memory leaks."
+        ]
+      }
+    },
+    "tech:d3": {
+      "source_url": "https://d3js.org/getting-started",
+      "runtime_targets": ["browser", "node"],
+      "ai_coding_fit": {
+        "api_stability": "high",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "markdown_docs",
+        "llm_hallucination_traps": [
+          "D3 v6/v7 removed `d3.event` (pass `(event, d)` to listeners), removed `d3.nest()` (use `d3.group`/`d3.rollup`), and ships pure ESM only since v7."
+        ]
+      }
+    },
+    "tech:recharts": {
+      "source_url": "https://recharts.org/en-US/api",
+      "runtime_targets": ["browser"],
+      "ai_coding_fit": {
+        "api_stability": "medium",
+        "type_feedback_loop": "compile_time",
+        "docs_for_agents": "html_only",
+        "llm_hallucination_traps": [
+          "`<ResponsiveContainer>` collapses to 0px height unless its parent container has an explicit height or `minHeight`, and Recharts components must be rendered client-side (`'use client'`) in Next.js App Router."
+        ]
+      }
     }
   }
 }
