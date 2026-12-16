@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET is refused, the default 7-tool core profile, a search call, then the
- * 24-tool full profile (via TOOLCHAIN_PROFILE=full) with a get_playbook call.
+ * Verifies GET is refused, the default 8-tool core profile, a search call, then the
+ * 31-tool full profile (via TOOLCHAIN_PROFILE=full) with a get_playbook call.
  * The handler resolves the profile per request, so flipping env between calls works.
  */
 delete process.env["TOOLCHAIN_PROFILE"];
@@ -40,6 +40,7 @@ const expectedCore = [
   "audit_project_manifest",
   "pin_for",
   "never_use_for",
+  "preflight",
 ];
 if (
   coreTools.length !== expectedCore.length ||
@@ -80,14 +81,15 @@ await callTool(2, "search_resources", { query: "postgresql", limit: 3 });
 process.env["TOOLCHAIN_PROFILE"] = "full";
 const fullTools = await listTools(3);
 if (
-  fullTools.length !== 25 ||
+  fullTools.length !== 31 ||
   !fullTools.includes("resolve_entity") ||
   !fullTools.includes("get_playbook") ||
   !fullTools.includes("vet_mcp") ||
-  !fullTools.includes("get_ecosystem")
+  !fullTools.includes("get_ecosystem") ||
+  !fullTools.includes("preflight")
 ) {
   throw new Error(
-    `Expected full profile with 25 tools including resolve_entity, vet_mcp & get_ecosystem, got ${fullTools.length}`,
+    `Expected full profile with 31 tools including resolve_entity, vet_mcp, get_ecosystem & preflight, got ${fullTools.length}`,
   );
 }
 
