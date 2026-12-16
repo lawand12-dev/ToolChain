@@ -6,7 +6,11 @@
  * `javascript-typescript` and is hard-blocked from Rust stack queries;
  * `postgresql` and `docker` serve `polyglot`).
  */
-import type { CatalogRecord, TargetEcosystem } from "@toolchain-run/catalog-schema/types";
+import type {
+  CatalogRecord,
+  ManifestFile,
+  TargetEcosystem,
+} from "@toolchain-run/catalog-schema/types";
 
 export const TARGET_ECOSYSTEMS: readonly TargetEcosystem[] = [
   "javascript-typescript",
@@ -131,6 +135,59 @@ export function inferRecordEcosystems(record: CatalogRecord): TargetEcosystem[] 
   }
   if (found.size > 0) return [...found];
   return ["polyglot"];
+}
+
+const SPEC_ECOSYSTEM_TO_MANIFEST: Record<string, ManifestFile> = {
+  npm: "package.json",
+  pnpm: "package.json",
+  yarn: "package.json",
+  bun: "package.json",
+  node: "package.json",
+  nodejs: "package.json",
+  javascript: "package.json",
+  typescript: "package.json",
+  cargo: "Cargo.toml",
+  crates: "Cargo.toml",
+  "crates.io": "Cargo.toml",
+  rust: "Cargo.toml",
+  pypi: "pyproject.toml",
+  pip: "pyproject.toml",
+  python: "pyproject.toml",
+  go: "go.mod",
+  golang: "go.mod",
+  maven: "pom.xml",
+  gradle: "pom.xml",
+  pub: "pubspec.yaml",
+  dart: "pubspec.yaml",
+  flutter: "pubspec.yaml",
+  rubygems: "Gemfile",
+  ruby: "Gemfile",
+  packagist: "composer.json",
+  composer: "composer.json",
+  php: "composer.json",
+};
+
+/** Deterministically infer the primary manifest file a package belongs to, or null. */
+export function inferManifestFile(record: CatalogRecord): ManifestFile | null {
+  if (record.manifest_file) return record.manifest_file;
+  const ext = record.external_ids as Record<string, string | null | undefined> | undefined;
+  if (ext?.["npm_package"]) return "package.json";
+  if (ext?.["crates_crate"]) return "Cargo.toml";
+  if (ext?.["pypi_package"]) return "pyproject.toml";
+  if (ext?.["go_module"]) return "go.mod";
+  if (ext?.["rubygems_gem"]) return "Gemfile";
+  if (ext?.["packagist_package"]) return "composer.json";
+  if (ext?.["maven_artifact"]) return "pom.xml";
+  if (ext?.["pub_package"]) return "pubspec.yaml";
+
+  const specEco =
+    typeof record.spec?.["package_ecosystem"] === "string"
+      ? record.spec["package_ecosystem"].trim().toLowerCase()
+      : null;
+  if (specEco && SPEC_ECOSYSTEM_TO_MANIFEST[specEco]) {
+    return SPEC_ECOSYSTEM_TO_MANIFEST[specEco]!;
+  }
+  return null;
 }
 
 /** Hard ecosystem boundary check: returns true only for native or polyglot match. */

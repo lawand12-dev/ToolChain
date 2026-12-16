@@ -208,7 +208,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aws",
+        "target_id": "mcp:aws-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:azure-mcp": {
     "outgoing": [
@@ -258,6 +268,15 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:azure",
+        "target_id": "mcp:azure-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -421,6 +440,15 @@
         "evidence_ids": []
       },
       {
+        "source_id": "tech:chrome-devtools",
+        "target_id": "mcp:chrome-devtools-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "source_id": "tech:devtools-protocol",
         "target_id": "mcp:chrome-devtools-mcp",
         "relation": "works_with",
@@ -471,7 +499,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:clickhouse",
+        "target_id": "mcp:clickhouse-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:cloudflare": {
     "outgoing": [
@@ -599,7 +637,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:databricks",
+        "target_id": "mcp:databricks-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:datadog-mcp": {
     "outgoing": [
@@ -647,6 +695,15 @@
         "version_constraint": null,
         "conditions": "Both expose observability data to MCP agents; Datadog MCP covers Datadog products, Grafana MCP covers Grafana dashboards and datasources.",
         "status": "conditional",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:datadog",
+        "target_id": "mcp:datadog-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
         "evidence_ids": []
       }
     ]
@@ -1066,6 +1123,15 @@
         "conditions": "Both fetch external context for agents; Firecrawl covers the open web, Context7 covers versioned library documentation.",
         "status": "verified",
         "evidence_ids": []
+      },
+      {
+        "source_id": "tech:firecrawl",
+        "target_id": "mcp:firecrawl-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1117,6 +1183,15 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "source_id": "tech:gcp",
+        "target_id": "mcp:gcp-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1156,7 +1231,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:git",
+        "target_id": "mcp:git",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:github-mcp-server": {
     "outgoing": [
@@ -1520,7 +1605,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:huggingface",
+        "target_id": "mcp:huggingface-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:intercom-mcp": {
     "outgoing": [
@@ -1608,7 +1703,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:kubernetes",
+        "target_id": "mcp:kubernetes-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:linear-mcp": {
     "outgoing": [
@@ -1772,6 +1877,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:grafana",
+        "target_id": "mcp:mcp-grafana",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -1822,7 +1936,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:redis",
+        "target_id": "mcp:mcp-redis",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:memory": {
     "outgoing": [
@@ -2179,6 +2303,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:mongodb",
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2401,6 +2534,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:oracle",
+        "target_id": "mcp:oracle-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2736,6 +2878,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:paypal",
+        "target_id": "mcp:paypal-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -2835,6 +2986,15 @@
         "version_constraint": null,
         "conditions": "Maintained successor path for browser automation MCP tooling (Playwright-based).",
         "status": "verified",
+        "evidence_ids": []
+      },
+      {
+        "source_id": "tech:puppeteer",
+        "target_id": "mcp:puppeteer",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
         "evidence_ids": []
       }
     ]
@@ -2969,7 +3129,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sentry",
+        "target_id": "mcp:sentry-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:sequential-thinking": {
     "outgoing": [
@@ -3045,7 +3215,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:shopify",
+        "target_id": "mcp:shopify-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:slack-mcp": {
     "outgoing": [
@@ -3167,6 +3347,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:snowflake",
+        "target_id": "mcp:snowflake-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -3206,7 +3395,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sqlite",
+        "target_id": "mcp:sqlite-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:storytold-craft-anything": {
     "outgoing": [
@@ -3356,7 +3555,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:supabase",
+        "target_id": "mcp:supabase-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      }
+    ]
   },
   "mcp:time": {
     "outgoing": [
@@ -3638,6 +3847,15 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:vercel",
+        "target_id": "mcp:vercel-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ]
   },
@@ -31545,6 +31763,14 @@
         ]
       },
       {
+        "target_id": "mcp:aws-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:archil",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -34071,6 +34297,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:azure-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:oci",
@@ -52533,6 +52767,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:chrome-devtools-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -55514,6 +55756,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:clickhouse-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:delta-lake",
@@ -73446,6 +73696,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:databricks-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       }
     ],
     "incoming": [
@@ -73680,6 +73938,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:datadog-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:incident-io",
@@ -104795,6 +105061,14 @@
         ]
       },
       {
+        "target_id": "mcp:firecrawl-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:scrapfly",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -111813,6 +112087,14 @@
         ]
       },
       {
+        "target_id": "mcp:gcp-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:azure",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -114119,6 +114401,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:git",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:mercurial",
@@ -121745,6 +122035,14 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "mcp:mcp-grafana",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:incident-io",
@@ -133353,6 +133651,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:huggingface-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:workers-ai",
@@ -151178,6 +151484,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:kubernetes-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:balena",
@@ -178288,6 +178602,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:mongodb-mcp-server",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:arangodb",
@@ -207168,6 +207490,14 @@
         ]
       },
       {
+        "target_id": "mcp:oracle-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:db2",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -215084,6 +215414,14 @@
         "evidence_ids": [
           "ev-007"
         ]
+      },
+      {
+        "target_id": "mcp:paypal-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:chargebee",
@@ -233356,6 +233694,14 @@
         "evidence_ids": [
           "ev-006"
         ]
+      },
+      {
+        "target_id": "mcp:puppeteer",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:kernel",
@@ -260020,6 +260366,14 @@
         ]
       },
       {
+        "target_id": "mcp:mcp-redis",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:mqtt",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -276840,6 +277194,14 @@
         ]
       },
       {
+        "target_id": "mcp:sentry-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:better-stack",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -279663,6 +280025,14 @@
         ]
       },
       {
+        "target_id": "mcp:shopify-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
+      },
+      {
         "target_id": "tech:woocommerce",
         "relation": "alternative_to",
         "source_version_range": null,
@@ -282360,6 +282730,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:snowflake-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:databricks",
@@ -288151,6 +288529,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:sqlite-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:arrow",
@@ -293973,6 +294359,14 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "mcp:supabase-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:convex",
@@ -324466,6 +324860,14 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "mcp:vercel-mcp",
+        "relation": "controlled_by_mcp",
+        "status": "verified",
+        "version_constraint": null,
+        "conditions": "Matched canonical catalog MCP server record by slug",
+        "evidence_ids": []
       },
       {
         "target_id": "tech:akamai",

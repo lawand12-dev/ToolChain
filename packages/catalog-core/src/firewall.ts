@@ -7,6 +7,7 @@
  */
 import { classifyMcpPrivilegeRing } from "./decision-intel.js";
 import { matchesEcosystem } from "./ecosystems.js";
+import { resolveMachinePin } from "./pin.js";
 import type { RepoPolicy } from "./policy.js";
 import type { CatalogRecord } from "./types.js";
 import { extractMajorVersion } from "./version.js";
@@ -586,8 +587,7 @@ function checkResolved(
     blockCodes.length > 0 ? "block" : unknownCodes.length > 0 ? "unknown" : "pass";
   const reason_codes = verdict === "block" ? blockCodes : unknownCodes;
 
-  const pinnedVersion =
-    record.versions?.recommended_version || record.versions?.latest_stable || null;
+  const pinnedVersion = resolveMachinePin(record);
   const lifecycleStatus = record.lifecycle?.status ?? record.software_status?.state ?? null;
 
   let note: string;

@@ -85,8 +85,22 @@ const POSITIVE_COMPAT_RELATIONS = new Set([
 const BLOCK_LIFECYCLE = new Set(["deprecated", "unavailable", "disputed", "deleted"]);
 const BLOCK_SOFTWARE_STATUS = new Set(["deprecated", "archived", "discontinued"]);
 
+/** True when a version field carries explanatory prose instead of a machine pin. */
+export function isProseVersionString(value: string): boolean {
+  return /[\s;()]/.test(value.trim());
+}
+
+/** Prefer a machine-parseable pin over prose recommendations (e.g. "8.x (new apps); 7.x"). */
+export function resolveMachinePin(record: CatalogRecord): string | null {
+  const rec = record.versions?.recommended_version?.trim() || null;
+  const latest = record.versions?.latest_stable?.trim() || null;
+  if (rec && !isProseVersionString(rec)) return rec;
+  if (latest && !isProseVersionString(latest)) return latest;
+  return rec || latest;
+}
+
 function pinnedVersionOf(record: CatalogRecord): string | null {
-  return record.versions?.recommended_version || record.versions?.latest_stable || null;
+  return resolveMachinePin(record);
 }
 
 function specString(record: CatalogRecord, key: string): string | null {

@@ -1,6 +1,6 @@
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 
-import { recordEdges } from "@toolchain-run/catalog-core";
+import { inferManifestFile, inferRecordEcosystems, recordEdges } from "@toolchain-run/catalog-core";
 import type {
   BrandAssetEntry,
   BrandAssetsRegistry,
@@ -238,7 +238,7 @@ function capabilityFlags(r: CatalogRecord): {
   const supportsWrite = (access?.agent_capabilities ?? []).includes("write") ? 1 : 0;
   const selfHostable =
     typeof r.lock_in?.self_hostable === "boolean" ? (r.lock_in.self_hostable ? 1 : 0) : null;
-  const manifestFile = r.manifest_file ?? null;
+  const manifestFile = r.manifest_file ?? inferManifestFile(r) ?? null;
   return { hasOfficialMcp, mcpServerId, supportsWrite, selfHostable, manifestFile };
 }
 
@@ -326,7 +326,7 @@ export function insertsForRecord(r: CatalogRecord): string[] {
     );
   }
 
-  for (const eco of r.target_ecosystems ?? []) {
+  for (const eco of inferRecordEcosystems(r)) {
     out.push(
       `INSERT OR IGNORE INTO resource_ecosystems (resource_id, ecosystem) VALUES (${sqlString(r.id)}, ${sqlString(eco)});`,
     );
@@ -557,7 +557,7 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
       ),
     );
   }
-  for (const eco of r.target_ecosystems ?? []) {
+  for (const eco of inferRecordEcosystems(r)) {
     stmts.resourceEcosystem.run(paramString(r.id), paramString(eco));
   }
   const caps = capabilityFlags(r);
