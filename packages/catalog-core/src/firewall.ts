@@ -5,6 +5,7 @@
  * "unknown" means the catalog cannot vouch for the proposal; it is NOT safe.
  * A "pass" only means no catalog fact blocked it — review before installing.
  */
+import { classifyMcpPrivilegeRing } from "./decision-intel.js";
 import { matchesEcosystem } from "./ecosystems.js";
 import type { RepoPolicy } from "./policy.js";
 import type { CatalogRecord } from "./types.js";
@@ -327,6 +328,9 @@ export function buildVetting(record: CatalogRecord): Record<string, unknown> | n
   put("transports", record.spec?.["transports"]);
   put("auth_methods", record.spec?.["auth_methods"]);
   put("blast_radius", record.spec?.["blast_radius"]);
+  if (record.kind === "mcp_server") {
+    put("privilege_ring", classifyMcpPrivilegeRing(record));
+  }
   put("has_executable_scripts", record.spec?.["has_executable_scripts"]);
   put("context_window_tokens", record.spec?.["context_window_tokens"]);
   put("tool_calling", record.spec?.["tool_calling"]);

@@ -54,6 +54,29 @@ export type {
 export { contextPack } from "./context-pack.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
+export type {
+  CostStageForecast,
+  GeneratedAdr,
+  McpPrivilegeRing,
+  MigrationPlan,
+  StackCostEstimate,
+  StackHealthReport,
+  StackRecipeDef,
+  WatchlistEvent,
+  WatchlistPin,
+} from "./decision-intel.js";
+export {
+  analyzeStackHealth,
+  classifyMcpPrivilegeRing,
+  diffStackWatchlist,
+  estimateStackCost,
+  formatStackMarkdown,
+  generateDecisionAdr,
+  getStackRecipe,
+  listStackRecipes,
+  planMigration,
+  STACK_RECIPES,
+} from "./decision-intel.js";
 export type { EcosystemSummary, EcosystemToolCard } from "./ecosystems.js";
 export {
   getEcosystemView,

@@ -14,21 +14,28 @@ import type {
 } from "@toolchain-run/catalog-core";
 import {
   analyzeChangeImpact,
+  analyzeStackHealth,
   auditProjectManifests,
   buildOnboardingStarterKit,
   buildPreflightReceipt,
   checkVersionStatus,
   compareResources,
   detectStackConflicts,
+  estimateStackCost,
   evaluateDependencyProposals,
   findDependencyPath,
   fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
   formatHumanComparisonBrief,
+  formatStackMarkdown,
+  generateDecisionAdr,
+  getStackRecipe,
   isPerfectTier,
+  listStackRecipes,
   PERFECT_TIERS,
   parseRepoPolicy,
+  planMigration,
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
@@ -1532,6 +1539,152 @@ program
     const conflicts = detectStackConflicts(recordsForIds(c, resolved), resolved);
     c.db.close();
     out(json({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }));
+  });
+
+program
+  .command("cost")
+  .description(
+    "Estimate monthly stack TCO across Solo, Seed, and Growth stages and flag pricing traps",
+  )
+  .argument("<ids...>")
+  .action((ids: string[]) => {
+    const c = db();
+    const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
+    const est = estimateStackCost(recordsForIds(c, resolved), resolved);
+    c.db.close();
+    out(json(est));
+  });
+
+program
+  .command("migrate")
+  .description(
+    "Generate a deterministic cross-tool migration plan using lock-in and official importers",
+  )
+  .argument("<fromId>")
+  .argument("<toId>")
+  .action((fromId: string, toId: string) => {
+    const c = db();
+    const a = resolveRedirectId(c, fromId).canonicalId;
+    const b = resolveRedirectId(c, toId).canonicalId;
+    const plan = planMigration(recordsForIds(c, [a, b]), a, b);
+    c.db.close();
+    if (!plan) {
+      process.stderr.write(`Could not resolve migration pair: ${fromId} -> ${toId}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    out(json(plan));
+  });
+
+program
+  .command("adr")
+  .description(
+    "Generate a ready-to-commit Markdown ADR and matching .toolchain.json decision entry",
+  )
+  .argument("<chosenId>")
+  .option("--over <ids>", "Comma-separated rejected candidate IDs")
+  .option("--layer <name>", "Architecture layer name")
+  .option("--rationale <text>", "Decision rationale")
+  .option("--format <fmt>", "Output format: markdown | json", "markdown")
+  .action(
+    (
+      chosenId: string,
+      opts: { over?: string; layer?: string; rationale?: string; format: string },
+    ) => {
+      const c = db();
+      const chosen = resolveRedirectId(c, chosenId).canonicalId;
+      const rejected = (opts.over ?? "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((raw) => resolveRedirectId(c, raw).canonicalId);
+      const adr = generateDecisionAdr(recordsForIds(c, [chosen, ...rejected]), {
+        chosenId: chosen,
+        rejectedIds: rejected,
+        layer: opts.layer,
+        rationale: opts.rationale,
+      });
+      c.db.close();
+      if (!adr) {
+        process.stderr.write(`Resource not found: ${chosenId}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      out(opts.format === "json" ? json(adr) : adr.markdown);
+    },
+  );
+
+program
+  .command("recipe")
+  .description("List stage-aware end-to-end stack recipes or inspect one hydrated recipe")
+  .argument("[slug]")
+  .action((slug?: string) => {
+    if (!slug) {
+      out(json({ recipes: listStackRecipes() }));
+      return;
+    }
+    const c = db();
+    const recipe = getStackRecipe(allRecords(c), slug);
+    c.db.close();
+    if (!recipe) {
+      process.stderr.write(`Recipe not found: ${slug}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    out(json(recipe));
+  });
+
+program
+  .command("health")
+  .description(
+    "Audit stack health: EOL majors, CVEs, license/transfer risk, vendor concentration, and policy conflicts",
+  )
+  .argument("<ids...>")
+  .option("--policy <path>", "Path to .toolchain.json repo policy")
+  .action((ids: string[], opts: { policy?: string }) => {
+    const loadedPolicy = autoDiscoverRepoPolicy(opts.policy);
+    if (loadedPolicy === null) {
+      process.exitCode = 1;
+      return;
+    }
+    const c = db();
+    const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
+    const report = analyzeStackHealth(recordsForIds(c, resolved), resolved, {
+      policy: loadedPolicy,
+    });
+    c.db.close();
+    out(json(report));
+    if (!report.healthy) process.exitCode = 1;
+  });
+
+program
+  .command("export")
+  .description("Export a verified stack as a shareable STACK.md table or JSON summary")
+  .argument("<ids...>")
+  .option("--format <fmt>", "Output format: markdown | json", "markdown")
+  .option("--title <text>", "Markdown heading title")
+  .action((ids: string[], opts: { format: string; title?: string }) => {
+    const c = db();
+    const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
+    const recs = recordsForIds(c, resolved);
+    c.db.close();
+    if (opts.format === "json") {
+      out(
+        json({
+          stack_ids: resolved,
+          count: recs.length,
+          records: recs.map((r) => ({
+            id: r.id,
+            name: r.name,
+            version: r.versions?.latest_stable ?? null,
+            license: r.license?.spdx ?? null,
+            official_mcp: r.agent_access?.mcp_official ?? null,
+          })),
+        }),
+      );
+      return;
+    }
+    out(formatStackMarkdown(recs, resolved, { title: opts.title }));
   });
 
 program
