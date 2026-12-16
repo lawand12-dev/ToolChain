@@ -29,6 +29,8 @@ pub struct RepoPolicy {
     #[serde(default)]
     pub blocklist: Vec<String>,
     #[serde(default)]
+    pub require_pinned_mcp: Option<bool>,
+    #[serde(default)]
     pub decisions: Vec<PolicyDecision>,
 }
 

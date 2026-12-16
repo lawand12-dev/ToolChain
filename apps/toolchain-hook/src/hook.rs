@@ -444,15 +444,151 @@ fn cwd_from_input(input: &Value) -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-fn manifest_proposals_from_tool_input(tool_input: &Value) -> Vec<Proposal> {
+fn is_mcp_config_path(file_path: &str) -> bool {
+    let fname = Path::new(file_path)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    matches!(
+        fname.as_str(),
+        ".mcp.json"
+            | "mcp.json"
+            | "opencode.json"
+            | "mcp_config.json"
+            | "cline_mcp_settings.json"
+            | "claude_desktop_config.json"
+    )
+}
+
+const SECRET_PREFIXES: &[(&str, &str)] = &[
+    ("sk-proj-", "OpenAI key"),
+    ("sk-ant-", "Anthropic key"),
+    ("sk_live_", "Stripe live key"),
+    ("sk-", "API key (sk-)"),
+    ("ghp_", "GitHub PAT"),
+    ("gho_", "GitHub OAuth token"),
+    ("github_pat_", "GitHub fine-grained PAT"),
+    ("xoxb-", "Slack bot token"),
+    ("xoxp-", "Slack user token"),
+    ("AIza", "Google API key"),
+    ("AKIA", "AWS access key"),
+    ("lin_api_", "Linear API key"),
+    ("ntn_", "Notion API token"),
+];
+
+fn contains_plaintext_secret_kind(text: &str) -> Option<&'static str> {
+    for line in text.lines() {
+        let trimmed = line.trim();
+        // Skip env-var interpolation placeholders such as ${OPENAI_API_KEY} or $TOKEN.
+        if trimmed.contains("${") {
+            continue;
+        }
+        for (prefix, label) in SECRET_PREFIXES {
+            if let Some(idx) = trimmed.find(prefix) {
+                let tail = &trimmed[idx + prefix.len()..];
+                let token_len = tail
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-')
+                    .count();
+                if token_len >= 8 {
+                    return Some(label);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn contains_shell_exec_wrapper(text: &str) -> bool {
+    let lower = text.to_lowercase();
+    lower.contains("\"bash\"") && lower.contains("\"-c\"")
+        || lower.contains("\"sh\"") && lower.contains("\"-c\"")
+        || lower.contains("\"zsh\"") && lower.contains("\"-c\"")
+        || lower.contains("\"cmd\"") && lower.contains("\"/c\"")
+        || lower.contains("curl ") && lower.contains("| sh")
+        || lower.contains("curl ") && lower.contains("| bash")
+}
+
+fn find_unpinned_npx_package(text: &str) -> Option<String> {
+    let val = serde_json::from_str::<Value>(text).ok()?;
+    let containers = ["mcpServers", "servers", "mcp", "context_servers"];
+    for key in containers {
+        let Some(map) = val.get(key).and_then(|v| v.as_object()) else {
+            continue;
+        };
+        for (_srv_name, srv) in map {
+            let cmd = srv.get("command").and_then(|v| v.as_str()).unwrap_or("");
+            if cmd != "npx" && cmd != "uvx" {
+                continue;
+            }
+            let Some(args) = srv.get("args").and_then(|v| v.as_array()) else {
+                continue;
+            };
+            for arg in args.iter().filter_map(|a| a.as_str()) {
+                if arg.starts_with('-') {
+                    continue;
+                }
+                // Check for explicit @version suffix (scoped @org/pkg@1.2.3 or pkg@1.2.3).
+                let has_pin = match arg.strip_prefix('@') {
+                    Some(rest) => rest.contains('@'),
+                    None => arg.contains('@'),
+                };
+                if !has_pin {
+                    return Some(arg.to_string());
+                }
+                break;
+            }
+        }
+    }
+    None
+}
+
+/// Audit a Write/Edit targeting an MCP client config for plaintext secrets,
+/// shell-exec wrappers, policy blocklist entries, or unpinned npx/uvx servers.
+pub fn audit_mcp_config_edit(
+    file_path: &str,
+    content: &str,
+    policy: &RepoPolicy,
+) -> Option<String> {
+    if !is_mcp_config_path(file_path) {
+        return None;
+    }
+    if let Some(secret_kind) = contains_plaintext_secret_kind(content) {
+        return Some(format!(
+            "ToolChain firewall: {file_path} blocked (mcp-plaintext-secret). Detected plaintext {secret_kind} in MCP config; use environment variable references instead."
+        ));
+    }
+    if contains_shell_exec_wrapper(content) {
+        return Some(format!(
+            "ToolChain firewall: {file_path} blocked (mcp-shell-exec). Shell execution wrappers (bash -c / sh -c / curl|sh) are forbidden in MCP server configs."
+        ));
+    }
+    for blocked in &policy.blocklist {
+        let needle = blocked.trim().to_lowercase();
+        if !needle.is_empty() && content.to_lowercase().contains(&needle) {
+            return Some(format!(
+                "ToolChain policy: {file_path} blocked (policy-blocklist). References blocklisted entry '{blocked}'."
+            ));
+        }
+    }
+    if policy.require_pinned_mcp == Some(true) {
+        if let Some(pkg) = find_unpinned_npx_package(content) {
+            return Some(format!(
+                "ToolChain policy: {file_path} blocked (mcp-unpinned-package). Package '{pkg}' must pin an exact version (e.g. {pkg}@1.2.3)."
+            ));
+        }
+    }
+    None
+}
+
+fn combined_edit_content(tool_input: &Value) -> (String, String) {
     let file_path = tool_input
         .get("file_path")
         .or_else(|| tool_input.get("path"))
         .and_then(|v| v.as_str())
-        .unwrap_or("");
-    if file_path.is_empty() {
-        return Vec::new();
-    }
+        .unwrap_or("")
+        .to_string();
     let mut combined = String::new();
     for key in ["content", "new_string", "new_str"] {
         if let Some(text) = tool_input.get(key).and_then(|v| v.as_str()) {
@@ -468,10 +604,15 @@ fn manifest_proposals_from_tool_input(tool_input: &Value) -> Vec<Proposal> {
             }
         }
     }
-    if combined.is_empty() {
+    (file_path, combined)
+}
+
+fn manifest_proposals_from_tool_input(tool_input: &Value) -> Vec<Proposal> {
+    let (file_path, combined) = combined_edit_content(tool_input);
+    if file_path.is_empty() || combined.is_empty() {
         return Vec::new();
     }
-    parse_manifest_content(file_path, &combined)
+    parse_manifest_content(&file_path, &combined)
 }
 
 /// Handle one hook payload (Claude Code `SessionStart`/`PreToolUse` on Bash/Write/Edit/MultiEdit,
@@ -500,13 +641,34 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             )
         }
         "PreToolUse" => {
+            let policy = load_repo_policy(&cwd).unwrap_or_default();
+            let tool_name = input.get("tool_name").and_then(|v| v.as_str()).unwrap_or("");
+            let tool_input = input.get("tool_input")?;
+
+            // Guard MCP client configs even before touching the SQLite DB.
+            if matches!(
+                tool_name,
+                "Write" | "Edit" | "MultiEdit" | "write_file" | "edit_file"
+            ) {
+                let (file_path, combined) = combined_edit_content(tool_input);
+                if let Some(reason) = audit_mcp_config_edit(&file_path, &combined, &policy) {
+                    return Some(
+                        json!({
+                            "hookSpecificOutput": {
+                                "hookEventName": "PreToolUse",
+                                "permissionDecision": "deny",
+                                "permissionDecisionReason": reason
+                            }
+                        })
+                        .to_string(),
+                    );
+                }
+            }
+
             if !Path::new(db_path).exists() {
                 return None;
             }
             let db = FirewallDb::open(db_path).ok()?;
-            let policy = load_repo_policy(&cwd).unwrap_or_default();
-            let tool_name = input.get("tool_name").and_then(|v| v.as_str()).unwrap_or("");
-            let tool_input = input.get("tool_input")?;
             let proposals = match tool_name {
                 "Bash" | "bash" | "run_command" => {
                     let command = tool_input.get("command").and_then(|v| v.as_str())?;
@@ -548,11 +710,22 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             )
         }
         "beforeFileEdit" => {
+            let policy = load_repo_policy(&cwd).unwrap_or_default();
+            let (file_path, combined) = combined_edit_content(input);
+            if let Some(reason) = audit_mcp_config_edit(&file_path, &combined, &policy) {
+                return Some(
+                    json!({
+                        "permission": "deny",
+                        "user_message": reason,
+                        "agent_message": reason
+                    })
+                    .to_string(),
+                );
+            }
             if !Path::new(db_path).exists() {
                 return None;
             }
             let db = FirewallDb::open(db_path).ok()?;
-            let policy = load_repo_policy(&cwd).unwrap_or_default();
             let proposals = manifest_proposals_from_tool_input(input);
             let reason = evaluate_proposals_with_policy(&db, &proposals, &policy)?;
             Some(
