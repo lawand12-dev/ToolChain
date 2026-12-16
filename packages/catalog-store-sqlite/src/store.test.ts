@@ -509,23 +509,25 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
     const sqlite = searchCatalogWithMeta(handle, filters);
     const core = searchResourcesWithMeta(records, filters);
     expect(parityShape(sqlite as ParityResult)).toEqual(parityShape(core));
-    // alias/tag/fit/body whole-token records rank-match; subcategory and
+    // alias/tag/subcategory/fit/body whole-token records rank-match;
     // external_ids records are core candidates but rank-miss (no rank field),
     // and substring-only records are excluded by the candidate gate.
-    expect(sqlite.total).toBe(4);
+    expect(sqlite.total).toBe(5);
     expect(sqlite.items.map((i) => i.record.id).sort()).toEqual([
       "tech:alias-only",
       "tech:body-whole",
       "tech:fit-only",
+      "tech:subcat-only",
       "tech:tag-only",
     ]);
     expect(Object.fromEntries(sqlite.items.map((i) => [i.record.id, i.match]))).toEqual({
       "tech:alias-only": "exact",
       "tech:body-whole": "weak",
       "tech:fit-only": "strong",
+      "tech:subcat-only": "strong",
       "tech:tag-only": "strong",
     });
-    expect(sqlite.match_summary).toEqual({ exact: 1, strong: 2, weak: 1 });
+    expect(sqlite.match_summary).toEqual({ exact: 1, strong: 3, weak: 1 });
     expect(sqlite.weak_only).toBe(false);
     // Subset path taken (FTS + JSON-substring superset), not a full scan.
     expect(handle.cache?.records).toBeUndefined();

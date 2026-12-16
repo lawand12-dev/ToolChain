@@ -14,7 +14,9 @@ import {
   insertTaxonomy,
   prepareInsertStatements,
   SCHEMA_SQL,
+  slimRecordForStorage,
 } from "./sql";
+import { allRecords, getResource } from "./store";
 
 const rec: CatalogRecord = {
   schema_version: "1.0.0",
@@ -282,6 +284,36 @@ describe("prepared insert statements", () => {
       self_hostable: 0,
       manifest_file: "none",
     });
+    db.close();
+  });
+
+  it("deduplicates profile.compatibility when reconstructible from relationships and hydrates losslessly", () => {
+    const edge = {
+      target_id: "tech:postgresql",
+      relation: "integrates_with" as const,
+      status: "verified" as const,
+      conditions: "Works directly.",
+      evidence_ids: ["ev-x-001"],
+    };
+    const recWithDup: CatalogRecord = {
+      ...rec,
+      id: "tech:dup-test",
+      relationships: [edge],
+      profile: {
+        ...rec.profile,
+        compatibility: [{ ...edge, version_constraint: null }],
+      },
+    };
+    const slim = slimRecordForStorage(recWithDup);
+    expect((slim["profile"] as Record<string, unknown>)["compatibility"]).toBe("__rel_vc_null__");
+
+    const db = openDb();
+    const stmts = prepareInsertStatements(db);
+    insertRecord(stmts, recWithDup);
+    const hydratedOne = getResource({ db }, "tech:dup-test");
+    const hydratedAll = allRecords({ db })[0];
+    expect(JSON.stringify(hydratedOne)).toBe(JSON.stringify(recWithDup));
+    expect(JSON.stringify(hydratedAll)).toBe(JSON.stringify(recWithDup));
     db.close();
   });
 });

@@ -249,6 +249,24 @@ function rowToSnapshot(
   return snap as unknown as NonNullable<CatalogRecord["_version_snapshots"]>[number];
 }
 
+function hydrateProfileCompatibility(parsed: Record<string, unknown>): void {
+  const profile = parsed["profile"];
+  if (!profile || typeof profile !== "object") return;
+  const p = profile as Record<string, unknown>;
+  const marker = p["compatibility"];
+  if (typeof marker !== "string") return;
+  const rels = Array.isArray(parsed["relationships"])
+    ? (parsed["relationships"] as Record<string, unknown>[])
+    : [];
+  if (marker === "__rel_exact__") {
+    p["compatibility"] = rels.map((e) => ({ ...e }));
+  } else if (marker === "__rel_vc_null__") {
+    p["compatibility"] = rels.map((e) =>
+      "version_constraint" in e ? { ...e } : { ...e, version_constraint: null },
+    );
+  }
+}
+
 /**
  * Lightweight record parser for search/ranking/filtering: parses ONLY `resources.json`
  * and attaches `_body` + lightweight `evidence` ID stubs (`_ev_ids`), avoiding all
@@ -264,6 +282,7 @@ function parseSearchRecord(rawJson: string, body: string | null): CatalogRecord 
   if ("_body" in parsed && parsed["_body"] === null) {
     parsed["_body"] = body ?? "";
   }
+  hydrateProfileCompatibility(parsed);
   return parsed as unknown as CatalogRecord;
 }
 
@@ -292,6 +311,7 @@ function hydrateRecord(c: CatalogDb, rawJson: string, body: string | null): Cata
   const parsed = JSON.parse(rawJson) as Record<string, unknown>;
   const id = String(parsed["id"] ?? "");
   if ("_ev_ids" in parsed) delete parsed["_ev_ids"];
+  hydrateProfileCompatibility(parsed);
 
   if (parsed["evidence"] === null) {
     const evRows = stmt(
@@ -381,6 +401,7 @@ export function allRecords(c: CatalogDb): CatalogRecord[] {
     const parsedList = rows.map((r) => {
       const rec = JSON.parse(r.json) as Record<string, unknown>;
       if ("_ev_ids" in rec) delete rec["_ev_ids"];
+      hydrateProfileCompatibility(rec);
       return { body: r.body, rec };
     });
     const needsEvidence = parsedList.some((p) => p.rec["evidence"] === null);

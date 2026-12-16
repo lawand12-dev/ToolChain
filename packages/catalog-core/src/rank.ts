@@ -134,17 +134,92 @@ export function classifyMatch(
   return createMatchClassifier(query)(record);
 }
 
-type TokenSpec = { term: string; display: string; weight: number };
+type TokenSpec = {
+  term: string;
+  stem: string | null;
+  display: string;
+  weight: number;
+};
+
+const WHOLE_WORD_PATTERNS = new Map<string, RegExp>();
+const MAX_WHOLE_WORD_PATTERNS = 1024;
+
+function containsWholeWord(haystack: string, term: string): boolean {
+  if (!haystack.includes(term)) return false;
+  let re = WHOLE_WORD_PATTERNS.get(term);
+  if (!re) {
+    if (WHOLE_WORD_PATTERNS.size >= MAX_WHOLE_WORD_PATTERNS) WHOLE_WORD_PATTERNS.clear();
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`);
+    WHOLE_WORD_PATTERNS.set(term, re);
+  }
+  return re.test(haystack);
+}
+
+const NON_PLURAL_TERMS = new Set([
+  "postgres",
+  "kubernetes",
+  "prometheus",
+  "cypress",
+  "express",
+  "types",
+  "series",
+]);
+
+/**
+ * Conservative English plural-to-singular stem for ranking only.
+ * Preserves technical words ending in ss/us/is/js/ts/os/aas (css, redis,
+ * nodejs, macos, saas) and proper nouns like postgres/kubernetes.
+ */
+export function singularizeToken(term: string): string | null {
+  if (term.length < 4 || !/^[a-z]+$/.test(term) || NON_PLURAL_TERMS.has(term)) return null;
+  if (term.length >= 5 && term.endsWith("ies")) return `${term.slice(0, -3)}y`;
+  if (term.endsWith("s") && !/(?:ss|us|is|js|ts|os|aas)$/.test(term)) {
+    return term.slice(0, -1);
+  }
+  return null;
+}
+
+function matchesTermOrStem(haystack: string, spec: TokenSpec): boolean {
+  if (containsQueryTerm(haystack, spec.term)) return true;
+  if (spec.stem !== null && containsWholeWord(haystack, spec.stem)) return true;
+  return false;
+}
+
+function identityMatchStrength(haystack: string, spec: TokenSpec): number {
+  if (
+    containsWholeWord(haystack, spec.term) ||
+    (spec.stem !== null && containsWholeWord(haystack, spec.stem))
+  ) {
+    return 1;
+  }
+  if (containsQueryTerm(haystack, spec.term)) {
+    return 0.3125;
+  }
+  return 0;
+}
+
+type BigramSpec = {
+  space: string;
+  hyphen: string;
+  closed: string | null;
+};
 
 export function rankResources(records: CatalogRecord[], query: string | undefined): ScoredRecord[] {
   const tokens = tokenizeQuery(query ?? "");
   const total = records.length;
 
-  const bigrams: string[] = [];
+  const bigrams: BigramSpec[] = [];
   for (let i = 0; i + 1 < tokens.length; i++) {
     const a = tokens[i];
     const b = tokens[i + 1];
-    if (a && b) bigrams.push(`${a} ${b}`);
+    if (a && b) {
+      bigrams.push({
+        space: `${a} ${b}`,
+        hyphen: `${a}-${b}`,
+        closed: a.length + b.length >= 6 ? `${a}${b}` : null,
+      });
+    }
   }
 
   const scoreWith = (specs: TokenSpec[], useBigrams: boolean): ScoredRecord[] => {
@@ -176,6 +251,7 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
       const aliases = prep.aliasesLower;
       const cats = prep.catsLower;
       const tags = prep.tagsLower;
+      const subcategory = prep.subcategoryLower;
       const fitText = prep.fitTextLower;
       const body = prep.bodyLower;
 
@@ -184,58 +260,113 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
         return { record, relevance: 0, fit: { matched: [], matchedFields: [] } };
       }
 
+      let distinctCoreHits = 0;
       for (const spec of specs) {
-        const t = spec.term;
-        const w = rarity(t) * spec.weight;
-        if (containsQueryTerm(name, t)) {
-          relevance += 8 * w;
+        const w = rarity(spec.term) * spec.weight;
+        let hitCore = false;
+        const nameStrength = identityMatchStrength(name, spec);
+        if (nameStrength > 0) {
+          relevance += 8 * nameStrength * w;
           matched.push(`name matches "${spec.display}"`);
           matchedFields.push("name");
+          hitCore = true;
         }
-        if (aliases.some((a) => containsQueryTerm(a, t))) {
-          relevance += 5 * w;
+        let aliasStrength = 0;
+        for (const a of aliases) {
+          const s = identityMatchStrength(a, spec);
+          if (s > aliasStrength) aliasStrength = s;
+        }
+        if (aliasStrength > 0) {
+          relevance += (aliasStrength === 1 ? 5 : 2) * w;
           matched.push(`alias matches "${spec.display}"`);
           matchedFields.push("aliases");
+          hitCore = true;
         }
-        if (containsQueryTerm(id, t)) {
-          relevance += 4 * w;
+        const idStrength = identityMatchStrength(id, spec);
+        if (idStrength > 0) {
+          relevance += (idStrength === 1 ? 4 : 1.5) * w;
           matchedFields.push("id");
+          hitCore = true;
         }
-        if (cats.some((c) => containsQueryTerm(c, t))) {
+        if (cats.some((c) => matchesTermOrStem(c, spec))) {
           relevance += 3 * w;
           matched.push(`category "${spec.display}"`);
           matchedFields.push("categories");
+          hitCore = true;
         }
-        if (tags.some((tag) => containsQueryTerm(tag, t))) {
+        if (subcategory && matchesTermOrStem(subcategory, spec)) {
+          relevance += 2.5 * w;
+          matched.push(`subcategory "${spec.display}"`);
+          matchedFields.push("subcategory");
+          hitCore = true;
+        }
+        if (tags.some((tag) => matchesTermOrStem(tag, spec))) {
           relevance += 2.5 * w;
           matched.push(`tag "${spec.display}"`);
           matchedFields.push("tags");
+          hitCore = true;
         }
-        if (containsQueryTerm(summary, t)) {
+        if (matchesTermOrStem(summary, spec)) {
           relevance += 2 * w;
           matched.push(`summary mentions "${spec.display}"`);
           matchedFields.push("summary");
+          hitCore = true;
         }
-        if (fitText && containsQueryTerm(fitText, t)) {
+        if (fitText && matchesTermOrStem(fitText, spec)) {
           relevance += 3 * w;
           matched.push(`fit mentions "${spec.display}"`);
           matchedFields.push("fit");
+          hitCore = true;
         }
-        if (containsQueryTerm(body, t)) {
+        if (matchesTermOrStem(body, spec)) {
           relevance += 1 * w;
           matched.push(`docs mention "${spec.display}"`);
           matchedFields.push("body");
         }
+        if (hitCore) distinctCoreHits += 1;
       }
 
-      // Phrase bonus: adjacent query bigrams appearing verbatim in summary/fit.
+      // Multi-token intent coverage bonus: reward records that satisfy more
+      // distinct query concepts rather than repeating a single keyword.
+      if (tokens.length >= 2 && distinctCoreHits >= 2) {
+        relevance += 1.5 * distinctCoreHits;
+      }
+
+      // Phrase & compound bigram bonus: matches "type safe", "type-safe", and
+      // closed compounds like "typesafe" across name, summary, fit, tags, subcategory.
       let phraseHits = 0;
+      let firstPhrase = "";
       for (const phrase of activeBigrams) {
-        if (summary.includes(phrase) || fitText?.includes(phrase)) phraseHits++;
+        const hit =
+          summary.includes(phrase.space) ||
+          summary.includes(phrase.hyphen) ||
+          (phrase.closed !== null && summary.includes(phrase.closed)) ||
+          Boolean(
+            fitText &&
+              (fitText.includes(phrase.space) ||
+                fitText.includes(phrase.hyphen) ||
+                (phrase.closed !== null && fitText.includes(phrase.closed))),
+          ) ||
+          tags.some(
+            (tg) =>
+              tg.includes(phrase.hyphen) ||
+              tg.includes(phrase.space) ||
+              (phrase.closed !== null && tg.includes(phrase.closed)),
+          ) ||
+          (subcategory !== "" &&
+            (subcategory.includes(phrase.hyphen) ||
+              (phrase.closed !== null && subcategory.includes(phrase.closed)))) ||
+          name.includes(phrase.space) ||
+          name.includes(phrase.hyphen) ||
+          (phrase.closed !== null && name.includes(phrase.closed));
+        if (hit) {
+          if (!firstPhrase) firstPhrase = phrase.space;
+          phraseHits++;
+        }
       }
       if (phraseHits > 0) {
         relevance += 4 * phraseHits;
-        matched.push(`phrase "${activeBigrams[0] ?? ""}"`);
+        matched.push(`phrase "${firstPhrase}"`);
         matchedFields.push("summary");
       }
 
@@ -261,7 +392,12 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     return scored;
   };
 
-  const primary: TokenSpec[] = tokens.map((t) => ({ term: t, display: t, weight: 1 }));
+  const primary: TokenSpec[] = tokens.map((t) => ({
+    term: t,
+    stem: singularizeToken(t),
+    display: t,
+    weight: 1,
+  }));
   const scored = scoreWith(primary, true);
   if (tokens.length === 0 || scored.some((s) => s.fit.matchedFields.length > 0)) return scored;
 
@@ -270,7 +406,12 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
   const expanded = [...primary];
   for (const t of tokens) {
     for (const syn of synonymsFor(t)) {
-      expanded.push({ term: syn, display: `${syn} (synonym for ${t})`, weight: 0.5 });
+      expanded.push({
+        term: syn,
+        stem: singularizeToken(syn),
+        display: `${syn} (synonym for ${t})`,
+        weight: 0.5,
+      });
     }
   }
   if (expanded.length === primary.length) return scored;

@@ -158,8 +158,10 @@ CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body,
 
 /**
  * Strip cold/duplicated blobs from `resources.json` while preserving key order
- * for `evidence` (stored normalized once in the `evidence` table) and keeping
- * `_body`, `_sections`, `_version_snapshots` solely in their dedicated tables.
+ * for `evidence` (stored normalized once in the `evidence` table), deduplicating
+ * `profile.compatibility` when byte-identical to `relationships` (optionally
+ * with `version_constraint: null`), and keeping `_body`, `_sections`, and
+ * `_version_snapshots` solely in their dedicated tables.
  */
 export function slimRecordForStorage(r: CatalogRecord): Record<string, unknown> {
   const out: Record<string, unknown> = {};
@@ -172,6 +174,25 @@ export function slimRecordForStorage(r: CatalogRecord): Record<string, unknown> 
       out[k] = null;
       out["_ev_ids"] = (r.evidence ?? []).map((e) => e.id);
       continue;
+    }
+    if (k === "profile" && v && typeof v === "object" && Array.isArray(r.relationships)) {
+      const profile = v as Record<string, unknown>;
+      const compat = profile["compatibility"];
+      if (Array.isArray(compat)) {
+        const compatStr = JSON.stringify(compat);
+        const relStr = JSON.stringify(r.relationships);
+        if (compatStr === relStr) {
+          out[k] = { ...profile, compatibility: "__rel_exact__" };
+          continue;
+        }
+        const derived = r.relationships.map((e) =>
+          "version_constraint" in e ? e : { ...e, version_constraint: null },
+        );
+        if (compatStr === JSON.stringify(derived)) {
+          out[k] = { ...profile, compatibility: "__rel_vc_null__" };
+          continue;
+        }
+      }
     }
     out[k] = v;
   }

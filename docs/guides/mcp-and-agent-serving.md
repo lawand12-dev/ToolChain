@@ -48,25 +48,36 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 28. `generate_adr(chosen_id, alternative_ids?, rationale, date?)`: emit an evidence-cited Markdown ADR comparing chosen tool vs alternatives.
 29. `get_stack_recipe(slug?)`: list or resolve stage-aware full-stack recipes.
 30. `analyze_stack_health(ids)`: audit a stack for EOL majors, CVEs, copyleft risks, MCP gaps, and vendor lock-in.
+31. `preflight(proposals, existing_stack?, runtime_target?, license_policy?, max_cvss_block?)`: one-call pre-install guard returning firewall verdict, exact pin, CVEs, runtime/stack incompatibilities, and LLM hallucination traps.
 
 ### Remote HTTP profiles (zero client changes)
 
 Select the exact tool surface via URL path, query param (`?profile=`), or `X-Toolchain-Profile` header:
 
-- `https://toolchain.run/api/mcp` — **core** (7 tools, default)
-- `https://toolchain.run/api/mcp/firewall` — **firewall** (7 guard tools: `check_dependencies`, `pin_for`, `audit_project_manifest`, `never_use_for`, `vet_mcp`, `audit_mcp_configs`, `verify_completion`)
-- `https://toolchain.run/api/mcp/architect` — **architect** (11 decision tools: discovery, compare, stack, blueprint, compat, ecosystem, TCO, migration, ADR, recipes)
-- `https://toolchain.run/api/mcp/full` — **full** (all 30 read-only tools)
+- `https://toolchain.run/api/mcp` — **core** (8 tools, default — includes `preflight`)
+- `https://toolchain.run/api/mcp/firewall` — **firewall** (8 guard tools: `preflight`, `check_dependencies`, `pin_for`, `audit_project_manifest`, `never_use_for`, `vet_mcp`, `audit_mcp_configs`, `verify_completion`)
+- `https://toolchain.run/api/mcp/architect` — **architect** (12 decision tools: discovery, `preflight`, compare, stack, blueprint, compat, ecosystem, TCO, migration, ADR, recipes)
+- `https://toolchain.run/api/mcp/full` — **full** (all 31 read-only tools)
 
-### REST v1 JSON API (curl, non-MCP agents, ChatGPT Actions, agent frameworks)
+### REST v1 JSON API & Zero-Dependency SDKs (curl, TypeScript, Python, non-MCP agents)
 
+- `GET https://toolchain.run/api/v1/health`
 - `GET https://toolchain.run/api/v1/search?q=postgres&ecosystem=rust&limit=5`
 - `GET https://toolchain.run/api/v1/resource/tech:nextjs?detail=summary|decision|full`
 - `GET https://toolchain.run/api/v1/pin/tech:nextjs?license_policy=no-copyleft`
+- `GET https://toolchain.run/api/v1/compare?ids=tech:drizzle-orm,tech:prisma`
+- `GET https://toolchain.run/api/v1/compat/tech:nextjs`
 - `GET https://toolchain.run/api/v1/ecosystem/rust`
 - `GET https://toolchain.run/api/v1/recipes`
+- `GET https://toolchain.run/api/v1/mcp-health`
+- `POST https://toolchain.run/api/v1/preflight` (`{"proposals":[{"name":"prisma"}],"runtime_target":"cloudflare-workers"}`)
 - `POST https://toolchain.run/api/v1/check` (`{"proposals":[{"name":"zod"}]}`)
 - `POST https://toolchain.run/api/v1/audit` (`{"filename":"package.json","content":"..."}`)
+- `POST https://toolchain.run/api/v1/cost` (`{"ids":["tech:nextjs","tech:supabase"],"seats":5}`)
+- `POST https://toolchain.run/api/v1/migrate` (`{"from_id":"tech:prisma","to_id":"tech:drizzle-orm"}`)
+- TypeScript SDK: `packages/sdk` (`@toolchain-run/sdk`) — zero-dep client + OpenAI, Anthropic, Vercel AI SDK, and LangGraph adapters
+- Python SDK: `packages/sdk-python` (`toolchain-sdk`) — stdlib-only client + OpenAI, Anthropic, and generic callable tool adapters
+- 3-second Rust hook installer: `curl -fsSL https://toolchain.run/install.sh | sh` (downloads verified `toolchain-hook` binary + `firewall.sqlite` from GitHub Releases)
 - OpenAPI 3.1 contract: `https://toolchain.run/.well-known/openapi.json`
 - SEP-2127 AI Catalog: `https://toolchain.run/.well-known/ai-catalog.json`
 
@@ -132,8 +143,8 @@ Every artifact is rebuilt automatically and served with permissive CORS on `tool
 
 `catalog init --agent <target> --write` (preview without `--write`) emits the
 right file per host. Remote-first is the default everywhere:
-`https://toolchain.run/api/mcp` needs no install and serves core tools by default (7); full profile 24 on request
-(including `check_compatibility`). Use stdio only when offline/air-gapped:
+`https://toolchain.run/api/mcp` needs no install and serves core tools by default (8); full profile 31 on request
+(including `check_compatibility` and `preflight`). Use stdio only when offline/air-gapped:
 `npx @toolchain-run/mcp-server` (command `npx`, args `["-y", "@toolchain-run/mcp-server"]`).
 
 | Host                         | File init writes / snippet target                                                                                                              | Format                                                                                                                      |
@@ -157,8 +168,8 @@ npx -p @toolchain-run/catalog-cli catalog init --agent claude --profile firewall
 # targets: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | antigravity | cline | roo | goose | kiro | generic
 ```
 
-Token-sensitive hosts: the remote endpoint defaults to the slim 7-tool core
-profile (`search_resources`, `get_resource`, `compare_resources`,
+Token-sensitive hosts: the remote endpoint defaults to the slim 8-tool core
+profile (`preflight`, `search_resources`, `get_resource`, `compare_resources`,
 `audit_project_manifest`, `select_stack`, `pin_for`, `never_use_for`), and
 supports per-request switching via `/api/mcp/firewall`, `/api/mcp/architect`,
 `/api/mcp/full`, `?profile=...`, or `X-Toolchain-Profile`. Lean on `max_tokens`,
