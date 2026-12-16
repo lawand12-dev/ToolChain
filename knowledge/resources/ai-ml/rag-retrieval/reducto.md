@@ -1,34 +1,42 @@
 ---
-schema_version: "2.0.0"
-id: "tech:reducto"
-record_revision: 1
-kind: "cloud_service"
-name: "Reducto"
+schema_version: 2.0.0
+id: tech:reducto
+record_revision: 2
+kind: cloud_service
+name: Reducto
 aliases: []
-summary: "Document intelligence API that parses PDFs and other documents into structured, LLM-ready output for retrieval pipelines."
-primary_category: "ai-ml"
-subcategory: "rag-retrieval"
-tags: ["managed-saas", "y-combinator", "rag", "api-first", "llm"]
+summary: Document intelligence API that parses PDFs and other documents into structured, LLM-ready output for retrieval pipelines.
+primary_category: ai-ml
+subcategory: rag-retrieval
+tags:
+  - managed-saas
+  - y-combinator
+  - rag
+  - api-first
+  - llm
 maintainer:
-  name: "Reducto"
-  type: "company"
-  url: "https://reducto.ai"
+  name: Reducto
+  type: company
+  url: https://reducto.ai
 links:
-  official_site: "https://reducto.ai"
+  official_site: https://reducto.ai
   documentation: https://docs.reducto.ai/overview
   repository: null
   changelog: null
-  pricing: "https://reducto.ai/pricing"
+  pricing: https://reducto.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
-pricing:
-  model: "usage_based"
-  summary: "Proprietary API priced on usage, with entry pricing from $150/month on the official pricing page; overage rates are not pinned here."
   status: unknown
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids:
+    - ev-001
+pricing:
+  model: usage_based
+  summary: Proprietary API priced on usage, with entry pricing from $150/month on the official pricing page; overage rates are not pinned here.
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
     - name: Standard
       price_usd_month: null
@@ -39,85 +47,97 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Custom pricing for enterprise needs, including VPC and on-prem deployments, custom rate limits and throughput, and dedicated support.
-platforms: ["cloud"]
+platforms:
+  - cloud
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned."
+  note: Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "You need a hosted document-parsing API that turns complex PDFs/layouts into structured output for RAG or extraction pipelines."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You need a hosted document-parsing API that turns complex PDFs/layouts into structured output for RAG or extraction pipelines.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "Documents cannot leave your infrastructure, volumes are tiny enough for a local parser, or you need deterministic offline parsing."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Documents cannot leave your infrastructure, volumes are tiny enough for a local parser, or you need deterministic offline parsing.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Managed parsing quality on hard layouts traded against per-usage cost and sending documents to a third-party API."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Managed parsing quality on hard layouts traded against per-usage cost and sending documents to a third-party API.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:unstructured"
-    relation: "alternative_to"
-    status: "verified"
-    evidence_ids: ["ev-001"]
+  - target_id: tech:unstructured
+    relation: alternative_to
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_token", "outbound_network"]
-  trust_notes: "Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service."
+  permissions_required:
+    - api_token
+    - outbound_network
+  trust_notes: 'Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Reducto site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence."
-    source_url: "https://reducto.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Reducto site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence.
+    source_url: https://reducto.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Proprietary API priced on usage, with entry pricing from $150/month on the official pricing page; overage rates are not pinned here."
-    source_url: "https://reducto.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Y Combinator directory lists Reducto as a Winter 2024 company."
-    source_url: "https://www.ycombinator.com/companies/reducto"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Proprietary API priced on usage, with entry pricing from $150/month on the official pricing page; overage rates are not pinned here.
+    source_url: https://reducto.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Y Combinator directory lists Reducto as a Winter 2024 company.
+    source_url: https://www.ycombinator.com/companies/reducto
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:reducto: links.documentation (source: https://docs.reducto.ai/overview).'
     source_url: https://docs.reducto.ai/overview
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:reducto: license.spdx (source: https://reducto.ai/pricing).'
     source_url: https://reducto.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Exact per-page/per-document rates and plan allowances are not pinned here; check the official pricing page."
-  - "Retention periods and compliance certifications are not verified in this entry."
+  - Exact per-page/per-document rates and plan allowances are not pinned here; check the official pricing page.
+  - Retention periods and compliance certifications are not verified in this entry.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST"]
-  auth_methods: ["api_token"]
+  api_styles:
+    - REST
+  auth_methods:
+    - api_token
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Parsed output is returned to your systems; re-running historical documents elsewhere means re-parsing with another tool"
+  data_portability: Parsed output is returned to your systems; re-running historical documents elsewhere means re-parsing with another tool
 ---
 
 # Reducto

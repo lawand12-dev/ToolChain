@@ -1,48 +1,48 @@
 ---
-schema_version: "2.0.0"
-id: "mcp:cloudflare"
-record_revision: 2
-kind: "mcp_server"
-name: "Cloudflare MCP Servers"
+schema_version: 2.0.0
+id: mcp:cloudflare
+record_revision: 3
+kind: mcp_server
+name: Cloudflare MCP Servers
 aliases:
-  - "Cloudflare API MCP Server"
-  - "mcp.cloudflare.com"
-summary: "Cloudflare's managed remote MCP servers (API, docs, Browser Run, containers, observability) over streamable HTTP with OAuth."
-primary_category: "agent-ecosystem"
-subcategory: "mcp-servers"
+  - Cloudflare API MCP Server
+  - mcp.cloudflare.com
+summary: Cloudflare's managed remote MCP servers (API, docs, Browser Run, containers, observability) over streamable HTTP with OAuth.
+primary_category: agent-ecosystem
+subcategory: mcp-servers
 tags:
-  - "mcp"
-  - "managed-saas"
-  - "api-first"
-  - "serverless"
-  - "documentation"
+  - mcp
+  - managed-saas
+  - api-first
+  - serverless
+  - documentation
 maintainer:
-  name: "Cloudflare"
-  type: "company"
-  url: "https://www.cloudflare.com"
+  name: Cloudflare
+  type: company
+  url: https://www.cloudflare.com
 external_ids:
-  github_repo: "cloudflare/mcp-server-cloudflare"
-  npm_package: "@cloudflare/mcp-server-cloudflare"
-  purl: "pkg:npm/%40cloudflare/mcp-server-cloudflare"
+  github_repo: cloudflare/mcp-server-cloudflare
+  npm_package: '@cloudflare/mcp-server-cloudflare'
+  purl: pkg:npm/%40cloudflare/mcp-server-cloudflare
 links:
-  official_site: "https://developers.cloudflare.com/agents/model-context-protocol/"
-  documentation: "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
-  repository: "https://github.com/cloudflare/mcp-server-cloudflare"
-  changelog: "https://github.com/cloudflare/mcp-server-cloudflare/releases"
+  official_site: https://developers.cloudflare.com/agents/model-context-protocol/
+  documentation: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
+  repository: https://github.com/cloudflare/mcp-server-cloudflare
+  changelog: https://github.com/cloudflare/mcp-server-cloudflare/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
+  spdx: Apache-2.0
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Apache-2.0 server code; remote servers run on Cloudflare accounts and can incur normal Cloudflare product usage charges."
-  status: "verified"
+  model: freemium
+  summary: Apache-2.0 server code; remote servers run on Cloudflare accounts and can incur normal Cloudflare product usage charges.
+  status: verified
   evidence_ids:
-    - "ev-001"
-    - "ev-002"
+    - ev-001
+    - ev-002
   tiers:
     - name: Free
       price_usd_month: 0
@@ -60,180 +60,185 @@ pricing:
       price_usd_month: 7
       summary: SASE / Zero Trust plan for teams over 50 solving narrow SSE use cases without enterprise support; $7 per user/month, no user limit.
 platforms:
-  - "cloud"
-  - "linux"
-  - "macos"
-  - "windows"
+  - cloud
+  - linux
+  - macos
+  - windows
 languages:
-  - "TypeScript"
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Stateless streamable-HTTP servers; retired /sse URLs answer 410 Gone naming the /mcp endpoint."
+  note: Stateless streamable-HTTP servers; retired /sse URLs answer 410 Gone naming the /mcp endpoint.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "0.2.0"
+  scheme: semver
+  latest_stable: 0.2.0
   lts: null
   tracked_majors:
-    - major: "0"
-      status: "current"
+    - major: '0'
+      status: current
       released_at: null
       eol_at: null
       snapshot_path: null
       migration_url: null
 fit:
   use_when:
-    - statement: "An agent should manage Cloudflare DNS, Workers, R2, or Zero Trust via the official Cloudflare API MCP server."
+    - statement: An agent should manage Cloudflare DNS, Workers, R2, or Zero Trust via the official Cloudflare API MCP server.
       evidence_ids:
-        - "ev-002"
-    - statement: "You want Cloudflare reference documentation or Browser Run page fetching as MCP tools."
+        - ev-002
+    - statement: You want Cloudflare reference documentation or Browser Run page fetching as MCP tools.
       evidence_ids:
-        - "ev-002"
+        - ev-002
   avoid_when:
-    - statement: "You need write access without OAuth account scoping and approval controls."
+    - statement: You need write access without OAuth account scoping and approval controls.
       evidence_ids:
-        - "ev-002"
-    - statement: "Your client only supports the retired SSE transport; servers now require streamable HTTP at /mcp."
+        - ev-002
+    - statement: Your client only supports the retired SSE transport; servers now require streamable HTTP at /mcp.
       evidence_ids:
-        - "ev-003"
+        - ev-003
   tradeoffs:
-    - statement: "One API server covers 2500+ endpoints, but broad write scope demands scoped OAuth grants per account."
+    - statement: One API server covers 2500+ endpoints, but broad write scope demands scoped OAuth grants per account.
       evidence_ids:
-        - "ev-002"
+        - ev-002
 relationships:
-  - target_id: "resource:mcp-specification"
-    relation: "requires"
+  - target_id: resource:mcp-specification
+    relation: requires
     source_version_range: null
     target_version_range: null
-    conditions: "Servers implement MCP 2026-07-28 with stateless streamable-HTTP request handling."
-    status: "verified"
+    conditions: Servers implement MCP 2026-07-28 with stateless streamable-HTTP request handling.
+    status: verified
     evidence_ids:
-      - "ev-003"
-  - target_id: "tech:cloudflare-workers"
-    relation: "works_with"
+      - ev-003
+  - target_id: tech:cloudflare-workers
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Workers Bindings and Workers Builds MCP servers manage Workers platform resources."
-    status: "verified"
+    conditions: Workers Bindings and Workers Builds MCP servers manage Workers platform resources.
+    status: verified
     evidence_ids:
-      - "ev-003"
-  - target_id: "mcp:upstash-context7"
-    relation: "alternative_to"
+      - ev-003
+  - target_id: mcp:upstash-context7
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Cloudflare docs MCP retrieves Cloudflare reference info; Context7 retrieves versioned library docs generally."
-    status: "verified"
+    conditions: Cloudflare docs MCP retrieves Cloudflare reference info; Context7 retrieves versioned library docs generally.
+    status: verified
     evidence_ids:
-      - "ev-002"
+      - ev-002
   - target_id: tech:chalk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:dotenv
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:undici
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:which
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:zod
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
 security:
-  execution_model: "remote_api"
-  osv_ecosystem: "npm"
+  execution_model: remote_api
+  osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required:
-    - "cloudflare_oauth"
-    - "outbound_https"
-  trust_notes: "Scope OAuth grants to the smallest account/products needed; the API server can mutate production infrastructure."
+    - cloudflare_oauth
+    - outbound_https
+  trust_notes: Scope OAuth grants to the smallest account/products needed; the API server can mutate production infrastructure.
 evidence:
-  - id: "ev-001"
-    claim: "Repository license is Apache-2.0 according to GitHub metadata for cloudflare/mcp-server-cloudflare."
-    source_url: "https://github.com/cloudflare/mcp-server-cloudflare"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.2.0"
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "Cloudflare docs list managed remote MCP servers connectable via OAuth at streamable-HTTP /mcp endpoints."
-    source_url: "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
-    source_tier: "tier1_official_primary"
-    version_scope: "all"
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "README states every server exposes a stateless streamable HTTP /mcp handler and retired /sse returns 410 Gone."
-    source_url: "https://github.com/cloudflare/mcp-server-cloudflare/blob/main/README.md"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.x"
-    observed_at: "2026-12-11"
-  - id: "ev-004"
-    claim: "npm package @cloudflare/mcp-server-cloudflare latest is 0.2.0 under Apache-2.0."
-    source_url: "https://www.npmjs.com/package/@cloudflare/mcp-server-cloudflare"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.2.0"
-    observed_at: "2026-12-11"
-  - id: "ev-005"
-    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency chalk ^5.3.0."
-    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Repository license is Apache-2.0 according to GitHub metadata for cloudflare/mcp-server-cloudflare.
+    source_url: https://github.com/cloudflare/mcp-server-cloudflare
+    source_tier: tier1_official_primary
+    version_scope: 0.2.0
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Cloudflare docs list managed remote MCP servers connectable via OAuth at streamable-HTTP /mcp endpoints.
+    source_url: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: README states every server exposes a stateless streamable HTTP /mcp handler and retired /sse returns 410 Gone.
+    source_url: https://github.com/cloudflare/mcp-server-cloudflare/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: npm package @cloudflare/mcp-server-cloudflare latest is 0.2.0 under Apache-2.0.
+    source_url: https://www.npmjs.com/package/@cloudflare/mcp-server-cloudflare
+    source_tier: tier2_registry_advisory
+    version_scope: 0.2.0
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency chalk ^5.3.0.
+    source_url: https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency dotenv ^16.4.5."
-    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency dotenv ^16.4.5.
+    source_url: https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency undici ^5.28.4."
-    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency undici ^5.28.4.
+    source_url: https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency which ^5.0.0."
-    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency which ^5.0.0.
+    source_url: https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency zod ^3.23.8."
-    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency zod ^3.23.8.
+    source_url: https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official Cloudflare plans page describes Cloudflare pricing tiers."
-    source_url: "https://www.cloudflare.com/plans/"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official Cloudflare plans page describes Cloudflare pricing tiers.
+    source_url: https://www.cloudflare.com/plans/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes."
+  - The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes.
 spec:
   transports:
-    - "streamable_http"
+    - streamable_http
   read_only: false
   auth_methods:
-    - "oauth2"
+    - oauth2
   capabilities:
-    - "tools"
+    - tools
   blast_radius:
-    filesystem: "none"
-    network: "allowlisted_api"
+    filesystem: none
+    network: allowlisted_api
     external_mutations: true
-  install_command: "npx -y @cloudflare/mcp-server-cloudflare@0.2.0"
-  remote_url: "https://mcp.cloudflare.com/mcp"
+  install_command: npx -y @cloudflare/mcp-server-cloudflare@0.2.0
+  remote_url: https://mcp.cloudflare.com/mcp
   env_vars: []
 ---
 

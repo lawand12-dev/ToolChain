@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:openai-swarm
-record_revision: 1
+record_revision: 2
 kind: framework
 name: OpenAI Swarm
 aliases: []
@@ -48,7 +48,7 @@ software_status:
   note: OpenAI describes Swarm as an educational/experimental example in an archived repository; production agent work should use the OpenAI Agents SDK instead.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -103,6 +103,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: Repository root lists the swarm package directory alongside examples, tests, LICENSE, README.md, and SECURITY.md.
+  source_url: https://github.com/openai/swarm
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
+- id: ev-004
+  claim: The examples directory contains example subdirectories including airline, basic, weather_agent, triage_agent, and customer_service.
+  source_url: https://github.com/openai/swarm/tree/main/examples
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - No maintained packaged release of Swarm was pinned here; it is distributed as archived example code.

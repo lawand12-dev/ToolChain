@@ -1,138 +1,174 @@
 ---
-schema_version: "2.0.0"
-id: "tech:graphify"
-record_revision: 2
-kind: "developer_tool"
-name: "Graphify"
-aliases: ["Graphify Labs"]
-summary: "Apache-2.0 local CLI plus hosted MCP that builds one shared code graph across repos, docs, memory, and wikis so agents answer from paths instead of grepping."
-primary_category: "agent-ecosystem"
-subcategory: "agent-memory-context"
-tags: ["open-source", "cli-first", "local-first", "coding-agent", "mcp", "code-review", "y-combinator"]
+schema_version: 2.0.0
+id: tech:graphify
+record_revision: 3
+kind: developer_tool
+name: Graphify
+aliases:
+  - Graphify Labs
+summary: Apache-2.0 local CLI plus hosted MCP that builds one shared code graph across repos, docs, memory, and wikis so agents answer from paths instead of grepping.
+primary_category: agent-ecosystem
+subcategory: agent-memory-context
+tags:
+  - open-source
+  - cli-first
+  - local-first
+  - coding-agent
+  - mcp
+  - code-review
+  - y-combinator
 maintainer:
-  name: "Graphify Labs"
-  type: "company"
-  url: "https://graphify.com"
+  name: Graphify Labs
+  type: company
+  url: https://graphify.com
 links:
-  official_site: "https://graphify.com"
-  documentation: "https://docs.graphify.com"
-  repository: "https://github.com/Graphify-Labs/graphify"
+  official_site: https://graphify.com
+  documentation: https://docs.graphify.com
+  repository: https://github.com/Graphify-Labs/graphify
   changelog: null
-  pricing: "https://graphify.com/pricing"
+  pricing: https://graphify.com/pricing
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Free $0 for one developer (3 repos, 25k nodes); Pro $15/month billed monthly; Teams $29/seat/month launch price; Enterprise custom self-hosted."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Free $0 for one developer (3 repos, 25k nodes); Pro $15/month billed monthly; Teams $29/seat/month launch price; Enterprise custom self-hosted.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0 for one developer: 3 repositories, 25,000-node context, 15 PR reviews/month, 1 wiki; no card required."
-    - name: "Pro"
+      summary: '$0 for one developer: 3 repositories, 25,000-node context, 15 PR reviews/month, 1 wiki; no card required.'
+    - name: Pro
       price_usd_month: 15
-      summary: "$15/month billed monthly ($10/month billed yearly) for one developer: unlimited repos/context, 400 PR reviews/day."
-    - name: "Teams"
+      summary: '$15/month billed monthly ($10/month billed yearly) for one developer: unlimited repos/context, 400 PR reviews/day.'
+    - name: Teams
       price_usd_month: 29
-      summary: "$29 per seat/month launch price billed monthly (min 2 seats; $40 after first 100 teams); shared context and 700 PR reviews/day."
-    - name: "Enterprise"
+      summary: $29 per seat/month launch price billed monthly (min 2 seats; $40 after first 100 teams); shared context and 700 PR reviews/day.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom for self-hosting in your cloud with SSO (OIDC), audit log, GitHub Enterprise Server, and custom DPA."
-platforms: ["linux", "macos", "windows", "cloud", "browser"]
-languages: ["Python"]
+      summary: Custom for self-hosting in your cloud with SSO (OIDC), audit log, GitHub Enterprise Server, and custom DPA.
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+  - browser
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Open-source engine parses locally with no telemetry; hosted product adds shared Memory, cross-repo graph freshness on push, wikis, and PR review. SOC 2 Type II audit in progress."
+  note: Open-source engine parses locally with no telemetry; hosted product adds shared Memory, cross-repo graph freshness on push, wikis, and PR review. SOC 2 Type II audit in progress.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 0.9.130
   lts: null
   tracked_majors:
-    - major: "0"
-      status: "current"
+    - major: '0'
+      status: current
       released_at: null
 fit:
   use_when:
-    - statement: "Agents re-read whole repos per question and you want source-linked answers as paths through a persistent typed code graph."
-      evidence_ids: ["ev-001"]
-    - statement: "You want the open-source CLI locally (about 40 languages, no uploads) and optionally hosted shared context/PR review per team."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Agents re-read whole repos per question and you want source-linked answers as paths through a persistent typed code graph.
+      evidence_ids:
+        - ev-001
+    - statement: You want the open-source CLI locally (about 40 languages, no uploads) and optionally hosted shared context/PR review per team.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You only need per-change PR review comments without a persistent cross-repo graph/memory."
-      evidence_ids: ["ev-001"]
-    - statement: "You cannot connect repos to the hosted service and the local engine alone does not cover your stack."
-      evidence_ids: ["ev-002"]
+    - statement: You only need per-change PR review comments without a persistent cross-repo graph/memory.
+      evidence_ids:
+        - ev-001
+    - statement: You cannot connect repos to the hosted service and the local engine alone does not cover your stack.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "One graph for agents and developers with formal verification on supported changes, traded against index upkeep and hosted-plan limits."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: One graph for agents and developers with formal verification on supported changes, traded against index upkeep and hosted-plan limits.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:gitnexus"
-    relation: "alternative_to"
+  - target_id: tech:gitnexus
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both build a code knowledge graph for agents over MCP; Graphify adds shared Memory, wikis, and PR review, GitNexus focuses on resolved call chains and blast radius."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:graphiti"
-    relation: "alternative_to"
+    conditions: Both build a code knowledge graph for agents over MCP; Graphify adds shared Memory, wikis, and PR review, GitNexus focuses on resolved call chains and blast radius.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:graphiti
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Graphify builds a code graph over repositories while Graphiti builds a temporal knowledge graph for agent memory."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:cody"
-    relation: "alternative_to"
+    conditions: Graphify builds a code graph over repositories while Graphiti builds a temporal knowledge graph for agent memory.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:cody
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Graphify provides a shared code graph across repositories while Cody provides AI assistance grounded in codebase context."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: Graphify provides a shared code graph across repositories while Cody provides AI assistance grounded in codebase context.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["workspace_filesystem", "github_connection", "oauth2_sign_in"]
-  trust_notes: "Local CLI sends no telemetry and can run offline; hosted Graphify reads only repositories you connect and is not used for training per vendor claims — verify SOC 2 scope before regulated code."
+  permissions_required:
+    - workspace_filesystem
+    - github_connection
+    - oauth2_sign_in
+  trust_notes: Local CLI sends no telemetry and can run offline; hosted Graphify reads only repositories you connect and is not used for training per vendor claims — verify SOC 2 scope before regulated code.
 evidence:
-  - id: "ev-001"
-    claim: "Official Graphify site describes one shared code graph across repos with source-linked answers, PR review, Memory, and wikis; the CLI is Apache-2.0, on-device, about 40 languages, no telemetry."
-    source_url: "https://graphify.com"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Graphify site describes one shared code graph across repos with source-linked answers, PR review, Memory, and wikis; the CLI is Apache-2.0, on-device, about 40 languages, no telemetry.
+    source_url: https://graphify.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free $0 (3 repos, 25k nodes), Pro $15/month billed monthly, Teams $29/seat/month launch price, and Enterprise custom self-hosted."
-    source_url: "https://graphify.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free $0 (3 repos, 25k nodes), Pro $15/month billed monthly, Teams $29/seat/month launch price, and Enterprise custom self-hosted.
+    source_url: https://graphify.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Graphify Labs (graphify.com) as a Summer 2026 company."
-    source_url: "https://www.ycombinator.com/companies/graphify-labs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Graphify Labs (graphify.com) as a Summer 2026 company.
+    source_url: https://www.ycombinator.com/companies/graphify-labs
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Graphify-Labs/graphify release v0.9.130 confirms latest stable version 0.9.130."
-    source_url: "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.9.130"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Graphify-Labs/graphify release v0.9.130 confirms latest stable version 0.9.130.
+    source_url: https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130
+    source_tier: tier1_official_primary
+    version_scope: 0.9.130
+    observed_at: '2026-12-15'
 unknowns:
-  - "Formal-verification coverage by language/workflow and hosted retention details were not pinned here."
+  - Formal-verification coverage by language/workflow and hosted retention details were not pinned here.
 spec:
-  interface: "cli"
-  install_methods: ["uv tool install", "pip", "hosted MCP (OAuth)"]
-  primary_workflows: ["build/query code graph", "cross-repo context via MCP", "PR review with blast radius", "repo wikis and shared memory"]
+  interface: cli
+  install_methods:
+    - uv tool install
+    - pip
+    - hosted MCP (OAuth)
+  primary_workflows:
+    - build/query code graph
+    - cross-repo context via MCP
+    - PR review with blast radius
+    - repo wikis and shared memory
   config_files: []
   ci_integration: true
   offline_capable: true

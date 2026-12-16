@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:miro-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Miro MCP Server
 aliases: []
@@ -13,11 +13,12 @@ maintainer:
   name: Miro
   type: company
   url: https://miro.com
-external_ids: {}
+external_ids:
+  github_repo: miroapp/miro-ai
 links:
   official_site: https://miro.com/ai/mcp/
   documentation: https://developers.miro.com/docs/miro-mcp
-  repository: null
+  repository: https://github.com/miroapp/miro-ai
   changelog: null
   pricing: null
   security_advisories: null
@@ -50,7 +51,7 @@ software_status:
   note: "Official Miro-hosted remote MCP server using OAuth 2.1; it respects existing Miro board permissions and workspace MCP controls."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -109,6 +110,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official MCP repository for Miro MCP Server maintained by Miro: miro-ai README lists a Miro MCP Server component giving AI agents access to Miro boards."
+  source_url: https://github.com/miroapp/miro-ai
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list and per-tool mutation behaviour were not pinned beyond official documentation references.

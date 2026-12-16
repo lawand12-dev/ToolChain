@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lldb"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "LLDB"
 aliases: ["lldb debugger"]
@@ -31,7 +31,7 @@ software_status:
   note: "The standard native debugger on macOS via Xcode and a component of the LLVM toolchain on Linux and Windows."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official LLDB site at lldb.llvm.org describes LLDB as part of the LLVM Project, licensed under Apache-2.0 with the LLVM exception.", source_url: "https://lldb.llvm.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LLDB documentation covers the tutorial, breakpoints, expressions, scripting, and command structure.", source_url: "https://lldb.llvm.org/use/tutorial.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The Python Reference page states the entire LLDB API is available as Python functions through a script bridging interface, used interactively or to build Python apps.", source_url: "https://lldb.llvm.org/use/python-reference.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The Python API page documents lldb package classes such as SBAddress, SBModule, and SBMemoryRegionInfo with their class descriptions.", source_url: "https://lldb.llvm.org/python_api.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; LLDB ships with LLVM and Xcode releases."
   - "The shared LLVM repository is recorded under tech:llvm in this catalog, so no second repository link is used here."

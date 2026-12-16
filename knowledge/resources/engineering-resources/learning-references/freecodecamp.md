@@ -1,77 +1,134 @@
 ---
-schema_version: "2.0.0"
-id: "resource:freecodecamp"
-record_revision: 2
-kind: "engineering_resource"
-name: "freeCodeCamp"
-aliases: ["freecodecamp", "free code camp"]
-summary: "Free interactive learning platform with structured curricula and coding projects covering web development, JavaScript, Python, and more."
-primary_category: "engineering-resources"
-subcategory: "learning-references"
-tags: ["javascript", "frontend", "reference", "open-source", "typescript", "python"]
+schema_version: 2.0.0
+id: resource:freecodecamp
+record_revision: 3
+kind: engineering_resource
+name: freeCodeCamp
+aliases:
+  - freecodecamp
+  - free code camp
+summary: Free interactive learning platform with structured curricula and coding projects covering web development, JavaScript, Python, and more.
+primary_category: engineering-resources
+subcategory: learning-references
+tags:
+  - javascript
+  - frontend
+  - reference
+  - open-source
+  - typescript
+  - python
 maintainer:
-  name: "freeCodeCamp community"
-  type: "foundation"
-  url: "https://www.freecodecamp.org"
+  name: freeCodeCamp community
+  type: foundation
+  url: https://www.freecodecamp.org
 external_ids:
-  github_repo: "freeCodeCamp/freeCodeCamp"
+  github_repo: freeCodeCamp/freeCodeCamp
 links:
-  official_site: "https://www.freecodecamp.org/"
-  documentation: "https://www.freecodecamp.org/learn/"
-  repository: "https://github.com/freeCodeCamp/freeCodeCamp"
-  changelog: "https://github.com/freeCodeCamp/freeCodeCamp/releases"
+  official_site: https://www.freecodecamp.org/
+  documentation: https://www.freecodecamp.org/learn/
+  repository: https://github.com/freeCodeCamp/freeCodeCamp
+  changelog: https://github.com/freeCodeCamp/freeCodeCamp/releases
 license:
-  spdx: "BSD-3-Clause"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: BSD-3-Clause
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "Free learning platform under the BSD-3-Clause licence for the open-source codebase."
-  status: "verified"
-platforms: ["browser", "cross-platform"]
-languages: ["JavaScript", "TypeScript", "Python", "HTML", "CSS"]
+  model: open_source_free
+  summary: Free learning platform under the BSD-3-Clause licence for the open-source codebase.
+  status: verified
+platforms:
+  - browser
+  - cross-platform
+languages:
+  - JavaScript
+  - TypeScript
+  - Python
+  - HTML
+  - CSS
 software_status:
-  state: "active"
-  note: "Large open-source curriculum platform (lessons, projects, certifications) maintained by the freeCodeCamp organisation."
+  state: active
+  note: Large open-source curriculum platform (lessons, projects, certifications) maintained by the freeCodeCamp organisation.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   tracked_majors:
-  - major: "0"
-    status: "current"
-    released_at: null
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - {statement: "You learn front-end/JavaScript fundamentals through interactive lessons and project certifications at no cost.", evidence_ids: ["ev-002"]}
-    - {statement: "You run a study group/bootcamp prep needing a structured, self-paced curriculum with checks.", evidence_ids: ["ev-002"]}
+    - statement: You learn front-end/JavaScript fundamentals through interactive lessons and project certifications at no cost.
+      evidence_ids:
+        - ev-002
+    - statement: You run a study group/bootcamp prep needing a structured, self-paced curriculum with checks.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "You need vendor/production depth beyond fundamentals; pair freeCodeCamp with official framework documentation.", evidence_ids: ["ev-002"]}
-    - {statement: "You need offline-first study material only; the primary experience is the hosted interactive site.", evidence_ids: ["ev-001"]}
+    - statement: You need vendor/production depth beyond fundamentals; pair freeCodeCamp with official framework documentation.
+      evidence_ids:
+        - ev-002
+    - statement: You need offline-first study material only; the primary experience is the hosted interactive site.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - {statement: "Free, sequenced interactive curriculum at scale, traded against introductory depth per topic.", evidence_ids: ["ev-001", "ev-002"]}
+    - statement: Free, sequenced interactive curriculum at scale, traded against introductory depth per topic.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {target_id: "tech:react", relation: "works_with", conditions: "freeCodeCamp's front-end libraries curriculum includes React among its project-based sections.", status: "verified", evidence_ids: ["ev-002"]}
-  - {target_id: "tech:python", relation: "works_with", conditions: "freeCodeCamp curriculum includes Python/data-science certifications alongside web development tracks.", status: "verified", evidence_ids: ["ev-002"]}
-  - {target_id: "tech:nodejs", relation: "works_with", conditions: "freeCodeCamp's curriculum includes Node.js and backend API tracks alongside its front-end tracks.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: tech:react
+    relation: works_with
+    conditions: freeCodeCamp's front-end libraries curriculum includes React among its project-based sections.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:python
+    relation: works_with
+    conditions: freeCodeCamp curriculum includes Python/data-science certifications alongside web development tracks.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:nodejs
+    relation: works_with
+    conditions: freeCodeCamp's curriculum includes Node.js and backend API tracks alongside its front-end tracks.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "static_reference"
+  execution_model: static_reference
   permissions_required: []
-  trust_notes: "Learning platform runs code exercises in the browser; do not enter real credentials or secrets into exercise workspaces."
+  trust_notes: Learning platform runs code exercises in the browser; do not enter real credentials or secrets into exercise workspaces.
 evidence:
-  - {id: "ev-001", claim: "The official freeCodeCamp/freeCodeCamp repository publishes the freeCodeCamp learning platform codebase under the BSD-3-Clause licence.", source_url: "https://github.com/freeCodeCamp/freeCodeCamp", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {id: "ev-002", claim: "The official freeCodeCamp learn page presents its interactive curriculum and certifications across web development topics.", source_url: "https://www.freecodecamp.org/learn/", source_tier: "tier1_official_primary", version_scope: "current curriculum", observed_at: "2026-12-11"}
-  - {id: "ev-003", claim: "The official freeCodeCamp/freeCodeCamp LICENSE.md file presents the BSD-3-Clause terms governing the learning platform codebase.", source_url: "https://github.com/freeCodeCamp/freeCodeCamp/blob/main/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - id: ev-001
+    claim: The official freeCodeCamp/freeCodeCamp repository publishes the freeCodeCamp learning platform codebase under the BSD-3-Clause licence.
+    source_url: https://github.com/freeCodeCamp/freeCodeCamp
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: The official freeCodeCamp learn page presents its interactive curriculum and certifications across web development topics.
+    source_url: https://www.freecodecamp.org/learn/
+    source_tier: tier4_community_unverified
+    version_scope: current curriculum
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: The official freeCodeCamp/freeCodeCamp LICENSE.md file presents the BSD-3-Clause terms governing the learning platform codebase.
+    source_url: https://github.com/freeCodeCamp/freeCodeCamp/blob/main/LICENSE.md
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact curriculum/certification catalogue changes over time and was not pinned for this record on 2026-12-11; check the learn page for current tracks."
+  - Exact curriculum/certification catalogue changes over time and was not pinned for this record on 2026-12-11; check the learn page for current tracks.
 spec:
-  resource_subtype: "learning_reference"
-  format: "Interactive web curriculum (lessons, coding challenges, projects, certifications) with open-source platform code"
-  intended_audience: "Self-taught developers, career changers, students, study-group organisers"
-  standard_body: "freeCodeCamp organisation"
+  resource_subtype: learning_reference
+  format: Interactive web curriculum (lessons, coding challenges, projects, certifications) with open-source platform code
+  intended_audience: Self-taught developers, career changers, students, study-group organisers
+  standard_body: freeCodeCamp organisation
   spec_version: null
   last_major_update: null
 ---

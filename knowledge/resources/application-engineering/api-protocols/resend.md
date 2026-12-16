@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:resend
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Resend
 aliases:
@@ -82,7 +82,10 @@ verification:
 versions:
   scheme: semver
   latest_stable: 6.41.0
-  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-08-07"}]
+  tracked_majors:
+    - major: '6'
+      status: current
+      released_at: '2025-08-07'
   lts: null
 fit:
   use_when:
@@ -142,47 +145,41 @@ evidence:
     source_url: https://resend.com/docs
     source_tier: tier1_official_primary
     version_scope: 6.x
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: Resend pricing page documents a free monthly send tier and paid volume plans.
     source_url: https://resend.com/pricing
     source_tier: tier1_official_primary
     version_scope: all
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-003
     claim: Official changelog or releases page for Resend lists versioned releases and changes.
     source_url: https://resend.com/changelog
     source_tier: tier1_official_primary
     version_scope: 6.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official site for Resend describes the product, its features, and intended use.
     source_url: https://resend.com
     source_tier: tier1_official_primary
     version_scope: 6.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-005
     claim: Official Resend pricing page lists Free, Pro at $20 per month, Scale at $90 per month, and custom Enterprise limits.
     source_url: https://resend.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Official resend-node GitHub release v6.0.0 published 2025-08-07 confirms tracked major 6 released_at 2025-08-07."
-    source_url: https://github.com/resend/resend-node/releases/tag/v6.0.0
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: ev-007
-    claim: "Official resend-node GitHub release v6.0.0 published 2025-08-07 confirms tracked major 6 released_at 2025-08-07."
+    claim: Official resend-node GitHub release v6.0.0 published 2025-08-07 confirms tracked major 6 released_at 2025-08-07.
     source_url: https://github.com/resend/resend-node/releases/tag/v6.0.0
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-13'
   - id: ev-008
-    claim: "Official Y Combinator directory page lists this company in the Winter 2023 batch (Active)."
+    claim: Official Y Combinator directory page lists this company in the Winter 2023 batch (Active).
     source_url: https://www.ycombinator.com/companies/resend
-    source_tier: tier1_official_primary
+    source_tier: tier4_community_unverified
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

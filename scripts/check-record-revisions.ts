@@ -54,6 +54,13 @@ function currentRevision(path: string): RevisionState {
 
 export type NameStatusEntry = { status: string; path: string; oldPath?: string };
 
+/** True for resource markdown files; excludes generated category README.md indexes. */
+export function isResourceRecordPath(filePath: string): boolean {
+  if (!filePath.endsWith(".md")) return false;
+  const base = filePath.split("/").pop() ?? "";
+  return base.toLowerCase() !== "readme.md";
+}
+
 /** Parse `git diff --name-status -z` output (NUL-separated status/path tokens). */
 export function parseNameStatus(zOutput: string): NameStatusEntry[] {
   const tokens = zOutput.split("\0").filter((t) => t.length > 0);
@@ -120,7 +127,7 @@ function main(): void {
     "knowledge/resources",
   ]);
   if (committedRaw === null) fail(`git diff ${base}...HEAD failed`);
-  const committed = parseNameStatus(committedRaw ?? "").filter((e) => e.path.endsWith(".md"));
+  const committed = parseNameStatus(committedRaw ?? "").filter((e) => isResourceRecordPath(e.path));
 
   const failures: string[] = [];
   for (const entry of committed) {
@@ -139,7 +146,7 @@ function main(): void {
     "knowledge/resources",
   ]);
   if (worktreeRaw === null) fail("git diff HEAD failed");
-  const worktree = parseNameStatus(worktreeRaw ?? "").filter((e) => e.path.endsWith(".md"));
+  const worktree = parseNameStatus(worktreeRaw ?? "").filter((e) => isResourceRecordPath(e.path));
   for (const entry of worktree) {
     if (entry.status.startsWith("D")) continue;
     const before = revisionAt("HEAD", entry.oldPath ?? entry.path);
@@ -159,7 +166,7 @@ function main(): void {
   if (untrackedRaw === null) fail("git ls-files failed");
   const untracked = (untrackedRaw ?? "")
     .split("\0")
-    .filter((p) => p.length > 0 && p.endsWith(".md"));
+    .filter((p) => p.length > 0 && isResourceRecordPath(p));
   for (const path of untracked) {
     checkIncrease(failures, "untracked", path, { kind: "absent" }, currentRevision(path));
   }

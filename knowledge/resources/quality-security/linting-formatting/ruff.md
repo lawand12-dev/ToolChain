@@ -1,140 +1,181 @@
 ---
-schema_version: "2.0.0"
-id: "tech:ruff"
-record_revision: 2
-kind: "developer_tool"
-name: "Ruff"
-aliases: ["astral-ruff", "ruff-linter", "ruff-formatter"]
-summary: "Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary."
-primary_category: "quality-security"
-subcategory: "linting-formatting"
-tags: ["open-source", "rust", "python", "linting", "formatting", "cli-first", "local-first"]
+schema_version: 2.0.0
+id: tech:ruff
+record_revision: 3
+kind: developer_tool
+name: Ruff
+aliases:
+  - astral-ruff
+  - ruff-linter
+  - ruff-formatter
+summary: Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary.
+primary_category: quality-security
+subcategory: linting-formatting
+tags:
+  - open-source
+  - rust
+  - python
+  - linting
+  - formatting
+  - cli-first
+  - local-first
 maintainer:
-  name: "Astral"
-  type: "company"
-  url: "https://astral.sh"
+  name: Astral
+  type: company
+  url: https://astral.sh
 external_ids:
-  crates_crate: "ruff"
-  purl: "pkg:pypi/ruff"
-  github_repo: "astral-sh/ruff"
-  pypi_package: "ruff"
-  context7_id: "/astral-sh/ruff"
+  crates_crate: ruff
+  purl: pkg:pypi/ruff
+  github_repo: astral-sh/ruff
+  pypi_package: ruff
+  context7_id: /astral-sh/ruff
 links:
   official_site: null
-  documentation: "https://docs.astral.sh/ruff/"
-  repository: "https://github.com/astral-sh/ruff"
-  changelog: "https://github.com/astral-sh/ruff/releases"
-  security_advisories: "https://github.com/astral-sh/ruff/security/advisories"
+  documentation: https://docs.astral.sh/ruff/
+  repository: https://github.com/astral-sh/ruff
+  changelog: https://github.com/astral-sh/ruff/releases
+  security_advisories: https://github.com/astral-sh/ruff/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source CLI and language server distributed via PyPI, Homebrew, Cargo, and standalone binaries."
-  status: "verified"
-  evidence_ids: ["ev-001"]
-platforms: ["linux", "macos", "windows"]
-languages: ["Rust", "Python"]
+  model: open_source_free
+  summary: MIT-licensed open-source CLI and language server distributed via PyPI, Homebrew, Cargo, and standalone binaries.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Rust
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Pre-1.0 SemVer with rapid releases and broad rule coverage (800+ rules); v0.17.3 verified on 2026-12-01."
+  note: Pre-1.0 SemVer with rapid releases and broad rule coverage (800+ rules); v0.17.3 verified on 2026-12-01.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "0.17.7"
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-08-27"}]
+  scheme: semver
+  latest_stable: 0.17.7
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: '2022-08-27'
   lts: null
 fit:
   use_when:
-    - statement: "You want sub-second Python linting, import sorting, and Black-compatible formatting in local editors, pre-commit hooks, and CI from one pyproject.toml section."
-      evidence_ids: ["ev-002"]
-    - statement: "You want to consolidate Flake8, Black, isort, bandit, and pyupgrade rules without managing a fragmented Python plugin environment."
-      evidence_ids: ["ev-002"]
+    - statement: You want sub-second Python linting, import sorting, and Black-compatible formatting in local editors, pre-commit hooks, and CI from one pyproject.toml section.
+      evidence_ids:
+        - ev-002
+    - statement: You want to consolidate Flake8, Black, isort, bandit, and pyupgrade rules without managing a fragmented Python plugin environment.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You expect Ruff to replace static type checking (pair it with mypy, pyright, or ty for full type inference)."
-      evidence_ids: ["ev-002"]
-    - statement: "Your codebase depends on custom proprietary Flake8 AST plugins written in Python that cannot be mapped to built-in Ruff rules."
-      evidence_ids: ["ev-002"]
+    - statement: You expect Ruff to replace static type checking (pair it with mypy, pyright, or ty for full type inference).
+      evidence_ids:
+        - ev-002
+    - statement: Your codebase depends on custom proprietary Flake8 AST plugins written in Python that cannot be mapped to built-in Ruff rules.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Delivers 10-100x faster checks than Python-based linters with zero runtime plugin execution, at the cost of not supporting arbitrary user-written Python plugins."
-      evidence_ids: ["ev-002"]
+    - statement: Delivers 10-100x faster checks than Python-based linters with zero runtime plugin execution, at the cost of not supporting arbitrary user-written Python plugins.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:python"
-    relation: "works_with"
-    source_version_range: ">=0.5"
-    target_version_range: ">=3.8"
-    conditions: "Parses and formats modern Python syntax with target-version awareness via pyproject.toml."
-    status: "verified"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:uv"
-    relation: "works_with"
-    source_version_range: ">=0.5"
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: '>=0.5'
+    target_version_range: '>=3.8'
+    conditions: Parses and formats modern Python syntax with target-version awareness via pyproject.toml.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:uv
+    relation: works_with
+    source_version_range: '>=0.5'
     target_version_range: null
-    conditions: "Maintained by Astral alongside uv; runs cleanly via uvx ruff or uv run ruff in project dev dependencies."
-    status: "verified"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:fastapi"
-    relation: "works_with"
-    source_version_range: ">=0.5"
+    conditions: Maintained by Astral alongside uv; runs cleanly via uvx ruff or uv run ruff in project dev dependencies.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:fastapi
+    relation: works_with
+    source_version_range: '>=0.5'
     target_version_range: null
-    conditions: "Includes FastAPI-specific lint rules (FAST prefix) plus async, Pydantic, and bugbear checks."
-    status: "verified"
-    evidence_ids: ["ev-002"]
+    conditions: Includes FastAPI-specific lint rules (FAST prefix) plus async, Pydantic, and bugbear checks.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "PyPI"
+  execution_model: local_code
+  osv_ecosystem: PyPI
   openssf_scorecard: null
-  permissions_required: ["workspace_read_write"]
-  trust_notes: "Statically compiled Rust binary that parses Python ASTs without executing target project code; review --unsafe-fixes diffs carefully before committing."
+  permissions_required:
+    - workspace_read_write
+  trust_notes: Statically compiled Rust binary that parses Python ASTs without executing target project code; review --unsafe-fixes diffs carefully before committing.
 evidence:
-  - id: "ev-001"
-    claim: "Ruff v0.17.3 is released on GitHub under the MIT license."
-    source_url: "https://github.com/astral-sh/ruff/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.17.3"
-    observed_at: "2026-12-01"
-  - id: "ev-002"
-    claim: "Official Astral docs document Ruff linter rules, Black-compatible formatter, native ruff server LSP, and pyproject.toml configuration."
-    source_url: "https://docs.astral.sh/ruff/"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.17.x"
-    observed_at: "2026-12-01"
-  - id: "ev-003"
-    claim: "Official repository for Ruff contains source code, README, and project documentation."
-    source_url: "https://github.com/astral-sh/ruff"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.17.x"
-    observed_at: "2026-12-11"
-  - id: "ev-004"
-    claim: "Official security page for Ruff provides the project vulnerability reporting and advisory channel."
-    source_url: "https://github.com/astral-sh/ruff/security/advisories"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.17.x"
-    observed_at: "2026-12-11"
-  - id: "ev-005"
-    claim: "Official astral-sh/ruff release 0.17.7 confirms latest stable version 0.17.7 released 2026-12-10."
-    source_url: https://github.com/astral-sh/ruff/releases/tag/0.17.7
-    source_tier: "tier1_official_primary"
-    version_scope: "0.17.7"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official astral-sh/ruff releases list 0.17.7 as the latest stable release and publish the 0.x release history."
+  - id: ev-001
+    claim: Ruff v0.17.3 is released on GitHub under the MIT license.
     source_url: https://github.com/astral-sh/ruff/releases
-    source_tier: "tier1_official_primary"
-    version_scope: "0.x"
-    observed_at: "2026-12-15"
+    source_tier: tier1_official_primary
+    version_scope: 0.17.3
+    observed_at: '2026-12-01'
+  - id: ev-002
+    claim: Official Astral docs document Ruff linter rules, Black-compatible formatter, native ruff server LSP, and pyproject.toml configuration.
+    source_url: https://docs.astral.sh/ruff/
+    source_tier: tier1_official_primary
+    version_scope: 0.17.x
+    observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official repository for Ruff contains source code, README, and project documentation.
+    source_url: https://github.com/astral-sh/ruff
+    source_tier: tier1_official_primary
+    version_scope: 0.17.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official security page for Ruff provides the project vulnerability reporting and advisory channel.
+    source_url: https://github.com/astral-sh/ruff/security/advisories
+    source_tier: tier2_registry_advisory
+    version_scope: 0.17.x
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official astral-sh/ruff release 0.17.7 confirms latest stable version 0.17.7 released 2026-12-10.
+    source_url: https://github.com/astral-sh/ruff/releases/tag/0.17.7
+    source_tier: tier1_official_primary
+    version_scope: 0.17.7
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official astral-sh/ruff releases list 0.17.7 as the latest stable release and publish the 0.x release history.
+    source_url: https://github.com/astral-sh/ruff/releases
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact timeline for a 1.0.0 stabilization release and future custom rule plugin support remains unconfirmed."
+  - Exact timeline for a 1.0.0 stabilization release and future custom rule plugin support remains unconfirmed.
 spec:
-  interface: "cli"
-  install_methods: ["uv", "pip", "homebrew", "cargo", "standalone_installer"]
-  primary_workflows: ["linting", "formatting", "import_sorting", "autofix"]
-  config_files: ["pyproject.toml", "ruff.toml", ".ruff.toml"]
+  interface: cli
+  install_methods:
+    - uv
+    - pip
+    - homebrew
+    - cargo
+    - standalone_installer
+  primary_workflows:
+    - linting
+    - formatting
+    - import_sorting
+    - autofix
+  config_files:
+    - pyproject.toml
+    - ruff.toml
+    - .ruff.toml
   ci_integration: true
   offline_capable: true
   lsp_or_ide_support: true

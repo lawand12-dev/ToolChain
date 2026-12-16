@@ -1,83 +1,151 @@
 ---
-schema_version: "2.0.0"
-id: "tech:phaser"
-record_revision: 1
-kind: "library"
-name: "Phaser"
+schema_version: 2.0.0
+id: tech:phaser
+record_revision: 2
+kind: library
+name: Phaser
 aliases: []
-summary: "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering."
-primary_category: "application-engineering"
-subcategory: "game-development"
-tags: ["open-source", "javascript", "typescript", "frontend"]
-maintainer: {name: "Phaser Studio", type: "company", url: "https://phaser.io"}
-external_ids: {context7_id: "/phaserjs/phaser", npm_package: "phaser", purl: "pkg:npm/phaser", github_repo: "phaserjs/phaser"}
-links: {official_site: "https://phaser.io", documentation: "https://phaser.io/oss/docs", repository: "https://github.com/phaserjs/phaser", changelog: "https://github.com/phaserjs/phaser/releases", pricing: null, security_advisories: null}
+summary: Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.
+primary_category: application-engineering
+subcategory: game-development
+tags:
+  - open-source
+  - javascript
+  - typescript
+  - frontend
+maintainer:
+  name: Phaser Studio
+  type: company
+  url: https://phaser.io
+external_ids:
+  context7_id: /phaserjs/phaser
+  npm_package: phaser
+  purl: pkg:npm/phaser
+  github_repo: phaserjs/phaser
+links:
+  official_site: https://phaser.io
+  documentation: https://phaser.io/oss/docs
+  repository: https://github.com/phaserjs/phaser
+  changelog: https://github.com/phaserjs/phaser/releases
+  pricing: null
+  security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source project."
-  status: "verified"
-  evidence_ids: ["ev-001"]
-platforms: ["browser"]
-languages: ["JavaScript", "TypeScript"]
+  model: open_source_free
+  summary: MIT-licensed open-source project.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - browser
+languages:
+  - JavaScript
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "4.3.0"
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-04-10"}]
+  scheme: semver
+  latest_stable: 4.3.0
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: '2026-04-10'
   lts: null
 fit:
   use_when:
-    - {statement: "You build a 2D browser game and want scenes, sprite handling, physics, and input in one framework.", evidence_ids: ["ev-002"]}
-    - {statement: "You prefer writing game logic in TypeScript or JavaScript running in the browser without a native export.", evidence_ids: ["ev-002"]}
+    - statement: You build a 2D browser game and want scenes, sprite handling, physics, and input in one framework.
+      evidence_ids:
+        - ev-002
+    - statement: You prefer writing game logic in TypeScript or JavaScript running in the browser without a native export.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "You need 3D rendering or a native desktop/console build as the primary target.", evidence_ids: ["ev-002"]}
-    - {statement: "Your project is a non-game web app where a UI framework fits better.", evidence_ids: ["ev-002"]}
+    - statement: You need 3D rendering or a native desktop/console build as the primary target.
+      evidence_ids:
+        - ev-002
+    - statement: Your project is a non-game web app where a UI framework fits better.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {statement: "Phaser is batteries-included for 2D web games, but it is browser-first and not a general 3D engine.", evidence_ids: ["ev-002"]}
+    - statement: Phaser is batteries-included for 2D web games, but it is browser-first and not a general 3D engine.
+      evidence_ids:
+        - ev-002
 relationships:
-  - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Vite serves and bundles Phaser applications with HMR during development.", evidence_ids: ["ev-002"]}
-  - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Phaser ships TypeScript definitions used by TypeScript game code.", evidence_ids: ["ev-002"]}
+  - target_id: tech:vite
+    relation: works_with
+    status: conditional
+    conditions: Vite serves and bundles Phaser applications with HMR during development.
+    evidence_ids:
+      - ev-002
+  - target_id: tech:typescript
+    relation: works_with
+    status: verified
+    conditions: Phaser ships TypeScript definitions used by TypeScript game code.
+    evidence_ids:
+      - ev-002
   - target_id: tech:eventemitter3
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
-  permissions_required: ["browser_dom_access"]
-  trust_notes: "Phaser runs game code in the browser: treat loaded assets and any HTML injection points as untrusted input and keep the npm package patched."
+  permissions_required:
+    - browser_dom_access
+  trust_notes: 'Phaser runs game code in the browser: treat loaded assets and any HTML injection points as untrusted input and keep the npm package patched.'
 evidence:
-  - {id: "ev-001", claim: "Phaser is distributed under the MIT License in the phaserjs/phaser repository on GitHub.", source_url: "https://github.com/phaserjs/phaser/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {id: "ev-002", claim: "Official Phaser documentation introduces installation, scenes, game objects, physics, and the Phaser 3 API for HTML5 games.", source_url: "https://phaser.io/oss/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim": "Official phaserjs/phaser package.json at tag v4.3.0 declares \"name\": \"phaser\", \"version\": \"4.3.0\" (no Latest marker captured; latest-stable not asserted).","source_url": "https://github.com/phaserjs/phaser/blob/v4.3.0/package.json","source_tier":"tier1_official_primary","version_scope":"4.3.0","observed_at": "2026-12-13"}
-  - {"id": "ev-004", "claim": "Official Phaser GitHub release v4.0.0 published 2026-04-10 confirms tracked major 4 released_at 2026-04-10.", "source_url": "https://github.com/phaserjs/phaser/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - {"id": "ev-005", "claim": "Official Phaser GitHub release v4.0.0 published 2026-04-10 confirms tracked major 4 released_at 2026-04-10.", "source_url": "https://github.com/phaserjs/phaser/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
+  - id: ev-001
+    claim: Phaser is distributed under the MIT License in the phaserjs/phaser repository on GitHub.
+    source_url: https://github.com/phaserjs/phaser/blob/HEAD/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Phaser documentation introduces installation, scenes, game objects, physics, and the Phaser 3 API for HTML5 games.
+    source_url: https://phaser.io/oss/docs
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: 'Official phaserjs/phaser package.json at tag v4.3.0 declares "name": "phaser", "version": "4.3.0" (no Latest marker captured; latest-stable not asserted).'
+    source_url: https://github.com/phaserjs/phaser/blob/v4.3.0/package.json
+    source_tier: tier1_official_primary
+    version_scope: 4.3.0
+    observed_at: '2026-12-13'
+  - id: ev-004
+    claim: Official Phaser GitHub release v4.0.0 published 2026-04-10 confirms tracked major 4 released_at 2026-04-10.
+    source_url: https://github.com/phaserjs/phaser/releases/tag/v4.0.0
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "phaser@4.3.0 (official phaserjs/phaser package.json at tag v4.3.0) depends on eventemitter3 ^5.0.4."
+    claim: phaser@4.3.0 (official phaserjs/phaser package.json at tag v4.3.0) depends on eventemitter3 ^5.0.4.
     source_url: https://github.com/phaserjs/phaser/blob/v4.3.0/package.json
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Phaser releases."
-  - "Phaser 4 availability and API changes per release were not pinned in this revision."
+  - Exact latest stable patch version was not verified in this revision; check the official Phaser releases.
+  - Phaser 4 availability and API changes per release were not pinned in this revision.
 spec:
-  package_ecosystem: "npm"
-  package_name: "phaser"
-  install_command: "npm install phaser"
-  module_formats: ["esm", "cjs"]
+  package_ecosystem: npm
+  package_name: phaser
+  install_command: npm install phaser
+  module_formats:
+    - esm
+    - cjs
 ---
 
 # Phaser

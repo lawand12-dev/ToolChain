@@ -1,152 +1,186 @@
 ---
-schema_version: "2.0.0"
-id: "tech:codag"
-record_revision: 2
-kind: "developer_tool"
-name: "Codag"
+schema_version: 2.0.0
+id: tech:codag
+record_revision: 3
+kind: developer_tool
+name: Codag
 aliases: []
-summary: "Local tool that cuts coding-agent costs by reducing large tool results (logs, tests, search) before the agent reads them, keeping exact bytes retrievable on your machine."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["cli-first", "local-first", "coding-agent", "mcp", "context-compression", "y-combinator"]
+summary: Local tool that cuts coding-agent costs by reducing large tool results (logs, tests, search) before the agent reads them, keeping exact bytes retrievable on your machine.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - cli-first
+  - local-first
+  - coding-agent
+  - mcp
+  - context-compression
+  - y-combinator
 maintainer:
-  name: "Codag Inc."
-  type: "company"
-  url: "https://codag.ai"
+  name: Codag Inc.
+  type: company
+  url: https://codag.ai
 links:
-  official_site: "https://codag.ai"
-  documentation: "https://codag.ai/docs.html"
-  repository: "https://github.com/codag-megalith/codag-sdk"
+  official_site: https://codag.ai
+  documentation: https://codag.ai/docs.html
+  repository: https://github.com/codag-megalith/codag-sdk
   changelog: null
-  pricing: "https://codag.ai/pricing.html"
+  pricing: https://codag.ai/pricing.html
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Priced per credit at $0.05/credit (log compaction ~100 MB/credit, ~$0.50/GB) after 10 free credits; Team is $499/month plus usage."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: Priced per credit at $0.05/credit (log compaction ~100 MB/credit, ~$0.50/GB) after 10 free credits; Team is $499/month plus usage.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Pay as you go"
+    - name: Pay as you go
       price_usd_month: 0
-      summary: "$0 to start with 10 free credits (~1 GB), then $0.05 per credit; packs ~1 GB/$0.50, ~10 GB/$5, ~50 GB/$25."
-    - name: "Team"
+      summary: $0 to start with 10 free credits (~1 GB), then $0.05 per credit; packs ~1 GB/$0.50, ~10 GB/$5, ~50 GB/$25.
+    - name: Team
       price_usd_month: 499
-      summary: "$499/month plus usage for 12,500 credits/month (~1.25 TB), overage at standard $0.50/GB, per-member attribution, 24h SLA."
-    - name: "Enterprise"
+      summary: $499/month plus usage for 12,500 credits/month (~1.25 TB), overage at standard $0.50/GB, per-member attribution, 24h SLA.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom annual contract with SSO/SAML, VPC peering, client version pinning, and custom SLAs."
-platforms: ["linux", "macos", "windows"]
-languages: ["TypeScript"]
+      summary: Custom annual contract with SSO/SAML, VPC peering, client version pinning, and custom SLAs.
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "One-command local setup attaches Claude Code/Codex via a per-user local service; model traffic goes through a local proxy straight to your provider."
+  note: One-command local setup attaches Claude Code/Codex via a per-user local service; model traffic goes through a local proxy straight to your provider.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Coding agents burn tokens reading huge test logs, search results, and file trees that mostly pass through unread value."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You use Claude Code or Codex and want reduction measured in credits with exact omitted bytes retrievable locally on demand."
-      evidence_ids: ["ev-001"]
+    - statement: Coding agents burn tokens reading huge test logs, search results, and file trees that mostly pass through unread value.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You use Claude Code or Codex and want reduction measured in credits with exact omitted bytes retrievable locally on demand.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your agents only produce small tool outputs, or outputs are mostly source/diffs/config that Codag passes through unchanged anyway."
-      evidence_ids: ["ev-001"]
-    - statement: "You cannot run a local per-user service/proxy in your agent environment."
-      evidence_ids: ["ev-001"]
+    - statement: Your agents only produce small tool outputs, or outputs are mostly source/diffs/config that Codag passes through unchanged anyway.
+      evidence_ids:
+        - ev-001
+    - statement: You cannot run a local per-user service/proxy in your agent environment.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Large token savings for cents of credits, traded against a local proxy in the agent loop and per-tool credit burn rates."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Large token savings for cents of credits, traded against a local proxy in the agent loop and per-tool credit burn rates.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:agent-relay
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:agentmail
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:agentweb
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:antinuous
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["workspace_filesystem", "agent_hooks", "outbound_network"]
-  trust_notes: "Eligible output is processed transiently and not retained; omitted bytes stay encrypted on your machine (7 days, 1 GiB cap) and billing uses contentless metrics only."
+  permissions_required:
+    - workspace_filesystem
+    - agent_hooks
+    - outbound_network
+  trust_notes: Eligible output is processed transiently and not retained; omitted bytes stay encrypted on your machine (7 days, 1 GiB cap) and billing uses contentless metrics only.
 evidence:
-  - id: "ev-001"
-    claim: "Official Codag site describes one-command setup attaching Claude Code/Codex, reducing large eligible tool results locally with exact retrieval, and failing open to original output."
-    source_url: "https://codag.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Codag site describes one-command setup attaching Claude Code/Codex, reducing large eligible tool results locally with exact retrieval, and failing open to original output.
+    source_url: https://codag.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists credits at $0.05 each (~100 MB per credit for log compaction), 10 free starter credits, Team at $499/month plus usage, and Enterprise custom."
-    source_url: "https://codag.ai/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists credits at $0.05 each (~100 MB per credit for log compaction), 10 free starter credits, Team at $499/month plus usage, and Enterprise custom.
+    source_url: https://codag.ai/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Codag (codag.ai) as a Summer 2026 company."
-    source_url: "https://www.ycombinator.com/companies/codag"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Codag (codag.ai) as a Summer 2026 company.
+    source_url: https://www.ycombinator.com/companies/codag
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Codag site describes one-command setup attaching Claude Code and Codex to reduce large eligible tool results locally."
-    source_url: "https://codag.ai"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Codag site describes one-command setup attaching Claude Code and Codex to reduce large eligible tool results locally.
+    source_url: https://codag.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Codag documentation describes reducing large eligible tool results locally with exact retrieval."
-    source_url: "https://codag.ai/docs.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Codag documentation describes reducing large eligible tool results locally with exact retrieval.
+    source_url: https://codag.ai/docs.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Codag pricing lists credits at $0.05 each, with 10 free starter credits and a Team plan at $499/month plus usage."
-    source_url: "https://codag.ai/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official Codag pricing lists credits at $0.05 each, with 10 free starter credits and a Team plan at $499/month plus usage.
+    source_url: https://codag.ai/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Y Combinator directory lists Codag as a Summer 2026 company."
-    source_url: "https://www.ycombinator.com/companies/codag"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official Y Combinator directory lists Codag as a Summer 2026 company.
+    source_url: https://www.ycombinator.com/companies/codag
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Codag pricing lists Enterprise pricing as custom."
-    source_url: "https://codag.ai/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Codag pricing lists Enterprise pricing as custom.
+    source_url: https://codag.ai/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact install package name/channels and the open-source components linked from codag.ai/open-source.html were not pinned here."
+  - Exact install package name/channels and the open-source components linked from codag.ai/open-source.html were not pinned here.
 spec:
-  interface: "cli"
-  install_methods: ["one-command setup (codag setup)"]
-  primary_workflows: ["reduce large tool results for agents", "retrieve exact omitted bytes locally", "codag savings/status reporting"]
-  config_files: ["CODAG_API_KEY environment variable for CI"]
+  interface: cli
+  install_methods:
+    - one-command setup (codag setup)
+  primary_workflows:
+    - reduce large tool results for agents
+    - retrieve exact omitted bytes locally
+    - codag savings/status reporting
+  config_files:
+    - CODAG_API_KEY environment variable for CI
   ci_integration: true
   offline_capable: false
   lsp_or_ide_support: false

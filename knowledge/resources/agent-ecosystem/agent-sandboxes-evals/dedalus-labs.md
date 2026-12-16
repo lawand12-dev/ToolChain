@@ -1,34 +1,44 @@
 ---
-schema_version: "2.0.0"
-id: "tech:dedalus-labs"
-record_revision: 1
-kind: "cloud_service"
-name: "Dedalus Labs"
-aliases: ["Dedalus Machines", "dedaluslabs.ai"]
-summary: "Persistent cloud computers for AI agents: isolated Linux VMs with fast boot, persistent storage, and scale-to-zero sleep for long-running agent work."
-primary_category: "agent-ecosystem"
-subcategory: "agent-sandboxes-evals"
-tags: ["managed-saas", "api-first", "sandbox", "mcp", "y-combinator"]
+schema_version: 2.0.0
+id: tech:dedalus-labs
+record_revision: 2
+kind: cloud_service
+name: Dedalus Labs
+aliases:
+  - Dedalus Machines
+  - dedaluslabs.ai
+summary: 'Persistent cloud computers for AI agents: isolated Linux VMs with fast boot, persistent storage, and scale-to-zero sleep for long-running agent work.'
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+  - managed-saas
+  - api-first
+  - sandbox
+  - mcp
+  - y-combinator
 maintainer:
-  name: "Dedalus Labs"
-  type: "company"
-  url: "https://www.dedaluslabs.ai"
+  name: Dedalus Labs
+  type: company
+  url: https://www.dedaluslabs.ai
 links:
-  official_site: "https://www.dedaluslabs.ai"
+  official_site: https://www.dedaluslabs.ai
   documentation: https://docs.dedaluslabs.ai/
   repository: null
   changelog: null
-  pricing: "https://www.dedaluslabs.ai/pricing"
+  pricing: https://www.dedaluslabs.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Usage-based per-second billing for awake CPU/memory with free sleep is described officially; current rates are not pinned in this entry."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  model: usage_based
+  summary: Usage-based per-second billing for awake CPU/memory with free sleep is described officially; current rates are not pinned in this entry.
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
     - name: Hobby
       price_usd_month: 0
@@ -39,92 +49,110 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Custom pricing; fleet-level infrastructure for teams. CPU, RAM, and storage limits are custom, with unlimited machines.
-platforms: ["cloud", "linux", "browser"]
-languages: ["Python"]
+platforms:
+  - cloud
+  - linux
+  - browser
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted persistent-computer platform rolls continuously; no pinned service version is recorded here."
+  note: Hosted persistent-computer platform rolls continuously; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "Agents need an isolated persistent computer where they can run software, keep files/state, and resume work across sessions."
-      evidence_ids: ["ev-001", "ev-003"]
-    - statement: "You want VM-level isolation with scale-to-zero/sleep instead of ephemeral containers that lose state between runs."
-      evidence_ids: ["ev-001"]
+    - statement: Agents need an isolated persistent computer where they can run software, keep files/state, and resume work across sessions.
+      evidence_ids:
+        - ev-001
+        - ev-003
+    - statement: You want VM-level isolation with scale-to-zero/sleep instead of ephemeral containers that lose state between runs.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Short-lived stateless code execution is enough and a cheaper ephemeral sandbox or container platform fits better."
-      evidence_ids: ["ev-001"]
-    - statement: "You must inspect current per-second rates, limits, and regions before committing budget and they are not verified here."
-      evidence_ids: ["ev-002"]
+    - statement: Short-lived stateless code execution is enough and a cheaper ephemeral sandbox or container platform fits better.
+      evidence_ids:
+        - ev-001
+    - statement: You must inspect current per-second rates, limits, and regions before committing budget and they are not verified here.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Persistent machines simplify long-running agents, traded against usage-based awake-time billing and a young hosted platform."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Persistent machines simplify long-running agents, traded against usage-based awake-time billing and a young hosted platform.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:e2b"
-    relation: "alternative_to"
+  - target_id: tech:e2b
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both give agents isolated execution; Dedalus emphasizes persistent computers with retained state, E2B emphasizes ephemeral code-interpreter sandboxes."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: Both give agents isolated execution; Dedalus emphasizes persistent computers with retained state, E2B emphasizes ephemeral code-interpreter sandboxes.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["dedalus_api_key", "outbound_https"]
-  trust_notes: "Treat machine contents as agent-accessible: scope API keys, avoid long-lived production secrets inside machines, and export important state before deprovisioning."
+  permissions_required:
+    - dedalus_api_key
+    - outbound_https
+  trust_notes: 'Treat machine contents as agent-accessible: scope API keys, avoid long-lived production secrets inside machines, and export important state before deprovisioning.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Dedalus Labs site describes Dedalus Machines as VMs with full Linux, persistent storage, VM-level isolation, scale to zero, free sleep, and instant wake for AI agents."
-    source_url: "https://www.dedaluslabs.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official Dedalus pricing page exists for Dedalus Machines; specific current per-second rates and tier prices are not pinned in this entry."
-    source_url: "https://www.dedaluslabs.ai/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Dedalus Labs site describes Dedalus Machines as VMs with full Linux, persistent storage, VM-level isolation, scale to zero, free sleep, and instant wake for AI agents.
+    source_url: https://www.dedaluslabs.ai
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official Dedalus pricing page exists for Dedalus Machines; specific current per-second rates and tier prices are not pinned in this entry.
+    source_url: https://www.dedaluslabs.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Dedalus Labs in Summer 2025 (S25) as persistent computers for AI agents with isolated machines, files, and state across sessions."
-    source_url: "https://www.ycombinator.com/companies/dedalus-labs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Dedalus Labs in Summer 2025 (S25) as persistent computers for AI agents with isolated machines, files, and state across sessions.
+    source_url: https://www.ycombinator.com/companies/dedalus-labs
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:dedalus-labs: links.documentation (source: https://docs.dedaluslabs.ai/).'
     source_url: https://docs.dedaluslabs.ai/
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:dedalus-labs: license.spdx (source: https://www.dedaluslabs.ai/pricing).'
     source_url: https://www.dedaluslabs.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Current per-second CPU/memory rates, plan tiers, machine limits, regions, and SDK package details were not pinned here; verify on dedaluslabs.ai/pricing."
+  - Current per-second CPU/memory rates, plan tiers, machine limits, regions, and SDK package details were not pinned here; verify on dedaluslabs.ai/pricing.
 spec:
-  service_model: "iaas"
+  service_model: iaas
   self_hostable: false
-  api_styles: ["REST API", "developer SDKs", "MCP-connected tooling"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - REST API
+    - developer SDKs
+    - MCP-connected tooling
+  auth_methods:
+    - api_key
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Machine files/state are cloud-managed; export data through official APIs/tools before deprovisioning a machine."
+  data_portability: Machine files/state are cloud-managed; export data through official APIs/tools before deprovisioning a machine.
 ---
 
 # Dedalus Labs

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ernie"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "ERNIE (Baidu)"
 aliases: ["ERNIE 4.5", "ERNIE-4.5"]
@@ -37,7 +37,7 @@ software_status:
   note: "ERNIE 4.5 open release (dense/MoE text and VL checkpoints on Hugging Face); pin one checkpoint and revision."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -65,6 +65,8 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Baidu publishes ERNIE-4.5 checkpoints on Hugging Face under an Apache-2.0 licence tag.", "source_url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Baidu Hugging Face organisation presents the ERNIE model family and its checkpoints.", "source_url": "https://huggingface.co/baidu", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "The Baidu models tab lists the organisation's models, including baidu/ERNIE-4.5-VL-28B-A3B-Thinking and baidu/ERNIE-4.5-VL-424B-A47B-PT checkpoints.", "source_url": "https://huggingface.co/baidu/models", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-16"}
+  - {"id": "ev-004", "claim": "The checkpoint README metadata tags license apache-2.0 and pipeline_tag image-text-to-text; its License section states the ERNIE 4.5 models are provided under the Apache License 2.0.", "source_url": "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT/blob/main/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-16"}
 unknowns:
   - "Context window 131072 is the ERNIE 4.5 model-card length confirmed for flagship checkpoints; confirm per checkpoint before relying on it."
   - "max_output_tokens is recorded as 8192, a conservative generation budget, not a reported architecture cap; verify per checkpoint."

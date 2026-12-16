@@ -1,116 +1,159 @@
 ---
-schema_version: "2.0.0"
-id: "tech:yazi"
-record_revision: 2
-kind: "developer_tool"
-name: "Yazi"
-aliases: ["yazi file manager"]
-summary: "Blazing-fast terminal file manager written in Rust with image previews, archive handling, and Lua plugins that replace directory listing in the shell."
-primary_category: "developer-tools"
-subcategory: "terminal-shells"
-tags: ["open-source", "terminal", "rust", "cli-first", "local-first", "cross-platform"]
+schema_version: 2.0.0
+id: tech:yazi
+record_revision: 3
+kind: developer_tool
+name: Yazi
+aliases:
+  - yazi file manager
+summary: Blazing-fast terminal file manager written in Rust with image previews, archive handling, and Lua plugins that replace directory listing in the shell.
+primary_category: developer-tools
+subcategory: terminal-shells
+tags:
+  - open-source
+  - terminal
+  - rust
+  - cli-first
+  - local-first
+  - cross-platform
 maintainer:
-  name: "sxyazi"
-  type: "individual"
-  url: "https://github.com/sxyazi"
+  name: sxyazi
+  type: individual
+  url: https://github.com/sxyazi
 external_ids:
-  github_repo: "sxyazi/yazi"
+  github_repo: sxyazi/yazi
 links:
-  official_site: "https://yazi-rs.github.io/"
-  documentation: "https://yazi-rs.github.io/docs/quick-start/"
-  repository: "https://github.com/sxyazi/yazi"
-  changelog: "https://github.com/sxyazi/yazi/releases"
+  official_site: https://yazi-rs.github.io/
+  documentation: https://yazi-rs.github.io/docs/quick-start/
+  repository: https://github.com/sxyazi/yazi
+  changelog: https://github.com/sxyazi/yazi/releases
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source file manager."
-  status: "verified"
-platforms: ["linux", "macos", "windows"]
-languages: ["Rust"]
+  model: open_source_free
+  summary: MIT-licensed open-source file manager.
+  status: verified
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Rust
 software_status:
-  state: "active"
-  note: "Async Rust file manager with preview panes, archive extraction, and a Lua plugin ecosystem for terminal browsing."
+  state: active
+  note: Async Rust file manager with preview panes, archive extraction, and a Lua plugin ecosystem for terminal browsing.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "26.9.1"
+  scheme: semver
+  latest_stable: 26.9.1
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2023-07-19"
+      released_at: '2023-07-19'
     - major: '25'
       status: unknown
-      released_at: "2025-02-07"
+      released_at: '2025-02-07'
     - major: '26'
       status: current
-      released_at: "2026-01-04"
+      released_at: '2026-01-04'
 fit:
   use_when:
-    - {statement: "You browse, preview, and manipulate files from the terminal faster with previews than with ls and less.", evidence_ids: ["ev-002"]}
-    - {statement: "You want archive previews, image previews, and batch operations in one keyboard-driven file manager.", evidence_ids: ["ev-002"]}
+    - statement: You browse, preview, and manipulate files from the terminal faster with previews than with ls and less.
+      evidence_ids:
+        - ev-002
+    - statement: You want archive previews, image previews, and batch operations in one keyboard-driven file manager.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "You need a GUI file manager or scripted file operations that belong in shell commands and CI.", evidence_ids: ["ev-002"]}
-    - {statement: "Your terminal lacks image-protocol support and you do not need previews.", evidence_ids: ["ev-002"]}
+    - statement: You need a GUI file manager or scripted file operations that belong in shell commands and CI.
+      evidence_ids:
+        - ev-002
+    - statement: Your terminal lacks image-protocol support and you do not need previews.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {statement: "Very fast preview-rich terminal browsing, traded against learning Yazi keybindings and Lua plugin configuration.", evidence_ids: ["ev-001", "ev-002"]}
+    - statement: Very fast preview-rich terminal browsing, traded against learning Yazi keybindings and Lua plugin configuration.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:fzf
     relation: integrates_with
     status: verified
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:ripgrep
     relation: integrates_with
     status: verified
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:zoxide
     relation: integrates_with
     status: verified
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-005
 security:
-  execution_model: "local_code"
-  permissions_required: ["filesystem_read", "filesystem_write", "terminal_shell"]
-  trust_notes: "Yazi plugins in Lua run with user privileges and previewers can execute helper tools; review plugins from dotfiles repos."
+  execution_model: local_code
+  permissions_required:
+    - filesystem_read
+    - filesystem_write
+    - terminal_shell
+  trust_notes: Yazi plugins in Lua run with user privileges and previewers can execute helper tools; review plugins from dotfiles repos.
 evidence:
-  - {id: "ev-001", claim: "The official sxyazi/yazi repository publishes Yazi under the MIT licence.", source_url: "https://github.com/sxyazi/yazi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {id: "ev-002", claim: "Official Yazi documentation covers installation, keybindings, configuration, plugins, and previews.", source_url: "https://yazi-rs.github.io/docs/quick-start/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {id: "ev-003", claim: "Official sxyazi/yazi release v26.9.1 confirms latest stable version 26.9.1.", source_url: "https://github.com/sxyazi/yazi/releases/tag/v26.9.1", source_tier: "tier1_official_primary", version_scope: "26.9.1", observed_at: "2026-12-15"}
-  - id: "ev-004"
-    claim: "Official sxyazi/yazi releases page publishes the Yazi release history used for tracked majors, including the 26.x line."
-    source_url: "https://github.com/sxyazi/yazi/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "26.x"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
-    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: The official sxyazi/yazi repository publishes Yazi under the MIT licence.
+    source_url: https://github.com/sxyazi/yazi
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Yazi documentation covers installation, keybindings, configuration, plugins, and previews.
+    source_url: https://yazi-rs.github.io/docs/quick-start/
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official sxyazi/yazi release v26.9.1 confirms latest stable version 26.9.1.
+    source_url: https://github.com/sxyazi/yazi/releases/tag/v26.9.1
+    source_tier: tier1_official_primary
+    version_scope: 26.9.1
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official sxyazi/yazi releases page publishes the Yazi release history used for tracked majors, including the 26.x line.
+    source_url: https://github.com/sxyazi/yazi/releases
+    source_tier: tier1_official_primary
+    version_scope: 26.x
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone.
+    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
-    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
-    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
+  - Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one.
 spec:
-  interface: "tui"
-  install_methods: ["homebrew", "apt", "dnf", "winget", "cargo", "binary_release"]
-  primary_workflows: ["file_browsing", "file_preview", "batch_file_operations"]
-  config_files: ["~/.config/yazi/yazi.toml", "~/.config/yazi/keymap.toml"]
+  interface: tui
+  install_methods:
+    - homebrew
+    - apt
+    - dnf
+    - winget
+    - cargo
+    - binary_release
+  primary_workflows:
+    - file_browsing
+    - file_preview
+    - batch_file_operations
+  config_files:
+    - ~/.config/yazi/yazi.toml
+    - ~/.config/yazi/keymap.toml
   ci_integration: false
   offline_capable: true
   lsp_or_ide_support: false

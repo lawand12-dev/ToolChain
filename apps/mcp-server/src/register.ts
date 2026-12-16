@@ -1241,7 +1241,7 @@ export function registerTools(
     "taxonomy",
     "toolchain://taxonomy",
     {
-      description: "Complete 9-category / 85-subcategory engineering taxonomy with live counts.",
+      description: "Complete 12-category / 112-subcategory engineering taxonomy with live counts.",
       mimeType: "application/json",
     },
     async (uri) => ({

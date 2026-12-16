@@ -1,34 +1,42 @@
 ---
-schema_version: "2.0.0"
-id: "tech:extend"
-record_revision: 1
-kind: "cloud_service"
-name: "Extend"
+schema_version: 2.0.0
+id: tech:extend
+record_revision: 2
+kind: cloud_service
+name: Extend
 aliases: []
-summary: "Document processing platform and API for parsing, extracting, splitting, and classifying complex documents with vision models."
-primary_category: "ai-ml"
-subcategory: "rag-retrieval"
-tags: ["managed-saas", "y-combinator", "rag", "api-first", "llm"]
+summary: Document processing platform and API for parsing, extracting, splitting, and classifying complex documents with vision models.
+primary_category: ai-ml
+subcategory: rag-retrieval
+tags:
+  - managed-saas
+  - y-combinator
+  - rag
+  - api-first
+  - llm
 maintainer:
-  name: "Extend"
-  type: "company"
-  url: "https://extend.ai"
+  name: Extend
+  type: company
+  url: https://extend.ai
 links:
-  official_site: "https://extend.ai"
+  official_site: https://extend.ai
   documentation: https://docs.extend.ai/
   repository: null
   changelog: null
-  pricing: "https://extend.ai/pricing"
+  pricing: https://extend.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
-pricing:
-  model: "usage_based"
-  summary: "Proprietary SaaS with a free self-serve pay-as-you-go option per the official pricing page; exact usage rates are not pinned here."
   status: unknown
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids:
+    - ev-001
+pricing:
+  model: usage_based
+  summary: Proprietary SaaS with a free self-serve pay-as-you-go option per the official pricing page; exact usage rates are not pinned here.
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
     - name: Pay As You Go
       price_usd_month: 0
@@ -39,91 +47,103 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Custom per-credit pricing for organizations operating at scale; includes BYOC or Hybrid deployments and custom agreements.
-platforms: ["cloud"]
+platforms:
+  - cloud
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned."
+  note: Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "You need production document pipelines - parse, extract, classify, split - with accuracy tooling, via a hosted API/platform."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You need production document pipelines - parse, extract, classify, split - with accuracy tooling, via a hosted API/platform.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "Documents cannot leave your infrastructure, or a local open-source parser already meets your accuracy needs at your volume."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Documents cannot leave your infrastructure, or a local open-source parser already meets your accuracy needs at your volume.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Unified document-processing stack traded against usage-based vendor cost and sending documents to a third-party service."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Unified document-processing stack traded against usage-based vendor cost and sending documents to a third-party service.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:unstructured"
-    relation: "alternative_to"
-    status: "verified"
-    evidence_ids: ["ev-001"]
+  - target_id: tech:unstructured
+    relation: alternative_to
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_token", "outbound_network"]
-  trust_notes: "Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service."
+  permissions_required:
+    - api_token
+    - outbound_network
+  trust_notes: 'Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Extend site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence."
-    source_url: "https://extend.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Extend site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence.
+    source_url: https://extend.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Proprietary SaaS with a free self-serve pay-as-you-go option per the official pricing page; exact usage rates are not pinned here."
-    source_url: "https://extend.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Y Combinator directory lists Extend as a Winter 2023 company."
-    source_url: "https://www.ycombinator.com/companies/extend"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Proprietary SaaS with a free self-serve pay-as-you-go option per the official pricing page; exact usage rates are not pinned here.
+    source_url: https://extend.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Y Combinator directory lists Extend as a Winter 2023 company.
+    source_url: https://www.ycombinator.com/companies/extend
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:extend: links.documentation (source: https://docs.extend.ai/).'
     source_url: https://docs.extend.ai/
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:extend: license.spdx (source: https://extend.ai/pricing).'
     source_url: https://extend.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:extend: pricing.tiers (source: https://www.extend.ai/pricing).'
     source_url: https://www.extend.ai/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Exact pay-as-you-go rates and free allowances are not pinned here; check the official pricing page."
-  - "Retention periods and compliance certifications are not verified in this entry."
+  - Exact pay-as-you-go rates and free allowances are not pinned here; check the official pricing page.
+  - Retention periods and compliance certifications are not verified in this entry.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST"]
-  auth_methods: ["api_token"]
+  api_styles:
+    - REST
+  auth_methods:
+    - api_token
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Free self-serve pay-as-you-go option per the official pricing page"
-  data_portability: "Extracted output is returned to your systems; pipeline definitions and fine-tuned models are vendor-hosted"
+  free_tier_limits: Free self-serve pay-as-you-go option per the official pricing page
+  data_portability: Extracted output is returned to your systems; pipeline definitions and fine-tuned models are vendor-hosted
 ---
 
 # Extend

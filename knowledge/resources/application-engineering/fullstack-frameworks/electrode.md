@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:electrode"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Electrode"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Electrode is in maintenance with low upstream activity; prefer it mainly when maintaining existing Electrode applications."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Electrode is distributed under the MIT License in the electrode-io/electrode repository.", source_url: "https://github.com/electrode-io/electrode", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Electrode site presents Electrode as a platform for building large React and Node web applications.", source_url: "https://www.electrode.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The repository README is headed 'Web Applications with node.js and React' and states Electrode was developed at Walmart, powering walmart.com eCommerce since 2017.", source_url: "https://github.com/electrode-io/electrode/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The repository CHANGELOG opens with a 3/20/2023 entry listing directly updated packages (e.g. @xarc/index-page 1.0.11 to 1.1.0).", source_url: "https://github.com/electrode-io/electrode/blob/master/CHANGELOG.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact latest stable Electrode version was not verified in this revision; check official Electrode releases."
   - "Exact current generator-electrode scaffolding flow was not pinned; follow the current Electrode documentation."

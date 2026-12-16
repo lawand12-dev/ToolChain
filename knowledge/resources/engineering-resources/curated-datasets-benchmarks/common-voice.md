@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:common-voice"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Common Voice (Mozilla)"
 aliases: ["Mozilla Common Voice", "Common Voice corpus"]
@@ -34,7 +34,7 @@ software_status:
   note: "Living multilingual speech corpus with periodic versioned releases; clip counts and validated hours are per-language and per-release."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mozilla Common Voice distributes crowd-sourced voice clip datasets with transcripts under the Creative Commons Zero (CC0-1.0) licence from commonvoice.mozilla.org.", source_url: "https://commonvoice.mozilla.org/", source_tier: "tier1_official_primary", version_scope: "current dataset releases", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Ardila et al. (arXiv:1912.06670) describe Common Voice as a massively multilingual speech corpus of crowd-sourced recordings with transcripts.", source_url: "https://arxiv.org/abs/1912.06670", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The Common Voice About page describes Common Voice as a publicly available voice dataset powered by volunteer contributors, crowdsourcing voices to donate and validate clips.", source_url: "https://commonvoice.mozilla.org/en/about", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The Languages page lists launched languages with recorded hours (e.g. English) and in-progress languages under community development.", source_url: "https://commonvoice.mozilla.org/en/languages", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact per-language clip counts, hours, and validated hours depend on the release version; cite the release and language pack used with any result."
   - "Optional speaker metadata (age, gender, accent) is contributed only by logged-in speakers; availability and consent scope vary by clip and were not pinned per-release here."

@@ -1,179 +1,213 @@
 ---
-schema_version: "2.0.0"
-id: "tech:onecli"
-record_revision: 2
-kind: "cloud_service"
-name: "OneCLI"
+schema_version: 2.0.0
+id: tech:onecli
+record_revision: 3
+kind: cloud_service
+name: OneCLI
 aliases: []
-summary: "Secret manager for AI agents: a vault plus outbound proxy that injects service credentials into sandbox requests so no API key ever enters an agent sandbox."
-primary_category: "infrastructure-ops"
-subcategory: "secrets-config"
-tags: ["managed-saas", "free-tier", "open-source", "self-hosted", "secrets", "y-combinator"]
+summary: 'Secret manager for AI agents: a vault plus outbound proxy that injects service credentials into sandbox requests so no API key ever enters an agent sandbox.'
+primary_category: infrastructure-ops
+subcategory: secrets-config
+tags:
+  - managed-saas
+  - free-tier
+  - open-source
+  - self-hosted
+  - secrets
+  - y-combinator
 maintainer:
-  name: "OneCLI"
-  type: "company"
-  url: "https://onecli.sh"
+  name: OneCLI
+  type: company
+  url: https://onecli.sh
 external_ids:
-  github_repo: "onecli/onecli"
+  github_repo: onecli/onecli
 links:
-  official_site: "https://onecli.sh"
-  documentation: "https://onecli.sh/docs"
-  repository: "https://github.com/onecli/onecli"
+  official_site: https://onecli.sh
+  documentation: https://onecli.sh/docs
+  repository: https://github.com/onecli/onecli
   changelog: null
-  pricing: "https://onecli.sh/pricing"
+  pricing: https://onecli.sh/pricing
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "freemium"
-  summary: "Credit-priced requests (1 credit per request, blocked requests and seats free on every plan); the vault/proxy is open source and free to self-host."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Credit-priced requests (1 credit per request, blocked requests and seats free on every plan); the vault/proxy is open source and free to self-host.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0/month; 5,000 credits/month, requests stop at the limit."
-    - name: "Developer"
+      summary: $0/month; 5,000 credits/month, requests stop at the limit.
+    - name: Developer
       price_usd_month: 20
-      summary: "$20/month; 50,000 credits/month, then $3 per 5,000 extra credits, automatic top-up."
-    - name: "Pro"
+      summary: $20/month; 50,000 credits/month, then $3 per 5,000 extra credits, automatic top-up.
+    - name: Pro
       price_usd_month: 90
-      summary: "$90/month; 250,000 credits/month, then $2 per 5,000 extra credits, automatic top-up."
-    - name: "Enterprise"
+      summary: $90/month; 250,000 credits/month, then $2 per 5,000 extra credits, automatic top-up.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom volume pricing, SSO and a contract."
-platforms: ["cloud", "linux", "macos", "windows"]
+      summary: Custom volume pricing, SSO and a contract.
+platforms:
+  - cloud
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted vault rolls continuously; vault and proxy are Apache-2.0 open source on GitHub and free to run on your own servers."
+  note: Hosted vault rolls continuously; vault and proxy are Apache-2.0 open source on GitHub and free to run on your own servers.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 3.4.0
   lts: null
-  tracked_majors: [{major: "3", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Coding agents run in sandboxes (E2B, Daytona, Docker, any Linux) and need GitHub/Stripe/Anthropic-style keys without copying secrets into every sandbox."
-      evidence_ids: ["ev-001"]
-    - statement: "You want one CLI grant (`onecli grant`) instead of exporting GITHUB_TOKEN-style variables before each agent run."
-      evidence_ids: ["ev-001"]
+    - statement: Coding agents run in sandboxes (E2B, Daytona, Docker, any Linux) and need GitHub/Stripe/Anthropic-style keys without copying secrets into every sandbox.
+      evidence_ids:
+        - ev-001
+    - statement: You want one CLI grant (`onecli grant`) instead of exporting GITHUB_TOKEN-style variables before each agent run.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your agents run in trusted local environments where plain environment variables are already acceptable and centrally logged."
-      evidence_ids: ["ev-001"]
-    - statement: "You need SSO-gated vault access on a self-serve plan; SSO is Enterprise-only on hosted pricing."
-      evidence_ids: ["ev-001"]
+    - statement: Your agents run in trusted local environments where plain environment variables are already acceptable and centrally logged.
+      evidence_ids:
+        - ev-001
+    - statement: You need SSO-gated vault access on a self-serve plan; SSO is Enterprise-only on hosted pricing.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "One vault plus policy-checked proxy injection for many sandboxes, traded against per-request credit pricing on hosted plans (self-hosting is Apache-2.0 free)."
-      evidence_ids: ["ev-002"]
+    - statement: One vault plus policy-checked proxy injection for many sandboxes, traded against per-request credit pricing on hosted plans (self-hosting is Apache-2.0 free).
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:posthog
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:supabase
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:unsloth
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:archil
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:assistant-ui
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["vault_credentials", "outbound_proxy", "secrets_from_connected_vaults"]
-  trust_notes: "Keys stay in the vault and are added by the proxy on the way out, with policy checked and calls logged per the homepage; grant only the services each sandbox needs, review proxy logs, and prefer self-hosting where credential custody must stay in-house."
+  permissions_required:
+    - vault_credentials
+    - outbound_proxy
+    - secrets_from_connected_vaults
+  trust_notes: Keys stay in the vault and are added by the proxy on the way out, with policy checked and calls logged per the homepage; grant only the services each sandbox needs, review proxy logs, and prefer self-hosting where credential custody must stay in-house.
 evidence:
-  - id: "ev-001"
-    claim: "Official OneCLI site describes a vault and proxy that add keys to outbound requests so no key enters a sandbox, with one-command grants for agents; it states backing by Y Combinator and SOC 2 Type II."
-    source_url: "https://onecli.sh"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official OneCLI site describes a vault and proxy that add keys to outbound requests so no key enters a sandbox, with one-command grants for agents; it states backing by Y Combinator and SOC 2 Type II.
+    source_url: https://onecli.sh
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free $0 (5,000 credits/month), Developer $20 (50,000), Pro $90 (250,000), and Enterprise custom, with blocked requests and seats free."
-    source_url: "https://onecli.sh/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free $0 (5,000 credits/month), Developer $20 (50,000), Pro $90 (250,000), and Enterprise custom, with blocked requests and seats free.
+    source_url: https://onecli.sh/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists OneCLI (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/onecli"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists OneCLI (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/onecli
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "GitHub LICENSE for onecli/onecli is the Apache License 2.0 text (fetched from the repository LICENSE file, 2026-12-12)."
-    source_url: "https://raw.githubusercontent.com/onecli/onecli/main/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: GitHub LICENSE for onecli/onecli is the Apache License 2.0 text (fetched from the repository LICENSE file, 2026-12-12).
+    source_url: https://raw.githubusercontent.com/onecli/onecli/main/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official OneCLI site describes a vault and proxy that add keys to outbound requests so no key enters a sandbox."
-    source_url: "https://onecli.sh"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official OneCLI site describes a vault and proxy that add keys to outbound requests so no key enters a sandbox.
+    source_url: https://onecli.sh
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official OneCLI pricing page lists Free, Developer, Pro, and Enterprise plans with monthly credits."
-    source_url: "https://onecli.sh/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official OneCLI pricing page lists Free, Developer, Pro, and Enterprise plans with monthly credits.
+    source_url: https://onecli.sh/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official onecli/onecli LICENSE file states Apache License Version 2.0 terms."
-    source_url: "https://raw.githubusercontent.com/onecli/onecli/HEAD/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official onecli/onecli LICENSE file states Apache License Version 2.0 terms.
+    source_url: https://raw.githubusercontent.com/onecli/onecli/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official onecli/onecli repository contains the OneCLI agent secrets vault and proxy."
-    source_url: "https://github.com/onecli/onecli"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official onecli/onecli repository contains the OneCLI agent secrets vault and proxy.
+    source_url: https://github.com/onecli/onecli
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official OneCLI site describes one-command grants that let agents use credentials without seeing keys."
-    source_url: "https://onecli.sh"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official OneCLI site describes one-command grants that let agents use credentials without seeing keys.
+    source_url: https://onecli.sh
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official onecli/onecli release v3.4.0 confirms OneCLI version 3.4.0."
-    source_url: "https://github.com/onecli/onecli/releases/tag/v3.4.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "3.4.0"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official onecli/onecli release v3.4.0 confirms OneCLI version 3.4.0.
+    source_url: https://github.com/onecli/onecli/releases/tag/v3.4.0
+    source_tier: tier1_official_primary
+    version_scope: 3.4.0
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact proxy protocol/policy-rule surface and vault integrations beyond the homepage list were not pinned here; check official docs before routing production credentials."
-  - "SOC 2 Type II is stated on the homepage; the underlying report itself was not inspected for this record."
+  - Exact proxy protocol/policy-rule surface and vault integrations beyond the homepage list were not pinned here; check official docs before routing production credentials.
+  - SOC 2 Type II is stated on the homepage; the underlying report itself was not inspected for this record.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["credential-injecting outbound proxy", "CLI (`onecli grant`)", "hosted vault"]
-  auth_methods: ["account_login", "sso"]
+  api_styles:
+    - credential-injecting outbound proxy
+    - CLI (`onecli grant`)
+    - hosted vault
+  auth_methods:
+    - account_login
+    - sso
   regions_summary: null
-  compliance_certifications: ["SOC 2 Type II (stated on official homepage)"]
+  compliance_certifications:
+    - SOC 2 Type II (stated on official homepage)
   sla_uptime: null
-  free_tier_limits: "Free: 5,000 credits/month, requests stop at limit; self-hosted Apache-2.0 is free (per pricing page)."
-  data_portability: "Vault/proxy are Apache-2.0 on GitHub, so credentials and policy can move to a self-hosted deployment; hosted credit/log state is OneCLI-managed."
+  free_tier_limits: 'Free: 5,000 credits/month, requests stop at limit; self-hosted Apache-2.0 is free (per pricing page).'
+  data_portability: Vault/proxy are Apache-2.0 on GitHub, so credentials and policy can move to a self-hosted deployment; hosted credit/log state is OneCLI-managed.
 ---
 
 # OneCLI

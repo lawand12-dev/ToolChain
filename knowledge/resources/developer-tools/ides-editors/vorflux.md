@@ -1,158 +1,152 @@
 ---
-schema_version: "2.0.0"
-id: "tech:vorflux"
-record_revision: 2
-kind: "cloud_service"
-name: "Vorflux"
+schema_version: 2.0.0
+id: tech:vorflux
+record_revision: 3
+kind: cloud_service
+name: Vorflux
 aliases: []
-summary: "Cloud coding-agent platform: AutoBots in Slack own ongoing responsibilities on your repos, each session runs on its own cloud machine, plus risk-scored PR reviews and scheduled/event-triggered sessions across desktop, web, and mobile."
-primary_category: "developer-tools"
-subcategory: "ides-editors"
-tags: ["managed-saas", "coding-agent", "api-first", "y-combinator"]
+summary: 'Cloud coding-agent platform: AutoBots in Slack own ongoing responsibilities on your repos, each session runs on its own cloud machine, plus risk-scored PR reviews and scheduled/event-triggered sessions across desktop, web, and mobile.'
+primary_category: developer-tools
+subcategory: ides-editors
+tags:
+  - managed-saas
+  - coding-agent
+  - api-first
+  - y-combinator
 maintainer:
-  name: "Vorflux"
-  type: "company"
-  url: "https://vorflux.com"
+  name: Vorflux
+  type: company
+  url: https://vorflux.com
 links:
-  official_site: "https://vorflux.com"
-  documentation: "https://vorflux.com/docs"
+  official_site: https://vorflux.com
+  documentation: https://vorflux.com/docs
   repository: null
   changelog: null
-  pricing: "https://vorflux.com/pricing"
+  pricing: https://vorflux.com/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Pay only for machine hours plus model tokens from prepaid credits (BYO keys, Vorflux tokens at cost, or your Claude/Codex plan): machines $0.2117-$3.3868/hr by size (Large 8 vCPU/32 GiB $0.8468/hr); starts with $70 free credits."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: 'Pay only for machine hours plus model tokens from prepaid credits (BYO keys, Vorflux tokens at cost, or your Claude/Codex plan): machines $0.2117-$3.3868/hr by size (Large 8 vCPU/32 GiB $0.8468/hr); starts with $70 free credits.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
     - name: Usage
       price_usd_month: null
       summary: 'Pay only for what you use: model tokens at cost with no platform fee (launch offer), plus per-session machine active-hours pricing ($60.97/month example); starts with $70 free credits.'
-platforms: ["linux", "macos", "windows", "cloud"]
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You want agents to own recurring responsibilities (planned, designed, built, tested, reviewed on cloud machines) and surface PRs/decisions in Slack/desktop instead of interactive prompting."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You want agents to own recurring responsibilities (planned, designed, built, tested, reviewed on cloud machines) and surface PRs/decisions in Slack/desktop instead of interactive prompting.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You require a local-only IDE agent with no cloud execution of your repos, or fixed seat pricing instead of metered machine/token usage."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You require a local-only IDE agent with no cloud execution of your repos, or fixed seat pricing instead of metered machine/token usage.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Autonomous cloud sessions with memory/context carried across runs traded against hourly machine billing (auto-stop after 4h idle) plus token costs depending on billing mode."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Autonomous cloud sessions with memory/context carried across runs traded against hourly machine billing (auto-stop after 4h idle) plus token costs depending on billing mode.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:caution
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["outbound_https"]
+  permissions_required:
+    - outbound_https
   trust_notes: null
 evidence:
-  - id: "ev-001"
-    claim: "Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes."
-    source_url: "https://vorflux.com"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes.
+    source_url: https://vorflux.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start."
-    source_url: "https://vorflux.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: 'Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start.'
+    source_url: https://vorflux.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official Y Combinator directory page lists Vorflux in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/vorflux"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists Vorflux in the Fall 2026 batch.
+    source_url: https://www.ycombinator.com/companies/vorflux
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes."
-    source_url: "https://vorflux.com"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start."
-    source_url: "https://vorflux.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Y Combinator directory page lists Vorflux in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/vorflux"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes."
-    source_url: "https://vorflux.com"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start."
-    source_url: "https://vorflux.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official Y Combinator directory page lists Vorflux in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/vorflux"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Proprietary service license terms were not pinned here."
-  - "Token prices per model change; the pricing page rate table is the source to re-check."
+  - Proprietary service license terms were not pinned here.
+  - Token prices per model change; the pricing page rate table is the source to re-check.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST API", "desktop app", "Slack integration"]
-  auth_methods: ["oauth2", "api_key"]
+  api_styles:
+    - REST API
+    - desktop app
+    - Slack integration
+  auth_methods:
+    - oauth2
+    - api_key
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "$70 in free credits at signup (teams start with $200 per pricing page)"
-  data_portability: "Repos stay in your Git provider; sessions run on Vorflux cloud machines"
+  free_tier_limits: $70 in free credits at signup (teams start with $200 per pricing page)
+  data_portability: Repos stay in your Git provider; sessions run on Vorflux cloud machines
 ---
 
 # Vorflux

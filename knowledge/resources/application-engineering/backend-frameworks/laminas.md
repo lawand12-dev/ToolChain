@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:laminas"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Laminas"
 aliases: ["Laminas Project", "Laminas MVC"]
@@ -29,7 +29,7 @@ software_status:
   note: "Laminas is the continuation of Zend Framework; adopt current Laminas components and MVC packages."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Laminas is distributed under the BSD 3-Clause License in the laminas/laminas repository on GitHub.", source_url: "https://github.com/laminas/laminas", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Laminas documentation covers MVC, routing, controllers, forms, filters/validation, caching, and PSR components.", source_url: "https://docs.laminas.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The Components documentation index presents 'Components for Enterprise Applications' and lists component packages such as laminas-eventmanager and laminas-hydrator.", source_url: "https://docs.laminas.dev/components/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The MVC documentation page is headed 'MVC for Enterprise Applications' and notes the laminas-mvc components are feature-complete, in security-only maintenance mode.", source_url: "https://docs.laminas.dev/mvc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact latest stable Laminas component versions were not verified in this revision; check the official Laminas releases."
   - "Exact PHP version floor for the adopted Laminas components was not pinned in this revision."

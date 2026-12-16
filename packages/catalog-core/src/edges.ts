@@ -71,7 +71,8 @@ export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogReco
         version_constraint: edge.target_version_range ?? edge.source_version_range ?? null,
         conditions: edge.conditions ?? null,
         status: edge.status,
-        evidence_ids: [...(edge.evidence_ids ?? [])],
+        // Source-local evidence IDs live on `source.evidence[]`, not `target.evidence[]`.
+        evidence_ids: [],
       };
       additions.set(target.id, [...pendingOnTarget, reversed]);
     }

@@ -1,165 +1,163 @@
 ---
-schema_version: "2.0.0"
-id: "tech:routerplus"
-record_revision: 2
-kind: "cloud_service"
-name: "RouterPlus"
+schema_version: 2.0.0
+id: tech:routerplus
+record_revision: 3
+kind: cloud_service
+name: RouterPlus
 aliases: []
-summary: "LLM gateway giving one API key and prepaid balance access to many providers' models over OpenAI- and Anthropic-compatible APIs at listed per-token prices with no markup."
-primary_category: "ai-ml"
-subcategory: "model-providers"
-tags: ["managed-saas", "api-first", "llm-api", "llm", "routing", "y-combinator"]
+summary: LLM gateway giving one API key and prepaid balance access to many providers' models over OpenAI- and Anthropic-compatible APIs at listed per-token prices with no markup.
+primary_category: ai-ml
+subcategory: model-providers
+tags:
+  - managed-saas
+  - api-first
+  - llm-api
+  - llm
+  - routing
+  - y-combinator
 maintainer:
-  name: "RouterPlus"
-  type: "company"
-  url: "https://routerplus.com"
+  name: RouterPlus
+  type: company
+  url: https://routerplus.com
 links:
-  official_site: "https://routerplus.com"
-  documentation: "https://app.routerplus.com/docs"
+  official_site: https://routerplus.com
+  documentation: https://app.routerplus.com/docs
   repository: null
   changelog: null
-  pricing: "https://app.routerplus.com/docs/pricing"
+  pricing: https://app.routerplus.com/docs/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Prepaid credits (purchases start at $10) billed at each provider's listed per-token/per-unit price with no RouterPlus markup; signup grants no free credit, and the first $100 of purchases is matched."
-  status: "verified"
-  evidence_ids: ["ev-003"]
+  model: usage_based
+  summary: Prepaid credits (purchases start at $10) billed at each provider's listed per-token/per-unit price with no RouterPlus markup; signup grants no free credit, and the first $100 of purchases is matched.
+  status: verified
+  evidence_ids:
+    - ev-003
   tiers:
     - name: Usage
       price_usd_month: null
       summary: 'Pass-through billing: you pay the provider''s published per-token price (USD per million tokens) per model; RouterPlus adds no per-token markup and no fee line.'
-platforms: ["cloud"]
-languages: ["Python"]
+platforms:
+  - cloud
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Gateway rolls continuously; docs state signup alone adds no credit, purchases start at $10, and first $100 in credit purchases is matched dollar-for-dollar (max $100/account)."
+  note: Gateway rolls continuously; docs state signup alone adds no credit, purchases start at $10, and first $100 in credit purchases is matched dollar-for-dollar (max $100/account).
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You want one key/balance across OpenAI, Anthropic, and other providers, callable from either OpenAI-format or Anthropic-format SDKs without rewriting calls per provider."
-      evidence_ids: ["ev-001"]
-    - statement: "You need pre-output failover, per-request cost in usage.cost, spend caps, and an audit trail per attempt (GET /v1/generation)."
-      evidence_ids: ["ev-001"]
+    - statement: You want one key/balance across OpenAI, Anthropic, and other providers, callable from either OpenAI-format or Anthropic-format SDKs without rewriting calls per provider.
+      evidence_ids:
+        - ev-001
+    - statement: You need pre-output failover, per-request cost in usage.cost, spend caps, and an audit trail per attempt (GET /v1/generation).
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You require zero vendor transit/logging of prompt content and cannot use BYOK/dedicated endpoints or direct provider contracts."
-      evidence_ids: ["ev-001"]
-    - statement: "You only call one provider/model, so a gateway adds a hop without routing or failover benefit."
-      evidence_ids: ["ev-001"]
+    - statement: You require zero vendor transit/logging of prompt content and cannot use BYOK/dedicated endpoints or direct provider contracts.
+      evidence_ids:
+        - ev-001
+    - statement: You only call one provider/model, so a gateway adds a hop without routing or failover benefit.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "One prepaid balance, dual API surfaces, and no-markup listed prices, traded against gateway transit/retention of request content and per-token catalog price churn."
-      evidence_ids: ["ev-003"]
-    - statement: "Pre-output failover to another provider, traded against paying for failed attempts that occur before your answer starts (included in usage.cost per docs)."
-      evidence_ids: ["ev-003"]
+    - statement: One prepaid balance, dual API surfaces, and no-markup listed prices, traded against gateway transit/retention of request content and per-token catalog price churn.
+      evidence_ids:
+        - ev-003
+    - statement: Pre-output failover to another provider, traded against paying for failed attempts that occur before your answer starts (included in usage.cost per docs).
+      evidence_ids:
+        - ev-003
 relationships:
   - target_id: tech:posthog
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:supabase
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:unsloth
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:archil
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:assistant-ui
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-003
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_key", "prepaid_balance", "outbound_https"]
-  trust_notes: "Prompts transit RouterPlus and (for non-dedicated endpoints) request content is kept up to 30 days for debugging per the overview docs; use BYOK/dedicated endpoints and spend caps for sensitive traffic, and treat the single API key as a multi-provider master credential."
+  permissions_required:
+    - api_key
+    - prepaid_balance
+    - outbound_https
+  trust_notes: Prompts transit RouterPlus and (for non-dedicated endpoints) request content is kept up to 30 days for debugging per the overview docs; use BYOK/dedicated endpoints and spend caps for sensitive traffic, and treat the single API key as a multi-provider master credential.
 evidence:
-  - id: "ev-001"
-    claim: "Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response."
-    source_url: "https://app.routerplus.com/docs"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response.'
+    source_url: https://app.routerplus.com/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD."
-    source_url: "https://app.routerplus.com/docs/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD.
+    source_url: https://app.routerplus.com/docs/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official YC page lists RouterPlus (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/routerplus"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official YC page lists RouterPlus (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/routerplus
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response."
-    source_url: "https://app.routerplus.com/docs"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD."
-    source_url: "https://app.routerplus.com/docs/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official YC page lists RouterPlus (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/routerplus"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response."
-    source_url: "https://app.routerplus.com/docs"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD."
-    source_url: "https://app.routerplus.com/docs/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official YC page lists RouterPlus (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/routerplus"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model."
-  - "Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model.
+  - Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["OpenAI-compatible REST (chat/responses/images/video)", "Anthropic-compatible REST (messages)", "streaming", "server tools"]
-  auth_methods: ["api_key", "byok", "bedrock_identity"]
+  api_styles:
+    - OpenAI-compatible REST (chat/responses/images/video)
+    - Anthropic-compatible REST (messages)
+    - streaming
+    - server tools
+  auth_methods:
+    - api_key
+    - byok
+    - bedrock_identity
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "OpenAI/Anthropic SDK compatibility makes exit a base-URL/key change; prepaid balance, routing policies, and request logs are RouterPlus-managed."
+  data_portability: OpenAI/Anthropic SDK compatibility makes exit a base-URL/key change; prepaid balance, routing policies, and request logs are RouterPlus-managed.
 ---
 
 # RouterPlus

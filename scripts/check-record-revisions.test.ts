@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseNameStatus, parseRevision } from "./check-record-revisions.js";
+import { isResourceRecordPath, parseNameStatus, parseRevision } from "./check-record-revisions.js";
 
 describe("parseRevision", () => {
   it("parses a plain revision", () => {
@@ -38,5 +38,16 @@ describe("parseNameStatus", () => {
 
   it("returns empty for empty output", () => {
     expect(parseNameStatus("")).toEqual([]);
+  });
+});
+
+describe("isResourceRecordPath", () => {
+  it("accepts resource markdown records and excludes generated README indexes", () => {
+    expect(isResourceRecordPath("knowledge/resources/ai-ml/agent-frameworks/langgraph.md")).toBe(
+      true,
+    );
+    expect(isResourceRecordPath("knowledge/resources/product-collaboration/README.md")).toBe(false);
+    expect(isResourceRecordPath("knowledge/resources/README.md")).toBe(false);
+    expect(isResourceRecordPath("knowledge/resources/ai-ml/notes.txt")).toBe(false);
   });
 });

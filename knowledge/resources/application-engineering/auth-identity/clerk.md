@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:clerk
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Clerk
 aliases:
@@ -23,7 +23,7 @@ maintainer:
 external_ids:
   context7_id: /clerk/javascript
   github_repo: clerk/javascript
-  npm_package: "@clerk/nextjs"
+  npm_package: '@clerk/nextjs'
   purl: pkg:npm/%40clerk/nextjs
 links:
   official_site: https://clerk.com
@@ -77,7 +77,10 @@ verification:
 versions:
   scheme: semver
   latest_stable: 7.10.11
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-03-03"}]
+  tracked_majors:
+    - major: '7'
+      status: current
+      released_at: '2026-03-03'
   lts: null
 fit:
   use_when:
@@ -109,7 +112,7 @@ relationships:
       - ev-001
   - target_id: tech:nextjs
     relation: integrates_with
-    source_version_range: ">=7"
+    source_version_range: '>=7'
     target_version_range: null
     conditions: Official @clerk/nextjs middleware and Server Component helpers.
     status: verified
@@ -137,39 +140,33 @@ evidence:
     source_url: https://clerk.com/docs
     source_tier: tier1_official_primary
     version_scope: 7.x
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: Clerk pricing page details free MAU limits and paid per-MAU / enterprise tiers.
     source_url: https://clerk.com/pricing
     source_tier: tier1_official_primary
     version_scope: all
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-003
     claim: Official changelog or releases page for Clerk lists versioned releases and changes.
     source_url: https://clerk.com/changelog
     source_tier: tier1_official_primary
     version_scope: 7.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official site for Clerk describes the product, its features, and intended use.
     source_url: https://clerk.com
     source_tier: tier1_official_primary
     version_scope: 7.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-005
     claim: Official Clerk pricing page lists Hobby free, Pro at $20 per month billed annually, Business at $250, and custom Enterprise.
     source_url: https://clerk.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Official clerk/javascript GitHub release @clerk/nextjs@7.0.0 published 2026-03-03 confirms tracked major 7 released_at 2026-03-03."
-    source_url: https://github.com/clerk/javascript/releases/tag/%40clerk%2Fnextjs%407.0.0
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: ev-007
-    claim: "Official clerk/javascript GitHub release @clerk/nextjs@7.0.0 published 2026-03-03 confirms tracked major 7 released_at 2026-03-03."
+    claim: Official clerk/javascript GitHub release @clerk/nextjs@7.0.0 published 2026-03-03 confirms tracked major 7 released_at 2026-03-03.
     source_url: https://github.com/clerk/javascript/releases/tag/%40clerk%2Fnextjs%407.0.0
     source_tier: tier1_official_primary
     version_scope: null

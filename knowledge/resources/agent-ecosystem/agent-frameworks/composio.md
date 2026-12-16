@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:composio
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Composio
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: SDK plus hosted integration platform; exact hosted pricing and tool catalogue size were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -110,6 +110,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: Repository README describes Composio as giving AI agents 2000+ pre-authenticated toolkits, per-user sessions, authentication, triggers, and a sandbox.
+  source_url: https://github.com/ComposioHQ/composio/blob/main/README.md
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
+- id: ev-004
+  claim: Quickstart documentation describes building an agent that chooses Composio tools at runtime, connecting apps via Connect Link, and using COMPOSIO_API_KEY.
+  source_url: https://docs.composio.dev/docs/quickstart
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted platform pricing, plan limits, and current tool counts were not pinned here.

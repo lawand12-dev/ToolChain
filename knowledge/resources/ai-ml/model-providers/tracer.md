@@ -1,163 +1,187 @@
 ---
-schema_version: "2.0.0"
-id: "tech:tracer"
-record_revision: 2
-kind: "cloud_service"
-name: "Tracer"
-aliases: ["Tracer ML", "TRACER Research Lab"]
-summary: "YC-backed AI research lab releasing open-weight models and systems — PIIX-560m for masking personal data/secrets, TRACER OSS surrogate routing, and Echo model composition."
-primary_category: "ai-ml"
-subcategory: "model-providers"
-tags: ["open-source", "open-weights", "llm-api", "y-combinator"]
+schema_version: 2.0.0
+id: tech:tracer
+record_revision: 3
+kind: cloud_service
+name: Tracer
+aliases:
+  - Tracer ML
+  - TRACER Research Lab
+summary: YC-backed AI research lab releasing open-weight models and systems — PIIX-560m for masking personal data/secrets, TRACER OSS surrogate routing, and Echo model composition.
+primary_category: ai-ml
+subcategory: model-providers
+tags:
+  - open-source
+  - open-weights
+  - llm-api
+  - y-combinator
 maintainer:
-  name: "Tracer"
-  type: "company"
-  url: "https://tracerml.ai"
+  name: Tracer
+  type: company
+  url: https://tracerml.ai
 external_ids:
-  github_repo: "adrida/tracer"
+  github_repo: adrida/tracer
 links:
-  official_site: "https://tracerml.ai"
+  official_site: https://tracerml.ai
   documentation: https://app.tracerml.ai/docs
-  repository: "https://github.com/adrida/tracer"
+  repository: https://github.com/adrida/tracer
   changelog: null
-  pricing: "https://tracerml.ai/research/pricing-capability"
+  pricing: https://tracerml.ai/research/pricing-capability
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "open_source_free"
-  summary: "Tracer releases open code (MIT-licensed adrida/tracer) and open-weight models per tracerml.ai; no hosted pricing page exists (tracerml.ai/pricing returns 404)."
-  status: "unknown"
-  evidence_ids: ["ev-002","ev-012"]
+  model: open_source_free
+  summary: Tracer releases open code (MIT-licensed adrida/tracer) and open-weight models per tracerml.ai; no hosted pricing page exists (tracerml.ai/pricing returns 404).
+  status: unknown
+  evidence_ids:
+    - ev-002
+    - ev-012
   tiers:
     - name: Free
       price_usd_month: 0
       summary: MIT-licensed repository and open-weight model releases; hosted service pricing not published on pages checked.
-platforms: ["cloud"]
+platforms:
+  - cloud
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Research lab: hosted experiments at app.tracerml.ai plus open-weight releases; TRACER OSS repository is MIT-licensed (LICENSE fetched)."
+  note: 'Research lab: hosted experiments at app.tracerml.ai plus open-weight releases; TRACER OSS repository is MIT-licensed (LICENSE fetched).'
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 0.3.0
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You need to find and mask personal data and secrets in documents (25 kinds, sensitivity 0-8) with an open-weight model you can fine-tune on your own labelled documents."
-      evidence_ids: ["ev-001"]
-    - statement: "You are evaluating surrogate-model routing (TRACER OSS) or model composition (Echo) research directions from a public lab."
-      evidence_ids: ["ev-001"]
+    - statement: You need to find and mask personal data and secrets in documents (25 kinds, sensitivity 0-8) with an open-weight model you can fine-tune on your own labelled documents.
+      evidence_ids:
+        - ev-001
+    - statement: You are evaluating surrogate-model routing (TRACER OSS) or model composition (Echo) research directions from a public lab.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You need a conventional multi-provider LLM gateway with published per-token pricing; Tracer's fetched pages publish research, not gateway price tiers."
-      evidence_ids: ["ev-001"]
-    - statement: "You cannot validate PII-masking recall/precision on your own text — published figures (96.54% spans fully hidden at recall 8) come from Tracer's benchmarks."
-      evidence_ids: ["ev-001"]
+    - statement: You need a conventional multi-provider LLM gateway with published per-token pricing; Tracer's fetched pages publish research, not gateway price tiers.
+      evidence_ids:
+        - ev-001
+    - statement: You cannot validate PII-masking recall/precision on your own text — published figures (96.54% spans fully hidden at recall 8) come from Tracer's benchmarks.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Open-weight, fine-tunable PII masking and published research systems, traded against research-stage hosted access with no pinned product pricing or API contract here."
-      evidence_ids: ["ev-002"]
+    - statement: Open-weight, fine-tunable PII masking and published research systems, traded against research-stage hosted access with no pinned product pricing or API contract here.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:posthog
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:supabase
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:unsloth
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:archil
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:assistant-ui
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["outbound_https"]
-  trust_notes: "Model artifacts are public research releases: verify each artifact's license/terms and evaluate masking quality on your own data before processing regulated text; fine-tuning adapters train on your labelled documents locally per the homepage (adapter is 3.4 MB, base model unchanged)."
+  permissions_required:
+    - outbound_https
+  trust_notes: 'Model artifacts are public research releases: verify each artifact''s license/terms and evaluate masking quality on your own data before processing regulated text; fine-tuning adapters train on your labelled documents locally per the homepage (adapter is 3.4 MB, base model unchanged).'
 evidence:
-  - id: "ev-001"
-    claim: "Official Tracer homepage describes an AI research lab (YC S26) releasing PIIX-560m, an open-weight model that finds and masks personal data and secrets in 13 languages, plus TRACER OSS and Echo."
-    source_url: "https://tracerml.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Tracer homepage describes an AI research lab (YC S26) releasing PIIX-560m, an open-weight model that finds and masks personal data and secrets in 13 languages, plus TRACER OSS and Echo.
+    source_url: https://tracerml.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "The fetched pricing-capability research page contains no Tracer product tiers or service prices; its dollar figures are bids/prices in the Spirit transaction it analyzes."
-    source_url: "https://tracerml.ai/research/pricing-capability"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: The fetched pricing-capability research page contains no Tracer product tiers or service prices; its dollar figures are bids/prices in the Spirit transaction it analyzes.
+    source_url: https://tracerml.ai/research/pricing-capability
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Tracer in the S26 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/tracer"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Tracer in the S26 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/tracer
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "GitHub LICENSE for adrida/tracer is the MIT License text (fetched from the repository LICENSE file, 2026-12-12)."
-    source_url: "https://raw.githubusercontent.com/adrida/tracer/main/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: GitHub LICENSE for adrida/tracer is the MIT License text (fetched from the repository LICENSE file, 2026-12-12).
+    source_url: https://raw.githubusercontent.com/adrida/tracer/main/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official Tracer homepage describes PIIX-560m, an open-weight model that finds and masks personal data and secrets."
-    source_url: "https://tracerml.ai"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official Tracer homepage describes PIIX-560m, an open-weight model that finds and masks personal data and secrets.
+    source_url: https://tracerml.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official adrida/tracer LICENSE file states MIT License terms for Tracer."
-    source_url: "https://raw.githubusercontent.com/adrida/tracer/HEAD/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official adrida/tracer LICENSE file states MIT License terms for Tracer.
+    source_url: https://raw.githubusercontent.com/adrida/tracer/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official adrida/tracer repository presents TRACER as an open PyPI package for PII and secret detection."
-    source_url: "https://github.com/adrida/tracer"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official adrida/tracer repository presents TRACER as an open PyPI package for PII and secret detection.
+    source_url: https://github.com/adrida/tracer
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Tracer documentation describes the TRACER toolkit for detecting personal data and secrets."
-    source_url: "https://app.tracerml.ai/docs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Tracer documentation describes the TRACER toolkit for detecting personal data and secrets.
+    source_url: https://app.tracerml.ai/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official Tracer homepage lists TRACER OSS and Echo alongside its open-weight masking model."
-    source_url: "https://tracerml.ai"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official Tracer homepage lists TRACER OSS and Echo alongside its open-weight masking model.
+    source_url: https://tracerml.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official Tracer documentation site covers the Tracer app and OSS toolkit documentation."
-    source_url: "https://app.tracerml.ai/docs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official Tracer documentation site covers the Tracer app and OSS toolkit documentation.
+    source_url: https://app.tracerml.ai/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official adrida/tracer release v0.3.0 confirms Tracer version 0.3.0."
-    source_url: "https://github.com/adrida/tracer/releases/tag/v0.3.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.3.0"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official adrida/tracer release v0.3.0 confirms Tracer version 0.3.0.
+    source_url: https://github.com/adrida/tracer/releases/tag/v0.3.0
+    source_tier: tier1_official_primary
+    version_scope: 0.3.0
+    observed_at: '2026-12-15'
   - id: ev-012
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/adrida/tracer). adrida/tracer LICENSE fetched via GitHub MCP is the MIT License, the repo README presents TRACER as an open PyPI package, an…'
     source_url: https://github.com/adrida/tracer
@@ -165,19 +189,23 @@ evidence:
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
-  - "Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded."
-  - "License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository."
-  - "Exact API surface/auth for Echo and hosted PIIX endpoints was not pinned here; check official research/model pages."
+  - Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded.
+  - License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository.
+  - Exact API surface/auth for Echo and hosted PIIX endpoints was not pinned here; check official research/model pages.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["hosted model app (app.tracerml.ai)", "open-weight model downloads", "GitHub research code"]
-  auth_methods: ["web_account_login"]
+  api_styles:
+    - hosted model app (app.tracerml.ai)
+    - open-weight model downloads
+    - GitHub research code
+  auth_methods:
+    - web_account_login
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Open-weight artifacts and MIT research code can be run/fine-tuned in your own stack; hosted experiment state at app.tracerml.ai is lab-managed."
+  data_portability: Open-weight artifacts and MIT research code can be run/fine-tuned in your own stack; hosted experiment state at app.tracerml.ai is lab-managed.
 ---
 
 # Tracer

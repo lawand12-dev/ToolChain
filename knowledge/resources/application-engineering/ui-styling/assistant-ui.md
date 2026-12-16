@@ -1,142 +1,168 @@
 ---
-schema_version: "2.0.0"
-id: "tech:assistant-ui"
-record_revision: 3
-kind: "library"
-name: "assistant-ui"
+schema_version: 2.0.0
+id: tech:assistant-ui
+record_revision: 4
+kind: library
+name: assistant-ui
 aliases: []
-summary: "Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm package @assistant-ui/react under MIT."
-primary_category: "application-engineering"
-subcategory: "ui-styling"
-tags: ["open-source", "react", "typescript", "llm-sdk", "components", "y-combinator"]
+summary: Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm package @assistant-ui/react under MIT.
+primary_category: application-engineering
+subcategory: ui-styling
+tags:
+  - open-source
+  - react
+  - typescript
+  - llm-sdk
+  - components
+  - y-combinator
 maintainer:
-  name: "AgentbaseAI Inc. (assistant-ui)"
-  type: "company"
-  url: "https://www.assistant-ui.com"
+  name: AgentbaseAI Inc. (assistant-ui)
+  type: company
+  url: https://www.assistant-ui.com
 external_ids:
-  github_repo: "assistant-ui/assistant-ui"
-  npm_package: "@assistant-ui/react"
+  github_repo: assistant-ui/assistant-ui
+  npm_package: '@assistant-ui/react'
 links:
-  official_site: "https://www.assistant-ui.com"
+  official_site: https://www.assistant-ui.com
   documentation: https://www.assistant-ui.com/docs
-  repository: "https://github.com/assistant-ui/assistant-ui"
+  repository: https://github.com/assistant-ui/assistant-ui
   changelog: null
   pricing: null
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source React library, free to run in your own app; crash/LLM provider costs are separate."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["browser", "linux", "macos", "windows"]
-languages: ["TypeScript", "JavaScript"]
+  model: open_source_free
+  summary: MIT-licensed open-source React library, free to run in your own app; crash/LLM provider costs are separate.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - browser
+  - linux
+  - macos
+  - windows
+languages:
+  - TypeScript
+  - JavaScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "npm registry confirms @assistant-ui/react latest stable 0.15.40 (fetched 2026-12-12)."
+  note: npm registry confirms @assistant-ui/react latest stable 0.15.40 (fetched 2026-12-12).
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "0.15.40"
+  scheme: semver
+  latest_stable: 0.15.40
   lts: null
   tracked_majors:
     - major: '0'
       status: current
-      released_at: "2024-05-07"
+      released_at: '2024-05-07'
 fit:
   use_when:
-    - statement: "You are building a React AI chat interface and want production-grade, composable chat UI primitives instead of hand-rolling streaming/thread UI."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You want an MIT-licensed library that works with major LLM providers (OpenAI, Anthropic, Claude, xAI, ChatGPT, Gemini, Grok per npm keywords)."
-      evidence_ids: ["ev-002"]
+    - statement: You are building a React AI chat interface and want production-grade, composable chat UI primitives instead of hand-rolling streaming/thread UI.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want an MIT-licensed library that works with major LLM providers (OpenAI, Anthropic, Claude, xAI, ChatGPT, Gemini, Grok per npm keywords).
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You only need a static chat widget or a non-React frontend."
-      evidence_ids: ["ev-002"]
+    - statement: You only need a static chat widget or a non-React frontend.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Polished chat UX out of the box, traded against adopting its runtime/store model and React 18/19 peer requirements."
-      evidence_ids: ["ev-002"]
+    - statement: Polished chat UX out of the box, traded against adopting its runtime/store model and React 18/19 peer requirements.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:react"
-    relation: "works_with"
+  - target_id: tech:react
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces.
+    status: conditional
+    evidence_ids:
+      - ev-001
   - target_id: tech:zod
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:zustand
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
-  permissions_required: ["llm_provider_api_keys_via_backend", "outbound_https"]
-  trust_notes: "Runs client-side in React; keep provider API keys server-side and treat streamed/model content as untrusted in your UI."
+  permissions_required:
+    - llm_provider_api_keys_via_backend
+    - outbound_https
+  trust_notes: Runs client-side in React; keep provider API keys server-side and treat streamed/model content as untrusted in your UI.
 evidence:
-  - id: "ev-001"
-    claim: "assistant-ui/assistant-ui LICENSE is MIT (Copyright (c) 2026 AgentbaseAI Inc.), fetched from the repository."
-    source_url: "https://raw.githubusercontent.com/assistant-ui/assistant-ui/main/LICENSE"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: assistant-ui/assistant-ui LICENSE is MIT (Copyright (c) 2026 AgentbaseAI Inc.), fetched from the repository.
+    source_url: https://raw.githubusercontent.com/assistant-ui/assistant-ui/main/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official assistant-ui/assistant-ui release @assistant-ui/react@0.15.40 confirms latest stable version 0.15.40."
-    source_url: "https://github.com/assistant-ui/assistant-ui/releases/tag/%40assistant-ui%2Freact%400.15.40"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.15.40"
-    observed_at: "2026-12-15"
-  - id: "ev-003"
-    claim: "Official Y Combinator directory page lists assistant-ui in the Winter 2025 batch."
-    source_url: "https://www.ycombinator.com/companies/assistant-ui"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official assistant-ui/assistant-ui release @assistant-ui/react@0.15.40 confirms latest stable version 0.15.40.
+    source_url: https://github.com/assistant-ui/assistant-ui/releases/tag/%40assistant-ui%2Freact%400.15.40
+    source_tier: tier1_official_primary
+    version_scope: 0.15.40
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists assistant-ui in the Winter 2025 batch.
+    source_url: https://www.ycombinator.com/companies/assistant-ui
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official assistant-ui/assistant-ui releases page publishes the release history used for tracked majors."
-    source_url: "https://github.com/assistant-ui/assistant-ui/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official assistant-ui/assistant-ui releases page publishes the release history used for tracked majors.
+    source_url: https://github.com/assistant-ui/assistant-ui/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Assistant UI documentation is published at assistant-ui.com/docs."
-    source_url: "https://www.assistant-ui.com/docs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Assistant UI documentation is published at assistant-ui.com/docs.
+    source_url: https://www.assistant-ui.com/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zod ^4.6.7."
-    source_url: "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zod ^4.6.7.
+    source_url: https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zustand ^5.1.0."
-    source_url: "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zustand ^5.1.0.
+    source_url: https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Hosted assistant-cloud offerings and pricing were not pinned here; this record covers the open-source library."
+  - Hosted assistant-cloud offerings and pricing were not pinned here; this record covers the open-source library.
 spec:
-  package_ecosystem: "npm"
-  package_name: "@assistant-ui/react"
-  install_command: "npm install @assistant-ui/react"
-  module_formats: ["esm"]
-  runtime_requirements: "React 18 or 19"
+  package_ecosystem: npm
+  package_name: '@assistant-ui/react'
+  install_command: npm install @assistant-ui/react
+  module_formats:
+    - esm
+  runtime_requirements: React 18 or 19
   tree_shakeable: true
-  typescript_types: "bundled"
+  typescript_types: bundled
   zero_dependencies: false
 ---
 

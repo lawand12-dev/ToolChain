@@ -1,83 +1,189 @@
 ---
-schema_version: "2.0.0"
-id: "tech:octokit-rest"
-record_revision: 3
-kind: "library"
-name: "@octokit/rest"
+schema_version: 2.0.0
+id: tech:octokit-rest
+record_revision: 4
+kind: library
+name: '@octokit/rest'
 aliases: []
 summary: '@octokit/rest is a GitHub REST API client for JavaScript, used in Node via import { Octokit } from "@octokit/rest" and in browsers via esm.sh.'
-primary_category: "infrastructure-ops"
-subcategory: "cloud-hosting"
-tags: ["open-source"]
-external_ids: {"npm_package":"@octokit/rest","github_repo":"octokit/rest.js"}
+primary_category: infrastructure-ops
+subcategory: cloud-hosting
+tags:
+  - open-source
+external_ids:
+  npm_package: '@octokit/rest'
+  github_repo: octokit/rest.js
 links:
   official_site: null
   documentation: https://octokit.github.io/rest.js/
-  repository: "https://github.com/octokit/rest.js"
+  repository: https://github.com/octokit/rest.js
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: "MIT", status: "verified", evidence_ids: ["ev-001"]}
-pricing: {model: "open_source_free", summary: "MIT licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT licensed open-source package.
+  status: verified
+  evidence_ids:
+    - ev-001
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the npm registry at version 22.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"22.0.1","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2018-01-17"},{"major":"15","status":"eol","released_at":"2018-02-17","snapshot_path":"knowledge/versions/tech-octokit-rest/15.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"16","status":"eol","released_at":"2018-11-17","snapshot_path":"knowledge/versions/tech-octokit-rest/16.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"17","status":"eol","released_at":"2020-02-19","snapshot_path":"knowledge/versions/tech-octokit-rest/17.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"18","status":"eol","released_at":"2020-06-11","snapshot_path":"knowledge/versions/tech-octokit-rest/18.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"19","status":"eol","released_at":"2022-07-07","snapshot_path":"knowledge/versions/tech-octokit-rest/19.md","migration_url":"https://registry.npmjs.org/%40octokit%2Frest"},{"major":"20","status":"unknown","released_at":"2023-07-11"},{"major":"21","status":"unknown","released_at":"2024-06-20"},{"major":"22","status":"current","released_at":"2025-05-25"}]}
+  note: Listed on the npm registry at version 22.0.1 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 22.0.1
+  lts: null
+  tracked_majors:
+    - major: '14'
+      status: eol
+      released_at: '2018-01-17'
+    - major: '15'
+      status: eol
+      released_at: '2018-02-17'
+      snapshot_path: knowledge/versions/tech-octokit-rest/15.md
+      migration_url: https://registry.npmjs.org/%40octokit%2Frest
+    - major: '16'
+      status: eol
+      released_at: '2018-11-17'
+      snapshot_path: knowledge/versions/tech-octokit-rest/16.md
+      migration_url: https://registry.npmjs.org/%40octokit%2Frest
+    - major: '17'
+      status: eol
+      released_at: '2020-02-19'
+      snapshot_path: knowledge/versions/tech-octokit-rest/17.md
+      migration_url: https://registry.npmjs.org/%40octokit%2Frest
+    - major: '18'
+      status: eol
+      released_at: '2020-06-11'
+      snapshot_path: knowledge/versions/tech-octokit-rest/18.md
+      migration_url: https://registry.npmjs.org/%40octokit%2Frest
+    - major: '19'
+      status: eol
+      released_at: '2022-07-07'
+      snapshot_path: knowledge/versions/tech-octokit-rest/19.md
+      migration_url: https://registry.npmjs.org/%40octokit%2Frest
+    - major: '20'
+      status: unknown
+      released_at: '2023-07-11'
+    - major: '21'
+      status: unknown
+      released_at: '2024-06-20'
+    - major: '22'
+      status: current
+      released_at: '2025-05-25'
 fit:
   use_when:
-    - statement: "You are working on a npm project and need: GitHub REST API client for Node.js."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a npm project and need: GitHub REST API client for Node.js.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review."
-      evidence_ids: ["ev-001"]
+    - statement: Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
-  - {"target_id": "tech:octokit-core", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.", "status": "verified", "evidence_ids": ["ev-003"]}
-  - {"target_id": "tech:octokit-plugin-paginate-rest", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Both are Octokit REST client packages, with @octokit/rest exposing octokit.rest endpoint methods per the evidence and the paginate plugin catalog record describing pagination of REST API endpoint responses on the same client.", "status": "verified", "evidence_ids": ["ev-003"]}
-  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@octokit/rest is a JavaScript and Node.js client for the GitHub REST API.", "status": "verified", "evidence_ids": ["ev-004"]}
-security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+  - target_id: tech:octokit-core
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: '@octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.'
+    status: verified
+    evidence_ids:
+      - ev-003
+  - target_id: tech:octokit-plugin-paginate-rest
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Both are Octokit REST client packages, with @octokit/rest exposing octokit.rest endpoint methods per the evidence and the paginate plugin catalog record describing pagination of REST API endpoint responses on the same client.
+    status: verified
+    evidence_ids:
+      - ev-003
+  - target_id: tech:nodejs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: '@octokit/rest is a JavaScript and Node.js client for the GitHub REST API.'
+    status: verified
+    evidence_ids:
+      - ev-004
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official octokit/rest.js LICENSE file states the MIT license terms for the project.", source_url: "https://raw.githubusercontent.com/octokit/rest.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official octokit/rest.js release v22.0.1 confirms version 22.0.1 of @octokit/rest is published.", source_url: "https://github.com/octokit/rest.js/releases/tag/v22.0.1", source_tier: "tier1_official_primary", version_scope: "22.0.1", observed_at: "2026-12-15"}
-  - {"id": "ev-003", "claim": "works_with tie to tech:octokit-core documented: @octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.", "source_url": "https://github.com/octokit/rest.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {id: "ev-004", claim: "Official octokit/rest.js README presents rest.js as a GitHub REST API client for JavaScript, published as @octokit/rest.", source_url: "https://raw.githubusercontent.com/octokit/rest.js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - id: "ev-005"
-    claim: "Official Octokit REST.js documentation presents @octokit/rest as a GitHub REST API client for JavaScript."
-    source_url: "https://octokit.github.io/rest.js/"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official octokit/rest.js LICENSE file states the MIT license terms for the project.
+    source_url: https://raw.githubusercontent.com/octokit/rest.js/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official octokit/rest.js releases page publishes the 22.x release history for @octokit/rest."
-    source_url: "https://github.com/octokit/rest.js/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "22.x"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: Official octokit/rest.js release v22.0.1 confirms version 22.0.1 of @octokit/rest is published.
+    source_url: https://github.com/octokit/rest.js/releases/tag/v22.0.1
+    source_tier: tier1_official_primary
+    version_scope: 22.0.1
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: 'works_with tie to tech:octokit-core documented: @octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.'
+    source_url: https://github.com/octokit/rest.js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official octokit/rest.js README presents rest.js as a GitHub REST API client for JavaScript, published as @octokit/rest.
+    source_url: https://raw.githubusercontent.com/octokit/rest.js/HEAD/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Octokit REST.js documentation presents @octokit/rest as a GitHub REST API client for JavaScript.
+    source_url: https://octokit.github.io/rest.js/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official octokit/rest.js releases page publishes the 22.x release history for @octokit/rest.
+    source_url: https://github.com/octokit/rest.js/releases
+    source_tier: tier1_official_primary
+    version_scope: 22.x
+    observed_at: '2026-12-15'
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@octokit/rest). Registry channel=registry (npm package page for @octokit/rest; spec.package_name matches): ''> GitHub REST API client for JavaScript''; usage ta…'
     source_url: https://www.npmjs.com/package/@octokit/rest
-    source_tier: tier1_official_primary
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
-  - id: "ev-008"
-    claim: "Official octokit/rest.js tags page lists the v22.0.1 tag for @octokit/rest."
-    source_url: "https://github.com/octokit/rest.js/tags"
-    source_tier: "tier1_official_primary"
-    version_scope: "22.0.1"
-    observed_at: "2026-12-15"
+  - id: ev-008
+    claim: Official octokit/rest.js tags page lists the v22.0.1 tag for @octokit/rest.
+    source_url: https://github.com/octokit/rest.js/tags
+    source_tier: tier1_official_primary
+    version_scope: 22.0.1
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
 spec:
-  package_ecosystem: "npm"
-  package_name: "@octokit/rest"
-  install_command: "npm install @octokit/rest"
-  module_formats: ["esm"]
+  package_ecosystem: npm
+  package_name: '@octokit/rest'
+  install_command: npm install @octokit/rest
+  module_formats:
+    - esm
 maintainer:
   name: octokitbot
   type: unknown

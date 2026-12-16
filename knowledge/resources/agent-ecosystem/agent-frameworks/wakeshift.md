@@ -1,125 +1,151 @@
 ---
-schema_version: "2.0.0"
-id: "tech:wakeshift"
-record_revision: 2
-kind: "cloud_service"
-name: "Wakeshift"
+schema_version: 2.0.0
+id: tech:wakeshift
+record_revision: 3
+kind: cloud_service
+name: Wakeshift
 aliases: []
-summary: "Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the moment long-running work finishes, via typed SDKs or HTTP."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["managed-saas", "free-tier", "api-first", "mcp", "y-combinator"]
+summary: Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the moment long-running work finishes, via typed SDKs or HTTP.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - mcp
+  - y-combinator
 maintainer:
-  name: "Wakeshift"
-  type: "company"
-  url: "https://wakeshift.ai"
+  name: Wakeshift
+  type: company
+  url: https://wakeshift.ai
 links:
-  official_site: "https://wakeshift.ai"
-  documentation: "https://wakeshift.ai/docs"
+  official_site: https://wakeshift.ai
+  documentation: https://wakeshift.ai/docs
   repository: null
   changelog: null
-  pricing: "https://wakeshift.ai/pricing"
+  pricing: https://wakeshift.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Freemium delivery-based pricing: every plan includes 50,000 deliveries/month; hosted or self-host the same open-source server."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: 'Freemium delivery-based pricing: every plan includes 50,000 deliveries/month; hosted or self-host the same open-source server.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0, 50,000 deliveries/month, 10 deliveries/second, 7 days of event history."
-    - name: "Starter"
+      summary: $0, 50,000 deliveries/month, 10 deliveries/second, 7 days of event history.
+    - name: Starter
       price_usd_month: 29
-      summary: "$29/month plus $0.10 per 1,000 deliveries past 50,000, 50 deliveries/second, 30 days of event history."
-    - name: "Custom"
+      summary: $29/month plus $0.10 per 1,000 deliveries past 50,000, 50 deliveries/second, 30 days of event history.
+    - name: Custom
       price_usd_month: null
-      summary: "Custom volume pricing; volume discounts, custom throughput/history, audit log export, fixed webhook IPs, SSO, data residency, named contact."
-platforms: ["cloud", "linux", "macos", "windows"]
-languages: ["TypeScript", "Python", "Go"]
+      summary: Custom volume pricing; volume discounts, custom throughput/history, audit log export, fixed webhook IPs, SSO, data residency, named contact.
+platforms:
+  - cloud
+  - linux
+  - macos
+  - windows
+languages:
+  - TypeScript
+  - Python
+  - Go
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted service rolls continuously; the same server can be self-hosted on your own infrastructure per the homepage. Exact license identifier was not pinned here (record policy)."
+  note: Hosted service rolls continuously; the same server can be self-hosted on your own infrastructure per the homepage. Exact license identifier was not pinned here (record policy).
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "Your MCP server's tools return immediately while real work finishes minutes-to-days later, and the user's agent must wake with the result."
-      evidence_ids: ["ev-001"]
-    - statement: "End users' local agents must receive your app events without polling, public callback URLs, or a Wakeshift signup on their side."
-      evidence_ids: ["ev-001"]
+    - statement: Your MCP server's tools return immediately while real work finishes minutes-to-days later, and the user's agent must wake with the result.
+      evidence_ids:
+        - ev-001
+    - statement: End users' local agents must receive your app events without polling, public callback URLs, or a Wakeshift signup on their side.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your agent/client already natively subscribes to final-spec MCP Events and receives wakes without a bridging layer."
-      evidence_ids: ["ev-001"]
-    - statement: "Work is synchronous request/response with no long-running jobs, human waits, or external triggers."
-      evidence_ids: ["ev-001"]
+    - statement: Your agent/client already natively subscribes to final-spec MCP Events and receives wakes without a bridging layer.
+      evidence_ids:
+        - ev-001
+    - statement: Work is synchronous request/response with no long-running jobs, human waits, or external triggers.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "One integration wakes every agent client, traded against delivery-count billing and trusting the wake layer with event payloads."
-      evidence_ids: ["ev-002"]
+    - statement: One integration wakes every agent client, traded against delivery-count billing and trusting the wake layer with event payloads.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:claude-code"
-    relation: "works_with"
+  - target_id: tech:claude-code
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Wakeshift delivers MCP server events to sleeping agents such as Claude Code, Codex and Cursor via typed SDKs or HTTP."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: Wakeshift delivers MCP server events to sleeping agents such as Claude Code, Codex and Cursor via typed SDKs or HTTP.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["wakeshift_key", "outbound_https"]
-  trust_notes: "Connecting an MCP server is recorded consent with an audit log per the homepage, and events are marked as coming from your app (not the user); keep WAKESHIFT_KEY server-side, validate event payloads as untrusted data, and self-host if event contents cannot transit the hosted service."
+  permissions_required:
+    - wakeshift_key
+    - outbound_https
+  trust_notes: Connecting an MCP server is recorded consent with an audit log per the homepage, and events are marked as coming from your app (not the user); keep WAKESHIFT_KEY server-side, validate event payloads as untrusted data, and self-host if event contents cannot transit the hosted service.
 evidence:
-  - id: "ev-001"
-    claim: "Official Wakeshift site describes delivering MCP Events from your server to wake sleeping agents (Claude Code, Codex, Cursor, Copilot CLI, opencode, and more), with TypeScript/Python/Go SDKs and HTTP, hosted or self-hosted."
-    source_url: "https://wakeshift.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0, Starter at $29/month plus $0.10 per 1,000 deliveries past 50,000, and Custom on request; a delivery is one event reaching one subscribed agent."
-    source_url: "https://wakeshift.ai/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Wakeshift site describes delivering MCP Events from your server to wake sleeping agents (Claude Code, Codex, Cursor, Copilot CLI, opencode, and more), with TypeScript/Python/Go SDKs and HTTP, hosted or self-hosted.
+    source_url: https://wakeshift.ai
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0, Starter at $29/month plus $0.10 per 1,000 deliveries past 50,000, and Custom on request; a delivery is one event reaching one subscribed agent.
+    source_url: https://wakeshift.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Wakeshift in the Spring 2026 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/wakeshift"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Wakeshift in the Spring 2026 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/wakeshift
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:wakeshift: license.spdx (source: https://wakeshift.ai/pricing).'
     source_url: https://wakeshift.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Exact open-source license identifier for the self-hostable server was not pinned here (record policy); verify in the repo before redistribution."
-  - "Hosted service terms/SLA were not pinned here beyond plan limits; check official docs/pricing before production reliance."
+  - Exact open-source license identifier for the self-hostable server was not pinned here (record policy); verify in the repo before redistribution.
+  - Hosted service terms/SLA were not pinned here beyond plan limits; check official docs/pricing before production reliance.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["MCP Events", "HTTP API", "TypeScript/Python/Go SDKs"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - MCP Events
+    - HTTP API
+    - TypeScript/Python/Go SDKs
+  auth_methods:
+    - api_key
   regions_summary: null
   compliance_certifications: []
-  sla_uptime: "Delivery latency target on Custom plan only (per pricing comparison)."
-  free_tier_limits: "50,000 deliveries/month, 10 deliveries/second, 7 days of event history."
-  data_portability: "Event definitions live in your MCP server code; hosted delivery history/activity records are provider-managed, and the server can be self-hosted to keep data in your infrastructure."
+  sla_uptime: Delivery latency target on Custom plan only (per pricing comparison).
+  free_tier_limits: 50,000 deliveries/month, 10 deliveries/second, 7 days of event history.
+  data_portability: Event definitions live in your MCP server code; hosted delivery history/activity records are provider-managed, and the server can be self-hosted to keep data in your infrastructure.
 ---
 
 # Wakeshift

@@ -7,7 +7,7 @@ const MCP_TOOLS = [
   {
     name: "list_taxonomy",
     args: '{ "category": "data-systems" }',
-    purpose: "Inspect the 9 top-level categories, 85 subcategories, record counts, and 12 kinds.",
+    purpose: "Inspect the 12 top-level categories, 112 subcategories, record counts, and 12 kinds.",
   },
   {
     name: "search_resources",
@@ -159,7 +159,7 @@ const STATIC_EXPORTS = [
   { path: "/indexes/catalog-index.json", desc: "Layer 1 compact discovery index" },
   {
     path: "/indexes/categories.json",
-    desc: "9-category / 85-subcategory taxonomy with live counts",
+    desc: "12-category / 112-subcategory taxonomy with live counts",
   },
   { path: "/indexes/collections.json", desc: "Hydrated reference stacks and workflow kits" },
   { path: "/indexes/playbooks.json", desc: "Canonical engineering problem playbooks index" },

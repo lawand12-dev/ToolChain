@@ -1,21 +1,21 @@
 ---
 schema_version: 2.0.0
 id: mcp:sentry-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Sentry MCP Server
 aliases:
-- sentry-mcp
-- '@sentry/mcp-server'
-- mcp.sentry.dev
+  - sentry-mcp
+  - '@sentry/mcp-server'
+  - mcp.sentry.dev
 summary: Official Sentry MCP server giving agents OAuth-authenticated access to issues, errors, traces, and Seer root-cause analysis, hosted remotely or self-hosted over stdio.
 primary_category: agent-ecosystem
 subcategory: mcp-servers
 tags:
-- mcp
-- observability
-- error-tracking
-- typescript
+  - mcp
+  - observability
+  - error-tracking
+  - typescript
 maintainer:
   name: Sentry (Functional Software, Inc.)
   type: company
@@ -35,15 +35,15 @@ license:
   spdx: FSL-1.1-ALv2
   status: verified
   evidence_ids:
-  - ev-001
+    - ev-001
 pricing:
   model: freemium
   summary: Source available under FSL-1.1-ALv2 and hosted remote is free to connect; a Sentry account/project (paid plans scale with events) is required.
   status: verified
   evidence_ids:
-  - ev-001
-  - ev-002
-  - ev-005
+    - ev-001
+    - ev-002
+    - ev-005
   tiers:
     - name: Developer
       price_usd_month: 0
@@ -58,12 +58,12 @@ pricing:
       price_usd_month: null
       summary: Custom pricing for organizations with advanced needs.
 platforms:
-- linux
-- macos
-- windows
-- cloud
+  - linux
+  - macos
+  - windows
+  - cloud
 languages:
-- TypeScript
+  - TypeScript
 software_status:
   state: active
   replaced_by: null
@@ -75,119 +75,119 @@ verification:
 versions:
   scheme: semver
   latest_stable: 4.8.0
-  recommended_version: "4.8.0"
+  recommended_version: 4.8.0
   lts: null
   tracked_majors:
-  - major: '4'
-    status: current
-    released_at: null
-    eol_at: null
-    snapshot_path: null
-    migration_url: null
+    - major: '4'
+      status: current
+      released_at: null
+      eol_at: null
+      snapshot_path: null
+      migration_url: null
 fit:
   use_when:
-  - statement: A coding agent must search Sentry issues/stack traces or get Seer root-cause analysis while fixing a production error.
-    evidence_ids:
-    - ev-002
-  - statement: You want the hosted OAuth remote (`mcp.sentry.dev/mcp`) with no local server process to maintain.
-    evidence_ids:
-    - ev-002
-    - ev-003
+    - statement: A coding agent must search Sentry issues/stack traces or get Seer root-cause analysis while fixing a production error.
+      evidence_ids:
+        - ev-002
+    - statement: You want the hosted OAuth remote (`mcp.sentry.dev/mcp`) with no local server process to maintain.
+      evidence_ids:
+        - ev-002
+        - ev-003
   avoid_when:
-  - statement: You only need local log/trace inspection with no Sentry project connected.
-    evidence_ids:
-    - ev-002
-  - statement: Your Sentry instance forbids third-party OAuth apps or agents must never see issue contents.
-    evidence_ids:
-    - ev-003
+    - statement: You only need local log/trace inspection with no Sentry project connected.
+      evidence_ids:
+        - ev-002
+    - statement: Your Sentry instance forbids third-party OAuth apps or agents must never see issue contents.
+      evidence_ids:
+        - ev-003
   tradeoffs:
-  - statement: Remote-first design removes setup friction, but the monorepo publishes several version streams (cli, wizard, spotlight), so pin the MCP package version.
-    evidence_ids:
-    - ev-001
-    - ev-004
+    - statement: Remote-first design removes setup friction, but the monorepo publishes several version streams (cli, wizard, spotlight), so pin the MCP package version.
+      evidence_ids:
+        - ev-001
+        - ev-004
 relationships:
-- target_id: tech:sentry
-  relation: integrates_with
-  source_version_range: null
-  target_version_range: null
-  conditions: Tools query Sentry issues, events, and traces through the authenticated Sentry API surface.
-  status: verified
-  evidence_ids:
-  - ev-002
-- target_id: resource:mcp-specification
-  relation: requires
-  source_version_range: null
-  target_version_range: null
-  conditions: Implements MCP over Streamable HTTP (remote) and stdio (self-hosted).
-  status: verified
-  evidence_ids:
-  - ev-003
-- target_id: tech:nodejs
-  relation: requires
-  source_version_range: null
-  target_version_range: null
-  conditions: Stdio/self-hosted mode runs as a Node.js/TypeScript service (Node >=22.15 per package engines).
-  status: verified
-  evidence_ids:
-  - ev-003
+  - target_id: tech:sentry
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Tools query Sentry issues, events, and traces through the authenticated Sentry API surface.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: resource:mcp-specification
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: Implements MCP over Streamable HTTP (remote) and stdio (self-hosted).
+    status: verified
+    evidence_ids:
+      - ev-003
+  - target_id: tech:nodejs
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: Stdio/self-hosted mode runs as a Node.js/TypeScript service (Node >=22.15 per package engines).
+    status: verified
+    evidence_ids:
+      - ev-003
 security:
   execution_model: mixed
   osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required:
-  - outbound_https_sentry_api
-  - sentry_oauth_token
+    - outbound_https_sentry_api
+    - sentry_oauth_token
   trust_notes: Authenticate remote via OAuth; error payloads are untrusted input against prompt injection. Scope tokens to the project being debugged.
 evidence:
-- id: ev-001
-  claim: Repository LICENSE.md is Functional Source License 1.1 (FSL-1.1-ALv2); npm @sentry/mcp-server latest 4.8.0 declares that license.
-  source_url: https://github.com/getsentry/sentry-mcp/blob/main/LICENSE.md
-  source_tier: tier1_official_primary
-  version_scope: 4.8.0
-  observed_at: '2026-12-11'
-- id: ev-002
-  claim: Official Sentry MCP homepage describes the hosted remote MCP service at mcp.sentry.dev for issue search and analysis.
-  source_url: https://mcp.sentry.dev
-  source_tier: tier1_official_primary
-  version_scope: remote
-  observed_at: '2026-12-11'
-- id: ev-003
-  claim: 'Official README documents stdio vs remote modes: Sentry CLI `sentry mcp` stdio transport and remote https://mcp.sentry.dev/mcp with OAuth.'
-  source_url: https://github.com/getsentry/sentry-mcp/blob/main/README.md
-  source_tier: tier1_official_primary
-  version_scope: 4.x
-  observed_at: '2026-12-11'
-- id: ev-004
-  claim: GitHub releases include cli@4.8.0 (2026-12-10) among multiple package streams; npm latest dist-tag for @sentry/mcp-server is 4.8.0.
-  source_url: https://github.com/getsentry/sentry-mcp/releases
-  source_tier: tier1_official_primary
-  version_scope: 4.8.0
-  observed_at: '2026-12-11'
-- id: ev-005
-  claim: Official Sentry pricing page lists Developer free, Team $29/mo, Business $89/mo, and Enterprise custom pricing, with usage beyond included volume billed per unit.
-  source_url: https://sentry.io/pricing/
-  source_tier: tier1_official_primary
-  version_scope: null
-  observed_at: '2026-12-11'
-- id: ev-006
-  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
-  source_url: https://www.npmjs.com/package/@sentry/mcp-server
-  source_tier: tier1_official_primary
-  version_scope: null
-  observed_at: '2026-12-12'
+  - id: ev-001
+    claim: Repository LICENSE.md is Functional Source License 1.1 (FSL-1.1-ALv2); npm @sentry/mcp-server latest 4.8.0 declares that license.
+    source_url: https://github.com/getsentry/sentry-mcp/blob/main/LICENSE.md
+    source_tier: tier1_official_primary
+    version_scope: 4.8.0
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Sentry MCP homepage describes the hosted remote MCP service at mcp.sentry.dev for issue search and analysis.
+    source_url: https://mcp.sentry.dev
+    source_tier: tier1_official_primary
+    version_scope: remote
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: 'Official README documents stdio vs remote modes: Sentry CLI `sentry mcp` stdio transport and remote https://mcp.sentry.dev/mcp with OAuth.'
+    source_url: https://github.com/getsentry/sentry-mcp/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: GitHub releases include cli@4.8.0 (2026-12-10) among multiple package streams; npm latest dist-tag for @sentry/mcp-server is 4.8.0.
+    source_url: https://github.com/getsentry/sentry-mcp/releases
+    source_tier: tier1_official_primary
+    version_scope: 4.8.0
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Sentry pricing page lists Developer free, Team $29/mo, Business $89/mo, and Enterprise custom pricing, with usage beyond included volume billed per unit.
+    source_url: https://sentry.io/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-11'
+  - id: ev-006
+    claim: Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12).
+    source_url: https://www.npmjs.com/package/@sentry/mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
-- The monorepo version streams (cli@, wizard@, spotlight@) advance independently; the hosted remote version is not separately published.
+  - The monorepo version streams (cli@, wizard@, spotlight@) advance independently; the hosted remote version is not separately published.
 spec:
   transports:
-  - streamable_http
-  - stdio
+    - streamable_http
+    - stdio
   read_only: false
   auth_methods:
-  - oauth2
-  - bearer_token
-  - env_credentials
+    - oauth2
+    - bearer_token
+    - env_credentials
   capabilities:
-  - tools
+    - tools
   blast_radius:
     filesystem: none
     network: allowlisted_api
@@ -195,10 +195,10 @@ spec:
   install_command: null
   remote_url: https://mcp.sentry.dev/mcp
   env_vars:
-  - name: SENTRY_ACCESS_TOKEN
-    required: false
-    secret: true
-    purpose: Access token for local stdio/self-hosted mode; remote mode uses OAuth interactively.
+    - name: SENTRY_ACCESS_TOKEN
+      required: false
+      secret: true
+      purpose: Access token for local stdio/self-hosted mode; remote mode uses OAuth interactively.
 ---
 
 # Sentry MCP Server

@@ -1,34 +1,43 @@
 ---
-schema_version: "2.0.0"
-id: "tech:respan"
-record_revision: 1
-kind: "cloud_service"
-name: "Respan"
+schema_version: 2.0.0
+id: tech:respan
+record_revision: 2
+kind: cloud_service
+name: Respan
 aliases: []
-summary: "LLM observability service for tracing production AI application runs, tracking cost and latency, and evaluating output quality."
-primary_category: "ai-ml"
-subcategory: "ai-evaluation-observability"
-tags: ["managed-saas", "y-combinator", "observability", "evaluation", "llm", "analytics"]
+summary: LLM observability service for tracing production AI application runs, tracking cost and latency, and evaluating output quality.
+primary_category: ai-ml
+subcategory: ai-evaluation-observability
+tags:
+  - managed-saas
+  - y-combinator
+  - observability
+  - evaluation
+  - llm
+  - analytics
 maintainer:
-  name: "Respan"
-  type: "company"
-  url: "https://respan.ai"
+  name: Respan
+  type: company
+  url: https://respan.ai
 links:
-  official_site: "https://respan.ai"
+  official_site: https://respan.ai
   documentation: https://www.respan.ai/docs/documentation/overview
   repository: null
   changelog: null
-  pricing: "https://respan.ai/pricing"
+  pricing: https://respan.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
-pricing:
-  model: "usage_based"
-  summary: "Proprietary SaaS on a usage-based model with a free tier per the official pricing page; exact usage rates are not pinned in this entry."
   status: unknown
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids:
+    - ev-001
+pricing:
+  model: usage_based
+  summary: Proprietary SaaS on a usage-based model with a free tier per the official pricing page; exact usage rates are not pinned in this entry.
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
     - name: Free
       price_usd_month: 0
@@ -39,91 +48,104 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Custom priced; includes custom packages, volume discounts, custom SLAs, a dedicated support engineer, and HIPAA BAA.
-platforms: ["browser", "cloud"]
+platforms:
+  - browser
+  - cloud
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned."
+  note: Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "You need production visibility into LLM calls - traces, cost, latency, and quality signals - without building your own tracing pipeline."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You need production visibility into LLM calls - traces, cost, latency, and quality signals - without building your own tracing pipeline.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "Prompts/responses cannot leave your infrastructure, or you only need offline framework-native tracing in your own stack."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Prompts/responses cannot leave your infrastructure, or you only need offline framework-native tracing in your own stack.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Managed LLM tracing and evaluation traded against shipping prompt/response payloads to a vendor and usage-based metering."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Managed LLM tracing and evaluation traded against shipping prompt/response payloads to a vendor and usage-based metering.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:langfuse"
-    relation: "alternative_to"
-    status: "verified"
-    evidence_ids: ["ev-001"]
+  - target_id: tech:langfuse
+    relation: alternative_to
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_token", "outbound_network"]
-  trust_notes: "Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service."
+  permissions_required:
+    - api_token
+    - outbound_network
+  trust_notes: 'Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Respan site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence."
-    source_url: "https://respan.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Respan site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence.
+    source_url: https://respan.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Proprietary SaaS on a usage-based model with a free tier per the official pricing page; exact usage rates are not pinned in this entry."
-    source_url: "https://respan.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Y Combinator directory lists Respan as a Winter 2024 company."
-    source_url: "https://www.ycombinator.com/companies/respan"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Proprietary SaaS on a usage-based model with a free tier per the official pricing page; exact usage rates are not pinned in this entry.
+    source_url: https://respan.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Y Combinator directory lists Respan as a Winter 2024 company.
+    source_url: https://www.ycombinator.com/companies/respan
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:respan: links.documentation (source: https://www.respan.ai/docs/documentation/overview).'
     source_url: https://www.respan.ai/docs/documentation/overview
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:respan: license.spdx (source: https://respan.ai/pricing).'
     source_url: https://respan.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:respan: pricing.tiers (source: https://www.respan.ai/pricing).'
     source_url: https://www.respan.ai/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Exact usage rates and free-tier allowances are not pinned here; check the official pricing page."
-  - "Supported instrumentation paths and compliance certifications are not verified in this entry."
+  - Exact usage rates and free-tier allowances are not pinned here; check the official pricing page.
+  - Supported instrumentation paths and compliance certifications are not verified in this entry.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST"]
-  auth_methods: ["api_token"]
+  api_styles:
+    - REST
+  auth_methods:
+    - api_token
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Free tier available per the official pricing page (limits not pinned here)"
-  data_portability: "Trace history is vendor-hosted; dashboards, alerts, and evaluations would need re-creation elsewhere"
+  free_tier_limits: Free tier available per the official pricing page (limits not pinned here)
+  data_portability: Trace history is vendor-hosted; dashboards, alerts, and evaluations would need re-creation elsewhere
 ---
 
 # Respan

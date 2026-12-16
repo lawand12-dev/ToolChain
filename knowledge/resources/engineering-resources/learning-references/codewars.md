@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:codewars"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "Codewars"
 aliases: ["Codewars platform"]
@@ -13,11 +13,12 @@ maintainer:
   name: "Codewars"
   type: "company"
   url: "https://www.codewars.com/"
-external_ids: {}
+external_ids:
+  github_repo: "codewars/docs"
 links:
   official_site: "https://www.codewars.com/"
   documentation: "https://docs.codewars.com/"
-  repository: null
+  repository: "https://github.com/codewars/docs"
   changelog: null
   pricing: null
   security_advisories: null
@@ -47,7 +48,7 @@ software_status:
   note: "Community-authored kata and language support evolve continuously on the hosted platform; counts change over time."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -88,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official documentation repository for Codewars maintained by Codewars: repo description is The Codewars Docs and homepage is docs.codewars.com, the record documentation site."
+    source_url: "https://github.com/codewars/docs"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-16"
 unknowns:
   - "No single SPDX licence is pinned: Codewars is a proprietary hosted platform, so SPDX is null; kata-by-kata reuse terms were not pinned."
   - "Pricing/free-tier limits, kata counts, and language coverage (including beta languages) were not pinned; confirm current terms on the official site."

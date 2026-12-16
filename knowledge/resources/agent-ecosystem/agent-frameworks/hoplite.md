@@ -1,158 +1,162 @@
 ---
-schema_version: "2.0.0"
-id: "tech:hoplite"
-record_revision: 2
-kind: "cloud_service"
-name: "Hoplite"
+schema_version: 2.0.0
+id: tech:hoplite
+record_revision: 3
+kind: cloud_service
+name: Hoplite
 aliases: []
-summary: "Hosted multiplayer coding-agent platform that runs agents in cloud sandboxes on your repositories, streams work to the team, and returns reviewable pull requests."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["managed-saas", "free-tier", "api-first", "coding-agent", "sandbox", "y-combinator"]
+summary: Hosted multiplayer coding-agent platform that runs agents in cloud sandboxes on your repositories, streams work to the team, and returns reviewable pull requests.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - coding-agent
+  - sandbox
+  - y-combinator
 maintainer:
-  name: "Hoplite"
-  type: "company"
-  url: "https://hoplite.sh"
+  name: Hoplite
+  type: company
+  url: https://hoplite.sh
 links:
-  official_site: "https://hoplite.sh"
-  documentation: "https://hoplite.sh/docs"
+  official_site: https://hoplite.sh
+  documentation: https://hoplite.sh/docs
   repository: null
-  changelog: "https://hoplite.sh/changelog"
-  pricing: "https://hoplite.sh/pricing"
+  changelog: https://hoplite.sh/changelog
+  pricing: https://hoplite.sh/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Per-seat plans with included monthly model/sandbox usage per seat; prepaid credits at US$1 per credit beyond included usage, no automatic charges."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Per-seat plans with included monthly model/sandbox usage per seat; prepaid credits at US$1 per credit beyond included usage, no automatic charges.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0 forever; 5 agents at once, 2 vCPU/8 GiB sandboxes, every model with nothing charged, daily usage limit applies."
-    - name: "Team"
+      summary: $0 forever; 5 agents at once, 2 vCPU/8 GiB sandboxes, every model with nothing charged, daily usage limit applies.
+    - name: Team
       price_usd_month: 60
-      summary: "$60 per seat/month billed monthly ($50 per seat/month billed yearly at $600/seat); 150 agents at once per seat, 16 vCPU/64 GiB sandboxes, 100 automations."
-    - name: "Enterprise"
+      summary: $60 per seat/month billed monthly ($50 per seat/month billed yearly at $600/seat); 150 agents at once per seat, 16 vCPU/64 GiB sandboxes, 100 automations.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom annual agreement; custom sandbox capacity, private networking, contractual support SLAs, Google plus SAML SSO."
-platforms: ["browser", "cloud", "macos", "linux", "windows"]
+      summary: Custom annual agreement; custom sandbox capacity, private networking, contractual support SLAs, Google plus SAML SSO.
+platforms:
+  - browser
+  - cloud
+  - macos
+  - linux
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted platform rolls continuously; no pinned service version is recorded here."
+  note: Hosted platform rolls continuously; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You want several coding agents running at once on your repos in cloud sandboxes, with threads shared across the team instead of one developer's local agent."
-      evidence_ids: ["ev-001"]
-    - statement: "You want agents reachable from Slack, Linear, automations, or a platform API, not only from a terminal on one machine."
-      evidence_ids: ["ev-001"]
+    - statement: You want several coding agents running at once on your repos in cloud sandboxes, with threads shared across the team instead of one developer's local agent.
+      evidence_ids:
+        - ev-001
+    - statement: You want agents reachable from Slack, Linear, automations, or a platform API, not only from a terminal on one machine.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You require agents to run entirely on your own machines with no vendor cloud sandbox handling repository code."
-      evidence_ids: ["ev-001"]
-    - statement: "You only need a single local coding agent with no team sharing, automations, or concurrent runs."
-      evidence_ids: ["ev-001"]
+    - statement: You require agents to run entirely on your own machines with no vendor cloud sandbox handling repository code.
+      evidence_ids:
+        - ev-001
+    - statement: You only need a single local coding agent with no team sharing, automations, or concurrent runs.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Concurrent cloud agents, shared multiplayer threads, and sandboxes up to 16 vCPU/64 GiB on Team, traded against per-seat pricing plus prepaid usage credits beyond included usage."
-      evidence_ids: ["ev-002"]
+    - statement: Concurrent cloud agents, shared multiplayer threads, and sandboxes up to 16 vCPU/64 GiB on Team, traded against per-seat pricing plus prepaid usage credits beyond included usage.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:agent-relay
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:agentmail
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:agentweb
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:antinuous
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["repository_access", "github_token", "outbound_https"]
-  trust_notes: "Agents run in Hoplite cloud sandboxes on your repositories and open pull requests for review; use branch protections and reviews as usual, connect only repositories agents should touch, and note prepaid credits are never charged automatically per the pricing page."
+  permissions_required:
+    - repository_access
+    - github_token
+    - outbound_https
+  trust_notes: Agents run in Hoplite cloud sandboxes on your repositories and open pull requests for review; use branch protections and reviews as usual, connect only repositories agents should touch, and note prepaid credits are never charged automatically per the pricing page.
 evidence:
-  - id: "ev-001"
-    claim: "Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI."
-    source_url: "https://hoplite.sh"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI.
+    source_url: https://hoplite.sh
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage."
-    source_url: "https://hoplite.sh/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage.
+    source_url: https://hoplite.sh/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Hoplite (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/hoplite"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Hoplite (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/hoplite
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI."
-    source_url: "https://hoplite.sh"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage."
-    source_url: "https://hoplite.sh/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists Hoplite (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/hoplite"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI."
-    source_url: "https://hoplite.sh"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage."
-    source_url: "https://hoplite.sh/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Exact Platform API auth scopes and sandbox networking controls were not pinned here; check official docs before connecting production repositories."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Exact Platform API auth scopes and sandbox networking controls were not pinned here; check official docs before connecting production repositories.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["Platform API", "CLI", "web and mobile apps", "Slack agent"]
-  auth_methods: ["google_oauth", "saml_sso"]
+  api_styles:
+    - Platform API
+    - CLI
+    - web and mobile apps
+    - Slack agent
+  auth_methods:
+    - google_oauth
+    - saml_sso
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Free forever: 5 agents at once, 2 vCPU/8 GiB sandboxes, monthly included usage with a daily limit (per pricing page)."
-  data_portability: "Work lands as GitHub pull requests on your own branches; threads, automations, skills, and billing/credit state are Hoplite-managed."
+  free_tier_limits: 'Free forever: 5 agents at once, 2 vCPU/8 GiB sandboxes, monthly included usage with a daily limit (per pricing page).'
+  data_portability: Work lands as GitHub pull requests on your own branches; threads, automations, skills, and billing/credit state are Hoplite-managed.
 ---
 
 # Hoplite

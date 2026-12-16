@@ -1,34 +1,41 @@
 ---
-schema_version: "2.0.0"
-id: "tech:simulithic"
-record_revision: 2
-kind: "cloud_service"
-name: "Simulithic"
+schema_version: 2.0.0
+id: tech:simulithic
+record_revision: 3
+kind: cloud_service
+name: Simulithic
 aliases: []
-summary: "End-to-end testing that maps every user flow of your app with one command and verifies each PR/production journey with AI users across browsers, devices, and network conditions \u2014 no hand-written tests."
-primary_category: "agent-ecosystem"
-subcategory: "agent-sandboxes-evals"
-tags: ["managed-saas", "e2e-testing", "testing", "y-combinator"]
+summary: End-to-end testing that maps every user flow of your app with one command and verifies each PR/production journey with AI users across browsers, devices, and network conditions — no hand-written tests.
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+  - managed-saas
+  - e2e-testing
+  - testing
+  - y-combinator
 maintainer:
-  name: "Simulithic"
-  type: "company"
-  url: "https://www.simulithic.com"
+  name: Simulithic
+  type: company
+  url: https://www.simulithic.com
 links:
-  official_site: "https://www.simulithic.com"
-  documentation: "https://www.simulithic.com/docs"
+  official_site: https://www.simulithic.com
+  documentation: https://www.simulithic.com/docs
   repository: null
   changelog: null
-  pricing: "https://www.simulithic.com/pricing"
+  pricing: https://www.simulithic.com/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "paid"
-  summary: "Named Starter/Team/Enterprise plans by monitored journeys and PR checks; the pricing page states prices are quoted on a call, so no USD amounts are listed there."
-  status: "unknown"
-  evidence_ids: ["ev-002","ev-009"]
+  model: paid
+  summary: Named Starter/Team/Enterprise plans by monitored journeys and PR checks; the pricing page states prices are quoted on a call, so no USD amounts are listed there.
+  status: unknown
+  evidence_ids:
+    - ev-002
+    - ev-009
   tiers:
     - name: Starter
       price_usd_month: null
@@ -39,103 +46,91 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null.
-platforms: ["linux", "macos", "windows", "cloud"]
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You ship web/phone flows fast and want every PR verified on real browsers/devices/networks without writing or maintaining Playwright scripts."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You ship web/phone flows fast and want every PR verified on real browsers/devices/networks without writing or maintaining Playwright scripts.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You need deterministic scripted tests with exact assertions in-repo, or cannot let an exploring agent run against your app/environments."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You need deterministic scripted tests with exact assertions in-repo, or cannot let an exploring agent run against your app/environments.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Self-writing, self-maintaining flow coverage traded against AI-agent exploration behaviour and custom (unpublished) plan pricing."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Self-writing, self-maintaining flow coverage traded against AI-agent exploration behaviour and custom (unpublished) plan pricing.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:ardent
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:boxes-dev
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:cactus-compute
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:dedalus-labs
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["outbound_https"]
+  permissions_required:
+    - outbound_https
   trust_notes: null
 evidence:
-  - id: "ev-001"
-    claim: "Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production."
-    source_url: "https://www.simulithic.com"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production.'
+    source_url: https://www.simulithic.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices."
-    source_url: "https://www.simulithic.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices.
+    source_url: https://www.simulithic.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official Y Combinator directory page lists Simulithic in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/simulithic"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists Simulithic in the Fall 2026 batch.
+    source_url: https://www.ycombinator.com/companies/simulithic
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production."
-    source_url: "https://www.simulithic.com"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices."
-    source_url: "https://www.simulithic.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Y Combinator directory page lists Simulithic in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/simulithic"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production."
-    source_url: "https://www.simulithic.com"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices."
-    source_url: "https://www.simulithic.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
   - id: ev-009
     claim: 'Staging draft evidence: pricing model set to paid from official pricing page (source: https://www.simulithic.com/pricing). Simulithic''s official pricing page lists Starter, Team and Enterprise plans sized by monitored journeys and states prices are quoted o…'
     source_url: https://www.simulithic.com/pricing
@@ -143,18 +138,21 @@ evidence:
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
-  - "Dollar prices for Starter/Team/Enterprise were not published on fetched pages."
-  - "Proprietary service license terms were not pinned here."
+  - Dollar prices for Starter/Team/Enterprise were not published on fetched pages.
+  - Proprietary service license terms were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["CLI", "REST API"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - CLI
+    - REST API
+  auth_methods:
+    - api_key
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Flows are re-mapped automatically; replays kept 7-90 days by plan"
+  data_portability: Flows are re-mapped automatically; replays kept 7-90 days by plan
 ---
 
 # Simulithic

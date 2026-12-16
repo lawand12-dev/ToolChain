@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:exercism"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Exercism"
 aliases: ["Exercism platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Community-funded not-for-profit platform; tracks, exercises, and mentoring availability evolve continuously."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Exercism site presents 85 language tracks and over 9,235 exercises, CLI-first local/ browser-editor practice, automated analysis, human mentoring, and 100% free access.", source_url: "https://exercism.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Exercism's official Licenses page states Exercism uses various licenses (MIT, AGPL 3.0, CC-BY-NC-SA 4.0) for different repositories and content.", source_url: "https://exercism.org/docs/using/licenses", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The Tracks page lists language tracks with per-track exercise and concept counts, paradigms, and typing (e.g. Cairo: 86 exercises, 25 concepts).", source_url: "https://exercism.org/tracks", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The documentation home presents Exercism docs for using Exercism (getting started) and for building or contributing to tracks, plus track-specific docs.", source_url: "https://exercism.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "No single SPDX licence covers the platform (MIT/AGPL/CC-BY-NC-SA by repository/content per the official licenses page), so SPDX is null; check the specific repository/track terms before reuse."
   - "Exercism spans many repositories, so no single canonical repository is linked; track/exercise counts and mentoring availability change over time."

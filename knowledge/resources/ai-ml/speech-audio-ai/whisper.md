@@ -1,169 +1,255 @@
 ---
-schema_version: "2.0.0"
-id: "tech:whisper"
-record_revision: 2
-kind: "library"
-name: "OpenAI Whisper"
-aliases: ["openai-whisper"]
-summary: "MIT OpenAI Python package and model family for robust multilingual speech recognition and translation, runnable locally."
-primary_category: "ai-ml"
-subcategory: "speech-audio-ai"
-tags: ["open-source", "python", "local-inference", "self-hosted"]
+schema_version: 2.0.0
+id: tech:whisper
+record_revision: 3
+kind: library
+name: OpenAI Whisper
+aliases:
+  - openai-whisper
+summary: MIT OpenAI Python package and model family for robust multilingual speech recognition and translation, runnable locally.
+primary_category: ai-ml
+subcategory: speech-audio-ai
+tags:
+  - open-source
+  - python
+  - local-inference
+  - self-hosted
 maintainer:
-  name: "OpenAI"
-  type: "company"
-  url: "https://openai.com"
+  name: OpenAI
+  type: company
+  url: https://openai.com
 external_ids:
-  github_repo: "openai/whisper"
-  pypi_package: "openai-whisper"
-  purl: "pkg:pypi/openai-whisper"
-  context7_id: "/openai/whisper"
+  github_repo: openai/whisper
+  pypi_package: openai-whisper
+  purl: pkg:pypi/openai-whisper
+  context7_id: /openai/whisper
 links:
-  official_site: "https://openai.com/research/whisper"
-  documentation: "https://github.com/openai/whisper/blob/HEAD/README.md"
-  repository: "https://github.com/openai/whisper"
-  changelog: "https://github.com/openai/whisper/releases"
+  official_site: https://openai.com/research/whisper
+  documentation: https://github.com/openai/whisper/blob/HEAD/README.md
+  repository: https://github.com/openai/whisper
+  changelog: https://github.com/openai/whisper/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
 pricing:
-  model: "open_source_free"
-  summary: "MIT open-source package and weights free to self-host; GPU infrastructure is separate."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["Python"]
+  model: open_source_free
+  summary: MIT open-source package and weights free to self-host; GPU infrastructure is separate.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Reference implementation and checkpoints (tiny to large) for Whisper speech recognition; faster-whisper is the optimized runtime."
+  note: Reference implementation and checkpoints (tiny to large) for Whisper speech recognition; faster-whisper is the optimized runtime.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "20250625"
-  tracked_majors: [{"major": "20250625", "status": "current", "released_at": "2025-06-26"}]
+  scheme: semver
+  latest_stable: '20250625'
+  tracked_majors:
+    - major: '20250625'
+      status: current
+      released_at: '2025-06-26'
   lts: null
 fit:
   use_when:
-    - {"statement": "You need local multilingual speech-to-text/translation with OpenAI's reference Whisper models.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You want MIT-licensed checkpoints you can run on your own CPU/GPU without a hosted STT API.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You need local multilingual speech-to-text/translation with OpenAI's reference Whisper models.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want MIT-licensed checkpoints you can run on your own CPU/GPU without a hosted STT API.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - {"statement": "You need production throughput; faster-whisper (CTranslate2) is the optimized serving path.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You need word-level timestamps/diarisation out of the box; WhisperX layers those on top.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You need production throughput; faster-whisper (CTranslate2) is the optimized serving path.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You need word-level timestamps/diarisation out of the box; WhisperX layers those on top.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - {"statement": "Reference-quality robust transcription trades against slower naive PyTorch inference than optimized runtimes.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: Reference-quality robust transcription trades against slower naive PyTorch inference than optimized runtimes.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted speech API alternative to running Whisper models yourself.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
-  - {"target_id": "tech:faster-whisper", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "faster-whisper reimplements Whisper inference with CTranslate2 for optimized local serving.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:deepgram
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Hosted speech API alternative to running Whisper models yourself.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
+  - target_id: tech:faster-whisper
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: faster-whisper reimplements Whisper inference with CTranslate2 for optimized local serving.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
   - target_id: tech:more-itertools
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:numba
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:numpy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:tiktoken
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:pytorch
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:tqdm
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:pytest
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:scipy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "PyPI"
+  execution_model: local_code
+  osv_ecosystem: PyPI
   openssf_scorecard: null
-  permissions_required: ["gpu_compute", "filesystem_read", "network_outbound"]
-  trust_notes: "Pin checkpoint sizes/revisions, keep audio local where privacy matters, and treat transcripts as sensitive data."
+  permissions_required:
+    - gpu_compute
+    - filesystem_read
+    - network_outbound
+  trust_notes: Pin checkpoint sizes/revisions, keep audio local where privacy matters, and treat transcripts as sensitive data.
 evidence:
-  - {"id": "ev-001", "claim": "The openai/whisper repository is MIT licensed and presents Whisper for robust speech recognition.", "source_url": "https://github.com/openai/whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "The Whisper README documents loading models and transcribing audio with translation options.", "source_url": "https://github.com/openai/whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).", "source_url": "https://pypi.org/project/openai-whisper/", "source_tier": "tier1_official_primary", "version_scope": "20250625", "observed_at": "2026-12-12"}
-  - {id: "ev-004", claim: "Official openai/whisper releases page publishes the release history used for tracked majors of OpenAI Whisper.", source_url: "https://github.com/openai/whisper/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-005", claim: "Official openai/whisper release v20250625 confirms version 20250625 of openai-whisper.", source_url: "https://github.com/openai/whisper/releases/tag/v20250625", source_tier: "tier1_official_primary", version_scope: "20250625", observed_at: "2026-12-15"}
-  - id: "ev-006"
-    claim: "Official openai/whisper pyproject.toml lists more-itertools among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: The openai/whisper repository is MIT licensed and presents Whisper for robust speech recognition.
+    source_url: https://github.com/openai/whisper
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: The Whisper README documents loading models and transcribing audio with translation options.
+    source_url: https://github.com/openai/whisper#readme
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: 'Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).'
+    source_url: https://pypi.org/project/openai-whisper/
+    source_tier: tier2_registry_advisory
+    version_scope: '20250625'
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official openai/whisper releases page publishes the release history used for tracked majors of OpenAI Whisper.
+    source_url: https://github.com/openai/whisper/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official openai/whisper pyproject.toml lists numba among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official openai/whisper release v20250625 confirms version 20250625 of openai-whisper.
+    source_url: https://github.com/openai/whisper/releases/tag/v20250625
+    source_tier: tier1_official_primary
+    version_scope: '20250625'
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official openai/whisper pyproject.toml lists more-itertools among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official openai/whisper pyproject.toml lists numpy among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official openai/whisper pyproject.toml lists numba among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official openai/whisper pyproject.toml lists tiktoken among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official openai/whisper pyproject.toml lists numpy among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official openai/whisper pyproject.toml lists torch among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official openai/whisper pyproject.toml lists tiktoken among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official openai/whisper pyproject.toml lists tqdm among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official openai/whisper pyproject.toml lists torch among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official openai/whisper pyproject.toml lists pytest among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official openai/whisper pyproject.toml lists tqdm among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official openai/whisper pyproject.toml lists scipy among the dependencies of openai-whisper."
-    source_url: "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official openai/whisper pyproject.toml lists pytest among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official openai/whisper pyproject.toml lists scipy among the dependencies of openai-whisper.
+    source_url: https://github.com/openai/whisper/blob/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
 unknowns:
-  - "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio."
-  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  - Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio.
+  - Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.
 spec:
-  package_ecosystem: "PyPI"
-  package_name: "openai-whisper"
-  install_command: "pip install openai-whisper"
-  module_formats: ["python", "wheel"]
-  runtime_requirements: "Python with torch; ffmpeg needed for non-wav inputs in the reference CLI/library"
+  package_ecosystem: PyPI
+  package_name: openai-whisper
+  install_command: pip install openai-whisper
+  module_formats:
+    - python
+    - wheel
+  runtime_requirements: Python with torch; ffmpeg needed for non-wav inputs in the reference CLI/library
   tree_shakeable: false
-  typescript_types: "none"
+  typescript_types: none
   zero_dependencies: false
 ---
 

@@ -1,158 +1,195 @@
 ---
-schema_version: "2.0.0"
-id: "tech:hatchet"
-record_revision: 2
-kind: "cloud_service"
-name: "Hatchet"
-aliases: ["Hatchet Cloud"]
-summary: "Durable task orchestration platform and MIT-licensed engine for background tasks, workflows, AI agents, retries, scheduling, and replayable execution history."
-primary_category: "data-systems"
-subcategory: "messaging-pipelines"
-tags: ["open-source", "self-hosted", "managed-saas", "free-tier", "workflows", "messaging", "y-combinator"]
+schema_version: 2.0.0
+id: tech:hatchet
+record_revision: 3
+kind: cloud_service
+name: Hatchet
+aliases:
+  - Hatchet Cloud
+summary: Durable task orchestration platform and MIT-licensed engine for background tasks, workflows, AI agents, retries, scheduling, and replayable execution history.
+primary_category: data-systems
+subcategory: messaging-pipelines
+tags:
+  - open-source
+  - self-hosted
+  - managed-saas
+  - free-tier
+  - workflows
+  - messaging
+  - y-combinator
 maintainer:
-  name: "Hatchet Technologies Inc."
-  type: "company"
-  url: "https://hatchet.run"
+  name: Hatchet Technologies Inc.
+  type: company
+  url: https://hatchet.run
 external_ids:
-  github_repo: "hatchet-dev/hatchet"
+  github_repo: hatchet-dev/hatchet
 links:
-  official_site: "https://hatchet.run"
-  documentation: "https://docs.hatchet.run/v1/quickstart"
-  repository: "https://github.com/hatchet-dev/hatchet"
-  changelog: "https://github.com/hatchet-dev/hatchet/releases"
-  pricing: "https://hatchet.run/pricing"
+  official_site: https://hatchet.run
+  documentation: https://docs.hatchet.run/v1/quickstart
+  repository: https://github.com/hatchet-dev/hatchet
+  changelog: https://github.com/hatchet-dev/hatchet/releases
+  pricing: https://hatchet.run/pricing
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "freemium"
-  summary: "Pay-as-you-go cloud starts free with 1M runs/events monthly included, then per-run/event usage plus seats; fully MIT self-hosting is free."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Pay-as-you-go cloud starts free with 1M runs/events monthly included, then per-run/event usage plus seats; fully MIT self-hosting is free.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Pay-as-you-go"
+    - name: Pay-as-you-go
       price_usd_month: 0
-      summary: "$0 to start: 1M task runs and 1M events free monthly, then $30 per million runs and $5 per million events; 50 users included, then $10/user."
-    - name: "Custom"
+      summary: '$0 to start: 1M task runs and 1M events free monthly, then $30 per million runs and $5 per million events; 50 users included, then $10/user.'
+    - name: Custom
       price_usd_month: null
-      summary: "Custom pricing for 100M+ runs/month: volume discounts, dedicated capacity, multi-region, SSO/RBAC/audit logs/HIPAA, self-hosted or BYOC."
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["TypeScript", "Python", "Go"]
+      summary: 'Custom pricing for 100M+ runs/month: volume discounts, dedicated capacity, multi-region, SSO/RBAC/audit logs/HIPAA, self-hosted or BYOC.'
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - TypeScript
+  - Python
+  - Go
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "MIT orchestration engine plus managed Hatchet Cloud; workers run on your infrastructure while the engine is hosted or self-hosted."
+  note: MIT orchestration engine plus managed Hatchet Cloud; workers run on your infrastructure while the engine is hosted or self-hosted.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "0.123.4"
+  scheme: semver
+  latest_stable: 0.123.4
   lts: null
   tracked_majors:
     - major: '0'
       status: current
-      released_at: "2026-02-26"
+      released_at: '2026-02-26'
 fit:
   use_when:
-    - statement: "Background tasks, AI-agent runs, ingestion pipelines, or webhook workflows need durable execution, retries, scheduling, rate limits, and replay."
-      evidence_ids: ["ev-001"]
-    - statement: "You want TypeScript/Python/Go task functions composed into workflows/DAGs, routed to workers you run on containers, serverless, or sandboxes."
-      evidence_ids: ["ev-001"]
+    - statement: Background tasks, AI-agent runs, ingestion pipelines, or webhook workflows need durable execution, retries, scheduling, rate limits, and replay.
+      evidence_ids:
+        - ev-001
+    - statement: You want TypeScript/Python/Go task functions composed into workflows/DAGs, routed to workers you run on containers, serverless, or sandboxes.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You only need high-throughput pub/sub streaming rather than durable task/workflow orchestration with history and replay."
-      evidence_ids: ["ev-001"]
-    - statement: "Your workflow semantics specifically require Temporal-style deterministic replay and you cannot map them to Hatchet tasks/DAGs."
-      evidence_ids: ["ev-001"]
+    - statement: You only need high-throughput pub/sub streaming rather than durable task/workflow orchestration with history and replay.
+      evidence_ids:
+        - ev-001
+    - statement: Your workflow semantics specifically require Temporal-style deterministic replay and you cannot map them to Hatchet tasks/DAGs.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Simple function tasks and flat per-run pricing, traded against count-based billing for runs/events even when tasks fail (retries are not billed)."
-      evidence_ids: ["ev-002"]
+    - statement: Simple function tasks and flat per-run pricing, traded against count-based billing for runs/events even when tasks fail (retries are not billed).
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:temporal"
-    relation: "alternative_to"
+  - target_id: tech:temporal
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both orchestrate durable long-running work; Hatchet uses SDK task functions/DAGs with a Postgres-backed engine, Temporal uses deterministic workflow replay."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:postgresql"
-    relation: "works_with"
+    conditions: Both orchestrate durable long-running work; Hatchet uses SDK task functions/DAGs with a Postgres-backed engine, Temporal uses deterministic workflow replay.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:postgresql
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Hatchet Lite self-hosting stores task and workflow state in PostgreSQL."
-    status: "verified"
-    evidence_ids: ["ev-006"]
-  - target_id: "tech:celery"
-    relation: "alternative_to"
+    conditions: Hatchet Lite self-hosting stores task and workflow state in PostgreSQL.
+    status: verified
+    evidence_ids:
+      - ev-006
+  - target_id: tech:celery
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Hatchet and Celery both run background tasks; Hatchet adds a Postgres-backed durable workflow engine and UI."
-    status: "conditional"
-    evidence_ids: ["ev-007"]
+    conditions: Hatchet and Celery both run background tasks; Hatchet adds a Postgres-backed durable workflow engine and UI.
+    status: conditional
+    evidence_ids:
+      - ev-007
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["hatchet_api_key", "worker_network_connection", "outbound_https"]
-  trust_notes: "Workers execute your code and connect to the engine: scope tenant/API keys, protect payloads/logs as production data, and treat replayed runs as re-execution."
+  permissions_required:
+    - hatchet_api_key
+    - worker_network_connection
+    - outbound_https
+  trust_notes: 'Workers execute your code and connect to the engine: scope tenant/API keys, protect payloads/logs as production data, and treat replayed runs as re-execution.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Hatchet site describes durable orchestration for AI agents and distributed apps: SDK tasks, retries, cron/schedules, events/webhooks, DAGs, durable sleep/streams, routing, and monitoring."
-    source_url: "https://hatchet.run"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Pay-as-you-go starting at $0 with 1M runs/events free monthly, then $30 per million runs, $5 per million events, and $10/user past 50 included."
-    source_url: "https://hatchet.run/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official Hatchet site describes durable orchestration for AI agents and distributed apps: SDK tasks, retries, cron/schedules, events/webhooks, DAGs, durable sleep/streams, routing, and monitoring.'
+    source_url: https://hatchet.run
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Pay-as-you-go starting at $0 with 1M runs/events free monthly, then $30 per million runs, $5 per million events, and $10/user past 50 included.
+    source_url: https://hatchet.run/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Hatchet in Winter 2024 (W24) as an orchestration platform for AI agents, background tasks, and mission-critical workflows."
-    source_url: "https://www.ycombinator.com/companies/hatchet-run"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Hatchet in Winter 2024 (W24) as an orchestration platform for AI agents, background tasks, and mission-critical workflows.
+    source_url: https://www.ycombinator.com/companies/hatchet-run
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "The hatchet-dev/hatchet GitHub LICENSE is MIT, the site states the engine is fully MIT-licensed and self-hostable, and releases latest resolves to v0.123.4."
-    source_url: "https://raw.githubusercontent.com/hatchet-dev/hatchet/main/LICENSE"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.123.4"
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official hatchet-dev/hatchet releases publish the 0.x release history used for tracked majors."
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: The hatchet-dev/hatchet GitHub LICENSE is MIT, the site states the engine is fully MIT-licensed and self-hostable, and releases latest resolves to v0.123.4.
+    source_url: https://raw.githubusercontent.com/hatchet-dev/hatchet/main/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: 0.123.4
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official hatchet-dev/hatchet releases publish the 0.x release history used for tracked majors.
     source_url: https://github.com/hatchet-dev/hatchet/releases
-    source_tier: "tier1_official_primary"
-    version_scope: "0.x"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Hatchet self-hosting documentation describes a PostgreSQL-backed Hatchet Lite deployment."
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official Hatchet self-hosting documentation describes a PostgreSQL-backed Hatchet Lite deployment.
     source_url: https://docs.hatchet.run/self-hosting/hatchet-lite
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Hatchet documentation compares Hatchet with Celery and Temporal for durable task orchestration."
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official Hatchet documentation compares Hatchet with Celery and Temporal for durable task orchestration.
     source_url: https://docs.hatchet.run/home
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-15"
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact SDK package names/versions per language, migration semantics from Temporal/Celery, and Custom-plan region/SLA terms were not pinned here."
+  - Exact SDK package names/versions per language, migration semantics from Temporal/Celery, and Custom-plan region/SLA terms were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["TypeScript SDK", "Python SDK", "Go SDK", "REST/API triggers", "webhooks/events", "CLI"]
-  auth_methods: ["api_key", "sso/saml (Custom)"]
-  regions_summary: "AWS Oregon, N. Virginia, Ireland, and Sydney data planes are live; Custom can add regions or dedicated capacity."
-  compliance_certifications: ["SOC 2 Type II"]
-  sla_uptime: "Latency guarantees/SLAs on Custom only"
-  free_tier_limits: "1M task runs and 1M events monthly included on Pay-as-you-go with a card on file; no-card tier is daily-capped."
-  data_portability: "MIT engine is self-hostable on Kubernetes/Docker/etc.; run history retention is plan-bound in Hatchet Cloud."
+  api_styles:
+    - TypeScript SDK
+    - Python SDK
+    - Go SDK
+    - REST/API triggers
+    - webhooks/events
+    - CLI
+  auth_methods:
+    - api_key
+    - sso/saml (Custom)
+  regions_summary: AWS Oregon, N. Virginia, Ireland, and Sydney data planes are live; Custom can add regions or dedicated capacity.
+  compliance_certifications:
+    - SOC 2 Type II
+  sla_uptime: Latency guarantees/SLAs on Custom only
+  free_tier_limits: 1M task runs and 1M events monthly included on Pay-as-you-go with a card on file; no-card tier is daily-capped.
+  data_portability: MIT engine is self-hostable on Kubernetes/Docker/etc.; run history retention is plan-bound in Hatchet Cloud.
 ---
 
 # Hatchet

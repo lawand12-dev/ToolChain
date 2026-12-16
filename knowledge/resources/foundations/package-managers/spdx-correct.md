@@ -1,80 +1,124 @@
 ---
-schema_version: "2.0.0"
-id: "tech:spdx-correct"
-record_revision: 2
-kind: "library"
-name: "spdx-correct"
+schema_version: 2.0.0
+id: tech:spdx-correct
+record_revision: 3
+kind: library
+name: spdx-correct
 aliases: []
 summary: spdx-correct corrects invalid SPDX license expressions, turning 'mit' into 'MIT' and 'Apache 2' into 'Apache-2.0', and returns null for licenses it does not recognize.
-primary_category: "foundations"
-subcategory: "package-managers"
-tags: ["open-source"]
-external_ids: {"npm_package":"spdx-correct","github_repo":"jslicense/spdx-correct.js"}
+primary_category: foundations
+subcategory: package-managers
+tags:
+  - open-source
+external_ids:
+  npm_package: spdx-correct
+  github_repo: jslicense/spdx-correct.js
 links:
   official_site: null
-  documentation: "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md"
-  repository: "https://github.com/jslicense/spdx-correct.js"
+  documentation: https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md
+  repository: https://github.com/jslicense/spdx-correct.js
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: "Apache-2.0", status: "verified", evidence_ids: ["ev-001"]}
-pricing: {model: "open_source_free", summary: "Apache-2.0 licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+license:
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: Apache-2.0 licensed open-source package.
+  status: verified
+  evidence_ids:
+    - ev-001
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the npm registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.0", lts: null, tracked_majors: [{"major": "4", "status": "current", "released_at": null}]}
+  note: Listed on the npm registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 4.0.0
+  lts: null
+  tracked_majors:
+    - major: '4'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You are working on a npm project and need: correct invalid SPDX expressions."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a npm project and need: correct invalid SPDX expressions.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Your license policy cannot accept Apache-2.0 terms, or you forbid adopting packages without independent security review."
-      evidence_ids: ["ev-001"]
+    - statement: Your license policy cannot accept Apache-2.0 terms, or you forbid adopting packages without independent security review.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:spdx-expression-parse
     relation: requires
     status: unknown
-    evidence_ids: ["ev-003"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:spdx-license-ids
     relation: requires
     status: unknown
-    evidence_ids: ["ev-004"]
-  - target_id: "resource:spdx-specification"
-    relation: "works_with"
+    evidence_ids:
+      - ev-004
+  - target_id: resource:spdx-specification
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "spdx-correct repairs license expressions so they conform to the SPDX specification licence list."
-    status: "verified"
-    evidence_ids: ["ev-006", "ev-009"]
-security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+    conditions: spdx-correct repairs license expressions so they conform to the SPDX specification licence list.
+    status: verified
+    evidence_ids:
+      - ev-006
+      - ev-009
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official jslicense/spdx-correct.js LICENSE file is the Apache License, Version 2.0 text.", source_url: "https://raw.githubusercontent.com/jslicense/spdx-correct.js/master/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official jslicense/spdx-correct.js README describes correcting invalid SPDX license expressions such as mit to MIT.", source_url: "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - id: "ev-003"
-    claim: "Official jslicense/spdx-correct.js package.json at HEAD lists spdx-expression-parse ^5.0.0 under dependencies."
-    source_url: "https://github.com/jslicense/spdx-correct.js/blob/master/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.0.0"
-    observed_at: "2026-12-15"
-  - id: "ev-004"
-    claim: "Official jslicense/spdx-correct.js package.json at HEAD lists spdx-license-ids ^3.0.0 under dependencies."
-    source_url: "https://github.com/jslicense/spdx-correct.js/blob/master/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.0.0"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official jslicense/spdx-correct.js repository presents the spdx-correct package."
-    source_url: "https://github.com/jslicense/spdx-correct.js"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official jslicense/spdx-correct.js LICENSE file is the Apache License, Version 2.0 text.
+    source_url: https://raw.githubusercontent.com/jslicense/spdx-correct.js/master/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: Official jslicense/spdx-correct.js README describes correcting invalid SPDX license expressions such as mit to MIT.
+    source_url: https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official jslicense/spdx-correct.js package.json at HEAD lists spdx-expression-parse ^5.0.0 under dependencies.
+    source_url: https://github.com/jslicense/spdx-correct.js/blob/master/package.json
+    source_tier: tier1_official_primary
+    version_scope: 4.0.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official jslicense/spdx-correct.js package.json at HEAD lists spdx-license-ids ^3.0.0 under dependencies.
+    source_url: https://github.com/jslicense/spdx-correct.js/blob/master/package.json
+    source_tier: tier1_official_primary
+    version_scope: 4.0.0
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official jslicense/spdx-correct.js repository presents the spdx-correct package.
+    source_url: https://github.com/jslicense/spdx-correct.js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jslicense/spdx-correct.js). npm registry spdx-correct@4.0.0 (main/types/exports inspected) plus README for jslicense/spdx-correct.js describing “correct invalid SP…'
     source_url: https://github.com/jslicense/spdx-correct.js
@@ -84,23 +128,23 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/spdx-correct). Registry channel=registry (npm package page for spdx-correct; spec.package_name matches): usage examples "correct(''mit''), ''MIT''", "correct(''Apa…'
     source_url: https://www.npmjs.com/package/spdx-correct
-    source_tier: tier1_official_primary
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
-  - id: "ev-008"
-    claim: "The jslicense/spdx-correct.js repository README describes the spdx-correct package for correcting SPDX expressions."
-    source_url: "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md"
-    source_tier: "tier1_official_primary"
+  - id: ev-008
+    claim: The jslicense/spdx-correct.js repository README describes the spdx-correct package for correcting SPDX expressions.
+    source_url: https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official SPDX site describes the SPDX open standard for software bill of materials and license expressions."
-    source_url: "https://spdx.dev/"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official SPDX site describes the SPDX open standard for software bill of materials and license expressions.
+    source_url: https://spdx.dev/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
 maintainer:
   name: jslicense
   type: company

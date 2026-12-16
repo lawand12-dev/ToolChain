@@ -1,117 +1,174 @@
 ---
-schema_version: "2.0.0"
-id: "tech:cspell"
-record_revision: 2
-kind: "developer_tool"
-name: "cspell"
+schema_version: 2.0.0
+id: tech:cspell
+record_revision: 3
+kind: developer_tool
+name: cspell
 aliases: []
 summary: cspell is a spell checker for code, maintained in the CSpell mono-repo.
-primary_category: "quality-security"
-subcategory: "linting-formatting"
-tags: ["open-source"]
-external_ids: {npm_package: "cspell", github_repo: "streetsidesoftware/cspell"}
+primary_category: quality-security
+subcategory: linting-formatting
+tags:
+  - open-source
+external_ids:
+  npm_package: cspell
+  github_repo: streetsidesoftware/cspell
 links:
-  official_site: "https://cspell.org/"
+  official_site: https://cspell.org/
   documentation: https://cspell.org/docs/getting-started
-  repository: "https://github.com/streetsidesoftware/cspell"
+  repository: https://github.com/streetsidesoftware/cspell
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: "MIT", status: "verified", evidence_ids: ["ev-001"]}
-pricing: {model: "open_source_free", summary: "MIT licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT licensed open-source package.
+  status: verified
+  evidence_ids:
+    - ev-001
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the npm registry at version 10.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"10.7.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2021-09-01"},{"major":"6","status":"eol","released_at":"2022-05-21","snapshot_path":"knowledge/versions/tech-cspell/6.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"7","status":"eol","released_at":"2023-08-10","snapshot_path":"knowledge/versions/tech-cspell/7.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"8","status":"unknown","released_at":"2023-11-07"},{"major":"9","status":"unknown","released_at":"2025-05-05"},{"major":"10","status":"current","released_at":"2026-04-06"}]}
+  note: Listed on the npm registry at version 10.7.0 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 10.7.0
+  lts: null
+  tracked_majors:
+    - major: '5'
+      status: eol
+      released_at: '2021-09-01'
+    - major: '6'
+      status: eol
+      released_at: '2022-05-21'
+      snapshot_path: knowledge/versions/tech-cspell/6.md
+      migration_url: https://registry.npmjs.org/cspell
+    - major: '7'
+      status: eol
+      released_at: '2023-08-10'
+      snapshot_path: knowledge/versions/tech-cspell/7.md
+      migration_url: https://registry.npmjs.org/cspell
+    - major: '8'
+      status: unknown
+      released_at: '2023-11-07'
+    - major: '9'
+      status: unknown
+      released_at: '2025-05-05'
+    - major: '10'
+      status: current
+      released_at: '2026-04-06'
 fit:
   use_when:
-    - statement: "You are working on a npm project and need: A Spelling Checker for Code!."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a npm project and need: A Spelling Checker for Code!.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review."
-      evidence_ids: ["ev-001"]
+    - statement: Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:chalk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:commander
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:flatted
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:semver
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
-security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+    evidence_ids:
+      - ev-007
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official LICENSE file in the streetsidesoftware/cspell repository at tag v10.7.0 states MIT terms for cspell.", source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official streetsidesoftware/cspell repository hosts the cspell project source and release history.", source_url: "https://github.com/streetsidesoftware/cspell", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - id: "ev-003"
-    claim: "Official streetsidesoftware/cspell repository is maintained under its streetsidesoftware owner on GitHub."
-    source_url: "https://github.com/streetsidesoftware/cspell"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official LICENSE file in the streetsidesoftware/cspell repository at tag v10.7.0 states MIT terms for cspell.
+    source_url: https://github.com/streetsidesoftware/cspell/blob/v10.7.0/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-004"
-    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency chalk."
-    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.7.0"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency commander."
-    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.7.0"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency flatted."
-    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.7.0"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency semver."
-    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.7.0"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official streetsidesoftware/cspell releases page publishes the 10.x release history used for tracked majors."
-    source_url: "https://github.com/streetsidesoftware/cspell/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.x"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official cspell documentation provides a getting-started guide."
-    source_url: "https://cspell.org/docs/getting-started"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: Official streetsidesoftware/cspell repository hosts the cspell project source and release history.
+    source_url: https://github.com/streetsidesoftware/cspell
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official streetsidesoftware/cspell repository is maintained under its streetsidesoftware owner on GitHub.
+    source_url: https://github.com/streetsidesoftware/cspell
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency chalk.
+    source_url: https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json
+    source_tier: tier1_official_primary
+    version_scope: 10.7.0
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency commander.
+    source_url: https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json
+    source_tier: tier1_official_primary
+    version_scope: 10.7.0
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency flatted.
+    source_url: https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json
+    source_tier: tier1_official_primary
+    version_scope: 10.7.0
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency semver.
+    source_url: https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json
+    source_tier: tier1_official_primary
+    version_scope: 10.7.0
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official streetsidesoftware/cspell releases page publishes the 10.x release history used for tracked majors.
+    source_url: https://github.com/streetsidesoftware/cspell/releases
+    source_tier: tier1_official_primary
+    version_scope: 10.x
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official cspell documentation provides a getting-started guide.
+    source_url: https://cspell.org/docs/getting-started
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
   - id: ev-010
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/streetsidesoftware/cspell). README for streetsidesoftware/cspell describes “A Spelling Checker for Code!.” (heading: CSpell); install tokens seen: npm.'
     source_url: https://github.com/streetsidesoftware/cspell
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: "ev-011"
-    claim: "Official streetsidesoftware/cspell releases page publishes the 10.x release history used for tracked majors."
-    source_url: "https://github.com/streetsidesoftware/cspell/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.x"
-    observed_at: "2026-12-15"
   - id: ev-012
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/streetsidesoftware/cspell). README: ''The CSpell mono-repo, a spell checker for code.'''
     source_url: https://github.com/streetsidesoftware/cspell
@@ -119,7 +176,7 @@ evidence:
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
 maintainer:
   name: streetsidesoftware
   type: company

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:eshoponweb"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "eShopOnWeb (.NET reference app)"
 aliases: ["eshoponweb", "eshop on web"]
@@ -35,7 +35,7 @@ software_status:
   note: "Reference ASP.NET Core monolith (modular/clean architecture, EF Core) published with a Microsoft Learn architecture series."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dotnet-architecture/eShopOnWeb repository publishes Microsoft's MIT-licensed eShopOnWeb reference application.", source_url: "https://github.com/dotnet-architecture/eShopOnWeb", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft Learn documents the eShopOnWeb architecture series describing the reference application's structure and patterns.", source_url: "https://learn.microsoft.com/dotnet/architecture/e-shop-on-web/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The repository README is titled 'Microsoft eShopOnWeb ASP.NET Core Reference Application' and describes a sample powered by Microsoft demonstrating a single-process monolithic application.", source_url: "https://github.com/dotnet-architecture/eShopOnWeb/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The repository LICENSE file is the MIT License, copyright .NET Foundation and Contributors.", source_url: "https://github.com/dotnet-architecture/eShopOnWeb/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact .NET version/branch pinned by the main branch changes over time and was not pinned for this record on 2026-12-11; check the repository README."
 spec:

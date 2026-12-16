@@ -1,34 +1,48 @@
 ---
-schema_version: "2.0.0"
+schema_version: 2.0.0
 id: tech:objection
-record_revision: 2
+record_revision: 4
 kind: library
-name: "Objection.js"
-summary: "SQL query builder and ORM for Node.js built on Knex, providing models, relations, eager loading, and transactions."
+name: Objection.js
+summary: SQL query builder and ORM for Node.js built on Knex, providing models, relations, eager loading, and transactions.
 primary_category: data-systems
 subcategory: orms-query-builders
-tags: ["javascript", "nodejs", "orm", "sql", "open-source", "typescript"]
+tags:
+  - javascript
+  - nodejs
+  - orm
+  - sql
+  - open-source
+  - typescript
 maintainer:
-  name: "Objection.js contributors"
+  name: Objection.js contributors
   type: community
-  url: "https://vincit.github.io/objection.js/"
+  url: https://vincit.github.io/objection.js/
 external_ids:
   github_repo: Vincit/objection.js
 links:
-  official_site: "https://vincit.github.io/objection.js/"
-  documentation: "https://vincit.github.io/objection.js/guide/"
-  repository: "https://github.com/Vincit/objection.js"
+  official_site: https://vincit.github.io/objection.js/
+  documentation: https://vincit.github.io/objection.js/guide/
+  repository: https://github.com/Vincit/objection.js
 license:
-  spdx: "MIT"
+  spdx: MIT
   status: verified
-  evidence_ids: ["ev-001"]
+  evidence_ids:
+    - ev-001
 pricing:
   model: open_source_free
-  summary: "Objection.js is MIT-licensed open source; it runs on top of Knex."
+  summary: Objection.js is MIT-licensed open source; it runs on top of Knex.
   status: verified
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows"]
-languages: ["JavaScript", "TypeScript"]
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - JavaScript
+  - TypeScript
 software_status:
   state: active
   replaced_by: null
@@ -39,7 +53,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: "4.4.6"
+  latest_stable: 4.4.6
   lts: null
   tracked_majors:
     - major: '0'
@@ -48,13 +62,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-02-14'
-      snapshot_path: "knowledge/versions/tech-objection/1.md"
-      migration_url: "https://registry.npmjs.org/objection"
+      snapshot_path: knowledge/versions/tech-objection/1.md
+      migration_url: https://registry.npmjs.org/objection
     - major: '2'
       status: eol
       released_at: '2019-11-30'
-      snapshot_path: "knowledge/versions/tech-objection/2.md"
-      migration_url: "https://registry.npmjs.org/objection"
+      snapshot_path: knowledge/versions/tech-objection/2.md
+      migration_url: https://registry.npmjs.org/objection
     - major: '3'
       status: unknown
       released_at: '2021-11-09'
@@ -63,70 +77,113 @@ versions:
       released_at: '2026-10-16'
 fit:
   use_when:
-    - {statement: "A Node.js app already uses Knex and wants model classes with relations on top of it.", evidence_ids: ["ev-002"]}
-    - {statement: "PostgreSQL or MySQL access needs eager loading and transactions through model classes.", evidence_ids: ["ev-002"]}
+    - statement: A Node.js app already uses Knex and wants model classes with relations on top of it.
+      evidence_ids:
+        - ev-002
+    - statement: PostgreSQL or MySQL access needs eager loading and transactions through model classes.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "Your team prefers schema-first generated clients or a standalone query builder without a model layer.", evidence_ids: ["ev-002"]}
+    - statement: Your team prefers schema-first generated clients or a standalone query builder without a model layer.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {statement: "Objection builds on Knex, so two layers of API and version compatibility must be managed together.", evidence_ids: ["ev-002"]}
+    - statement: Objection builds on Knex, so two layers of API and version compatibility must be managed together.
+      evidence_ids:
+        - ev-002
 relationships:
-  - {target_id: tech:knex, relation: works_with, status: conditional, conditions: "Objection.js is built on top of Knex as its query builder and connection layer.", evidence_ids: ["ev-002"]}
-  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Objection models commonly map to PostgreSQL tables through Knex.", evidence_ids: ["ev-002"]}
+  - target_id: tech:knex
+    relation: works_with
+    status: conditional
+    conditions: Objection.js is built on top of Knex as its query builder and connection layer.
+    evidence_ids:
+      - ev-002
+  - target_id: tech:postgresql
+    relation: works_with
+    status: conditional
+    conditions: Objection models commonly map to PostgreSQL tables through Knex.
+    evidence_ids:
+      - ev-002
   - target_id: tech:ajv
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:ajv-formats
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
 security:
   execution_model: local_code
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["database_credentials"]
-  trust_notes: "Objection models execute SQL through Knex with your credentials; use query-builder binding and never string-interpolate user input."
+  permissions_required:
+    - database_credentials
+  trust_notes: Objection models execute SQL through Knex with your credentials; use query-builder binding and never string-interpolate user input.
 lock_in:
   level: low
-  notes: "MIT-licensed layer over Knex; dropping back to Knex queries leaves your SQL portable."
+  notes: MIT-licensed layer over Knex; dropping back to Knex queries leaves your SQL portable.
 evidence:
-  - {id: ev-001, claim: "Objection.js GitHub repository publishes the library under the MIT License.", source_url: "https://github.com/Vincit/objection.js", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {id: ev-002, claim: "Official Objection.js guide describes models, relations, eager loading, and Knex integration.", source_url: "https://vincit.github.io/objection.js/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 4.4.6 confirmed via npm registry dist-tag latest for objection = 4.4.6 (npm metadata repository field now points to ditojs/objection, the successor org to the record's Vincit/objection.js link). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/objection/latest", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Latest stable version 4.4.6 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/objection", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
-  - id: "ev-005"
-    claim: "Official ditojs/objection releases page publishes the 4.x release history used for tracked majors."
-    source_url: "https://github.com/ditojs/objection/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.x"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official ditojs/objection package.json at v4.4.6 lists ajv ^8.17.1 as a dependency of objection."
-    source_url: "https://github.com/ditojs/objection/blob/v4.4.6/package.json"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Objection.js GitHub repository publishes the library under the MIT License.
+    source_url: https://github.com/Vincit/objection.js
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Objection.js guide describes models, relations, eager loading, and Knex integration.
+    source_url: https://vincit.github.io/objection.js/guide/
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Latest stable version 4.4.6 confirmed via npm registry dist-tag latest for objection = 4.4.6 (npm metadata repository field now points to ditojs/objection, the successor org to the record's Vincit/objection.js link). (accessed 2026-12-12).
+    source_url: https://registry.npmjs.org/objection/latest
+    source_tier: tier2_registry_advisory
+    version_scope: 4.4.6
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Latest stable version 4.4.6 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).
+    source_url: https://www.npmjs.com/package/objection
+    source_tier: tier2_registry_advisory
+    version_scope: 4.4.6
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official ditojs/objection releases page publishes the 4.x release history used for tracked majors.
+    source_url: https://github.com/ditojs/objection/releases
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official ditojs/objection package.json at v4.4.6 lists ajv ^8.17.1 as a dependency of objection.
+    source_url: https://github.com/ditojs/objection/blob/v4.4.6/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official ditojs/objection package.json at v4.4.6 lists ajv-formats ^3.0.1 as a dependency of objection."
-    source_url: "https://github.com/ditojs/objection/blob/v4.4.6/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official ditojs/objection package.json at v4.4.6 lists ajv-formats ^3.0.1 as a dependency of objection.
+    source_url: https://github.com/ditojs/objection/blob/v4.4.6/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official ditojs/objection releases page publishes the 4.x release history used to classify tracked major lifecycle status."
-    source_url: "https://github.com/ditojs/objection/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official ditojs/objection releases page publishes the 4.x release history used to classify tracked major lifecycle status.
+    source_url: https://github.com/ditojs/objection/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
-  - "Exact Knex and Objection.js version pairing was not verified in this record."
+  - Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.
+  - Exact Knex and Objection.js version pairing was not verified in this record.
 spec:
-  package_ecosystem: "npm"
-  package_name: "objection"
-  install_command: "npm install objection knex pg"
-  module_formats: ["cjs", "esm"]
-  typescript_types: "bundled"
+  package_ecosystem: npm
+  package_name: objection
+  install_command: npm install objection knex pg
+  module_formats:
+    - cjs
+    - esm
+  typescript_types: bundled
 ---
 
 # Objection.js

@@ -1,187 +1,184 @@
 ---
-schema_version: "2.0.0"
-id: "tech:turborepo"
-record_revision: 1
-kind: "runtime_toolchain"
-name: "Turborepo"
+schema_version: 2.0.0
+id: tech:turborepo
+record_revision: 2
+kind: runtime_toolchain
+name: Turborepo
 aliases:
-  - "turbo"
-summary: "High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching."
-primary_category: "foundations"
-subcategory: "monorepo-task-runners"
+  - turbo
+summary: High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching.
+primary_category: foundations
+subcategory: monorepo-task-runners
 tags:
-  - "open-source"
-  - "monorepo"
-  - "caching"
-  - "typescript"
-  - "javascript"
-  - "rust"
-  - "cli-first"
+  - open-source
+  - monorepo
+  - caching
+  - typescript
+  - javascript
+  - rust
+  - cli-first
 maintainer:
-  name: "Vercel"
-  type: "company"
-  url: "https://vercel.com"
+  name: Vercel
+  type: company
+  url: https://vercel.com
 external_ids:
-  npm_package: "turbo"
-  purl: "pkg:npm/turbo"
-  github_repo: "vercel/turborepo"
-  context7_id: "/vercel/turborepo"
+  npm_package: turbo
+  purl: pkg:npm/turbo
+  github_repo: vercel/turborepo
+  context7_id: /vercel/turborepo
 links:
-  official_site: "https://turborepo.dev"
-  documentation: "https://turborepo.dev/docs"
-  repository: "https://github.com/vercel/turborepo"
-  changelog: "https://github.com/vercel/turborepo/releases"
-  security_advisories: "https://github.com/vercel/turborepo/security/advisories"
+  official_site: https://turborepo.dev
+  documentation: https://turborepo.dev/docs
+  repository: https://github.com/vercel/turborepo
+  changelog: https://github.com/vercel/turborepo/releases
+  security_advisories: https://github.com/vercel/turborepo/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
+  spdx: MIT
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source CLI; local caching and self-hosted remote cache servers are free, with optional managed Vercel Remote Cache."
-  status: "verified"
+  model: open_source_free
+  summary: MIT-licensed open-source CLI; local caching and self-hosted remote cache servers are free, with optional managed Vercel Remote Cache.
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 platforms:
-  - "linux"
-  - "macos"
-  - "windows"
-  - "cross-platform"
+  - linux
+  - macos
+  - windows
+  - cross-platform
 languages:
-  - "Rust"
-  - "TypeScript"
-  - "JavaScript"
+  - Rust
+  - TypeScript
+  - JavaScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Maintained by Vercel with v2 turbo.json tasks schema, interactive TUI, watch mode, and pruned Docker builds."
+  note: Maintained by Vercel with v2 turbo.json tasks schema, interactive TUI, watch mode, and pruned Docker builds.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "2.11.9"
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-04"}]
+  scheme: semver
+  latest_stable: 2.11.9
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: '2024-06-04'
   lts: null
 fit:
   use_when:
-    - statement: "You operate a JavaScript/TypeScript monorepo with shared internal libraries and want topological task scheduling plus content-hashed build and test caching."
+    - statement: You operate a JavaScript/TypeScript monorepo with shared internal libraries and want topological task scheduling plus content-hashed build and test caching.
       evidence_ids:
-        - "ev-002"
-    - statement: "You want minimal configuration layered cleanly on top of native pnpm, npm, or Yarn workspaces without replacing underlying package scripts."
+        - ev-002
+    - statement: You want minimal configuration layered cleanly on top of native pnpm, npm, or Yarn workspaces without replacing underlying package scripts.
       evidence_ids:
-        - "ev-002"
+        - ev-002
   avoid_when:
-    - statement: "You manage a large polyglot C++/Java/Go/Python monorepo needing hermetic sandboxed compilation graphs (compare Bazel or Buck2)."
+    - statement: You manage a large polyglot C++/Java/Go/Python monorepo needing hermetic sandboxed compilation graphs (compare Bazel or Buck2).
       evidence_ids:
-        - "ev-002"
-    - statement: "You have a single-package repository where native package manager scripts suffice without workspace graph orchestration."
+        - ev-002
+    - statement: You have a single-package repository where native package manager scripts suffice without workspace graph orchestration.
       evidence_ids:
-        - "ev-002"
+        - ev-002
   tradeoffs:
-    - statement: "Cache correctness depends on declaring all relevant environment variables and output paths accurately in turbo.json; omitted env vars cause stale cache hits."
+    - statement: Cache correctness depends on declaring all relevant environment variables and output paths accurately in turbo.json; omitted env vars cause stale cache hits.
       evidence_ids:
-        - "ev-002"
-    - statement: "Deliberately avoids code-generation plugins and heavy workspace abstractions compared to Nx, leaving conventions up to each package."
+        - ev-002
+    - statement: Deliberately avoids code-generation plugins and heavy workspace abstractions compared to Nx, leaving conventions up to each package.
       evidence_ids:
-        - "ev-002"
+        - ev-002
 relationships:
-  - target_id: "tech:pnpm"
-    relation: "works_with"
-    source_version_range: ">=2.0"
-    target_version_range: ">=9.0"
-    conditions: "Turborepo parses pnpm-workspace.yaml and pnpm-lock.yaml for package graph pruning and dependency hashing."
-    status: "verified"
+  - target_id: tech:pnpm
+    relation: works_with
+    source_version_range: '>=2.0'
+    target_version_range: '>=9.0'
+    conditions: Turborepo parses pnpm-workspace.yaml and pnpm-lock.yaml for package graph pruning and dependency hashing.
+    status: verified
     evidence_ids:
-      - "ev-003"
-  - target_id: "tech:nextjs"
-    relation: "works_with"
-    source_version_range: ">=2.0"
-    target_version_range: ">=14.0"
-    conditions: "Caches .next build outputs (excluding .next/cache) and runs parallel workspace builds with shared UI packages."
-    status: "verified"
+      - ev-003
+  - target_id: tech:nextjs
+    relation: works_with
+    source_version_range: '>=2.0'
+    target_version_range: '>=14.0'
+    conditions: Caches .next build outputs (excluding .next/cache) and runs parallel workspace builds with shared UI packages.
+    status: verified
     evidence_ids:
-      - "ev-002"
-  - target_id: "tech:vite"
-    relation: "works_with"
-    source_version_range: ">=2.0"
-    target_version_range: ">=5.0"
-    conditions: "Orchestrates Vite app builds after upstream workspace libraries compile and caches dist outputs."
-    status: "verified"
+      - ev-002
+  - target_id: tech:vite
+    relation: works_with
+    source_version_range: '>=2.0'
+    target_version_range: '>=5.0'
+    conditions: Orchestrates Vite app builds after upstream workspace libraries compile and caches dist outputs.
+    status: verified
     evidence_ids:
-      - "ev-002"
+      - ev-002
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required:
-    - "filesystem_read_write"
-    - "network_outbound"
-  trust_notes: "Enable artifact signature verification (TURBO_REMOTE_CACHE_SIGNATURE_KEY) when using shared remote caches so tampered CI artifacts are rejected; never cache secret files in outputs."
+    - filesystem_read_write
+    - network_outbound
+  trust_notes: Enable artifact signature verification (TURBO_REMOTE_CACHE_SIGNATURE_KEY) when using shared remote caches so tampered CI artifacts are rejected; never cache secret files in outputs.
 evidence:
-  - id: "ev-001"
-    claim: "Turborepo is licensed under the MIT License in vercel/turborepo on GitHub."
-    source_url: "https://github.com/vercel/turborepo/blob/main/LICENSE"
-    source_tier: "tier1_official_primary"
-    version_scope: "all"
-    observed_at: "2026-12-01"
-  - id: "ev-002"
-    claim: "Official Turborepo documentation details turbo.json task pipelines, strict environment variable hashing, remote caching, and turbo prune."
-    source_url: "https://turborepo.dev/docs"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-01"
-  - id: "ev-003"
-    claim: "Turborepo officially supports pnpm, npm, Yarn, and Bun workspace layouts."
-    source_url: "https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-01"
-  - id: "ev-004"
-    claim: "Official changelog or releases page for Turborepo lists versioned releases and changes."
-    source_url: "https://github.com/vercel/turborepo/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Official Turborepo GitHub release v2.0.0 published 2024-06-04 confirms tracked major 2 released_at 2024-06-04."
-    source_url: https://github.com/vercel/turborepo/releases/tag/v2.0.0
+  - id: ev-001
+    claim: Turborepo is licensed under the MIT License in vercel/turborepo on GitHub.
+    source_url: https://github.com/vercel/turborepo/blob/main/LICENSE
     source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: ev-006
-    claim: "Official Turborepo GitHub release v2.0.0 published 2024-06-04 confirms tracked major 2 released_at 2024-06-04."
+    version_scope: all
+    observed_at: '2026-12-01'
+  - id: ev-002
+    claim: Official Turborepo documentation details turbo.json task pipelines, strict environment variable hashing, remote caching, and turbo prune.
+    source_url: https://turborepo.dev/docs
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Turborepo officially supports pnpm, npm, Yarn, and Bun workspace layouts.
+    source_url: https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-01'
+  - id: ev-004
+    claim: Official changelog or releases page for Turborepo lists versioned releases and changes.
+    source_url: https://github.com/vercel/turborepo/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Turborepo GitHub release v2.0.0 published 2024-06-04 confirms tracked major 2 released_at 2024-06-04.
     source_url: https://github.com/vercel/turborepo/releases/tag/v2.0.0
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-13'
 unknowns:
-  - "Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend."
+  - Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend.
 spec:
-  role: "task_runner"
+  role: task_runner
   target_languages:
-    - "TypeScript"
-    - "JavaScript"
+    - TypeScript
+    - JavaScript
   install_methods:
-    - "pnpm"
-    - "npm"
-    - "yarn"
-    - "bun"
+    - pnpm
+    - npm
+    - yarn
+    - bun
   lockfile_formats:
-    - "pnpm-lock.yaml"
-    - "package-lock.json"
-    - "yarn.lock"
+    - pnpm-lock.yaml
+    - package-lock.json
+    - yarn.lock
   supported_specs:
-    - "turbo.json v2 schema"
-    - "Turborepo Remote Cache HTTP API"
+    - turbo.json v2 schema
+    - Turborepo Remote Cache HTTP API
   native_targets:
-    - "linux-x64"
-    - "linux-arm64"
-    - "darwin-arm64"
-    - "darwin-x64"
-    - "win-x64"
+    - linux-x64
+    - linux-arm64
+    - darwin-arm64
+    - darwin-x64
+    - win-x64
 ---
 
 # Turborepo

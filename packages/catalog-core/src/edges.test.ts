@@ -32,6 +32,7 @@ describe("materializeSymmetricEdges", () => {
     expect(jiraEdges[0]?.target_id).toBe("tech:linear");
     expect(jiraEdges[0]?.relation).toBe("alternative_to");
     expect(jiraEdges[0]?.conditions).toContain("startup teams");
+    expect(jiraEdges[0]?.evidence_ids).toEqual([]);
   });
 
   it("swaps version ranges on incompatible_with and does not duplicate existing edges", () => {

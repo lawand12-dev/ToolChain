@@ -1,49 +1,66 @@
 ---
-schema_version: "2.0.0"
-id: "tech:codeceptjs"
-record_revision: 2
-kind: "library"
-name: "CodeceptJS"
-aliases: ["codeceptjs-e2e"]
-summary: "CodeceptJS is a Node.js end-to-end testing framework that wraps Playwright, WebDriverIO, Selenium, or Puppeteer helpers behind actor-based Scenario/Step APIs."
-primary_category: "quality-security"
-subcategory: "browser-e2e-testing"
-tags: ["open-source", "testing", "e2e-testing", "browser-automation", "javascript", "nodejs", "ci-cd"]
+schema_version: 2.0.0
+id: tech:codeceptjs
+record_revision: 3
+kind: library
+name: CodeceptJS
+aliases:
+  - codeceptjs-e2e
+summary: CodeceptJS is a Node.js end-to-end testing framework that wraps Playwright, WebDriverIO, Selenium, or Puppeteer helpers behind actor-based Scenario/Step APIs.
+primary_category: quality-security
+subcategory: browser-e2e-testing
+tags:
+  - open-source
+  - testing
+  - e2e-testing
+  - browser-automation
+  - javascript
+  - nodejs
+  - ci-cd
 maintainer:
-  name: "CodeceptJS contributors"
-  type: "community"
-  url: "https://codecept.io"
+  name: CodeceptJS contributors
+  type: community
+  url: https://codecept.io
 external_ids:
-  github_repo: "codeceptjs/CodeceptJS"
+  github_repo: codeceptjs/CodeceptJS
 links:
-  official_site: "https://codecept.io"
-  documentation: "https://codecept.io/configuration"
-  repository: "https://github.com/codeceptjs/CodeceptJS"
+  official_site: https://codecept.io
+  documentation: https://codecept.io/configuration
+  repository: https://github.com/codeceptjs/CodeceptJS
   changelog: null
   pricing: null
-  security_advisories: "https://github.com/codeceptjs/CodeceptJS/security/advisories"
+  security_advisories: https://github.com/codeceptjs/CodeceptJS/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source acceptance testing framework for Node.js."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows", "browser"]
-languages: ["JavaScript", "TypeScript"]
+  model: open_source_free
+  summary: MIT-licensed open-source acceptance testing framework for Node.js.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - browser
+languages:
+  - JavaScript
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Actor (I) object abstracts the underlying driver helper (Playwright/WebDriverIO/Selenium/Puppeteer) behind Scenario steps and Page Objects."
+  note: Actor (I) object abstracts the underlying driver helper (Playwright/WebDriverIO/Selenium/Puppeteer) behind Scenario steps and Page Objects.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "4.2.10"
+  scheme: semver
+  latest_stable: 4.2.10
   lts: null
   tracked_majors:
     - major: '0'
@@ -52,13 +69,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-07-24'
-      snapshot_path: "knowledge/versions/tech-codeceptjs/1.md"
-      migration_url: "https://registry.npmjs.org/codeceptjs"
+      snapshot_path: knowledge/versions/tech-codeceptjs/1.md
+      migration_url: https://registry.npmjs.org/codeceptjs
     - major: '2'
       status: eol
       released_at: '2018-12-26'
-      snapshot_path: "knowledge/versions/tech-codeceptjs/2.md"
-      migration_url: "https://registry.npmjs.org/codeceptjs"
+      snapshot_path: knowledge/versions/tech-codeceptjs/2.md
+      migration_url: https://registry.npmjs.org/codeceptjs
     - major: '3'
       status: unknown
       released_at: '2020-09-30'
@@ -67,281 +84,306 @@ versions:
       released_at: '2026-05-21'
 fit:
   use_when:
-    - statement: "Teams wanting one Scenario/Page Object style across swappable browser drivers (Playwright vs WebDriver)."
-      evidence_ids: ["ev-002"]
+    - statement: Teams wanting one Scenario/Page Object style across swappable browser drivers (Playwright vs WebDriver).
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Suites that want the driver's native API surface (Playwright test) without an actor abstraction layer."
-      evidence_ids: ["ev-002"]
+    - statement: Suites that want the driver's native API surface (Playwright test) without an actor abstraction layer.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Actor abstraction hides driver specifics; driver-specific debugging falls back to the underlying helper docs."
-      evidence_ids: ["ev-002"]
+    - statement: Actor abstraction hides driver specifics; driver-specific debugging falls back to the underlying helper docs.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:playwright"
-    relation: "works_with"
+  - target_id: tech:playwright
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "CodeceptJS can drive Playwright through its Playwright helper for browser E2E scenarios."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:webdriverio"
-    relation: "works_with"
+    conditions: CodeceptJS can drive Playwright through its Playwright helper for browser E2E scenarios.
+    status: conditional
+    evidence_ids:
+      - ev-002
+  - target_id: tech:webdriverio
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "CodeceptJS offers WebDriverIO/Selenium helpers for suites based on WebDriver bindings."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:testcafe"
-    relation: "alternative_to"
+    conditions: CodeceptJS offers WebDriverIO/Selenium helpers for suites based on WebDriver bindings.
+    status: conditional
+    evidence_ids:
+      - ev-002
+  - target_id: tech:testcafe
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Compare CodeceptJS actor/driver abstraction with TestCafe's built-in test controller model."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
+    conditions: Compare CodeceptJS actor/driver abstraction with TestCafe's built-in test controller model.
+    status: conditional
+    evidence_ids:
+      - ev-002
   - target_id: tech:modelcontextprotocol-sdk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:acorn
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:vercel-ai-sdk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:axios
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:chalk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:cheerio
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:chokidar
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:commander
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:cross-spawn
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
   - target_id: tech:escape-string-regexp
     relation: requires
     status: unknown
-    evidence_ids: ["ev-014"]
+    evidence_ids:
+      - ev-014
   - target_id: tech:figures
     relation: requires
     status: unknown
-    evidence_ids: ["ev-015"]
+    evidence_ids:
+      - ev-015
   - target_id: tech:fs-extra
     relation: requires
     status: unknown
-    evidence_ids: ["ev-016"]
+    evidence_ids:
+      - ev-016
   - target_id: tech:fuse-js
     relation: requires
     status: unknown
-    evidence_ids: ["ev-017"]
+    evidence_ids:
+      - ev-017
   - target_id: tech:glob
     relation: requires
     status: unknown
-    evidence_ids: ["ev-018"]
+    evidence_ids:
+      - ev-018
   - target_id: tech:inquirer
     relation: requires
     status: unknown
-    evidence_ids: ["ev-019"]
+    evidence_ids:
+      - ev-019
   - target_id: tech:mkdirp
     relation: requires
     status: unknown
-    evidence_ids: ["ev-020"]
+    evidence_ids:
+      - ev-020
   - target_id: tech:mocha
     relation: requires
     status: unknown
-    evidence_ids: ["ev-021"]
+    evidence_ids:
+      - ev-021
   - target_id: tech:multer
     relation: requires
     status: unknown
-    evidence_ids: ["ev-022"]
+    evidence_ids:
+      - ev-022
   - target_id: tech:parse5
     relation: requires
     status: unknown
-    evidence_ids: ["ev-023"]
+    evidence_ids:
+      - ev-023
   - target_id: tech:uuid
     relation: requires
     status: unknown
-    evidence_ids: ["ev-024"]
+    evidence_ids:
+      - ev-024
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
-  permissions_required: ["browser_execution", "local_test_execution", "outbound_network"]
-  trust_notes: "CodeceptJS drives browsers against your test/staging apps with dummy data; pin driver helpers and treat Page Objects as code."
+  permissions_required:
+    - browser_execution
+    - local_test_execution
+    - outbound_network
+  trust_notes: CodeceptJS drives browsers against your test/staging apps with dummy data; pin driver helpers and treat Page Objects as code.
 evidence:
-  - id: "ev-001"
-    claim: "CodeceptJS is released on GitHub under the MIT license."
-    source_url: "https://github.com/codeceptjs/CodeceptJS"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: CodeceptJS is released on GitHub under the MIT license.
+    source_url: https://github.com/codeceptjs/CodeceptJS
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "Official CodeceptJS documentation describes helpers/drivers, the actor (I) API, Page Objects, and configuration."
-    source_url: "https://codecept.io"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official CodeceptJS documentation describes helpers/drivers, the actor (I) API, Page Objects, and configuration.
+    source_url: https://codecept.io
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "Official codeceptjs/CodeceptJS release 4.2.10 confirms CodeceptJS latest stable version 4.2.10."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/releases/tag/4.2.10"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.2.10"
-    observed_at: "2026-12-15"
-  - id: "ev-004"
-    claim: "Official codeceptjs/CodeceptJS releases page publishes the 4.x release history used for tracked majors of CodeceptJS."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.x"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.26.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official codeceptjs/CodeceptJS release 4.2.10 confirms CodeceptJS latest stable version 4.2.10.
+    source_url: https://github.com/codeceptjs/CodeceptJS/releases/tag/4.2.10
+    source_tier: tier1_official_primary
+    version_scope: 4.2.10
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official codeceptjs/CodeceptJS releases page publishes the 4.x release history used for tracked majors of CodeceptJS.
+    source_url: https://github.com/codeceptjs/CodeceptJS/releases
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.26.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 8.15.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 8.15.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.0.132 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.0.132 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.20.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.20.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.1.2 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.1.2 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.0.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^1.0.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^5.0.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^5.0.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 15.0.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 15.0.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.1.2 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.1.2 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-014"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.0.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-014
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 4.0.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-015"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.2.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-015
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.2.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-016"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.4.1 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-016
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.4.1 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-017"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^7.0.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-017
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^7.0.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-018"
-    claim: "Official codeceptjs/CodeceptJS repository presents the CodeceptJS source code, documentation, and project history."
-    source_url: "https://github.com/codeceptjs/CodeceptJS"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-018
+    claim: Official codeceptjs/CodeceptJS repository presents the CodeceptJS source code, documentation, and project history.
+    source_url: https://github.com/codeceptjs/CodeceptJS
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-019"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^8.2.7 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-019
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^8.2.7 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-020"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.0.1 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-020
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 3.0.1 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-021"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^12.0.3 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-021
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^12.0.3 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-022"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^2.0.2 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-022
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists ^2.0.2 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-023"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.3.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-023
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 7.3.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-024"
-    claim: "Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.1.0 as a CodeceptJS dependency."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-024
+    claim: Official package.json manifest in the codeceptjs/CodeceptJS repository lists 11.1.0 as a CodeceptJS dependency.
+    source_url: https://github.com/codeceptjs/CodeceptJS/blob/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-025"
-    claim: "Official codeceptjs/CodeceptJS releases page publishes the 4.x release history used for tracked majors of CodeceptJS."
-    source_url: "https://github.com/codeceptjs/CodeceptJS/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.x"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact latest stable CodeceptJS version was not pinned in this entry; check npm/GitHub releases before pinning."
-  - "Helper/driver compatibility (Playwright/WebDriverIO versions) changes per release; verify the pinned combination."
+  - Exact latest stable CodeceptJS version was not pinned in this entry; check npm/GitHub releases before pinning.
+  - Helper/driver compatibility (Playwright/WebDriverIO versions) changes per release; verify the pinned combination.
 spec:
-  package_ecosystem: "npm"
-  package_name: "codeceptjs"
-  install_command: "npm install --save-dev codeceptjs"
-  module_formats: ["cjs", "esm"]
+  package_ecosystem: npm
+  package_name: codeceptjs
+  install_command: npm install --save-dev codeceptjs
+  module_formats:
+    - cjs
+    - esm
 ---
 
 # CodeceptJS

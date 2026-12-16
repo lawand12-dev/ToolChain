@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pgvector
-record_revision: 4
+record_revision: 5
 kind: database_engine
 name: pgvector
 aliases:
@@ -62,7 +62,10 @@ versions:
   scheme: semver
   latest_stable: 0.8.7
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: You already run PostgreSQL and want transactional vector search joined directly with relational metadata, Row-Level Security (RLS), and full-text search without operating a second database.
@@ -132,7 +135,7 @@ evidence:
   - id: ev-004
     claim: Official security page for pgvector provides the project vulnerability reporting and advisory channel.
     source_url: https://github.com/pgvector/pgvector/security/advisories
-    source_tier: tier1_official_primary
+    source_tier: tier2_registry_advisory
     version_scope: 0.8.x
     observed_at: '2026-12-11'
 unknowns:

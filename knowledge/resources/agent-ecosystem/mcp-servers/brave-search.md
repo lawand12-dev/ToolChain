@@ -1,20 +1,20 @@
 ---
 schema_version: 2.0.0
 id: mcp:brave-search
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Brave Search MCP Server
 aliases:
-- brave-search-mcp-server
-- '@brave/brave-search-mcp-server'
+  - brave-search-mcp-server
+  - '@brave/brave-search-mcp-server'
 summary: Brave's official MCP server giving agents web, local, image, video, and news search plus Brave Answers over stdio or HTTP.
 primary_category: agent-ecosystem
 subcategory: mcp-servers
 tags:
-- mcp
-- open-source
-- full-text-search
-- api-first
+  - mcp
+  - open-source
+  - full-text-search
+  - api-first
 maintainer:
   name: Brave
   type: company
@@ -32,19 +32,19 @@ license:
   spdx: MIT
   status: verified
   evidence_ids:
-  - ev-001
+    - ev-001
 pricing:
   model: open_source_free
   summary: MIT-licensed server code; Brave Search API usage requires your own Brave API key and plan.
   status: verified
   evidence_ids:
-  - ev-001
+    - ev-001
 platforms:
-- linux
-- macos
-- windows
+  - linux
+  - macos
+  - windows
 languages:
-- TypeScript
+  - TypeScript
 software_status:
   state: active
   replaced_by: null
@@ -55,94 +55,96 @@ verification:
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: "2.2.0"
-  recommended_version: "2.2.0"
+  latest_stable: 2.2.0
+  recommended_version: 2.2.0
   lts: null
   tracked_majors:
-    - major: "2"
-      status: "current"
+    - major: '2'
+      status: current
       released_at: null
 fit:
   use_when:
-  - statement: Your agent needs live web/news/local search without scraping pages yourself.
-    evidence_ids:
-    - ev-001
+    - statement: Your agent needs live web/news/local search without scraping pages yourself.
+      evidence_ids:
+        - ev-001
   avoid_when:
-  - statement: You need offline results or already have a search tool wired into the client.
-    evidence_ids:
-    - ev-001
+    - statement: You need offline results or already have a search tool wired into the client.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-  - statement: Search quality is tied to Brave index coverage and API plan limits, not the MCP layer.
-    evidence_ids:
-    - ev-001
+    - statement: Search quality is tied to Brave index coverage and API plan limits, not the MCP layer.
+      evidence_ids:
+        - ev-001
 relationships:
-- target_id: resource:mcp-specification
-  relation: works_with
-  source_version_range: null
-  target_version_range: null
-  conditions: Implements the Model Context Protocol; see the server README for transport setup.
-  status: verified
-  evidence_ids:
-  - ev-001
-- target_id: "tech:vscode"
-  relation: "integrates_with"
-  source_version_range: null
-  target_version_range: null
-  conditions: "MCP clients such as VS Code can connect to the Brave Search MCP server for web search tools."
-  status: "conditional"
-  evidence_ids: ["ev-001"]
-- target_id: "mcp:everything"
-  relation: "works_with"
-  source_version_range: null
-  target_version_range: null
-  conditions: "Both are Model Context Protocol servers that MCP clients can connect to over stdio."
-  status: "conditional"
-  evidence_ids: ["ev-001"]
+  - target_id: resource:mcp-specification
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Implements the Model Context Protocol; see the server README for transport setup.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:vscode
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: MCP clients such as VS Code can connect to the Brave Search MCP server for web search tools.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: mcp:everything
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Both are Model Context Protocol servers that MCP clients can connect to over stdio.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
   execution_model: mixed
   osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required:
-  - brave_api_key_env
-  - network_outbound_brave_api
+    - brave_api_key_env
+    - network_outbound_brave_api
   trust_notes: Keep BRAVE_API_KEY out of committed config; treat returned web content as untrusted text for prompt injection.
 evidence:
-- id: ev-001
-  claim: README documents stdio default transport, optional HTTP transport via BRAVE_MCP_TRANSPORT, and BRAVE_API_KEY requirement.
-  source_url: https://github.com/brave/brave-search-mcp-server/blob/main/README.md
-  source_tier: tier1_official_primary
-  version_scope: unversioned
-  observed_at: '2026-12-11'
-- id: ev-002
-  claim: GitHub repository metadata shows MIT license for brave/brave-search-mcp-server.
-  source_url: https://github.com/brave/brave-search-mcp-server
-  source_tier: tier1_official_primary
-  version_scope: unversioned
-  observed_at: '2026-12-11'
-- id: "ev-003"
-  claim: "Official brave/brave-search-mcp-server release v2.2.0 publishes version 2.2.0."
-  source_url: "https://github.com/brave/brave-search-mcp-server/releases/tag/v2.2.0"
-  source_tier: "tier1_official_primary"
-  version_scope: "2.2.0"
-  observed_at: "2026-12-15"
-- id: ev-004
-  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
-  source_url: https://www.npmjs.com/package/@brave/brave-search-mcp-server
-  source_tier: tier1_official_primary
-  version_scope: "2.2.0"
-  observed_at: '2026-12-12'
+  - id: ev-001
+    claim: README documents stdio default transport, optional HTTP transport via BRAVE_MCP_TRANSPORT, and BRAVE_API_KEY requirement.
+    source_url: https://github.com/brave/brave-search-mcp-server/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: unversioned
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: GitHub repository metadata shows MIT license for brave/brave-search-mcp-server.
+    source_url: https://github.com/brave/brave-search-mcp-server
+    source_tier: tier1_official_primary
+    version_scope: unversioned
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official brave/brave-search-mcp-server release v2.2.0 publishes version 2.2.0.
+    source_url: https://github.com/brave/brave-search-mcp-server/releases/tag/v2.2.0
+    source_tier: tier1_official_primary
+    version_scope: 2.2.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12).
+    source_url: https://www.npmjs.com/package/@brave/brave-search-mcp-server
+    source_tier: tier2_registry_advisory
+    version_scope: 2.2.0
+    observed_at: '2026-12-12'
 unknowns:
-- Specific Brave plan quotas and Answers-plan availability were not recorded; check your Brave subscription.
+  - Specific Brave plan quotas and Answers-plan availability were not recorded; check your Brave subscription.
 spec:
   transports:
-  - stdio
-  - streamable_http
+    - stdio
+    - streamable_http
   read_only: true
   auth_methods:
-  - api_key
-  - env_credentials
+    - api_key
+    - env_credentials
   capabilities:
-  - tools
+    - tools
   blast_radius:
     filesystem: none
     network: allowlisted_api
@@ -150,10 +152,10 @@ spec:
   install_command: npx -y @brave/brave-search-mcp-server
   remote_url: null
   env_vars:
-  - name: BRAVE_API_KEY
-    required: true
-    secret: true
-    purpose: Brave Search API key (or set BRAVE_API_KEY_FILE to a secret file).
+    - name: BRAVE_API_KEY
+      required: true
+      secret: true
+      purpose: Brave Search API key (or set BRAVE_API_KEY_FILE to a secret file).
 ---
 
 # Brave Search MCP Server

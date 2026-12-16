@@ -62,7 +62,7 @@ const s2Pass =
   s2Compare.records.length === 2 &&
   s2Compare.records.every((r) => (r.evidence?.length ?? 0) > 0);
 
-// Scenario 3: Version accuracy (React Router v6 EOL vs v8.5.3 + Next.js 15 vs 16.4.6)
+// Scenario 3: Version accuracy (React Router v6 EOL vs v8.5.3 + Next.js 15 vs 16.5.1)
 const rr = getResource(catalog, "tech:react-router");
 const next = getResource(catalog, "tech:nextjs");
 const s3Rr = rr ? checkVersionStatus(rr, "6.28.0") : null;
@@ -74,7 +74,7 @@ const s3Pass = Boolean(
     s3Rr.upgrade_recommended &&
     s3Rr.version_snapshot?.applies_to_major === "6" &&
     s3Next &&
-    s3Next.latest_stable === "16.4.6" &&
+    s3Next.latest_stable === "16.5.1" &&
     s3Next.installed_status === "maintenance",
 );
 

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:posthog
-record_revision: 4
+record_revision: 5
 kind: cloud_service
 name: PostHog
 aliases:
@@ -80,8 +80,11 @@ verification:
   review_interval_days: 120
 versions:
   scheme: semver
-  latest_stable: "1.461.0"
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2020-02-20"}]
+  latest_stable: 1.461.0
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: '2020-02-20'
   lts: null
 fit:
   use_when:
@@ -115,7 +118,7 @@ relationships:
     relation: integrates_with
     source_version_range: null
     target_version_range: null
-    conditions: "Common production pairing: Sentry for crash monitoring and PostHog for product analytics and feature flags."
+    conditions: 'Common production pairing: Sentry for crash monitoring and PostHog for product analytics and feature flags.'
     status: verified
     evidence_ids:
       - ev-001
@@ -130,89 +133,92 @@ relationships:
   - target_id: tech:dompurify
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:preact
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:web-vitals
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
 security:
   execution_model: remote_api
   osv_ecosystem: npm
   openssf_scorecard: 3.9
   permissions_required:
     - network_access
-  trust_notes: "Mask sensitive form inputs in session replays (`maskAllInputs: true`), respect cookie/GDPR consent rules, and keep personal API keys server-side."
+  trust_notes: 'Mask sensitive form inputs in session replays (`maskAllInputs: true`), respect cookie/GDPR consent rules, and keep personal API keys server-side.'
 evidence:
   - id: ev-001
     claim: PostHog is an MIT-licensed product analytics, feature flag, replay, and experimentation platform with posthog-js 1.461.0.
     source_url: https://posthog.com/docs
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: PostHog pricing includes monthly free tiers across analytics events, feature flags, and replays with usage-based billing.
     source_url: https://posthog.com/pricing
     source_tier: tier1_official_primary
     version_scope: all
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-003
     claim: Official changelog or releases page for PostHog lists versioned releases and changes.
     source_url: https://posthog.com/changelog
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official site for PostHog describes the product, its features, and intended use.
     source_url: https://posthog.com
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-005
     claim: Official PostHog pricing page lists a free tier with included usage quotas and usage-based paid billing per product.
     source_url: https://posthog.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: 2026-12-11
-  - id: "ev-006"
-    claim: "Official PostHog/posthog-js release posthog-js@1.461.0 confirms latest posthog-js version 1.461.0 published 2026-12-15."
-    source_url: "https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.461.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.461.0"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official PostHog/posthog-js releases page publishes the 1.x release history used for tracked majors."
-    source_url: "https://github.com/PostHog/posthog-js/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.x"
-    observed_at: "2026-12-15"
-  - id: ev-008
-    claim: "Official Y Combinator directory page lists this company in the Winter 2020 batch (Active)."
-    source_url: https://www.ycombinator.com/companies/posthog
+    observed_at: '2026-12-11'
+  - id: ev-006
+    claim: Official PostHog/posthog-js release posthog-js@1.461.0 confirms latest posthog-js version 1.461.0 published 2026-12-15.
+    source_url: https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.461.0
     source_tier: tier1_official_primary
+    version_scope: 1.461.0
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official PostHog/posthog-js releases page publishes the 1.x release history used for tracked majors.
+    source_url: https://github.com/PostHog/posthog-js/releases
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Y Combinator directory page lists this company in the Winter 2020 batch (Active).
+    source_url: https://www.ycombinator.com/companies/posthog
+    source_tier: tier4_community_unverified
     version_scope: null
     observed_at: '2026-12-12'
-  - id: "ev-009"
-    claim: "Official PostHog JavaScript library documentation covers installation and event capture."
-    source_url: "https://posthog.com/docs/libraries/js"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.x"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official PostHog changelog documents product and SDK releases."
-    source_url: "https://posthog.com/changelog"
-    source_tier: "tier1_official_primary"
+  - id: ev-009
+    claim: Official PostHog JavaScript library documentation covers installation and event capture.
+    source_url: https://posthog.com/docs/libraries/js
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official PostHog changelog documents product and SDK releases.
+    source_url: https://posthog.com/changelog
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official PostHog/posthog-js releases page lists versioned JavaScript SDK releases."
-    source_url: "https://github.com/PostHog/posthog-js/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.x"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official PostHog/posthog-js releases page lists versioned JavaScript SDK releases.
+    source_url: https://github.com/PostHog/posthog-js/releases
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-15'
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.
 spec:

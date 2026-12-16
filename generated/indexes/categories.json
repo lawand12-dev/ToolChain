@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T18:16:50.000Z",
-  "taxonomy_version": "2.4.0",
-  "total_verified_edges": 13329,
+  "generated_at": "2026-12-16T14:39:06.000Z",
+  "taxonomy_version": "2.5.0",
+  "total_verified_edges": 16223,
   "categories": [
     {
       "slug": "foundations",
@@ -1475,6 +1475,42 @@
             "tech:stripe-stripe-js",
             "tech:woocommerce"
           ]
+        },
+        {
+          "slug": "cli-tui-frameworks",
+          "label": "CLI & TUI Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "validation-serialization",
+          "label": "Validation & Serialization",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "async-concurrency",
+          "label": "Async & Concurrency Runtimes",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "media-document-apis",
+          "label": "Media & Document APIs",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "maps-geospatial",
+          "label": "Maps & Geospatial",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "i18n-localization",
+          "label": "i18n & Localization",
+          "count": 0,
+          "resource_ids": []
         }
       ]
     },
@@ -1917,6 +1953,18 @@
             "tech:lightdash",
             "tech:metabase"
           ]
+        },
+        {
+          "slug": "object-file-storage",
+          "label": "Object & File Storage",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "background-jobs-queues",
+          "label": "Background Jobs & Durable Queues",
+          "count": 0,
+          "resource_ids": []
         }
       ]
     },
@@ -3019,6 +3067,18 @@
             "tech:pagerduty",
             "tech:uptimerobot"
           ]
+        },
+        {
+          "slug": "dns-domains-email-infra",
+          "label": "DNS, Domains & Email Infrastructure",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "internal-tools-admin",
+          "label": "Internal Tools & Admin Panels",
+          "count": 0,
+          "resource_ids": []
         }
       ]
     },
@@ -3893,6 +3953,138 @@
             "resource:web-dev",
             "resource:you-dont-know-js"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "product-collaboration",
+      "label": "Product & Collaboration",
+      "description": "Issue trackers, knowledge workspaces, design tools, team communication, product analytics, and workflow automation.",
+      "count": 4,
+      "subcategories": [
+        {
+          "slug": "issue-project-tracking",
+          "label": "Issue & Project Tracking",
+          "count": 2,
+          "resource_ids": [
+            "tech:jira",
+            "tech:linear"
+          ]
+        },
+        {
+          "slug": "docs-knowledge-workspaces",
+          "label": "Docs & Knowledge Workspaces",
+          "count": 2,
+          "resource_ids": [
+            "tech:affine",
+            "tech:coda"
+          ]
+        },
+        {
+          "slug": "design-prototyping-media",
+          "label": "Design, Prototyping & Media",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "team-communication-async",
+          "label": "Team Communication & Async",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "product-analytics-feedback",
+          "label": "Product Analytics & Feedback",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "workflow-automation-nocode",
+          "label": "Workflow Automation & Integration",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "growth-gtm-support",
+      "label": "Growth, GTM & Support",
+      "description": "CRMs, transactional/lifecycle email, customer support helpdesks, web analytics, forms/scheduling, and attribution.",
+      "count": 0,
+      "subcategories": [
+        {
+          "slug": "crm-revenue-ops",
+          "label": "CRM & Revenue Ops",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "email-messaging-notifications",
+          "label": "Email, Messaging & Notifications",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "customer-support-helpdesk",
+          "label": "Customer Support & Helpdesk",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "web-analytics-seo",
+          "label": "Web Analytics & SEO",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "forms-surveys-scheduling",
+          "label": "Forms, Surveys & Scheduling",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "links-attribution-cdp",
+          "label": "Links, Attribution & CDPs",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "commerce-finance-compliance",
+      "label": "Commerce, Finance & Compliance",
+      "description": "Payments, Merchant of Record billing, security compliance/GRC, fraud/KYC, accounting/equity, and e-signatures.",
+      "count": 0,
+      "subcategories": [
+        {
+          "slug": "payments-billing-mor",
+          "label": "Payments, Billing & Merchant of Record",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "compliance-grc-trust",
+          "label": "Compliance, GRC & Trust Centers",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "fraud-kyc-bot-protection",
+          "label": "Fraud, KYC & Bot Protection",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "accounting-treasury-equity",
+          "label": "Accounting, Treasury & Equity",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "esignature-legal-ops",
+          "label": "E-Signature & Legal Ops",
+          "count": 0,
+          "resource_ids": []
         }
       ]
     }

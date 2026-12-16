@@ -1,36 +1,43 @@
 ---
-schema_version: "2.0.0"
-id: "tech:opencrawl"
-record_revision: 2
-kind: "cloud_service"
-name: "OpenCrawl"
+schema_version: 2.0.0
+id: tech:opencrawl
+record_revision: 3
+kind: cloud_service
+name: OpenCrawl
 aliases: []
-summary: "Multiplayer context layer for coding agents: captures coding-agent sessions into a shared searchable workspace with a message board and handoffs, via Cloud or a self-hosted server."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["open-source", "self-hosted", "api-first", "memory", "y-combinator"]
+summary: 'Multiplayer context layer for coding agents: captures coding-agent sessions into a shared searchable workspace with a message board and handoffs, via Cloud or a self-hosted server.'
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - open-source
+  - self-hosted
+  - api-first
+  - memory
+  - y-combinator
 maintainer:
-  name: "OpenCrawl"
-  type: "company"
-  url: "https://getopencrawl.com"
+  name: OpenCrawl
+  type: company
+  url: https://getopencrawl.com
 external_ids:
-  github_repo: "getopencrawl/opencrawl-core"
+  github_repo: getopencrawl/opencrawl-core
 links:
-  official_site: "https://getopencrawl.com"
-  documentation: "https://docs.getopencrawl.com"
-  repository: "https://github.com/getopencrawl/opencrawl-core"
+  official_site: https://getopencrawl.com
+  documentation: https://docs.getopencrawl.com
+  repository: https://github.com/getopencrawl/opencrawl-core
   changelog: null
   pricing: null
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "freemium"
-  summary: "OpenCrawl Cloud lets every team ingest 100M tokens of session data free per month with no credit card; paid Cloud prices were not published on fetched pages. The core is Apache-2.0 open source and self-hostable."
-  status: "unknown"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: OpenCrawl Cloud lets every team ingest 100M tokens of session data free per month with no credit card; paid Cloud prices were not published on fetched pages. The core is Apache-2.0 open source and self-hostable.
+  status: unknown
+  evidence_ids:
+    - ev-002
   tiers:
     - name: Free
       price_usd_month: 0
@@ -47,128 +54,150 @@ pricing:
     - name: Custom
       price_usd_month: null
       summary: Custom deployments with granular permissions, SIEM integrations, audit logs, multi-team organizations, and more; no fixed monthly price shown.
-platforms: ["linux", "macos", "windows", "cloud"]
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 0.6.0
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Your team's coding agents repeat investigations because session knowledge is trapped per tool/machine, and you want shared searchable session history plus agent handoff."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Your team's coding agents repeat investigations because session knowledge is trapped per tool/machine, and you want shared searchable session history plus agent handoff.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You cannot share captured sessions/memories with your team (they are team-visible by default) or need capture without reviewing privacy/exclusions first."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You cannot share captured sessions/memories with your team (they are team-visible by default) or need capture without reviewing privacy/exclusions first.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Shared agent memory and coordination, traded against recording full sessions that can contain sensitive information."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Shared agent memory and coordination, traded against recording full sessions that can contain sensitive information.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:agent-relay
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:agentmail
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:agentweb
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:antinuous
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["outbound_https"]
+  permissions_required:
+    - outbound_https
   trust_notes: null
 evidence:
-  - id: "ev-001"
-    claim: "Official docs describe OpenCrawl as connecting a team's coding agents to search work already done, via Cloud or self-hosted workspace."
-    source_url: "https://docs.getopencrawl.com"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official docs describe OpenCrawl as connecting a team's coding agents to search work already done, via Cloud or self-hosted workspace.
+    source_url: https://docs.getopencrawl.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official install guide: CLI provision connects detected clients, installs plugins/MCP, and enables future-session capture; unclaimed workspaces have daily limits."
-    source_url: "https://getopencrawl.com"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: 'Official install guide: CLI provision connects detected clients, installs plugins/MCP, and enables future-session capture; unclaimed workspaces have daily limits.'
+    source_url: https://getopencrawl.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official Y Combinator page lists OpenCrawl in Fall 2026, open source and self-hostable, with 100M tokens of session data ingested free per month."
-    source_url: "https://www.ycombinator.com/companies/opencrawl"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official Y Combinator page lists OpenCrawl in Fall 2026, open source and self-hostable, with 100M tokens of session data ingested free per month.
+    source_url: https://www.ycombinator.com/companies/opencrawl
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Apache License 2.0 in getopencrawl/opencrawl-core LICENSE (plugins are MIT per repository README)."
-    source_url: "https://raw.githubusercontent.com/getopencrawl/opencrawl-core/main/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Apache License 2.0 in getopencrawl/opencrawl-core LICENSE (plugins are MIT per repository README).
+    source_url: https://raw.githubusercontent.com/getopencrawl/opencrawl-core/main/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official OpenCrawl documentation describes connecting a team coding agents to search work already done."
-    source_url: "https://docs.getopencrawl.com"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official OpenCrawl documentation describes connecting a team coding agents to search work already done.
+    source_url: https://docs.getopencrawl.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official OpenCrawl site presents Cloud and self-hosted workspaces for searching prior agent work."
-    source_url: "https://getopencrawl.com"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official OpenCrawl site presents Cloud and self-hosted workspaces for searching prior agent work.
+    source_url: https://getopencrawl.com
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official getopencrawl/opencrawl-core LICENSE file states Apache License Version 2.0 terms."
-    source_url: "https://raw.githubusercontent.com/getopencrawl/opencrawl-core/HEAD/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official getopencrawl/opencrawl-core LICENSE file states Apache License Version 2.0 terms.
+    source_url: https://raw.githubusercontent.com/getopencrawl/opencrawl-core/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official getopencrawl/opencrawl-core repository contains the open-source OpenCrawl core."
-    source_url: "https://github.com/getopencrawl/opencrawl-core"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official getopencrawl/opencrawl-core repository contains the open-source OpenCrawl core.
+    source_url: https://github.com/getopencrawl/opencrawl-core
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official getopencrawl/opencrawl-core release v0.6.0 confirms OpenCrawl version 0.6.0."
-    source_url: "https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.6.0"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official getopencrawl/opencrawl-core release v0.6.0 confirms OpenCrawl version 0.6.0.
+    source_url: https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0
+    source_tier: tier1_official_primary
+    version_scope: 0.6.0
+    observed_at: '2026-12-15'
   - id: ev-010
     claim: 'Staging draft evidence: context draft applied to tech:opencrawl: pricing.tiers (source: https://getopencrawl.com/).'
     source_url: https://getopencrawl.com/
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Paid OpenCrawl Cloud plan prices were not published on fetched pages."
-  - "Hosted Cloud license terms beyond the open-source core were not pinned here."
+  - Paid OpenCrawl Cloud plan prices were not published on fetched pages.
+  - Hosted Cloud license terms beyond the open-source core were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["CLI", "MCP", "REST API"]
-  auth_methods: ["oauth2"]
+  api_styles:
+    - CLI
+    - MCP
+    - REST API
+  auth_methods:
+    - oauth2
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "100M tokens of session data ingested free per month (Cloud, per YC page)"
-  data_portability: "Self-host the server and web console with local accounts; Cloud workspace otherwise"
+  free_tier_limits: 100M tokens of session data ingested free per month (Cloud, per YC page)
+  data_portability: Self-host the server and web console with local accounts; Cloud workspace otherwise
 ---
 
 # OpenCrawl

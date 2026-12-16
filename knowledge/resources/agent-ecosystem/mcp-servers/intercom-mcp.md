@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:intercom-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Intercom MCP Server
 aliases: []
@@ -17,11 +17,12 @@ maintainer:
   name: Intercom
   type: company
   url: https://www.intercom.com
-external_ids: {}
+external_ids:
+  github_repo: intercom/intercom-mcp-server
 links:
   official_site: https://www.intercom.com/integrations/connectors/intercom-mcp-server
   documentation: https://developers.intercom.com/docs/guides/mcp
-  repository: null
+  repository: https://github.com/intercom/intercom-mcp-server
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,7 +57,7 @@ software_status:
   note: Official Intercom-hosted remote MCP server for US and EU hosted workspaces; AU hosted workspaces are not yet supported per Intercom docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -135,6 +136,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP documentation repository for Intercom MCP Server maintained by Intercom: repo is named intercom-mcp-server and described as Intercom MCP Server documentation."
+  source_url: https://github.com/intercom/intercom-mcp-server
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact per-workspace tool list and plan-gated capabilities were not pinned during this verification.
 - Any Operator-credit implications for tools used through MCP were not pinned here.

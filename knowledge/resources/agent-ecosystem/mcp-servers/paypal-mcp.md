@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:paypal-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: PayPal MCP Server
 aliases: []
@@ -13,11 +13,12 @@ maintainer:
   name: PayPal
   type: company
   url: https://www.paypal.com
-external_ids: {}
+external_ids:
+  github_repo: paypal/paypal-mcp-server
 links:
   official_site: https://www.paypal.com
   documentation: https://developer.paypal.com/ai-tools/mcp-server
-  repository: null
+  repository: https://github.com/paypal/paypal-mcp-server
   changelog: null
   pricing: null
   security_advisories: null
@@ -44,7 +45,7 @@ software_status:
   note: "Official PayPal-hosted remote MCP server at mcp.paypal.com; this record pins the hosted server, not the separate local agent toolkit."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -118,6 +119,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official MCP repository for PayPal MCP Server maintained by PayPal: README presents the PayPal MCP server integrating PayPal APIs via function calling (npx @paypal/mcp)."
+  source_url: https://github.com/paypal/paypal-mcp-server
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; the hosted server is unversioned in the checked docs.
 - The full current tool list and per-tool mutation behaviour were not pinned beyond official documentation references.

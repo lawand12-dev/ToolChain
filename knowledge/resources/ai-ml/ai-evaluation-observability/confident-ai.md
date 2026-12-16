@@ -1,34 +1,44 @@
 ---
-schema_version: "2.0.0"
-id: "tech:confident-ai"
-record_revision: 3
-kind: "cloud_service"
-name: "Confident AI"
+schema_version: 2.0.0
+id: tech:confident-ai
+record_revision: 4
+kind: cloud_service
+name: Confident AI
 aliases: []
-summary: "Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source DeepEval framework."
-primary_category: "ai-ml"
-subcategory: "ai-evaluation-observability"
-tags: ["managed-saas", "evaluation", "observability", "llm", "testing", "y-combinator"]
+summary: Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source DeepEval framework.
+primary_category: ai-ml
+subcategory: ai-evaluation-observability
+tags:
+  - managed-saas
+  - evaluation
+  - observability
+  - llm
+  - testing
+  - y-combinator
 maintainer:
-  name: "Confident AI"
-  type: "company"
-  url: "https://www.confident-ai.com"
+  name: Confident AI
+  type: company
+  url: https://www.confident-ai.com
 links:
-  official_site: "https://www.confident-ai.com"
-  documentation: "https://deepeval.com/docs"
+  official_site: https://www.confident-ai.com
+  documentation: https://deepeval.com/docs
   repository: null
   changelog: null
   pricing: null
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
 pricing:
-  model: "freemium"
-  summary: "Hosted freemium platform tiers around DeepEval; exact plan limits were not pinned in this record."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  model: freemium
+  summary: Hosted freemium platform tiers around DeepEval; exact plan limits were not pinned in this record.
+  status: unknown
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
     - name: Free
       price_usd_month: 0
@@ -42,64 +52,128 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Custom pricing; unlimited user seats, projects, and GB-months of trace spans, plus unlimited online eval metric runs per month.
-platforms: ["cloud"]
-languages: ["Python", "HTTP/JSON"]
+platforms:
+  - cloud
+languages:
+  - Python
+  - HTTP/JSON
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted companion to the open-source DeepEval library for evaluation datasets, runs, and production guardrails."
+  note: Hosted companion to the open-source DeepEval library for evaluation datasets, runs, and production guardrails.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - {"statement": "You want hosted evaluation datasets/dashboards and production guardrailing on top of DeepEval.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You need a shared evaluation platform rather than only local pytest-style metric runs.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You want hosted evaluation datasets/dashboards and production guardrailing on top of DeepEval.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You need a shared evaluation platform rather than only local pytest-style metric runs.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - {"statement": "You cannot send traces/test cases to a hosted SaaS; run DeepEval locally/self-hosted instead.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You only need local CI metrics with no hosted dashboard or collaboration surface.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You cannot send traces/test cases to a hosted SaaS; run DeepEval locally/self-hosted instead.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You only need local CI metrics with no hosted dashboard or collaboration surface.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - {"statement": "Hosted evaluation operations trade against sending evaluation data to SaaS and per-seat/platform pricing.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: Hosted evaluation operations trade against sending evaluation data to SaaS and per-seat/platform pricing.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {"target_id": "tech:deepeval", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Confident AI is the hosted platform built around the open-source DeepEval framework.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
-  - {"target_id": "tech:langsmith", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted LLM evaluation/observability alternative to LangSmith's platform.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
-  - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Confident AI and Langfuse both provide LLM evaluation and observability tooling for production applications.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:deepeval
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Confident AI is the hosted platform built around the open-source DeepEval framework.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
+  - target_id: tech:langsmith
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Hosted LLM evaluation/observability alternative to LangSmith's platform.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
+  - target_id: tech:langfuse
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Confident AI and Langfuse both provide LLM evaluation and observability tooling for production applications.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["network_access", "api_key"]
-  trust_notes: "Review what traces, datasets, and prompts are uploaded; scope API keys per project and check the DPA/retention terms."
+  permissions_required:
+    - network_access
+    - api_key
+  trust_notes: Review what traces, datasets, and prompts are uploaded; scope API keys per project and check the DPA/retention terms.
 evidence:
-  - {"id": "ev-001", "claim": "Confident AI presents its hosted LLM evaluation and guardrailing platform on its official site.", "source_url": "https://www.confident-ai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "DeepEval documentation describes the Confident AI platform integration for evaluation results.", "source_url": "https://deepeval.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Official Y Combinator directory page lists this company in the Winter 2025 batch (Active).", "source_url": "https://www.ycombinator.com/companies/confident-ai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: "ev-004"
-    claim: "Confident AI's official site presents its LLM evaluation platform for development teams."
-    source_url: "https://www.confident-ai.com"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Confident AI presents its hosted LLM evaluation and guardrailing platform on its official site.
+    source_url: https://www.confident-ai.com
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: DeepEval documentation describes the Confident AI platform integration for evaluation results.
+    source_url: https://deepeval.com/docs
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists this company in the Winter 2025 batch (Active).
+    source_url: https://www.ycombinator.com/companies/confident-ai
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Confident AI's official site presents its LLM evaluation platform for development teams.
+    source_url: https://www.confident-ai.com
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:confident-ai: pricing.tiers (source: https://www.confident-ai.com/pricing).'
     source_url: https://www.confident-ai.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Plan tiers, seat pricing, retention, and guardrail limits were not pinned in this record; verify on the pricing page at adoption."
-  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  - Plan tiers, seat pricing, retention, and guardrail limits were not pinned in this record; verify on the pricing page at adoption.
+  - Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - REST
+  auth_methods:
+    - api_key
 ---
 
 # Confident AI

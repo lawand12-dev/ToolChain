@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:drizzle-orm
-record_revision: 3
+record_revision: 4
 kind: library
 name: Drizzle ORM
 aliases:
@@ -63,7 +63,10 @@ verification:
 versions:
   scheme: semver
   latest_stable: 0.45.4
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2021-09-09"}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: '2021-09-09'
   lts: null
 fit:
   use_when:
@@ -142,13 +145,7 @@ evidence:
     version_scope: 0.x
     observed_at: '2026-12-11'
   - id: ev-005
-    claim: "Official Drizzle GitHub release 0.45.4 is marked Latest, published 2026-10-08, confirming the tracked 0.x major line."
-    source_url: https://github.com/drizzle-team/drizzle-orm/releases/tag/0.45.4
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: ev-006
-    claim: "Official Drizzle GitHub release 0.45.4 is marked Latest, published 2026-10-08, confirming the tracked 0.x major line."
+    claim: Official Drizzle GitHub release 0.45.4 is marked Latest, published 2026-10-08, confirming the tracked 0.x major line.
     source_url: https://github.com/drizzle-team/drizzle-orm/releases/tag/0.45.4
     source_tier: tier1_official_primary
     version_scope: null

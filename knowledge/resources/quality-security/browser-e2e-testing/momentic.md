@@ -1,120 +1,148 @@
 ---
-schema_version: "2.0.0"
-id: "tech:momentic"
-record_revision: 1
-kind: "cloud_service"
-name: "Momentic"
+schema_version: 2.0.0
+id: tech:momentic
+record_revision: 2
+kind: cloud_service
+name: Momentic
 aliases: []
-summary: "AI-native end-to-end testing platform that authors and runs browser and mobile tests from natural-language steps with self-healing checks."
-primary_category: "quality-security"
-subcategory: "browser-e2e-testing"
-tags: ["managed-saas", "y-combinator", "e2e-testing", "testing", "browser-automation", "free-tier", "llm", "mcp"]
+summary: AI-native end-to-end testing platform that authors and runs browser and mobile tests from natural-language steps with self-healing checks.
+primary_category: quality-security
+subcategory: browser-e2e-testing
+tags:
+  - managed-saas
+  - y-combinator
+  - e2e-testing
+  - testing
+  - browser-automation
+  - free-tier
+  - llm
+  - mcp
 maintainer:
-  name: "Momentic"
-  type: "company"
-  url: "https://momentic.ai"
+  name: Momentic
+  type: company
+  url: https://momentic.ai
 links:
-  official_site: "https://momentic.ai"
+  official_site: https://momentic.ai
   documentation: https://momentic.ai/docs
   repository: null
   changelog: null
-  pricing: "https://momentic.ai/pricing"
+  pricing: https://momentic.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Usage-based freemium pricing: Free is $0 with $50 of monthly usage and Scale is $500/month with $500 of included usage, per the official pricing page."
+  model: freemium
+  summary: 'Usage-based freemium pricing: Free is $0 with $50 of monthly usage and Scale is $500/month with $500 of included usage, per the official pricing page.'
   status: verified
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids:
+    - ev-001
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0/month with $50 of included usage each month; no credit card required."
-    - name: "Scale"
+      summary: $0/month with $50 of included usage each month; no credit card required.
+    - name: Scale
       price_usd_month: 500
-      summary: "$500/month with $500 of included usage each month."
-platforms: ["browser", "cloud"]
+      summary: $500/month with $500 of included usage each month.
+platforms:
+  - browser
+  - cloud
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned."
+  note: Hosted proprietary SaaS; service rolls continuously and is recorded as unversioned.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "You want AI-authored end-to-end tests in hosted browsers/devices without building and maintaining your own browser grid."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You want AI-authored end-to-end tests in hosted browsers/devices without building and maintaining your own browser grid.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You need tests to run fully offline or on your own infrastructure only, or you require deterministic selector-only tests with no AI steps."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You need tests to run fully offline or on your own infrastructure only, or you require deterministic selector-only tests with no AI steps.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Hosted AI test authoring and device coverage traded against usage-metered billing and vendor-managed test execution."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Hosted AI test authoring and device coverage traded against usage-metered billing and vendor-managed test execution.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:playwright"
-    relation: "alternative_to"
-    status: "verified"
-    evidence_ids: ["ev-001"]
+  - target_id: tech:playwright
+    relation: alternative_to
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_token", "outbound_network"]
-  trust_notes: "Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service."
+  permissions_required:
+    - api_token
+    - outbound_network
+  trust_notes: 'Treat the vendor integration as a production trust boundary: scope credentials per app/environment, keep keys in secret storage, and review data sent to the service.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Momentic site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence."
-    source_url: "https://momentic.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Momentic site describes the hosted service; specific current pricing is not pinned beyond linked pricing evidence.
+    source_url: https://momentic.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Usage-based freemium pricing: Free is $0 with $50 of monthly usage and Scale is $500/month with $500 of included usage, per the official pricing page."
-    source_url: "https://momentic.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Y Combinator directory lists Momentic as a Winter 2024 company."
-    source_url: "https://www.ycombinator.com/companies/momentic"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: 'Usage-based freemium pricing: Free is $0 with $50 of monthly usage and Scale is $500/month with $500 of included usage, per the official pricing page.'
+    source_url: https://momentic.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Y Combinator directory lists Momentic as a Winter 2024 company.
+    source_url: https://www.ycombinator.com/companies/momentic
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:momentic: links.documentation (source: https://momentic.ai/docs).'
     source_url: https://momentic.ai/docs
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:momentic: license.spdx (source: https://momentic.ai/pricing).'
     source_url: https://momentic.ai/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Current per-step and per-minute usage rates should be checked on the official pricing page before budgeting at scale."
-  - "Data retention beyond plan defaults and deployment regions are not pinned here."
+  - Current per-step and per-minute usage rates should be checked on the official pricing page before budgeting at scale.
+  - Data retention beyond plan defaults and deployment regions are not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST", "MCP"]
-  auth_methods: ["oauth2", "api_token", "sso"]
+  api_styles:
+    - REST
+    - MCP
+  auth_methods:
+    - oauth2
+    - api_token
+    - sso
   regions_summary: null
-  compliance_certifications: ["SOC 2 Type 2"]
+  compliance_certifications:
+    - SOC 2 Type 2
   sla_uptime: null
-  free_tier_limits: "$50 of usage each month on the Free plan"
-  data_portability: "Test definitions are editor-managed in the vendor service; exporting suites to framework-native code requires re-authoring"
+  free_tier_limits: $50 of usage each month on the Free plan
+  data_portability: Test definitions are editor-managed in the vendor service; exporting suites to framework-native code requires re-authoring
 ---
 
 # Momentic

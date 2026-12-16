@@ -1,121 +1,177 @@
 ---
-schema_version: "2.0.0"
-id: "tech:composer"
-record_revision: 2
-kind: "runtime_toolchain"
-name: "Composer"
+schema_version: 2.0.0
+id: tech:composer
+record_revision: 3
+kind: runtime_toolchain
+name: Composer
 aliases: []
-summary: "PHP dependency manager resolving Packagist packages into a project vendor directory governed by a committed composer.lock."
-primary_category: "foundations"
-subcategory: "package-managers"
-tags: ["open-source", "package-manager", "cli-first", "cross-platform"]
-maintainer: {"name": "Composer Contributors", "type": "community", "url": "https://getcomposer.org"}
+summary: PHP dependency manager resolving Packagist packages into a project vendor directory governed by a committed composer.lock.
+primary_category: foundations
+subcategory: package-managers
+tags:
+  - open-source
+  - package-manager
+  - cli-first
+  - cross-platform
+maintainer:
+  name: Composer Contributors
+  type: community
+  url: https://getcomposer.org
 external_ids:
-  github_repo: "composer/composer"
+  github_repo: composer/composer
 links:
-  official_site: "https://getcomposer.org"
-  documentation: "https://getcomposer.org/doc/"
-  repository: "https://github.com/composer/composer"
+  official_site: https://getcomposer.org
+  documentation: https://getcomposer.org/doc/
+  repository: https://github.com/composer/composer
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "open_source_free", "summary": "MIT-licensed open-source tool.", "status": "verified", "evidence_ids": ["ev-001"]}
-platforms: ["linux", "macos", "windows", "cross-platform"]
-languages: ["PHP"]
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT-licensed open-source tool.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+  - cross-platform
+languages:
+  - PHP
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
-versions: {"scheme":"semver","latest_stable":"2.11.4","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-04-05","eol_at":"2026-05-30"},{"major":"2","status":"current","released_at":"2020-10-24"}]}
+  note: Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 2.11.4
+  lts: null
+  tracked_majors:
+    - major: '1'
+      status: eol
+      released_at: '2016-04-05'
+      eol_at: '2026-05-30'
+    - major: '2'
+      status: current
+      released_at: '2020-10-24'
 fit:
   use_when:
-    - statement: "You build PHP applications or libraries and need Packagist dependency resolution, autoloading, and a committed composer.lock."
-      evidence_ids: ["ev-002"]
+    - statement: You build PHP applications or libraries and need Packagist dependency resolution, autoloading, and a committed composer.lock.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You work outside PHP, or you need system-package management rather than per-project PHP libraries."
-      evidence_ids: ["ev-002"]
+    - statement: You work outside PHP, or you need system-package management rather than per-project PHP libraries.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Standard PHP dependency workflow versus per-project vendor trees and plugin/script execution risks at install time."
-      evidence_ids: ["ev-002"]
-security: {"execution_model": "local_code", "osv_ecosystem": "Packagist", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Composer plugins and scripts run at install time: allow-plugins gate them; run `composer audit` and commit composer.lock."}
+    - statement: Standard PHP dependency workflow versus per-project vendor trees and plugin/script execution risks at install time.
+      evidence_ids:
+        - ev-002
+security:
+  execution_model: local_code
+  osv_ecosystem: Packagist
+  openssf_scorecard: null
+  permissions_required:
+    - filesystem_read_write
+    - network_outbound
+  trust_notes: 'Composer plugins and scripts run at install time: allow-plugins gate them; run `composer audit` and commit composer.lock.'
 evidence:
-  - {"id": "ev-001", "claim": "The composer/composer repository LICENSE states Composer is distributed under the MIT License.", "source_url": "https://github.com/composer/composer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Official Composer documentation describes Composer as a dependency manager for PHP that pulls libraries from Packagist.", "source_url": "https://getcomposer.org/doc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 2.11.4 confirmed via Official composer/composer GitHub latest release tag 2.11.4; Packagist composer/composer newest version 2.11.4 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/composer/composer/releases/tag/2.11.4", "source_tier": "tier1_official_primary", "version_scope": "2.11.4", "observed_at": "2026-12-12"}
-  - id: "ev-004"
-    claim: "Official composer/composer releases page publishes the Composer release history used for tracked majors."
-    source_url: "https://github.com/composer/composer/releases"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: The composer/composer repository LICENSE states Composer is distributed under the MIT License.
+    source_url: https://github.com/composer/composer/blob/main/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Composer documentation describes Composer as a dependency manager for PHP that pulls libraries from Packagist.
+    source_url: https://getcomposer.org/doc/
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Latest stable version 2.11.4 confirmed via Official composer/composer GitHub latest release tag 2.11.4; Packagist composer/composer newest version 2.11.4 agrees. (accessed 2026-12-12).
+    source_url: https://github.com/composer/composer/releases/tag/2.11.4
+    source_tier: tier1_official_primary
+    version_scope: 2.11.4
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official composer/composer releases page publishes the Composer release history used for tracked majors.
+    source_url: https://github.com/composer/composer/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Composer introduction states Composer in its latest version requires PHP 7.2.5 to run."
-    source_url: "https://getcomposer.org/doc/00-intro.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Composer introduction states Composer in its latest version requires PHP 7.2.5 to run.
+    source_url: https://getcomposer.org/doc/00-intro.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
-    source_url: "https://getcomposer.org/doc/00-intro.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion.
+    source_url: https://getcomposer.org/doc/00-intro.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
-    source_url: "https://getcomposer.org/doc/00-intro.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official composer/composer releases page lists versioned Composer releases with publication dates.
+    source_url: https://github.com/composer/composer/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
-    source_url: "https://getcomposer.org/doc/00-intro.md"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
-    source_url: "https://getcomposer.org/doc/00-intro.md"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official composer/composer releases page lists versioned Composer releases with publication dates."
-    source_url: "https://github.com/composer/composer/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning."
+  - The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning.
 spec:
-  role: "package_manager"
-  target_languages: ["PHP"]
-  install_methods: ["official_installer_script", "homebrew"]
-  lockfile_formats: ["composer.lock"]
-  supported_specs: ["Packagist", "PSR-4 autoloading"]
-  native_targets: ["linux-x64", "darwin-arm64", "windows-x64"]
+  role: package_manager
+  target_languages:
+    - PHP
+  install_methods:
+    - official_installer_script
+    - homebrew
+  lockfile_formats:
+    - composer.lock
+  supported_specs:
+    - Packagist
+    - PSR-4 autoloading
+  native_targets:
+    - linux-x64
+    - darwin-arm64
+    - windows-x64
 relationships:
   - target_id: tech:php
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:git
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:mercurial
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:perforce
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:svn
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-006
 ---
 
 # Composer

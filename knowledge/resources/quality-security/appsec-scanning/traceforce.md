@@ -1,169 +1,167 @@
 ---
-schema_version: "2.0.0"
-id: "tech:traceforce"
-record_revision: 2
-kind: "cloud_service"
-name: "Traceforce"
+schema_version: 2.0.0
+id: tech:traceforce
+record_revision: 3
+kind: cloud_service
+name: Traceforce
 aliases: []
-summary: "On-device AI security and control platform that inventories AI apps, MCPs, CLIs, and skills on employee devices, blocks dangerous agent actions, and stops data leakage."
-primary_category: "quality-security"
-subcategory: "appsec-scanning"
-tags: ["managed-saas", "free-tier", "security", "mcp", "y-combinator"]
+summary: On-device AI security and control platform that inventories AI apps, MCPs, CLIs, and skills on employee devices, blocks dangerous agent actions, and stops data leakage.
+primary_category: quality-security
+subcategory: appsec-scanning
+tags:
+  - managed-saas
+  - free-tier
+  - security
+  - mcp
+  - y-combinator
 maintainer:
-  name: "Traceforce"
-  type: "company"
-  url: "https://www.traceforce.ai"
+  name: Traceforce
+  type: company
+  url: https://www.traceforce.ai
 links:
-  official_site: "https://www.traceforce.ai"
-  documentation: "https://traceforce.readme.io/docs/overview"
+  official_site: https://www.traceforce.ai
+  documentation: https://traceforce.readme.io/docs/overview
   repository: null
   changelog: null
-  pricing: "https://www.traceforce.ai/pricing"
-  security_advisories: "https://www.traceforce.ai/security-advisories"
+  pricing: https://www.traceforce.ai/pricing
+  security_advisories: https://www.traceforce.ai/security-advisories
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Free Trial covers risk assessment over 900+ AI apps/MCPs and leakage detection for up to 10 devices/30 days; Pro is per-device with price not displayed on the fetched pricing page."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Free Trial covers risk assessment over 900+ AI apps/MCPs and leakage detection for up to 10 devices/30 days; Pro is per-device with price not displayed on the fetched pricing page.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free Trial"
+    - name: Free Trial
       price_usd_month: 0
-      summary: "$0 for 10 devices, up to 30 days, no credit card; includes telemetry API access and dangerous-action detection for Claude Code, Cursor, Codex."
-    - name: "Pro"
+      summary: $0 for 10 devices, up to 30 days, no credit card; includes telemetry API access and dangerous-action detection for Claude Code, Cursor, Codex.
+    - name: Pro
       price_usd_month: null
-      summary: "Per-device price not shown on the fetched pricing page; adds runtime control (Claude Cowork, ChatGPT desktop), connector admin controls, MCP registry approvals, unlimited devices."
-    - name: "Enterprise"
+      summary: Per-device price not shown on the fetched pricing page; adds runtime control (Claude Cowork, ChatGPT desktop), connector admin controls, MCP registry approvals, unlimited devices.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom; SSO, multi-tenant support, dedicated support, onboarding services."
-platforms: ["cloud", "macos", "windows", "linux"]
+      summary: Custom; SSO, multi-tenant support, dedicated support, onboarding services.
+platforms:
+  - cloud
+  - macos
+  - windows
+  - linux
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "On-device agent plus hosted control plane; homepage highlights an open-source MCP scanner (github.com/traceforce/mcp-xray)."
+  note: On-device agent plus hosted control plane; homepage highlights an open-source MCP scanner (github.com/traceforce/mcp-xray).
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Employees run Claude Code, Cursor, Codex, desktop AI, and MCP servers across a device fleet and you need inventory plus runtime blocking, not just network logs."
-      evidence_ids: ["ev-001"]
-    - statement: "You need sensitive-data leakage detection and a security-approved MCP registry before staff connect third-party MCPs/skills."
-      evidence_ids: ["ev-001"]
+    - statement: Employees run Claude Code, Cursor, Codex, desktop AI, and MCP servers across a device fleet and you need inventory plus runtime blocking, not just network logs.
+      evidence_ids:
+        - ev-001
+    - statement: You need sensitive-data leakage detection and a security-approved MCP registry before staff connect third-party MCPs/skills.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your fleet is servers/containers only, with no employee endpoints running AI apps or coding agents."
-      evidence_ids: ["ev-001"]
-    - statement: "Policy forbids an on-device agent with prompt/tool-call visibility, even under MDM-scoped deployment."
-      evidence_ids: ["ev-001"]
+    - statement: Your fleet is servers/containers only, with no employee endpoints running AI apps or coding agents.
+      evidence_ids:
+        - ev-001
+    - statement: Policy forbids an on-device agent with prompt/tool-call visibility, even under MDM-scoped deployment.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Device-layer prompts, tool calls, and outcomes made visible and blockable, traded against privileged endpoint-agent deployment and per-device pricing whose Pro rate is sales-visible only."
-      evidence_ids: ["ev-002"]
+    - statement: Device-layer prompts, tool calls, and outcomes made visible and blockable, traded against privileged endpoint-agent deployment and per-device pricing whose Pro rate is sales-visible only.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:caution
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["on_device_agent", "mdm_deployment", "outbound_https"]
-  trust_notes: "Traceforce runs on the device and can stop dangerous actions and auto-patch AI packages on-device per the homepage, so treat its agent as a privileged endpoint control: deploy via MDM with scoped policy, review audit logs, and confirm ISO 27001/SOC 2 claims on its trust pages before rollout."
+  permissions_required:
+    - on_device_agent
+    - mdm_deployment
+    - outbound_https
+  trust_notes: 'Traceforce runs on the device and can stop dangerous actions and auto-patch AI packages on-device per the homepage, so treat its agent as a privileged endpoint control: deploy via MDM with scoped policy, review audit logs, and confirm ISO 27001/SOC 2 claims on its trust pages before rollout.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories."
-    source_url: "https://www.traceforce.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories.
+    source_url: https://www.traceforce.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom."
-    source_url: "https://www.traceforce.ai/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom.
+    source_url: https://www.traceforce.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Traceforce (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/traceforce"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Traceforce (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/traceforce
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories."
-    source_url: "https://www.traceforce.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom."
-    source_url: "https://www.traceforce.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists Traceforce (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/traceforce"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories."
-    source_url: "https://www.traceforce.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom."
-    source_url: "https://www.traceforce.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official YC page lists Traceforce (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/traceforce"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Per-device Pro price was not displayed on the fetched pricing page; obtain it from Traceforce before budgeting (no price invented here)."
-  - "Exact on-device agent permissions per OS were not pinned here; check official docs/security pages before fleet deployment."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Per-device Pro price was not displayed on the fetched pricing page; obtain it from Traceforce before budgeting (no price invented here).
+  - Exact on-device agent permissions per OS were not pinned here; check official docs/security pages before fleet deployment.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["on-device agent", "MDM deployment", "telemetry API", "hosted control plane"]
-  auth_methods: ["sso"]
+  api_styles:
+    - on-device agent
+    - MDM deployment
+    - telemetry API
+    - hosted control plane
+  auth_methods:
+    - sso
   regions_summary: null
-  compliance_certifications: ["ISO 27001 (badge shown on official homepage)", "SOC 2 Type 2 (badge shown on official homepage)"]
+  compliance_certifications:
+    - ISO 27001 (badge shown on official homepage)
+    - SOC 2 Type 2 (badge shown on official homepage)
   sla_uptime: null
-  free_tier_limits: "Free Trial: 10 devices, up to 30 days, no credit card (per pricing page)."
-  data_portability: "Telemetry is API-accessible per the pricing page; device policies, MCP registry approvals, and TraceGraph history are Traceforce-managed."
+  free_tier_limits: 'Free Trial: 10 devices, up to 30 days, no credit card (per pricing page).'
+  data_portability: Telemetry is API-accessible per the pricing page; device policies, MCP registry approvals, and TraceGraph history are Traceforce-managed.
 ---
 
 # Traceforce

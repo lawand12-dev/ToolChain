@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:oracle-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Oracle MCP Server
 aliases: []
@@ -13,11 +13,12 @@ maintainer:
   name: Oracle
   type: company
   url: https://www.oracle.com
-external_ids: {}
+external_ids:
+  github_repo: oracle/mcp
 links:
   official_site: https://www.oracle.com/autonomous-database/
   documentation: https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/mcp-server.html
-  repository: null
+  repository: https://github.com/oracle/mcp
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,7 +57,7 @@ software_status:
   note: "Oracle-managed multi-tenant MCP server for Autonomous AI Database / Oracle AI Database; exact endpoints, tool list, and pricing were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -124,6 +125,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP repository for Oracle MCP Server maintained by Oracle: description says repository containing MCP servers for Oracle products; README calls it Oracle MCP Server Repository."
+  source_url: https://github.com/oracle/mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list, exact remote endpoint, and per-tool mutation behaviour were not pinned beyond official documentation references.

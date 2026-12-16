@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T18:16:50.000Z",
+  "generated_at": "2026-12-16T14:39:06.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 3226,
+  "total_resources": 3230,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -21,7 +21,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:asana-mcp",
@@ -228,7 +228,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:datadog-mcp",
@@ -351,7 +351,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:filesystem",
@@ -511,7 +511,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:huggingface-mcp",
@@ -551,7 +551,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:kubernetes-mcp-server",
@@ -690,7 +690,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:mongodb-mcp-server",
@@ -751,7 +751,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:oraios-serena",
@@ -794,7 +794,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "mcp:postgres-mcp",
@@ -1108,7 +1108,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "plugin:claude-code-plugins",
@@ -1628,7 +1628,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:commit0",
@@ -1669,7 +1669,7 @@
       "license_spdx": "CC0-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:continue-rules",
@@ -2102,7 +2102,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:exercism",
@@ -2121,7 +2121,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:free-programming-books",
@@ -3146,7 +3146,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:squad",
@@ -3353,7 +3353,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "resource:techempower-benchmarks",
@@ -4155,7 +4155,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:11ty-eleventy",
@@ -4193,7 +4193,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:ably",
@@ -4419,7 +4419,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:adonisjs",
@@ -4537,6 +4537,27 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:affine",
+      "name": "AFFiNE",
+      "kind": "developer_tool",
+      "primary_category": "product-collaboration",
+      "subcategory": "docs-knowledge-workspaces",
+      "path": "knowledge/resources/product-collaboration/docs-knowledge-workspaces/affine.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "local-first",
+        "markdown",
+        "documentation"
+      ],
+      "summary": "Open-source, local-first all-in-one knowledge workspace combining Notion-style docs, databases, and Miro-style infinite whiteboards with Docker self-hosting.",
+      "latest_stable": "0.21.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:aflplusplus",
@@ -4700,7 +4721,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:agentops",
@@ -4808,7 +4829,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:ai21",
@@ -4828,7 +4849,7 @@
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-15"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:aider",
@@ -12836,6 +12857,27 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:coda",
+      "name": "Coda",
+      "kind": "cloud_service",
+      "primary_category": "product-collaboration",
+      "subcategory": "docs-knowledge-workspaces",
+      "path": "knowledge/resources/product-collaboration/docs-knowledge-workspaces/coda.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "documentation",
+        "workflows"
+      ],
+      "summary": "Programmable doc-and-table workspace combining rich documents, relational spreadsheet formulas, Pack integrations, and a REST API billed per Doc Maker.",
+      "latest_stable": "rolling",
+      "license_spdx": "Proprietary",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16"
+    },
+    {
       "id": "tech:codag",
       "name": "Codag",
       "kind": "developer_tool",
@@ -13602,7 +13644,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:compression",
@@ -18842,7 +18884,7 @@
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:electron",
@@ -19381,7 +19423,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:errcheck",
@@ -28655,6 +28697,27 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:jira",
+      "name": "Jira",
+      "kind": "cloud_service",
+      "primary_category": "product-collaboration",
+      "subcategory": "issue-project-tracking",
+      "path": "knowledge/resources/product-collaboration/issue-project-tracking/jira.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "mcp",
+        "workflows"
+      ],
+      "summary": "Enterprise-configurable issue tracking, agile planning, and workflow governance platform by Atlassian with REST APIs and the official Rovo MCP server.",
+      "latest_stable": "rolling",
+      "license_spdx": "Proprietary",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16"
+    },
+    {
       "id": "tech:jmespath",
       "name": "jmespath",
       "kind": "library",
@@ -29848,7 +29911,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:keyv",
@@ -30671,7 +30734,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:lancedb",
@@ -31639,6 +31702,27 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:linear",
+      "name": "Linear",
+      "kind": "cloud_service",
+      "primary_category": "product-collaboration",
+      "subcategory": "issue-project-tracking",
+      "path": "knowledge/resources/product-collaboration/issue-project-tracking/linear.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "mcp",
+        "workflows"
+      ],
+      "summary": "Opinionated, high-speed issue tracking, cycles, and product roadmap workspace built for software teams with a GraphQL API and official remote MCP server.",
+      "latest_stable": "rolling",
+      "license_spdx": "Proprietary",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-16"
+    },
+    {
       "id": "tech:lingo-dev",
       "name": "Lingo.dev",
       "kind": "cloud_service",
@@ -32138,7 +32222,7 @@
       "license_spdx": "Apache-2.0 WITH LLVM-exception",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:llvm",
@@ -37091,11 +37175,11 @@
         "fullstack"
       ],
       "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
-      "latest_stable": "16.4.6",
+      "latest_stable": "16.5.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:nextra",
@@ -38958,7 +39042,7 @@
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:openapi-fetch",
@@ -44214,7 +44298,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:pubnub",
@@ -58202,7 +58286,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-16"
     },
     {
       "id": "tech:turbopuffer",

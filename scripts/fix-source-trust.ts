@@ -9,10 +9,10 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  ADVISORY_DOMAINS,
+  auditEvidenceTrust,
+  type CatalogRecord,
   DENIED_PRIMARY_DOMAINS,
   extractBaseDomain,
-  REGISTRY_DOMAINS,
 } from "@toolchain-run/catalog-schema";
 import yaml from "js-yaml";
 
@@ -110,20 +110,28 @@ export function remediateFrontmatter(raw: Record<string, unknown>): {
   let reclassifiedDenied = 0;
   let deduplicatedEntries = 0;
 
+  const initialIssues = auditEvidenceTrust(fm as unknown as CatalogRecord);
+  const registryErrorEvIds = new Set(
+    initialIssues
+      .filter((i) => i.rule === "ST-03:registry_mislabeled_tier1" && i.evidence_id)
+      .map((i) => i.evidence_id!),
+  );
+  const deniedErrorEvIds = new Set(
+    initialIssues
+      .filter((i) => i.rule === "ST-01:denied_source_domain" && i.evidence_id)
+      .map((i) => i.evidence_id!),
+  );
+
   for (const ev of evidence) {
     if (!ev.source_url) continue;
     const domain = extractBaseDomain(ev.source_url);
-    if (!domain) continue;
-    if (
-      ev.source_tier === "tier1_official_primary" &&
-      (REGISTRY_DOMAINS.has(domain) || ADVISORY_DOMAINS.has(domain))
-    ) {
+    if (ev.source_tier === "tier1_official_primary" && registryErrorEvIds.has(ev.id)) {
       ev.source_tier = "tier2_registry_advisory";
       reclassifiedRegistries += 1;
     } else if (
       (ev.source_tier === "tier1_official_primary" ||
         ev.source_tier === "tier2_registry_advisory") &&
-      DENIED_PRIMARY_DOMAINS.has(domain)
+      (deniedErrorEvIds.has(ev.id) || (domain !== null && DENIED_PRIMARY_DOMAINS.has(domain)))
     ) {
       ev.source_tier = "tier4_community_unverified";
       reclassifiedDenied += 1;
@@ -204,8 +212,12 @@ function main(): void {
     stats.reclassifiedDenied += res.reclassifiedDenied;
     stats.deduplicatedEntries += res.deduplicatedEntries;
     if (apply) {
-      const dumped = yaml.dump(res.frontmatter, { lineWidth: -1, noRefs: true });
-      writeFileSync(file, `---\n${dumped}---${match[2] ?? ""}`, "utf8");
+      let dumped = yaml.dump(res.frontmatter, { lineWidth: -1, noRefs: true });
+      const bodyPart = match[2] ?? "";
+      if (`---\n${dumped}---${bodyPart}`.split("\n").length > 600) {
+        dumped = yaml.dump(res.frontmatter, { lineWidth: -1, noRefs: true, flowLevel: 2 });
+      }
+      writeFileSync(file, `---\n${dumped}---${bodyPart}`, "utf8");
     }
   }
 

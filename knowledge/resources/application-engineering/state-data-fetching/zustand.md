@@ -1,164 +1,164 @@
 ---
-schema_version: "2.0.0"
-id: "tech:zustand"
-record_revision: 2
-kind: "library"
-name: "Zustand"
+schema_version: 2.0.0
+id: tech:zustand
+record_revision: 3
+kind: library
+name: Zustand
 aliases:
-  - "zustand"
-summary: "Small, unopinionated React state-management library using hook-based external stores with selector subscriptions, middleware, and zero context providers."
-primary_category: "application-engineering"
-subcategory: "state-data-fetching"
+  - zustand
+summary: Small, unopinionated React state-management library using hook-based external stores with selector subscriptions, middleware, and zero context providers.
+primary_category: application-engineering
+subcategory: state-data-fetching
 tags:
-  - "open-source"
-  - "react"
-  - "typescript"
-  - "javascript"
-  - "state-management"
+  - open-source
+  - react
+  - typescript
+  - javascript
+  - state-management
 maintainer:
-  name: "Poimandres (pmndrs)"
-  type: "community"
-  url: "https://zustand.docs.pmnd.rs"
+  name: Poimandres (pmndrs)
+  type: community
+  url: https://zustand.docs.pmnd.rs
 external_ids:
-  npm_package: "zustand"
-  purl: "pkg:npm/zustand"
-  github_repo: "pmndrs/zustand"
-  context7_id: "/pmndrs/zustand"
+  npm_package: zustand
+  purl: pkg:npm/zustand
+  github_repo: pmndrs/zustand
+  context7_id: /pmndrs/zustand
 links:
-  official_site: "https://zustand.docs.pmnd.rs"
-  documentation: "https://zustand.docs.pmnd.rs/getting-started/introduction"
-  repository: "https://github.com/pmndrs/zustand"
-  changelog: "https://github.com/pmndrs/zustand/releases"
-  security_advisories: "https://github.com/pmndrs/zustand/security/advisories"
+  official_site: https://zustand.docs.pmnd.rs
+  documentation: https://zustand.docs.pmnd.rs/getting-started/introduction
+  repository: https://github.com/pmndrs/zustand
+  changelog: https://github.com/pmndrs/zustand/releases
+  security_advisories: https://github.com/pmndrs/zustand/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
+  spdx: MIT
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source state library."
-  status: "verified"
+  model: open_source_free
+  summary: MIT-licensed open-source state library.
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 platforms:
-  - "browser"
-  - "ios"
-  - "android"
-  - "cross-platform"
+  - browser
+  - ios
+  - android
+  - cross-platform
 languages:
-  - "TypeScript"
-  - "JavaScript"
+  - TypeScript
+  - JavaScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Zustand v5 uses React's native useSyncExternalStore and drops legacy React <18 compatibility."
+  note: Zustand v5 uses React's native useSyncExternalStore and drops legacy React <18 compatibility.
 verification:
-  status: "verified"
-  last_verified_at: "2026-12-11"
+  status: verified
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "5.1.0"
-  recommended_version: "5.x"
-  minimum_supported: "5.0"
+  scheme: semver
+  latest_stable: 5.1.0
+  recommended_version: 5.x
+  minimum_supported: '5.0'
   lts: null
   tracked_majors:
-    - major: "5"
-      status: "current"
-      released_at: "2024-10-16"
+    - major: '5'
+      status: current
+      released_at: '2024-10-16'
       eol_at: null
-      docs_url: "https://zustand.docs.pmnd.rs"
+      docs_url: https://zustand.docs.pmnd.rs
       snapshot_path: null
-      migration_url: "https://zustand.docs.pmnd.rs/migrations/migrating-to-v5"
+      migration_url: https://zustand.docs.pmnd.rs/migrations/migrating-to-v5
 fit:
   use_when:
-    - statement: "Multiple distant React components share transient client UI state (drawers, selection sets, editors) that does not belong in the URL or server cache."
+    - statement: Multiple distant React components share transient client UI state (drawers, selection sets, editors) that does not belong in the URL or server cache.
       evidence_ids:
-        - "ev-001"
-    - statement: "You want selector-based subscriptions without wrapping your application tree in React Context providers."
+        - ev-001
+    - statement: You want selector-based subscriptions without wrapping your application tree in React Context providers.
       evidence_ids:
-        - "ev-001"
+        - ev-001
   avoid_when:
-    - statement: "You are caching remote HTTP/API responses, where TanStack Query handles retries, invalidation, and stale-while-revalidate automatically."
+    - statement: You are caching remote HTTP/API responses, where TanStack Query handles retries, invalidation, and stale-while-revalidate automatically.
       evidence_ids:
-        - "ev-001"
-    - statement: "Your state belongs in URL query params (filters, search, compare IDs) so refresh and link sharing preserve state."
+        - ev-001
+    - statement: Your state belongs in URL query params (filters, search, compare IDs) so refresh and link sharing preserve state.
       evidence_ids:
-        - "ev-001"
+        - ev-001
   tradeoffs:
-    - statement: "Unopinionated store design keeps boilerplate minimal but requires team discipline around selectors (useShallow) to prevent unnecessary re-renders."
+    - statement: Unopinionated store design keeps boilerplate minimal but requires team discipline around selectors (useShallow) to prevent unnecessary re-renders.
       evidence_ids:
-        - "ev-001"
+        - ev-001
 relationships:
-  - target_id: "tech:react"
-    relation: "requires"
-    source_version_range: ">=5.0"
-    target_version_range: ">=18.0"
-    conditions: "Zustand v5 relies on React 18/19 useSyncExternalStore."
-    status: "verified"
+  - target_id: tech:react
+    relation: requires
+    source_version_range: '>=5.0'
+    target_version_range: '>=18.0'
+    conditions: Zustand v5 relies on React 18/19 useSyncExternalStore.
+    status: verified
     evidence_ids:
-      - "ev-001"
-  - target_id: "tech:tanstack-query"
-    relation: "works_with"
-    source_version_range: ">=5.0"
-    target_version_range: ">=5.0"
-    conditions: "Common pairing: TanStack Query manages server state while Zustand handles shared client UI state."
-    status: "verified"
+      - ev-001
+  - target_id: tech:tanstack-query
+    relation: works_with
+    source_version_range: '>=5.0'
+    target_version_range: '>=5.0'
+    conditions: 'Common pairing: TanStack Query manages server state while Zustand handles shared client UI state.'
+    status: verified
     evidence_ids:
-      - "ev-001"
-  - target_id: "tech:typescript"
-    relation: "works_with"
+      - ev-001
+  - target_id: tech:typescript
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Zustand stores are written in TypeScript with typed state and middleware."
-    status: "verified"
+    conditions: Zustand stores are written in TypeScript with typed state and middleware.
+    status: verified
     evidence_ids:
-      - "ev-001"
+      - ev-001
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: 6.5
   permissions_required:
-    - "browser_dom"
-  trust_notes: "Avoid persisting sensitive auth tokens or PII into localStorage via zustand/middleware persist."
+    - browser_dom
+  trust_notes: Avoid persisting sensitive auth tokens or PII into localStorage via zustand/middleware persist.
 evidence:
-  - id: "ev-001"
-    claim: "pmndrs/zustand is MIT-licensed with latest stable release v5.1.0."
-    source_url: "https://github.com/pmndrs/zustand/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.1.0"
-    observed_at: "2026-12-01"
-  - id: "ev-002"
-    claim: "Official site for Zustand describes the product, its features, and intended use."
-    source_url: "https://zustand.docs.pmnd.rs"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "Official repository for Zustand contains source code, README, and project documentation."
-    source_url: "https://github.com/pmndrs/zustand"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-11"
-  - id: "ev-004"
-    claim: "Official security page for Zustand provides the project vulnerability reporting and advisory channel."
-    source_url: "https://github.com/pmndrs/zustand/security/advisories"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-11"
+  - id: ev-001
+    claim: pmndrs/zustand is MIT-licensed with latest stable release v5.1.0.
+    source_url: https://github.com/pmndrs/zustand/releases
+    source_tier: tier1_official_primary
+    version_scope: 5.1.0
+    observed_at: '2026-12-01'
+  - id: ev-002
+    claim: Official site for Zustand describes the product, its features, and intended use.
+    source_url: https://zustand.docs.pmnd.rs
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official repository for Zustand contains source code, README, and project documentation.
+    source_url: https://github.com/pmndrs/zustand
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official security page for Zustand provides the project vulnerability reporting and advisory channel.
+    source_url: https://github.com/pmndrs/zustand/security/advisories
+    source_tier: tier2_registry_advisory
+    version_scope: 5.x
+    observed_at: '2026-12-11'
 unknowns:
-  - "Server-side rendering per-request store isolation requires explicit React Context factories in SSR frameworks like Next.js."
+  - Server-side rendering per-request store isolation requires explicit React Context factories in SSR frameworks like Next.js.
 spec:
-  package_ecosystem: "npm"
-  package_name: "zustand"
-  install_command: "npm install zustand"
+  package_ecosystem: npm
+  package_name: zustand
+  install_command: npm install zustand
   module_formats:
-    - "esm"
-    - "cjs"
-  runtime_requirements: "React >= 18.0"
+    - esm
+    - cjs
+  runtime_requirements: React >= 18.0
   tree_shakeable: true
-  typescript_types: "bundled"
+  typescript_types: bundled
   zero_dependencies: true
 ---
 

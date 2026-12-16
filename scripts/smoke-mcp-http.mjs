@@ -80,13 +80,14 @@ await callTool(2, "search_resources", { query: "postgresql", limit: 3 });
 process.env["TOOLCHAIN_PROFILE"] = "full";
 const fullTools = await listTools(3);
 if (
-  fullTools.length !== 24 ||
+  fullTools.length !== 25 ||
   !fullTools.includes("resolve_entity") ||
   !fullTools.includes("get_playbook") ||
-  !fullTools.includes("vet_mcp")
+  !fullTools.includes("vet_mcp") ||
+  !fullTools.includes("get_ecosystem")
 ) {
   throw new Error(
-    `Expected full profile with 24 tools including resolve_entity & vet_mcp, got ${fullTools.length}`,
+    `Expected full profile with 25 tools including resolve_entity, vet_mcp & get_ecosystem, got ${fullTools.length}`,
   );
 }
 

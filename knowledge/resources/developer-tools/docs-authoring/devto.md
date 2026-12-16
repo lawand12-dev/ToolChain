@@ -1,81 +1,126 @@
 ---
-schema_version: "2.0.0"
-id: "tech:devto"
-record_revision: 1
-kind: "cloud_service"
-name: "DEV Community (dev.to)"
-aliases: ["dev.to", "DEV Community"]
-summary: "Hosted developer publishing community at dev.to where authors publish technical articles discoverable by a built-in developer audience."
-primary_category: "developer-tools"
-subcategory: "docs-authoring"
-tags: ["managed-saas", "api-first", "markdown", "documentation"]
+schema_version: 2.0.0
+id: tech:devto
+record_revision: 2
+kind: cloud_service
+name: DEV Community (dev.to)
+aliases:
+  - dev.to
+  - DEV Community
+summary: Hosted developer publishing community at dev.to where authors publish technical articles discoverable by a built-in developer audience.
+primary_category: developer-tools
+subcategory: docs-authoring
+tags:
+  - managed-saas
+  - api-first
+  - markdown
+  - documentation
 maintainer:
-  name: "Forem (DEV Community)"
-  type: "company"
-  url: "https://dev.to"
+  name: Forem (DEV Community)
+  type: company
+  url: https://dev.to
 links:
-  official_site: "https://dev.to"
-  documentation: "https://developers.forem.com/api"
+  official_site: https://dev.to
+  documentation: https://developers.forem.com/api
   repository: null
   pricing: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Hosted community publishing is free to use; commercial offerings are not pinned in this record."
-  status: "unknown"
-  evidence_ids: ["ev-001"]
-platforms: ["browser", "cloud"]
+  model: freemium
+  summary: Hosted community publishing is free to use; commercial offerings are not pinned in this record.
+  status: unknown
+  evidence_ids:
+    - ev-001
+platforms:
+  - browser
+  - cloud
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Long-running hosted developer writing community (Forem) with article publishing, tags, series, and a REST API."
+  note: Long-running hosted developer writing community (Forem) with article publishing, tags, series, and a REST API.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  status: partially_verified
+  last_verified_at: '2026-12-11'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   tracked_majors: []
 fit:
   use_when:
-    - {statement: "You want to publish technical articles where a built-in developer audience already reads, without running your own blog.", evidence_ids: ["ev-001"]}
-    - {statement: "You want to create or inspect your own DEV articles programmatically through its REST API with an API key.", evidence_ids: ["ev-002"]}
+    - statement: You want to publish technical articles where a built-in developer audience already reads, without running your own blog.
+      evidence_ids:
+        - ev-001
+    - statement: You want to create or inspect your own DEV articles programmatically through its REST API with an API key.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "You need a publication under your own domain and branding; DEV publishes under dev.to with your profile, not a standalone CMS site.", evidence_ids: ["ev-002"]}
-    - {statement: "You cannot depend on a hosted community platform for canonical content that must live in your own repository or CMS.", evidence_ids: ["ev-002"]}
+    - statement: You need a publication under your own domain and branding; DEV publishes under dev.to with your profile, not a standalone CMS site.
+      evidence_ids:
+        - ev-002
+    - statement: You cannot depend on a hosted community platform for canonical content that must live in your own repository or CMS.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {statement: "Instant distribution to a developer audience and a simple API, traded against platform-controlled presentation, discovery algorithms, and terms.", evidence_ids: ["ev-001", "ev-002"]}
+    - statement: Instant distribution to a developer audience and a simple API, traded against platform-controlled presentation, discovery algorithms, and terms.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {target_id: "tech:ghost", relation: "alternative_to", conditions: "Both publish long-form web content; DEV is a hosted community under dev.to with built-in audience, Ghost is an ownable CMS/blog you host or run via Ghost(Pro).", status: "verified", evidence_ids: ["ev-002"]}
-  - {target_id: "tech:wordpress", relation: "alternative_to", conditions: "Both are article publishing platforms; DEV is a closed hosted community with profiles and feeds, WordPress is a general CMS usable self-hosted or hosted.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: tech:ghost
+    relation: alternative_to
+    conditions: Both publish long-form web content; DEV is a hosted community under dev.to with built-in audience, Ghost is an ownable CMS/blog you host or run via Ghost(Pro).
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:wordpress
+    relation: alternative_to
+    conditions: Both are article publishing platforms; DEV is a closed hosted community with profiles and feeds, WordPress is a general CMS usable self-hosted or hosted.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "network_service"
-  permissions_required: ["outbound_network", "api_key"]
-  trust_notes: "Articles live on dev.to under Forem's hosting and terms; keep API keys secret, avoid unpublished secrets in drafts synced through third-party tools, and retain your own copies of canonical article sources."
+  execution_model: network_service
+  permissions_required:
+    - outbound_network
+    - api_key
+  trust_notes: Articles live on dev.to under Forem's hosting and terms; keep API keys secret, avoid unpublished secrets in drafts synced through third-party tools, and retain your own copies of canonical article sources.
 evidence:
-  - {id: "ev-001", claim: "The official DEV Community site at dev.to presents a hosted community where developers publish and discuss technical articles.", source_url: "https://dev.to", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {id: "ev-002", claim: "Official Forem API documentation describes the REST API used to list and manage DEV articles with API-key authentication.", source_url: "https://developers.forem.com/api", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-001
+    claim: The official DEV Community site at dev.to presents a hosted community where developers publish and discuss technical articles.
+    source_url: https://dev.to
+    source_tier: tier4_community_unverified
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Forem API documentation describes the REST API used to list and manage DEV articles with API-key authentication.
+    source_url: https://developers.forem.com/api
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:devto: license.spdx (source: https://dev.to/terms).'
     source_url: https://dev.to/terms
-    source_tier: tier2_registry_advisory
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Current API rate limits, article capabilities, and any commercial terms were not pinned for this record on 2026-12-11; check dev.to and the Forem API docs before relying on them."
-  - "DEV is an unversioned hosted service; no stable release number applies to this record."
+  - Current API rate limits, article capabilities, and any commercial terms were not pinned for this record on 2026-12-11; check dev.to and the Forem API docs before relying on them.
+  - DEV is an unversioned hosted service; no stable release number applies to this record.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["rest"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - rest
+  auth_methods:
+    - api_key
   compliance_certifications: []
-  free_tier_limits: "Free to publish and read; API rate limits were not pinned in this record."
-  data_portability: "Articles are Markdown-based and retrievable via the API; retain canonical sources in your own repository for portability."
+  free_tier_limits: Free to publish and read; API rate limits were not pinned in this record.
+  data_portability: Articles are Markdown-based and retrievable via the API; retain canonical sources in your own repository for portability.
 ---
 
 # DEV Community (dev.to)

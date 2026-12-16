@@ -1,155 +1,226 @@
 ---
-schema_version: "2.0.0"
-id: "tech:pytorch"
-record_revision: 2
-kind: "library"
-name: "PyTorch"
-aliases: ["torch"]
-summary: "Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python."
-primary_category: "ai-ml"
-subcategory: "ai-sdks-frameworks"
-tags: ["open-source", "python", "gpu-inference", "runtime", "llm", "embeddings"]
+schema_version: 2.0.0
+id: tech:pytorch
+record_revision: 3
+kind: library
+name: PyTorch
+aliases:
+  - torch
+summary: Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python.
+primary_category: ai-ml
+subcategory: ai-sdks-frameworks
+tags:
+  - open-source
+  - python
+  - gpu-inference
+  - runtime
+  - llm
+  - embeddings
 maintainer:
-  name: "PyTorch Foundation (Linux Foundation)"
-  type: "foundation"
-  url: "https://pytorch.org"
+  name: PyTorch Foundation (Linux Foundation)
+  type: foundation
+  url: https://pytorch.org
 external_ids:
-  github_repo: "pytorch/pytorch"
-  pypi_package: "torch"
-  purl: "pkg:pypi/torch"
-  context7_id: "/pytorch/pytorch"
+  github_repo: pytorch/pytorch
+  pypi_package: torch
+  purl: pkg:pypi/torch
+  context7_id: /pytorch/pytorch
 links:
-  official_site: "https://pytorch.org"
-  documentation: "https://pytorch.org/docs/stable/"
-  repository: "https://github.com/pytorch/pytorch"
-  changelog: "https://github.com/pytorch/pytorch/releases"
+  official_site: https://pytorch.org
+  documentation: https://pytorch.org/docs/stable/
+  repository: https://github.com/pytorch/pytorch
+  changelog: https://github.com/pytorch/pytorch/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "BSD-3-Clause"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: BSD-3-Clause
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "BSD-3-Clause open-source framework; GPU infrastructure costs are separate."
-  status: "verified"
-  evidence_ids: ["ev-002"]
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["Python", "C++"]
+  model: open_source_free
+  summary: BSD-3-Clause open-source framework; GPU infrastructure costs are separate.
+  status: verified
+  evidence_ids:
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - Python
+  - C++
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "PyTorch 2.x line with torch.compile and eager-mode execution; latest stable 2.15.0 per PyPI."
+  note: PyTorch 2.x line with torch.compile and eager-mode execution; latest stable 2.15.0 per PyPI.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "2.15.0"
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-03-15"}]
+  scheme: semver
+  latest_stable: 2.15.0
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: '2023-03-15'
   lts: null
 fit:
   use_when:
-    - {"statement": "You are training or fine-tuning neural networks in Python and want autograd, GPU kernels, and the ecosystem most ML libraries build on.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You are training or fine-tuning neural networks in Python and want autograd, GPU kernels, and the ecosystem most ML libraries build on.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - {"statement": "You only need classic tabular ML (trees, linear models) where scikit-learn is simpler, or a non-Python runtime.", "evidence_ids": ["ev-002"]}
+    - statement: You only need classic tabular ML (trees, linear models) where scikit-learn is simpler, or a non-Python runtime.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {"statement": "CUDA wheel/driver matching and large install sizes make environment setup heavier than pure-Python libraries.", "evidence_ids": ["ev-001"]}
+    - statement: CUDA wheel/driver matching and large install sizes make environment setup heavier than pure-Python libraries.
+      evidence_ids:
+        - ev-001
 relationships:
-  - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hugging Face Transformers models are implemented and run as PyTorch modules.", "status": "conditional", "evidence_ids": ["ev-001"]}
-  - {"target_id": "tech:axolotl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Axolotl fine-tuning runs on PyTorch with DeepSpeed/FSDP distributed training.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: tech:transformers
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Hugging Face Transformers models are implemented and run as PyTorch modules.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:axolotl
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Axolotl fine-tuning runs on PyTorch with DeepSpeed/FSDP distributed training.
+    status: conditional
+    evidence_ids:
+      - ev-001
   - target_id: tech:filelock
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:setuptools
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:sympy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:networkx
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:jinja2
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:fsspec
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:pyyaml
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "PyPI"
+  execution_model: local_code
+  osv_ecosystem: PyPI
   openssf_scorecard: null
-  permissions_required: ["gpu_compute", "filesystem_read", "network_access"]
-  trust_notes: "Pin wheels from the official PyTorch index for your CUDA version; loading untrusted pickle checkpoints can execute code — prefer safetensors where possible."
+  permissions_required:
+    - gpu_compute
+    - filesystem_read
+    - network_access
+  trust_notes: Pin wheels from the official PyTorch index for your CUDA version; loading untrusted pickle checkpoints can execute code — prefer safetensors where possible.
 evidence:
-  - {"id": "ev-001", "claim": "PyTorch is BSD-3-Clause licensed on GitHub (pytorch/pytorch) as the open-source tensor/autograd framework.", "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Official PyTorch documentation covers tensors, autograd, torch.compile, distributed training, and deployment paths.", "source_url": "https://pytorch.org/docs/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": ", confirming latest stable version 2.15.0.", "source_url": "https://github.com/pytorch/pytorch/releases", "source_tier": "tier1_official_primary", "version_scope": "2.15.0", "observed_at": "2026-12-13"}
-  - {"id": "ev-004", "claim": "Official pytorch/pytorch GitHub release v2.0.0 published 2023-03-15 confirms tracked major 2 released_at 2023-03-15.", "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - {"id": "ev-005", "claim": "Official pytorch/pytorch GitHub release v2.0.0 published 2023-03-15 confirms tracked major 2 released_at 2023-03-15.", "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - id: "ev-006"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists filelock as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists setuptools>=77.0.0,<82 as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists sympy>=1.13.3 as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists networkx>=2.5.1 as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists jinja2 as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists fsspec>=0.8.5 as a dependency of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists pyyaml under the pyyaml optional-dependency extra of torch."
-    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.15.0"
-    observed_at: "2026-12-15"
-unknowns: ["Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
+  - id: ev-001
+    claim: PyTorch is BSD-3-Clause licensed on GitHub (pytorch/pytorch) as the open-source tensor/autograd framework.
+    source_url: https://github.com/pytorch/pytorch/blob/main/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official PyTorch documentation covers tensors, autograd, torch.compile, distributed training, and deployment paths.
+    source_url: https://pytorch.org/docs/stable/
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: ', confirming latest stable version 2.15.0.'
+    source_url: https://github.com/pytorch/pytorch/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-13'
+  - id: ev-004
+    claim: Official pytorch/pytorch GitHub release v2.0.0 published 2023-03-15 confirms tracked major 2 released_at 2023-03-15.
+    source_url: https://github.com/pytorch/pytorch/releases/tag/v2.0.0
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-13'
+  - id: ev-006
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists filelock as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists setuptools>=77.0.0,<82 as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists sympy>=1.13.3 as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists networkx>=2.5.1 as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists jinja2 as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists fsspec>=0.8.5 as a dependency of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists pyyaml under the pyyaml optional-dependency extra of torch.
+    source_url: https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.15.0
+    observed_at: '2026-12-15'
+unknowns:
+  - Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.
+  - Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture.
 spec:
-  package_ecosystem: "PyPI"
-  package_name: "torch"
-  install_command: "pip install torch"
-  module_formats: ["wheel"]
-  runtime_requirements: "Python >=3.9; CUDA wheel variant matched to GPU driver"
+  package_ecosystem: PyPI
+  package_name: torch
+  install_command: pip install torch
+  module_formats:
+    - wheel
+  runtime_requirements: Python >=3.9; CUDA wheel variant matched to GPU driver
   tree_shakeable: false
-  typescript_types: "none"
+  typescript_types: none
   zero_dependencies: false
 ---
 

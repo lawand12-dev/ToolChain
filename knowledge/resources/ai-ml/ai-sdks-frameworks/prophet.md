@@ -1,169 +1,246 @@
 ---
-schema_version: "2.0.0"
-id: "tech:prophet"
-record_revision: 2
-kind: "library"
-name: "Prophet (Meta)"
-aliases: ["Prophet", "prophet"]
-summary: "MIT-licensed Meta library for forecasting time series with additive trend, seasonality, holidays, and changepoints from a pandas frame."
-primary_category: "ai-ml"
-subcategory: "ai-sdks-frameworks"
-tags: ["open-source", "python", "analytics", "cross-platform"]
+schema_version: 2.0.0
+id: tech:prophet
+record_revision: 3
+kind: library
+name: Prophet (Meta)
+aliases:
+  - Prophet
+  - prophet
+summary: MIT-licensed Meta library for forecasting time series with additive trend, seasonality, holidays, and changepoints from a pandas frame.
+primary_category: ai-ml
+subcategory: ai-sdks-frameworks
+tags:
+  - open-source
+  - python
+  - analytics
+  - cross-platform
 maintainer:
-  name: "Meta"
-  type: "company"
-  url: "https://www.meta.com"
+  name: Meta
+  type: company
+  url: https://www.meta.com
 external_ids:
-  context7_id: "/facebook/prophet"
-  github_repo: "facebook/prophet"
-  pypi_package: "prophet"
-  purl: "pkg:pypi/prophet"
+  context7_id: /facebook/prophet
+  github_repo: facebook/prophet
+  pypi_package: prophet
+  purl: pkg:pypi/prophet
 links:
-  official_site: "https://facebook.github.io/prophet/"
-  documentation: "https://facebook.github.io/prophet/docs/quick_start.html"
-  repository: "https://github.com/facebook/prophet"
-  changelog: "https://github.com/facebook/prophet/releases"
+  official_site: https://facebook.github.io/prophet/
+  documentation: https://facebook.github.io/prophet/docs/quick_start.html
+  repository: https://github.com/facebook/prophet
+  changelog: https://github.com/facebook/prophet/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source library free to self-host; compute is your own infrastructure."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["Python"]
+  model: open_source_free
+  summary: MIT-licensed open-source library free to self-host; compute is your own infrastructure.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Pragmatic business-forecasting default (ds/y DataFrame in, forecast with uncertainty intervals out); Stan-backed via CmdStan."
+  note: Pragmatic business-forecasting default (ds/y DataFrame in, forecast with uncertainty intervals out); Stan-backed via CmdStan.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "1.6.0"
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-03-26"}]
+  scheme: semver
+  latest_stable: 1.6.0
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: '2021-03-26'
   lts: null
 fit:
   use_when:
-    - {"statement": "You need a business time-series forecast with trend, weekly/yearly seasonality, holidays, and uncertainty bands from a simple ds/y frame.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You want decomposable forecasts (trend/seasonality/holiday components) that non-modellers can read.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You need a business time-series forecast with trend, weekly/yearly seasonality, holidays, and uncertainty bands from a simple ds/y frame.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want decomposable forecasts (trend/seasonality/holiday components) that non-modellers can read.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - {"statement": "You need many-series/global forecasting at scale or probabilistic deep-learning models; dedicated forecasting stacks fit better.", "evidence_ids": ["ev-002"]}
-    - {"statement": "Your series has strong exogenous regressors you must model carefully; validate Prophet regressor support for your release first.", "evidence_ids": ["ev-002"]}
+    - statement: You need many-series/global forecasting at scale or probabilistic deep-learning models; dedicated forecasting stacks fit better.
+      evidence_ids:
+        - ev-002
+    - statement: Your series has strong exogenous regressors you must model carefully; validate Prophet regressor support for your release first.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {"statement": "Zero-modelling-effort additive forecasts trade against limited control for complex dynamics and a Stan toolchain dependency.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: Zero-modelling-effort additive forecasts trade against limited control for complex dynamics and a Stan toolchain dependency.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {"target_id": "tech:pandas", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Prophet fits and predicts on a pandas DataFrame with ds/y columns.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
-  - {"target_id": "tech:scipy", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Prophet sits in the NumPy/SciPy/pandas scientific stack for downstream analysis.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: tech:pandas
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: Prophet fits and predicts on a pandas DataFrame with ds/y columns.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
+  - target_id: tech:scipy
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Prophet sits in the NumPy/SciPy/pandas scientific stack for downstream analysis.
+    status: conditional
+    evidence_ids:
+      - ev-002
   - target_id: tech:numpy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:matplotlib
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:tqdm
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:setuptools
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:wheel
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:pytest
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:plotly
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:dask
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "PyPI"
+  execution_model: local_code
+  osv_ecosystem: PyPI
   openssf_scorecard: null
-  permissions_required: ["filesystem_read_write", "network_outbound"]
-  trust_notes: "Pin prophet with its CmdStan toolchain, keep series data local, and validate holiday/regressor inputs before fitting."
+  permissions_required:
+    - filesystem_read_write
+    - network_outbound
+  trust_notes: Pin prophet with its CmdStan toolchain, keep series data local, and validate holiday/regressor inputs before fitting.
 evidence:
-  - {"id": "ev-001", "claim": "The facebook/prophet repository is MIT licensed and presents Prophet as a procedure for forecasting time-series data.", "source_url": "https://github.com/facebook/prophet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Prophet documentation covers fitting on ds/y data, seasonality and holiday effects, and generating future forecasts.", "source_url": "https://facebook.github.io/prophet/docs/quick_start.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {id: "ev-003", claim: "Official facebook/prophet release v1.6.0 confirms latest stable version 1.6.0.", source_url: "https://github.com/facebook/prophet/releases/tag/v1.6.0", source_tier: "tier1_official_primary", version_scope: "1.6.0", observed_at: "2026-12-15"}
-  - {id: "ev-004", claim: "Official facebook/prophet releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/facebook/prophet/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
-  - {id: "ev-005", claim: "Official facebook/prophet releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/facebook/prophet/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
-  - id: "ev-006"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency numpy."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency matplotlib."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency tqdm."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency setuptools."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency wheel."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency pytest."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency plotly."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency dask."
-    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.6.0"
-    observed_at: "2026-12-15"
+  - id: ev-001
+    claim: The facebook/prophet repository is MIT licensed and presents Prophet as a procedure for forecasting time-series data.
+    source_url: https://github.com/facebook/prophet
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Prophet documentation covers fitting on ds/y data, seasonality and holiday effects, and generating future forecasts.
+    source_url: https://facebook.github.io/prophet/docs/quick_start.html
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official facebook/prophet release v1.6.0 confirms latest stable version 1.6.0.
+    source_url: https://github.com/facebook/prophet/releases/tag/v1.6.0
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official facebook/prophet releases page publishes the 1.x release history used for tracked majors.
+    source_url: https://github.com/facebook/prophet/releases
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency numpy.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency matplotlib.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency tqdm.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency setuptools.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency wheel.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency pytest.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency plotly.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency dask.
+    source_url: https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.6.0
+    observed_at: '2026-12-15'
 unknowns:
-  - "CmdStan installation and regressor/holiday behaviour vary by release and platform; verify the toolchain works in your image before adopting."
-  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  - CmdStan installation and regressor/holiday behaviour vary by release and platform; verify the toolchain works in your image before adopting.
+  - Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.
 spec:
-  package_ecosystem: "PyPI"
-  package_name: "prophet"
-  install_command: "pip install prophet"
-  module_formats: ["python", "wheel"]
-  runtime_requirements: "Python with pandas and a working CmdStan backend (cmdstanpy) for the Stan model; pin the toolchain"
+  package_ecosystem: PyPI
+  package_name: prophet
+  install_command: pip install prophet
+  module_formats:
+    - python
+    - wheel
+  runtime_requirements: Python with pandas and a working CmdStan backend (cmdstanpy) for the Stan model; pin the toolchain
   tree_shakeable: false
-  typescript_types: "none"
+  typescript_types: none
   zero_dependencies: false
 ---
 

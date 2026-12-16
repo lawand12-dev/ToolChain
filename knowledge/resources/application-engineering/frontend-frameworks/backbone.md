@@ -1,85 +1,155 @@
 ---
-schema_version: "2.0.0"
-id: "tech:backbone"
-record_revision: 1
-kind: "library"
-name: "Backbone.js"
-aliases: ["Backbone"]
-summary: "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications."
-primary_category: "application-engineering"
-subcategory: "frontend-frameworks"
-tags: ["open-source", "javascript", "frontend", "routing", "components"]
-maintainer: {name: "Jeremy Ashkenas", type: "individual", url: "https://backbonejs.org"}
-external_ids: {context7_id: "/jashkenas/backbone", npm_package: "backbone", purl: "pkg:npm/backbone", github_repo: "jashkenas/backbone"}
-links: {official_site: "https://backbonejs.org", documentation: "https://backbonejs.org/docs/backbone.html", repository: "https://github.com/jashkenas/backbone", changelog: null, pricing: null, security_advisories: null}
+schema_version: 2.0.0
+id: tech:backbone
+record_revision: 2
+kind: library
+name: Backbone.js
+aliases:
+  - Backbone
+summary: Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.
+primary_category: application-engineering
+subcategory: frontend-frameworks
+tags:
+  - open-source
+  - javascript
+  - frontend
+  - routing
+  - components
+maintainer:
+  name: Jeremy Ashkenas
+  type: individual
+  url: https://backbonejs.org
+external_ids:
+  context7_id: /jashkenas/backbone
+  npm_package: backbone
+  purl: pkg:npm/backbone
+  github_repo: jashkenas/backbone
+links:
+  official_site: https://backbonejs.org
+  documentation: https://backbonejs.org/docs/backbone.html
+  repository: https://github.com/jashkenas/backbone
+  changelog: null
+  pricing: null
+  security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source project."
-  status: "verified"
-  evidence_ids: ["ev-001"]
-platforms: ["browser"]
-languages: ["JavaScript"]
+  model: open_source_free
+  summary: MIT-licensed open-source project.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - browser
+languages:
+  - JavaScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "1.6.1"
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2013-03-20"}]
+  scheme: semver
+  latest_stable: 1.6.1
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: '2013-03-20'
   lts: null
 fit:
   use_when:
-    - {statement: "You are building a classic single-page application around REST-backed Models, Collections, Views, and a client Router.", evidence_ids: ["ev-002"]}
-    - {statement: "You want to add structure and event-driven models to an existing page without adopting a full component framework.", evidence_ids: ["ev-002"]}
+    - statement: You are building a classic single-page application around REST-backed Models, Collections, Views, and a client Router.
+      evidence_ids:
+        - ev-002
+    - statement: You want to add structure and event-driven models to an existing page without adopting a full component framework.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - {statement: "You need declarative reactive rendering, TypeScript-first components, and server rendering from a modern framework such as React or Vue.", evidence_ids: ["ev-002"]}
-    - {statement: "Your team expects a batteries-included CLI, file routing, and a large first-party ecosystem.", evidence_ids: ["ev-002"]}
+    - statement: You need declarative reactive rendering, TypeScript-first components, and server rendering from a modern framework such as React or Vue.
+      evidence_ids:
+        - ev-002
+    - statement: Your team expects a batteries-included CLI, file routing, and a large first-party ecosystem.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - {statement: "Backbone is small and unopinionated, so DOM rendering, templating, and component composition remain your responsibility.", evidence_ids: ["ev-002"]}
-    - {statement: "The optional Underscore dependency and jQuery-era patterns feel dated beside modern framework tooling.", evidence_ids: ["ev-002"]}
+    - statement: Backbone is small and unopinionated, so DOM rendering, templating, and component composition remain your responsibility.
+      evidence_ids:
+        - ev-002
+    - statement: The optional Underscore dependency and jQuery-era patterns feel dated beside modern framework tooling.
+      evidence_ids:
+        - ev-002
 relationships:
-  - {target_id: "tech:emberjs", relation: "alternative_to", status: "conditional", conditions: "Ember.js is a batteries-included framework; Backbone.js is a minimal MV* core you assemble yourself.", evidence_ids: ["ev-002"]}
-  - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue provides reactive components and templates; Backbone provides models, views, and REST sync without a renderer.", evidence_ids: ["ev-002"]}
+  - target_id: tech:emberjs
+    relation: alternative_to
+    status: conditional
+    conditions: Ember.js is a batteries-included framework; Backbone.js is a minimal MV* core you assemble yourself.
+    evidence_ids:
+      - ev-002
+  - target_id: tech:vue
+    relation: alternative_to
+    status: conditional
+    conditions: Vue provides reactive components and templates; Backbone provides models, views, and REST sync without a renderer.
+    evidence_ids:
+      - ev-002
   - target_id: tech:underscore
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required: []
-  trust_notes: "Backbone syncs models to REST endpoints; validate server responses and encode model values before inserting them into the DOM."
+  trust_notes: Backbone syncs models to REST endpoints; validate server responses and encode model values before inserting them into the DOM.
 evidence:
-  - {id: "ev-001", claim: "Backbone.js is distributed under the MIT License in the jashkenas/backbone repository on GitHub.", source_url: "https://github.com/jashkenas/backbone/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
-  - {id: "ev-002", claim: "Official Backbone.js documentation describes Models, Views, Collections, events, the Router, and REST sync.", source_url: "https://backbonejs.org/docs/backbone.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim": "Official jashkenas/backbone package.json at tag 1.6.1 carries commit 'Bump the version to 1.6.1', confirming backbone 1.6.1.","source_url": "https://github.com/jashkenas/backbone/blob/1.6.1/package.json","source_tier":"tier1_official_primary","version_scope":"1.6.1","observed_at": "2026-12-13"}
-  - {"id": "ev-004", "claim": "Official Backbone GitHub tag 1.0.0 tagged 2013-03-20 confirms tracked major 1 released_at 2013-03-20.", "source_url": "https://github.com/jashkenas/backbone/releases/tag/1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - {"id": "ev-005", "claim": "Official Backbone GitHub tag 1.0.0 tagged 2013-03-20 confirms tracked major 1 released_at 2013-03-20.", "source_url": "https://github.com/jashkenas/backbone/releases/tag/1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
+  - id: ev-001
+    claim: Backbone.js is distributed under the MIT License in the jashkenas/backbone repository on GitHub.
+    source_url: https://github.com/jashkenas/backbone/blob/HEAD/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Backbone.js documentation describes Models, Views, Collections, events, the Router, and REST sync.
+    source_url: https://backbonejs.org/docs/backbone.html
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official jashkenas/backbone package.json at tag 1.6.1 carries commit 'Bump the version to 1.6.1', confirming backbone 1.6.1.
+    source_url: https://github.com/jashkenas/backbone/blob/1.6.1/package.json
+    source_tier: tier1_official_primary
+    version_scope: 1.6.1
+    observed_at: '2026-12-13'
+  - id: ev-004
+    claim: Official Backbone GitHub tag 1.0.0 tagged 2013-03-20 confirms tracked major 1 released_at 2013-03-20.
+    source_url: https://github.com/jashkenas/backbone/releases/tag/1.0.0
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-13'
   - id: ev-006
-    claim: "backbone@1.6.1 (official jashkenas/backbone package.json at tag 1.6.1) depends on underscore >=1.8.3."
+    claim: backbone@1.6.1 (official jashkenas/backbone package.json at tag 1.6.1) depends on underscore >=1.8.3.
     source_url: https://github.com/jashkenas/backbone/blob/1.6.1/package.json
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Backbone.js releases."
-  - "Current release cadence and maintainer activity level were not pinned in this revision."
+  - Exact latest stable patch version was not verified in this revision; check the official Backbone.js releases.
+  - Current release cadence and maintainer activity level were not pinned in this revision.
 spec:
-  package_ecosystem: "npm"
-  package_name: "backbone"
-  install_command: "npm install backbone"
-  module_formats: ["esm", "cjs"]
-  typescript_types: "definitely_typed"
+  package_ecosystem: npm
+  package_name: backbone
+  install_command: npm install backbone
+  module_formats:
+    - esm
+    - cjs
+  typescript_types: definitely_typed
 ---
 
 # Backbone.js

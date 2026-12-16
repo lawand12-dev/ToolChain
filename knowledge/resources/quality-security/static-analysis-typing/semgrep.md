@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:semgrep
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Semgrep
 aliases:
@@ -78,7 +78,10 @@ verification:
 versions:
   scheme: semver
   latest_stable: 1.187.0
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-12-01"}]
+  tracked_majors:
+    - major: '1'
+      status: current
+      released_at: '2022-12-01'
   lts: null
 fit:
   use_when:
@@ -104,7 +107,7 @@ relationships:
     relation: integrates_with
     source_version_range: null
     target_version_range: null
-    conditions: "Complementary AppSec pair: Semgrep scans source-code patterns while Trivy scans dependencies, containers, and IaC."
+    conditions: 'Complementary AppSec pair: Semgrep scans source-code patterns while Trivy scans dependencies, containers, and IaC.'
     status: verified
     evidence_ids:
       - ev-001
@@ -127,63 +130,78 @@ relationships:
   - target_id: tech:attrs
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:click
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:colorama
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:jsonschema
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:mcp
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:packaging
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
   - target_id: tech:peewee
     relation: requires
     status: unknown
-    evidence_ids: ["ev-014"]
+    evidence_ids:
+      - ev-014
   - target_id: tech:pyjwt
     relation: requires
     status: unknown
-    evidence_ids: ["ev-015"]
+    evidence_ids:
+      - ev-015
   - target_id: tech:requests
     relation: requires
     status: unknown
-    evidence_ids: ["ev-016"]
+    evidence_ids:
+      - ev-016
   - target_id: tech:rich
     relation: requires
     status: unknown
-    evidence_ids: ["ev-017"]
+    evidence_ids:
+      - ev-017
   - target_id: tech:ruamel-yaml
     relation: requires
     status: unknown
-    evidence_ids: ["ev-018"]
+    evidence_ids:
+      - ev-018
   - target_id: tech:structlog
     relation: requires
     status: unknown
-    evidence_ids: ["ev-019"]
+    evidence_ids:
+      - ev-019
   - target_id: tech:tomli
     relation: requires
     status: unknown
-    evidence_ids: ["ev-020"]
+    evidence_ids:
+      - ev-020
   - target_id: tech:urllib3
     relation: requires
     status: unknown
-    evidence_ids: ["ev-021"]
+    evidence_ids:
+      - ev-021
   - target_id: tech:wcmatch
     relation: requires
     status: unknown
-    evidence_ids: ["ev-022"]
+    evidence_ids:
+      - ev-022
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -197,133 +215,127 @@ evidence:
     source_url: https://semgrep.dev/docs
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: Semgrep pricing separates free Community Edition from commercial Pro cross-file analysis and AppSec Platform tiers.
     source_url: https://semgrep.dev/pricing
     source_tier: tier1_official_primary
     version_scope: all
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-003
     claim: Official changelog or releases page for Semgrep lists versioned releases and changes.
     source_url: https://github.com/semgrep/semgrep/releases
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official site for Semgrep describes the product, its features, and intended use.
     source_url: https://semgrep.dev
     source_tier: tier1_official_primary
     version_scope: 1.x
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-005
     claim: Official Semgrep pricing page lists Free Edition at no charge up to 10 contributors, Teams starting at $30, and custom Enterprise.
     source_url: https://semgrep.dev/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Official semgrep/semgrep GitHub release v1.0.0 published 2022-12-01 confirms tracked major 1 released_at 2022-12-01."
+    claim: Official semgrep/semgrep GitHub release v1.0.0 published 2022-12-01 confirms tracked major 1 released_at 2022-12-01.
     source_url: https://github.com/semgrep/semgrep/releases/tag/v1.0.0
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-13'
-  - id: ev-007
-    claim: "Official semgrep/semgrep GitHub release v1.0.0 published 2022-12-01 confirms tracked major 1 released_at 2022-12-01."
-    source_url: https://github.com/semgrep/semgrep/releases/tag/v1.0.0
+  - id: ev-008
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares attrs>=21.3 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
     source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: "ev-008"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares attrs>=21.3 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares click~=8.4.2 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares colorama~=0.4.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares jsonschema~=4.25.1 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares mcp==1.29.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares packaging>=21.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-014"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares peewee~=3.14 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-015"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares pyjwt[crypto]>=2.15.0,<3 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-016"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares requests~=2.22 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-017"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares rich>=13.5.2 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-018"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares ruamel.yaml>=0.19.1 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-019"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares structlog~=26.1.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-020"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares tomli~=2.4.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-021"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares urllib3~=2.0 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
-  - id: "ev-022"
-    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares wcmatch~=8.3 as a core dependency."
-    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "1.189.0"
-    observed_at: "2026-12-15"
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares click~=8.4.2 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares colorama~=0.4.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares jsonschema~=4.25.1 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares mcp==1.29.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares packaging>=21.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-014
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares peewee~=3.14 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-015
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares pyjwt[crypto]>=2.15.0,<3 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-016
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares requests~=2.22 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-017
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares rich>=13.5.2 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-018
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares ruamel.yaml>=0.19.1 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-019
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares structlog~=26.1.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-020
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares tomli~=2.4.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-021
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares urllib3~=2.0 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
+  - id: ev-022
+    claim: Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares wcmatch~=8.3 as a core dependency.
+    source_url: https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 1.189.0
+    observed_at: '2026-12-15'
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.
 spec:

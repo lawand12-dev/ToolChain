@@ -1,170 +1,209 @@
 ---
-schema_version: "2.0.0"
-id: "tech:notte"
-record_revision: 2
-kind: "cloud_service"
-name: "Notte"
-aliases: ["Notte Labs", "nottelabs/notte"]
-summary: "Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless browser functions, retries and replays."
-primary_category: "agent-ecosystem"
-subcategory: "agent-browsers"
-tags: ["managed-saas", "free-tier", "api-first", "browser-automation", "mcp", "sspl", "y-combinator"]
+schema_version: 2.0.0
+id: tech:notte
+record_revision: 3
+kind: cloud_service
+name: Notte
+aliases:
+  - Notte Labs
+  - nottelabs/notte
+summary: Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless browser functions, retries and replays.
+primary_category: agent-ecosystem
+subcategory: agent-browsers
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - browser-automation
+  - mcp
+  - sspl
+  - y-combinator
 maintainer:
-  name: "Notte Labs"
-  type: "company"
-  url: "https://www.notte.cc"
+  name: Notte Labs
+  type: company
+  url: https://www.notte.cc
 external_ids:
-  github_repo: "nottelabs/notte"
+  github_repo: nottelabs/notte
 links:
-  official_site: "https://www.notte.cc"
-  documentation: "https://docs.notte.cc/"
-  repository: "https://github.com/nottelabs/notte"
-  changelog: "https://github.com/nottelabs/notte/releases"
-  pricing: "https://notte.cc/pricing"
-  security_advisories: "https://notte.cc/security"
+  official_site: https://www.notte.cc
+  documentation: https://docs.notte.cc/
+  repository: https://github.com/nottelabs/notte
+  changelog: https://github.com/nottelabs/notte/releases
+  pricing: https://notte.cc/pricing
+  security_advisories: https://notte.cc/security
 license:
-  spdx: "SSPL-1.0"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: SSPL-1.0
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "freemium"
-  summary: "Credit-based freemium cloud browsers: plans grant monthly credits spent on sessions, functions, proxies, and LLM tokens at usage rates."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: 'Credit-based freemium cloud browsers: plans grant monthly credits spent on sessions, functions, proxies, and LLM tokens at usage rates.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0 with $10 one-time credits, 5 concurrent browsers, 15-minute sessions; credits cover sessions, proxies, LLMs, and functions."
-    - name: "Developer"
+      summary: $0 with $10 one-time credits, 5 concurrent browsers, 15-minute sessions; credits cover sessions, proxies, LLMs, and functions.
+    - name: Developer
       price_usd_month: 20
-      summary: "$20/month with $20 monthly credits, 25 concurrent browsers/agents/functions, 120-minute sessions."
-    - name: "Startup"
+      summary: $20/month with $20 monthly credits, 25 concurrent browsers/agents/functions, 120-minute sessions.
+    - name: Startup
       price_usd_month: 100
-      summary: "$100/month with $100 monthly credits, 100 concurrent browsers/agents/functions, BYO keys and proxies, 300-minute sessions."
-    - name: "Enterprise"
+      summary: $100/month with $100 monthly credits, 100 concurrent browsers/agents/functions, BYO keys and proxies, 300-minute sessions.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom credits, limits, compliance, and support under separately scoped commercial terms."
-platforms: ["browser", "cloud", "linux", "macos", "windows"]
-languages: ["Python"]
+      summary: Custom credits, limits, compliance, and support under separately scoped commercial terms.
+platforms:
+  - browser
+  - cloud
+  - linux
+  - macos
+  - windows
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted platform is the primary product and rolls continuously; the OSS repo latest release is recorded under versions."
+  note: Hosted platform is the primary product and rolls continuously; the OSS repo latest release is recorded under versions.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "1.10.35"
+  scheme: semver
+  latest_stable: 1.10.35
   lts: null
   tracked_majors:
     - major: '1'
       status: current
-      released_at: "2024-12-31"
+      released_at: '2024-12-31'
 fit:
   use_when:
-    - statement: "Agents must complete dynamic, stateful web workflows such as account creation, authenticated dashboards, form submission, and data collection."
-      evidence_ids: ["ev-001", "ev-003"]
-    - statement: "You want cloud sessions with residential proxies, CAPTCHA handling, personas, credential vaults, and reusable serverless Browser Functions in one platform."
-      evidence_ids: ["ev-001"]
+    - statement: Agents must complete dynamic, stateful web workflows such as account creation, authenticated dashboards, form submission, and data collection.
+      evidence_ids:
+        - ev-001
+        - ev-003
+    - statement: You want cloud sessions with residential proxies, CAPTCHA handling, personas, credential vaults, and reusable serverless Browser Functions in one platform.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You only need to drive a local browser with scripted selectors and can operate Puppeteer/Playwright yourself."
-      evidence_ids: ["ev-001"]
-    - statement: "SSPL-1.0 copyleft terms for the open-source components are incompatible with your distribution model."
-      evidence_ids: ["ev-004"]
+    - statement: You only need to drive a local browser with scripted selectors and can operate Puppeteer/Playwright yourself.
+      evidence_ids:
+        - ev-001
+    - statement: SSPL-1.0 copyleft terms for the open-source components are incompatible with your distribution model.
+      evidence_ids:
+        - ev-004
   tradeoffs:
-    - statement: "Managed stealth, personas, vaults, and functions simplify production agents, traded against credit-metered usage and SSPL-licensed components."
-      evidence_ids: ["ev-002", "ev-004"]
+    - statement: Managed stealth, personas, vaults, and functions simplify production agents, traded against credit-metered usage and SSPL-licensed components.
+      evidence_ids:
+        - ev-002
+        - ev-004
 relationships:
-  - target_id: "tech:browserbase"
-    relation: "alternative_to"
+  - target_id: tech:browserbase
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both provide cloud browsers; Notte adds AI agents/functions, persona identities, secret vaults, and the Anything API."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:playwright"
-    relation: "works_with"
+    conditions: Both provide cloud browsers; Notte adds AI agents/functions, persona identities, secret vaults, and the Anything API.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:playwright
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Notte can connect an existing Playwright script to a browser session over CDP."
-    status: "verified"
-    evidence_ids: ["ev-007"]
-  - target_id: "tech:browser-use"
-    relation: "alternative_to"
+    conditions: Notte can connect an existing Playwright script to a browser session over CDP.
+    status: verified
+    evidence_ids:
+      - ev-007
+  - target_id: tech:browser-use
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both automate browsers for AI agents; Notte provides cloud sessions and browser functions while Browser Use focuses on stealth browser infrastructure."
-    status: "conditional"
-    evidence_ids: ["ev-007", "ev-008"]
+    conditions: Both automate browsers for AI agents; Notte provides cloud sessions and browser functions while Browser Use focuses on stealth browser infrastructure.
+    status: conditional
+    evidence_ids:
+      - ev-007
+      - ev-008
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["notte_api_key", "outbound_https"]
-  trust_notes: "Keep credentials in Notte secret vaults rather than passing them to LLMs, scope API keys per workspace, and review replay/log retention before regulated use."
+  permissions_required:
+    - notte_api_key
+    - outbound_https
+  trust_notes: Keep credentials in Notte secret vaults rather than passing them to LLMs, scope API keys per workspace, and review replay/log retention before regulated use.
 evidence:
-  - id: "ev-001"
-    claim: "Official Notte site describes a full-stack browser platform for AI agents: cloud sessions, AI web agents, serverless Browser Functions, personas, secret vaults, scraping, and MCP."
-    source_url: "https://www.notte.cc"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0 with $10 credits, Developer at $20/month, and Startup at $100/month, with usage billed for sessions, functions, proxies, and LLM tokens."
-    source_url: "https://notte.cc/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official Notte site describes a full-stack browser platform for AI agents: cloud sessions, AI web agents, serverless Browser Functions, personas, secret vaults, scraping, and MCP.'
+    source_url: https://www.notte.cc
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0 with $10 credits, Developer at $20/month, and Startup at $100/month, with usage billed for sessions, functions, proxies, and LLM tokens.
+    source_url: https://notte.cc/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Notte in Summer 2025 (S25) as browser infrastructure for AI agents: sessions, auth, proxies, and payments."
-    source_url: "https://www.ycombinator.com/companies/notte"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: 'Official YC page lists Notte in Summer 2025 (S25) as browser infrastructure for AI agents: sessions, auth, proxies, and payments.'
+    source_url: https://www.ycombinator.com/companies/notte
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "The nottelabs/notte GitHub LICENSE is Server Side Public License 1.0 (SSPL-1.0)."
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: The nottelabs/notte GitHub LICENSE is Server Side Public License 1.0 (SSPL-1.0).
     source_url: https://raw.githubusercontent.com/nottelabs/notte/main/LICENSE
-    source_tier: "tier1_official_primary"
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official nottelabs/notte releases publish the 1.x release history used for tracked majors."
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official nottelabs/notte releases publish the 1.x release history used for tracked majors.
     source_url: https://github.com/nottelabs/notte/releases
-    source_tier: "tier1_official_primary"
-    version_scope: "1.x"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official nottelabs/notte release v1.10.35 confirms latest stable version 1.10.35 published 2026-12-13."
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official nottelabs/notte release v1.10.35 confirms latest stable version 1.10.35 published 2026-12-13.
     source_url: https://github.com/nottelabs/notte/releases/tag/v1.10.35
-    source_tier: "tier1_official_primary"
-    version_scope: "1.10.35"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Notte documentation describes controlling browsers with Playwright over CDP and integrating Browser Use."
+    source_tier: tier1_official_primary
+    version_scope: 1.10.35
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official Notte documentation describes controlling browsers with Playwright over CDP and integrating Browser Use.
     source_url: https://docs.notte.cc/
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Browser Use documentation describes stealth browser infrastructure and hosted agents for AI browser automation."
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Browser Use documentation describes stealth browser infrastructure and hosted agents for AI browser automation.
     source_url: https://docs.browser-use.com/
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-15"
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-15'
 unknowns:
-  - "Hosted platform and OSS component versions move independently; full Enterprise terms, regions, and replay-retention defaults were not pinned here."
+  - Hosted platform and OSS component versions move independently; full Enterprise terms, regions, and replay-retention defaults were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST API", "SDKs", "MCP server", "CLI", "serverless Browser Functions", "Anything API"]
-  auth_methods: ["api_key", "byo_keys (Startup and up)"]
-  regions_summary: "Cloud-hosted and on-premises deployments are mentioned; region list and terms were not pinned here."
-  compliance_certifications: ["SOC 2 Type II"]
+  api_styles:
+    - REST API
+    - SDKs
+    - MCP server
+    - CLI
+    - serverless Browser Functions
+    - Anything API
+  auth_methods:
+    - api_key
+    - byo_keys (Startup and up)
+  regions_summary: Cloud-hosted and on-premises deployments are mentioned; region list and terms were not pinned here.
+  compliance_certifications:
+    - SOC 2 Type II
   sla_uptime: null
-  free_tier_limits: "$10 one-time credits, 5 concurrent browsers, 15-minute sessions on Free."
-  data_portability: "Workflows can be frozen into Browser Functions, but hosted sessions, vaults, personas, and replays are provider-managed."
+  free_tier_limits: $10 one-time credits, 5 concurrent browsers, 15-minute sessions on Free.
+  data_portability: Workflows can be frozen into Browser Functions, but hosted sessions, vaults, personas, and replays are provider-managed.
 ---
 
 # Notte

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:unsloth
-record_revision: 4
+record_revision: 5
 kind: library
 name: Unsloth
 aliases:
@@ -67,7 +67,10 @@ verification:
 versions:
   scheme: calver
   latest_stable: 2026.11.13
-  tracked_majors: [{"major": "2026", "status": "current", "released_at": "2026-01-04"}]
+  tracked_majors:
+    - major: '2026'
+      status: current
+      released_at: '2026-01-04'
   lts: null
 fit:
   use_when:
@@ -116,99 +119,123 @@ relationships:
   - target_id: tech:wheel
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:packaging
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:pytorch
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:numpy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:tqdm
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:psutil
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
   - target_id: tech:protobuf
     relation: requires
     status: unknown
-    evidence_ids: ["ev-014"]
+    evidence_ids:
+      - ev-014
   - target_id: tech:datasets
     relation: requires
     status: unknown
-    evidence_ids: ["ev-015"]
+    evidence_ids:
+      - ev-015
   - target_id: tech:accelerate
     relation: requires
     status: unknown
-    evidence_ids: ["ev-016"]
+    evidence_ids:
+      - ev-016
   - target_id: tech:peft
     relation: requires
     status: unknown
-    evidence_ids: ["ev-017"]
+    evidence_ids:
+      - ev-017
   - target_id: tech:huggingface-hub
     relation: requires
     status: unknown
-    evidence_ids: ["ev-018"]
+    evidence_ids:
+      - ev-018
   - target_id: tech:diffusers
     relation: requires
     status: unknown
-    evidence_ids: ["ev-019"]
+    evidence_ids:
+      - ev-019
   - target_id: tech:trl
     relation: requires
     status: unknown
-    evidence_ids: ["ev-020"]
+    evidence_ids:
+      - ev-020
   - target_id: tech:typer
     relation: requires
     status: unknown
-    evidence_ids: ["ev-021"]
+    evidence_ids:
+      - ev-021
   - target_id: tech:rich
     relation: requires
     status: unknown
-    evidence_ids: ["ev-022"]
+    evidence_ids:
+      - ev-022
   - target_id: tech:pydantic
     relation: requires
     status: unknown
-    evidence_ids: ["ev-023"]
+    evidence_ids:
+      - ev-023
   - target_id: tech:pyyaml
     relation: requires
     status: unknown
-    evidence_ids: ["ev-024"]
+    evidence_ids:
+      - ev-024
   - target_id: tech:nest-asyncio
     relation: requires
     status: unknown
-    evidence_ids: ["ev-025"]
+    evidence_ids:
+      - ev-025
   - target_id: tech:structlog
     relation: requires
     status: unknown
-    evidence_ids: ["ev-026"]
+    evidence_ids:
+      - ev-026
   - target_id: tech:click
     relation: requires
     status: unknown
-    evidence_ids: ["ev-027"]
+    evidence_ids:
+      - ev-027
   - target_id: tech:fastapi
     relation: requires
     status: unknown
-    evidence_ids: ["ev-028"]
+    evidence_ids:
+      - ev-028
   - target_id: tech:uvicorn
     relation: requires
     status: unknown
-    evidence_ids: ["ev-029"]
+    evidence_ids:
+      - ev-029
   - target_id: tech:matplotlib
     relation: requires
     status: unknown
-    evidence_ids: ["ev-030"]
+    evidence_ids:
+      - ev-030
   - target_id: tech:pandas
     relation: requires
     status: unknown
-    evidence_ids: ["ev-031"]
+    evidence_ids:
+      - ev-031
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -223,193 +250,187 @@ evidence:
     source_url: https://docs.unsloth.ai
     source_tier: tier1_official_primary
     version_scope: 2026.x
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: Official changelog or releases page for Unsloth lists versioned releases and changes.
     source_url: https://github.com/unslothai/unsloth/releases
     source_tier: tier1_official_primary
     version_scope: 2026.11.13
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-003
     claim: Official repository for Unsloth contains source code, README, and project documentation.
     source_url: https://github.com/unslothai/unsloth
     source_tier: tier1_official_primary
     version_scope: 2026.11.13
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official security page for Unsloth provides the project vulnerability reporting and advisory channel.
     source_url: https://github.com/unslothai/unsloth/security
     source_tier: tier1_official_primary
     version_scope: 2026.11.13
-    observed_at: 2026-12-11
-  - id: "ev-005"
-    claim: "Official unslothai/unsloth releases page publishes the 2026.x release history used for tracked majors."
-    source_url: "https://github.com/unslothai/unsloth/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2026.x"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official unslothai/unsloth releases page publishes the 2026.x release history used for tracked majors."
-    source_url: "https://github.com/unslothai/unsloth/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2026.x"
-    observed_at: "2026-12-15"
-  - id: ev-007
-    claim: "Official Y Combinator directory page lists this company in the Summer 2024 batch (Active)."
-    source_url: https://www.ycombinator.com/companies/unsloth-ai
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official unslothai/unsloth releases page publishes the 2026.x release history used for tracked majors.
+    source_url: https://github.com/unslothai/unsloth/releases
     source_tier: tier1_official_primary
+    version_scope: 2026.x
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official Y Combinator directory page lists this company in the Summer 2024 batch (Active).
+    source_url: https://www.ycombinator.com/companies/unsloth-ai
+    source_tier: tier4_community_unverified
     version_scope: null
     observed_at: '2026-12-12'
-  - id: "ev-008"
-    claim: "Official unsloth package manifest lists wheel>=0.42.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+  - id: ev-008
+    claim: Official unsloth package manifest lists wheel>=0.42.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official unsloth package manifest lists packaging==26.3 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official unsloth package manifest lists packaging==26.3 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official unsloth package manifest lists torch==2.10.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official unsloth package manifest lists torch==2.10.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official unsloth package manifest lists numpy as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official unsloth package manifest lists numpy as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official unsloth package manifest lists tqdm as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official unsloth package manifest lists tqdm as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official unsloth package manifest lists psutil as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official unsloth package manifest lists psutil as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-014"
-    claim: "Official unsloth package manifest lists protobuf as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-014
+    claim: Official unsloth package manifest lists protobuf as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-015"
-    claim: "Official unsloth package manifest lists datasets==4.3.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-015
+    claim: Official unsloth package manifest lists datasets==4.3.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-016"
-    claim: "Official unsloth package manifest lists accelerate>=0.34.1 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-016
+    claim: Official unsloth package manifest lists accelerate>=0.34.1 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-017"
-    claim: "Official unsloth package manifest lists peft>=0.18.0,!=0.11.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-017
+    claim: Official unsloth package manifest lists peft>=0.18.0,!=0.11.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-018"
-    claim: "Official unsloth package manifest lists huggingface-hub>=0.34.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-018
+    claim: Official unsloth package manifest lists huggingface-hub>=0.34.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-019"
-    claim: "Official unsloth package manifest lists diffusers>=0.39.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-019
+    claim: Official unsloth package manifest lists diffusers>=0.39.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-020"
-    claim: "Official unsloth package manifest lists trl>=0.18.2,!=0.19.0,<=1.20.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-020
+    claim: Official unsloth package manifest lists trl>=0.18.2,!=0.19.0,<=1.20.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-021"
-    claim: "Official unsloth package manifest lists typer>=0.19.0,<0.29 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-021
+    claim: Official unsloth package manifest lists typer>=0.19.0,<0.29 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-022"
-    claim: "Official unsloth package manifest lists rich as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-022
+    claim: Official unsloth package manifest lists rich as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-023"
-    claim: "Official unsloth package manifest lists pydantic as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-023
+    claim: Official unsloth package manifest lists pydantic as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-024"
-    claim: "Official unsloth package manifest lists pyyaml as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-024
+    claim: Official unsloth package manifest lists pyyaml as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-025"
-    claim: "Official unsloth package manifest lists nest-asyncio as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-025
+    claim: Official unsloth package manifest lists nest-asyncio as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-026"
-    claim: "Official unsloth package manifest lists structlog>=24.1.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-026
+    claim: Official unsloth package manifest lists structlog>=24.1.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-027"
-    claim: "Official unsloth package manifest lists click>=8.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-027
+    claim: Official unsloth package manifest lists click>=8.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-028"
-    claim: "Official unsloth package manifest lists fastapi==0.141.1 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-028
+    claim: Official unsloth package manifest lists fastapi==0.141.1 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-029"
-    claim: "Official unsloth package manifest lists uvicorn==0.52.1 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-029
+    claim: Official unsloth package manifest lists uvicorn==0.52.1 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-030"
-    claim: "Official unsloth package manifest lists matplotlib==3.10.9 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-030
+    claim: Official unsloth package manifest lists matplotlib==3.10.9 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-031"
-    claim: "Official unsloth package manifest lists pandas==2.3.3 as a dependency."
-    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-031
+    claim: Official unsloth package manifest lists pandas==2.3.3 as a dependency.
+    source_url: https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
   - id: ev-032
     claim: 'Staging draft evidence: context draft applied to tech:unsloth: pricing.tiers (source: https://unsloth.ai/docs).'
     source_url: https://unsloth.ai/docs
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
   - Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.
 spec:

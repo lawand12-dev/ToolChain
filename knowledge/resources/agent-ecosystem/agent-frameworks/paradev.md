@@ -1,144 +1,177 @@
 ---
-schema_version: "2.0.0"
-id: "tech:paradev"
-record_revision: 4
-kind: "developer_tool"
-name: "Paradev"
-aliases: ["ParadevAI"]
-summary: "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["desktop", "coding-agent", "cli-first", "mcp", "y-combinator"]
+schema_version: 2.0.0
+id: tech:paradev
+record_revision: 5
+kind: developer_tool
+name: Paradev
+aliases:
+  - ParadevAI
+summary: Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - desktop
+  - coding-agent
+  - cli-first
+  - mcp
+  - y-combinator
 maintainer:
-  name: "Paradev"
-  type: "company"
-  url: "https://paradev.com"
+  name: Paradev
+  type: company
+  url: https://paradev.com
 external_ids:
-  github_repo: "paradevai/paradev"
+  github_repo: paradevai/paradev
 links:
-  official_site: "https://paradev.com"
-  documentation: "https://docs.paradev.com"
-  repository: "https://github.com/Paradevai/paradev"
-  changelog: "https://paradev.com/changelog"
-  pricing: "https://paradev.com/pricing"
+  official_site: https://paradev.com
+  documentation: https://docs.paradev.com
+  repository: https://github.com/Paradevai/paradev
+  changelog: https://paradev.com/changelog
+  pricing: https://paradev.com/pricing
   security_advisories: null
 license:
   spdx: MIT
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Free local tier plus per-seat paid plans; Paradev never proxies model calls, so agent subscriptions/API keys are yours on every plan."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Free local tier plus per-seat paid plans; Paradev never proxies model calls, so agent subscriptions/API keys are yours on every plan.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0, 1 user, local workspaces, desktop app and CLI."
-    - name: "Pro"
+      summary: $0, 1 user, local workspaces, desktop app and CLI.
+    - name: Pro
       price_usd_month: 20
-      summary: "$20 per user/month ($16 billed yearly), up to 5 members, remote access, automations, mobile, Linear/Slack integrations."
-    - name: "Team"
+      summary: $20 per user/month ($16 billed yearly), up to 5 members, remote access, automations, mobile, Linear/Slack integrations.
+    - name: Team
       price_usd_month: 60
-      summary: "$60 per user/month ($54 billed yearly), unlimited members, cloud workspaces (150 hours/1,200 GB-hours per seat/month shared)."
-    - name: "Ultra"
+      summary: $60 per user/month ($54 billed yearly), unlimited members, cloud workspaces (150 hours/1,200 GB-hours per seat/month shared).
+    - name: Ultra
       price_usd_month: 200
-      summary: "$200 per user/month, unlimited members, cloud workspaces (500 hours/4,000 GB-hours per seat/month shared)."
-    - name: "Enterprise"
+      summary: $200 per user/month, unlimited members, cloud workspaces (500 hours/4,000 GB-hours per seat/month shared).
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom annual pricing; SAML SSO & SCIM, audit logs, SOC 2 Type II report, uptime SLA, priority support."
-platforms: ["macos", "linux", "ios", "android"]
-languages: ["TypeScript"]
+      summary: Custom annual pricing; SAML SSO & SCIM, audit logs, SOC 2 Type II report, uptime SLA, priority support.
+platforms:
+  - macos
+  - linux
+  - ios
+  - android
+languages:
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Desktop app runs locally (macOS and Linux AppImage; Windows not yet available per homepage); cloud workspaces are a paid option where your machine need not stay online."
+  note: Desktop app runs locally (macOS and Linux AppImage; Windows not yet available per homepage); cloud workspaces are a paid option where your machine need not stay online.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors:
-    - major: "0"
-      status: "current"
+    - major: '0'
+      status: current
       released_at: null
 fit:
   use_when:
-    - statement: "You need to run several CLI coding agents (Claude Code, Codex, OpenCode, any terminal agent) at once on one repo without them editing the same files."
-      evidence_ids: ["ev-001"]
-    - statement: "You want programmatic control (CLI, TypeScript SDK, MCP server) to launch agents, manage workspaces/terminals, and track tasks from scripts or other agents."
-      evidence_ids: ["ev-001"]
+    - statement: You need to run several CLI coding agents (Claude Code, Codex, OpenCode, any terminal agent) at once on one repo without them editing the same files.
+      evidence_ids:
+        - ev-001
+    - statement: You want programmatic control (CLI, TypeScript SDK, MCP server) to launch agents, manage workspaces/terminals, and track tasks from scripts or other agents.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You need a single coding agent only — Paradev is the workspace/orchestration layer, not an agent itself."
-      evidence_ids: ["ev-001"]
-    - statement: "You need process sandboxing per task: worktrees separate files but do not sandbox processes or prevent merge conflicts, per the homepage."
-      evidence_ids: ["ev-001"]
+    - statement: You need a single coding agent only — Paradev is the workspace/orchestration layer, not an agent itself.
+      evidence_ids:
+        - ev-001
+    - statement: 'You need process sandboxing per task: worktrees separate files but do not sandbox processes or prevent merge conflicts, per the homepage.'
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Parallel agents with per-task worktrees and one review surface, traded against your own agent subscriptions and GB-hour cloud-workspace metering on paid plans."
-      evidence_ids: ["ev-002"]
+    - statement: Parallel agents with per-task worktrees and one review surface, traded against your own agent subscriptions and GB-hour cloud-workspace metering on paid plans.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:openwork"
-    relation: "alternative_to"
+  - target_id: tech:openwork
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:cursor"
-    relation: "alternative_to"
+    conditions: Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:cursor
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Paradev orchestrates CLI coding agents in desktop workspaces while Cursor is an AI code editor."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:claude-code"
-    relation: "works_with"
+    conditions: Paradev orchestrates CLI coding agents in desktop workspaces while Cursor is an AI code editor.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:claude-code
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Paradev orchestrates CLI coding agents in separate Git worktrees, a workflow Claude Code sessions can run inside."
-    status: "verified"
-    evidence_ids: ["ev-001"]
+    conditions: Paradev orchestrates CLI coding agents in separate Git worktrees, a workflow Claude Code sessions can run inside.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "local_code"
+  execution_model: local_code
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["local_filesystem", "git_credentials", "agent_cli_credentials", "outbound_https"]
-  trust_notes: "Repos, worktrees, terminal output, and sessions stay local by default and Paradev does not proxy API calls per pricing FAQ; agents run with your OS-user privileges, so gate untrusted repos/prompts and keep BYO keys out of committed config."
+  permissions_required:
+    - local_filesystem
+    - git_credentials
+    - agent_cli_credentials
+    - outbound_https
+  trust_notes: Repos, worktrees, terminal output, and sessions stay local by default and Paradev does not proxy API calls per pricing FAQ; agents run with your OS-user privileges, so gate untrusted repos/prompts and keep BYO keys out of committed config.
 evidence:
-  - id: "ev-001"
-    claim: "Official Paradev homepage describes a local-first desktop workspace orchestrating CLI coding agents, each task in its own Git worktree, with diff/PR review, CLI, TypeScript SDK, and MCP server."
-    source_url: "https://paradev.com"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free $0, Pro $20/user/month ($16 yearly), Team $60 ($54 yearly), Ultra $200, and Enterprise custom; cloud workspaces metered in GB-hours."
-    source_url: "https://paradev.com/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Paradev homepage describes a local-first desktop workspace orchestrating CLI coding agents, each task in its own Git worktree, with diff/PR review, CLI, TypeScript SDK, and MCP server.
+    source_url: https://paradev.com
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free $0, Pro $20/user/month ($16 yearly), Team $60 ($54 yearly), Ultra $200, and Enterprise custom; cloud workspaces metered in GB-hours.
+    source_url: https://paradev.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Paradev in the Spring 2026 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/paradev"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Paradev in the Spring 2026 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/paradev
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official ParadevAI/Paradev LICENSE.md file states the MIT License terms for the Paradev repository."
-    source_url: "https://raw.githubusercontent.com/ParadevAI/Paradev/main/LICENSE.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official ParadevAI/Paradev LICENSE.md file states the MIT License terms for the Paradev repository.
+    source_url: https://raw.githubusercontent.com/ParadevAI/Paradev/main/LICENSE.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact open-source license identifier was not pinned here (record policy) despite open-source claims on the homepage; verify in the GitHub repo before redistribution."
-  - "Windows desktop availability was listed as not yet available on the homepage; re-check before planning Windows fleets."
+  - Exact open-source license identifier was not pinned here (record policy) despite open-source claims on the homepage; verify in the GitHub repo before redistribution.
+  - Windows desktop availability was listed as not yet available on the homepage; re-check before planning Windows fleets.
 spec:
-  interface: "gui"
-  install_methods: ["installer", "homebrew"]
-  primary_workflows: ["parallel_coding_agents", "agentic_coding", "git_worktree_isolation", "diff_and_pr_review", "automations", "mcp_tool_use"]
+  interface: gui
+  install_methods:
+    - installer
+    - homebrew
+  primary_workflows:
+    - parallel_coding_agents
+    - agentic_coding
+    - git_worktree_isolation
+    - diff_and_pr_review
+    - automations
+    - mcp_tool_use
   config_files: []
   ci_integration: null
   offline_capable: null

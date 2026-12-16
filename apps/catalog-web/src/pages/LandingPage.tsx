@@ -181,7 +181,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
               {
                 label: "Verified canonical records",
                 value: totalRecords.toLocaleString(),
-                detail: "9 categories, 85 subcategories",
+                detail: "12 categories, 112 subcategories",
               },
               {
                 label: "Compatibility edges",

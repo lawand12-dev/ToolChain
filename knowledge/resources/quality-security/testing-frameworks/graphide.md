@@ -1,166 +1,159 @@
 ---
-schema_version: "2.0.0"
-id: "tech:graphide"
-record_revision: 2
-kind: "cloud_service"
-name: "Graphide"
+schema_version: 2.0.0
+id: tech:graphide
+record_revision: 3
+kind: cloud_service
+name: Graphide
 aliases: []
-summary: "GitHub Actions CI runner platform that scales jobs up to 4x on demand while billing you for a quarter-size machine by the second, after 5,000 free minutes a month."
-primary_category: "quality-security"
-subcategory: "testing-frameworks"
-tags: ["managed-saas", "free-tier", "ci-cd", "testing", "performance", "y-combinator"]
+summary: GitHub Actions CI runner platform that scales jobs up to 4x on demand while billing you for a quarter-size machine by the second, after 5,000 free minutes a month.
+primary_category: quality-security
+subcategory: testing-frameworks
+tags:
+  - managed-saas
+  - free-tier
+  - ci-cd
+  - testing
+  - performance
+  - y-combinator
 maintainer:
-  name: "Graphide"
-  type: "company"
-  url: "https://graphide.com"
+  name: Graphide
+  type: company
+  url: https://graphide.com
 links:
-  official_site: "https://graphide.com"
-  documentation: "https://graphide.com/docs"
+  official_site: https://graphide.com
+  documentation: https://graphide.com/docs
   repository: null
   changelog: null
-  pricing: "https://graphide.com/pricing"
+  pricing: https://graphide.com/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Self-serve usage after 5,000 free minutes/month: billed by the second (15s minimum) at $0.0020 per billed CPU minute, scaling to $0.0005 at full 4x; Enterprise/heavy CI is one fixed monthly quote."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: 'Self-serve usage after 5,000 free minutes/month: billed by the second (15s minimum) at $0.0020 per billed CPU minute, scaling to $0.0005 at full 4x; Enterprise/heavy CI is one fixed monthly quote.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Self serve"
+    - name: Self serve
       price_usd_month: null
-      summary: "Free up to 5,000 minutes/month, then pay by the second: graphide-small $0.004/min billed (2 vCPU, scales to 8) up to xxlarge $0.128/min billed (64 vCPU, scales to 256)."
-    - name: "Enterprise and heavy CI"
+      summary: 'Free up to 5,000 minutes/month, then pay by the second: graphide-small $0.004/min billed (2 vCPU, scales to 8) up to xxlarge $0.128/min billed (64 vCPU, scales to 256).'
+    - name: Enterprise and heavy CI
       price_usd_month: null
-      summary: "One fixed monthly price based on current CI volume, predictable invoicing, dedicated runner pools and founder onboarding; quote only."
-platforms: ["cloud", "linux", "windows"]
+      summary: One fixed monthly price based on current CI volume, predictable invoicing, dedicated runner pools and founder onboarding; quote only.
+platforms:
+  - cloud
+  - linux
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "GitHub Actions runner change only (`runs-on: graphide-small`); Linux and Windows on x64/ARM64, macOS jobs stay on GitHub per pricing page."
+  note: 'GitHub Actions runner change only (`runs-on: graphide-small`); Linux and Windows on x64/ARM64, macOS jobs stay on GitHub per pricing page.'
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Your GitHub Actions suite is slow/expensive on fixed-size runners and tests parallelize well when the machine scales up mid-job."
-      evidence_ids: ["ev-001"]
-    - statement: "You want per-second billing and 5,000 free minutes/month instead of whole-minute rounding on oversized fixed runners."
-      evidence_ids: ["ev-001"]
+    - statement: Your GitHub Actions suite is slow/expensive on fixed-size runners and tests parallelize well when the machine scales up mid-job.
+      evidence_ids:
+        - ev-001
+    - statement: You want per-second billing and 5,000 free minutes/month instead of whole-minute rounding on oversized fixed runners.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Workflows need macOS runners (pricing page: macOS jobs stay on GitHub) or non-GitHub-Actions CI."
-      evidence_ids: ["ev-001"]
-    - statement: "Jobs are mostly setup/downloads that cannot use extra CPUs, so 4x scale-up buys little (Graphide's own benchmark caveat)."
-      evidence_ids: ["ev-001"]
+    - statement: 'Workflows need macOS runners (pricing page: macOS jobs stay on GitHub) or non-GitHub-Actions CI.'
+      evidence_ids:
+        - ev-001
+    - statement: Jobs are mostly setup/downloads that cannot use extra CPUs, so 4x scale-up buys little (Graphide's own benchmark caveat).
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Pay for quarter-size, scale to 4x, by-the-second billing with 5,000 free minutes, traded against GitHub-Actions-only workflows and benchmark-dependent speedups."
-      evidence_ids: ["ev-002"]
+    - statement: Pay for quarter-size, scale to 4x, by-the-second billing with 5,000 free minutes, traded against GitHub-Actions-only workflows and benchmark-dependent speedups.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:acyclic-labs
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:agnost
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:autosana
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:cekura
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:confident-ai
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["github_actions_workflows", "repository_secrets_in_jobs"]
-  trust_notes: "CI runners execute your build/test code with your repository secrets: keep secrets scoped to jobs that need them, review the one-line workflow change in PR, and note optional test caching reuses passing results (30% rate) so only enable it where stale-result risk is acceptable."
+  permissions_required:
+    - github_actions_workflows
+    - repository_secrets_in_jobs
+  trust_notes: 'CI runners execute your build/test code with your repository secrets: keep secrets scoped to jobs that need them, review the one-line workflow change in PR, and note optional test caching reuses passing results (30% rate) so only enable it where stale-result risk is acceptable.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator.
+    source_url: https://graphide.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option.
+    source_url: https://graphide.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Graphide (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/graphide"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Graphide (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/graphide
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists Graphide (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/graphide"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option."
-    source_url: "https://graphide.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official YC page lists Graphide (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/graphide"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Fixed Enterprise monthly prices are quote-based and were not pinned here."
-  - "Benchmark speedups on the pricing page are Graphide-measured (22 repositories/migrations, Nov 2026 notes); reproduce on your own suite before switching runners."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Fixed Enterprise monthly prices are quote-based and were not pinned here.
+  - Benchmark speedups on the pricing page are Graphide-measured (22 repositories/migrations, Nov 2026 notes); reproduce on your own suite before switching runners.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "paas"
+  service_model: paas
   self_hostable: false
-  api_styles: ["GitHub Actions runner labels (graphide-*)", "customer dashboard"]
-  auth_methods: ["github_account_login"]
+  api_styles:
+    - GitHub Actions runner labels (graphide-*)
+    - customer dashboard
+  auth_methods:
+    - github_account_login
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "5,000 free minutes/month on self-serve (per pricing page)."
-  data_portability: "Only workflow YAML changes; test code/results stay yours, while runner capacity, caching, and billing state are Graphide-managed."
+  free_tier_limits: 5,000 free minutes/month on self-serve (per pricing page).
+  data_portability: Only workflow YAML changes; test code/results stay yours, while runner capacity, caching, and billing state are Graphide-managed.
 ---
 
 # Graphide

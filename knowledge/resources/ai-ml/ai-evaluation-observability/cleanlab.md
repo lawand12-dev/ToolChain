@@ -1,51 +1,65 @@
 ---
-schema_version: "2.0.0"
-id: "tech:cleanlab"
-record_revision: 2
-kind: "library"
-name: "Cleanlab"
-aliases: ["cleanlab (Data-Centric AI)"]
-summary: "Apache-2.0 Python library for data-centric AI: finding label errors, outliers, and duplicates to improve datasets/models."
-primary_category: "ai-ml"
-subcategory: "ai-evaluation-observability"
-tags: ["open-source", "python", "evaluation", "analytics"]
+schema_version: 2.0.0
+id: tech:cleanlab
+record_revision: 3
+kind: library
+name: Cleanlab
+aliases:
+  - cleanlab (Data-Centric AI)
+summary: 'Apache-2.0 Python library for data-centric AI: finding label errors, outliers, and duplicates to improve datasets/models.'
+primary_category: ai-ml
+subcategory: ai-evaluation-observability
+tags:
+  - open-source
+  - python
+  - evaluation
+  - analytics
 maintainer:
-  name: "Cleanlab"
-  type: "company"
-  url: "https://www.cleanlab.ai"
+  name: Cleanlab
+  type: company
+  url: https://www.cleanlab.ai
 external_ids:
-  github_repo: "cleanlab/cleanlab"
-  pypi_package: "cleanlab"
-  purl: "pkg:pypi/cleanlab"
+  github_repo: cleanlab/cleanlab
+  pypi_package: cleanlab
+  purl: pkg:pypi/cleanlab
 links:
-  official_site: "https://www.cleanlab.ai"
-  documentation: "https://docs.cleanlab.ai"
-  repository: "https://github.com/cleanlab/cleanlab"
-  changelog: "https://github.com/cleanlab/cleanlab/releases"
+  official_site: https://www.cleanlab.ai
+  documentation: https://docs.cleanlab.ai
+  repository: https://github.com/cleanlab/cleanlab
+  changelog: https://github.com/cleanlab/cleanlab/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
 pricing:
-  model: "open_source_free"
-  summary: "Apache-2.0 open-source library free to run locally; Cleanlab hosted platform offerings are separate."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["Python"]
+  model: open_source_free
+  summary: Apache-2.0 open-source library free to run locally; Cleanlab hosted platform offerings are separate.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Data-centric AI toolkit (confident learning, dataset health) for classification data quality before training."
+  note: Data-centric AI toolkit (confident learning, dataset health) for classification data quality before training.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "2.9.0"
+  scheme: semver
+  latest_stable: 2.9.0
   lts: null
   tracked_majors:
     - major: '0'
@@ -59,119 +73,170 @@ versions:
       released_at: '2022-04-20'
 fit:
   use_when:
-    - {"statement": "You suspect label errors/outliers in training data and want confident-learning diagnostics.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You want dataset-health reports (issues, duplicates, near-duplicates) before model training.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You suspect label errors/outliers in training data and want confident-learning diagnostics.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want dataset-health reports (issues, duplicates, near-duplicates) before model training.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - {"statement": "You need post-deployment drift monitoring; Evidently/NannyML target production data instead.", "evidence_ids": ["ev-001", "ev-002"]}
-    - {"statement": "You only evaluate LLM prompts; use an LLM-evaluation platform rather than label-error tooling.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: You need post-deployment drift monitoring; Evidently/NannyML target production data instead.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You only evaluate LLM prompts; use an LLM-evaluation platform rather than label-error tooling.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - {"statement": "Dataset-quality diagnostics trade against needing out-of-sample predictions and human review of flagged rows.", "evidence_ids": ["ev-001", "ev-002"]}
+    - statement: Dataset-quality diagnostics trade against needing out-of-sample predictions and human review of flagged rows.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - {"target_id": "tech:evidently", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Pre-training data-quality alternative to post-deployment monitoring reports.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
-  - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Cleanlab consumes scikit-learn-style predicted probabilities for confident learning.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: tech:evidently
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Pre-training data-quality alternative to post-deployment monitoring reports.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
+  - target_id: tech:scikit-learn
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Cleanlab consumes scikit-learn-style predicted probabilities for confident learning.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-002
   - target_id: tech:numpy
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:scikit-learn
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:tqdm
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:pandas
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:termcolor
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:datasets
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:matplotlib
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "PyPI"
+  execution_model: local_code
+  osv_ecosystem: PyPI
   openssf_scorecard: null
-  permissions_required: ["filesystem_read_write", "network_outbound"]
-  trust_notes: "Treat datasets as sensitive local inputs, review flagged-row exports before sharing, and pin cleanlab with your ML stack."
+  permissions_required:
+    - filesystem_read_write
+    - network_outbound
+  trust_notes: Treat datasets as sensitive local inputs, review flagged-row exports before sharing, and pin cleanlab with your ML stack.
 evidence:
-  - {"id": "ev-001", "claim": "The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.", "source_url": "https://github.com/cleanlab/cleanlab", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Cleanlab documentation covers finding label errors and assessing dataset health.", "source_url": "https://docs.cleanlab.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {id: "ev-003", claim: "Official cleanlab/cleanlab release v2.9.0 confirms latest stable version 2.9.0.", source_url: "https://github.com/cleanlab/cleanlab/releases/tag/v2.9.0", source_tier: "tier1_official_primary", version_scope: "2.9.0", observed_at: "2026-12-15"}
-  - id: "ev-004"
-    claim: "Official cleanlab/cleanlab releases page publishes the 2.x release history used for tracked majors."
-    source_url: "https://github.com/cleanlab/cleanlab/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency numpy."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency scikit-learn."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency tqdm."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency pandas."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency termcolor."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency datasets."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency matplotlib."
-    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.9.0"
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official cleanlab/cleanlab releases page publishes the 2.x release history used for tracked majors."
-    source_url: "https://github.com/cleanlab/cleanlab/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-15"
+  - id: ev-001
+    claim: The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.
+    source_url: https://github.com/cleanlab/cleanlab
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Cleanlab documentation covers finding label errors and assessing dataset health.
+    source_url: https://docs.cleanlab.ai
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official cleanlab/cleanlab release v2.9.0 confirms latest stable version 2.9.0.
+    source_url: https://github.com/cleanlab/cleanlab/releases/tag/v2.9.0
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official cleanlab/cleanlab releases page publishes the 2.x release history used for tracked majors.
+    source_url: https://github.com/cleanlab/cleanlab/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency numpy.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency scikit-learn.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency tqdm.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency pandas.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency termcolor.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency datasets.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency matplotlib.
+    source_url: https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py
+    source_tier: tier1_official_primary
+    version_scope: 2.9.0
+    observed_at: '2026-12-15'
 unknowns:
-  - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
-  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  - Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats.
+  - Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.
 spec:
-  package_ecosystem: "PyPI"
-  package_name: "cleanlab"
-  install_command: "pip install cleanlab"
-  module_formats: ["python", "wheel"]
-  runtime_requirements: "Python with scikit-learn-class dependencies from the wheel; pin with your ML stack"
+  package_ecosystem: PyPI
+  package_name: cleanlab
+  install_command: pip install cleanlab
+  module_formats:
+    - python
+    - wheel
+  runtime_requirements: Python with scikit-learn-class dependencies from the wheel; pin with your ML stack
   tree_shakeable: false
-  typescript_types: "none"
+  typescript_types: none
   zero_dependencies: false
 ---
 

@@ -1,154 +1,189 @@
 ---
-schema_version: "2.0.0"
-id: "tech:current"
-record_revision: 1
-kind: "developer_tool"
-name: "Current"
-aliases: ["joincurrent", "Current by Undefined Software"]
-summary: "Desktop and iPhone app for running many coding agents in parallel on your own subscriptions, locally or on fresh cloud machines, with sessions, routines, and in-session apps."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["desktop", "coding-agent", "multi-agent", "free-tier", "managed-saas", "y-combinator"]
+schema_version: 2.0.0
+id: tech:current
+record_revision: 2
+kind: developer_tool
+name: Current
+aliases:
+  - joincurrent
+  - Current by Undefined Software
+summary: Desktop and iPhone app for running many coding agents in parallel on your own subscriptions, locally or on fresh cloud machines, with sessions, routines, and in-session apps.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - desktop
+  - coding-agent
+  - multi-agent
+  - free-tier
+  - managed-saas
+  - y-combinator
 maintainer:
-  name: "Undefined Software"
-  type: "company"
-  url: "https://undefinedinc.io"
+  name: Undefined Software
+  type: company
+  url: https://undefinedinc.io
 links:
-  official_site: "https://joincurrent.io"
+  official_site: https://joincurrent.io
   documentation: null
   repository: null
-  changelog: "https://joincurrent.io/changelog"
-  pricing: "https://joincurrent.io/pricing"
+  changelog: https://joincurrent.io/changelog
+  pricing: https://joincurrent.io/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Free desktop app including teams; optional Cloud machines from $20/month credit, then $0.40/machine-hour and models at list price."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Free desktop app including teams; optional Cloud machines from $20/month credit, then $0.40/machine-hour and models at list price.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0 for everyone including teams; free bots on your own machine, desktop and iPhone apps, unlimited sessions and agents."
-    - name: "Cloud Lite"
+      summary: $0 for everyone including teams; free bots on your own machine, desktop and iPhone apps, unlimited sessions and agents.
+    - name: Cloud Lite
       price_usd_month: 20
-      summary: "$20/month returned as usage credit; past credit $0.40 per cloud machine hour, models at list price."
-    - name: "Cloud Pro"
+      summary: $20/month returned as usage credit; past credit $0.40 per cloud machine hour, models at list price.
+    - name: Cloud Pro
       price_usd_month: 100
-      summary: "$100/month returned as usage credit for cloud machines and models."
-    - name: "Cloud Max"
+      summary: $100/month returned as usage credit for cloud machines and models.
+    - name: Cloud Max
       price_usd_month: 200
-      summary: "$200/month returned as usage credit for cloud machines and models."
-platforms: ["macos", "windows", "linux", "ios"]
-languages: ["TypeScript"]
+      summary: $200/month returned as usage credit for cloud machines and models.
+platforms:
+  - macos
+  - windows
+  - linux
+  - ios
+languages:
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Desktop app plus hosted cloud workspaces; no pinned service version is recorded here."
+  note: Desktop app plus hosted cloud workspaces; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "You run Claude Code, Codex, Cursor, or similar agents in parallel sessions and need one control surface for them."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You want agents on your own subscriptions locally, with optional fresh cloud machines billed as usage credit."
-      evidence_ids: ["ev-002"]
+    - statement: You run Claude Code, Codex, Cursor, or similar agents in parallel sessions and need one control surface for them.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want agents on your own subscriptions locally, with optional fresh cloud machines billed as usage credit.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You need a headless API or library to embed agent orchestration in your own product."
-      evidence_ids: ["ev-001"]
-    - statement: "You need fully offline agent runs with no Current relay or cloud workspace component."
-      evidence_ids: ["ev-002"]
+    - statement: You need a headless API or library to embed agent orchestration in your own product.
+      evidence_ids:
+        - ev-001
+    - statement: You need fully offline agent runs with no Current relay or cloud workspace component.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Many parallel agent sessions with phone approval, traded against a proprietary desktop app and cloud-machine usage billing."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Many parallel agent sessions with phone approval, traded against a proprietary desktop app and cloud-machine usage billing.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:agent-relay
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:agentmail
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:agentweb
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:antinuous
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["agent_subscriptions", "github_oauth", "outbound_network"]
-  trust_notes: "Agents run with your subscriptions and machine access: scope sessions, review proof/review output before merging, and cap monthly Cloud spending with the owner limit."
+  permissions_required:
+    - agent_subscriptions
+    - github_oauth
+    - outbound_network
+  trust_notes: 'Agents run with your subscriptions and machine access: scope sessions, review proof/review output before merging, and cap monthly Cloud spending with the owner limit.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Current site describes AI teammates for running hundreds of agents, with desktop downloads for macOS, Windows, and Linux."
-    source_url: "https://joincurrent.io"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Current site describes AI teammates for running hundreds of agents, with desktop downloads for macOS, Windows, and Linux.
+    source_url: https://joincurrent.io
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0, Cloud Lite $20, Pro $100, and Max $200 per month returned as usage credit, then $0.40 per cloud machine hour."
-    source_url: "https://joincurrent.io/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0, Cloud Lite $20, Pro $100, and Max $200 per month returned as usage credit, then $0.40 per cloud machine hour.
+    source_url: https://joincurrent.io/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Current (joincurrent.io) as a Spring 2026 company."
-    source_url: "https://www.ycombinator.com/companies/current"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Current (joincurrent.io) as a Spring 2026 company.
+    source_url: https://www.ycombinator.com/companies/current
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:current: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
     source_url: https://toolchain.run/collections#yc-agent-startups
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:current: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
     source_url: https://toolchain.run/collections#yc-agent-startups
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-006
     claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:current: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
     source_url: https://toolchain.run/collections#yc-agent-startups
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-007
     claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:current: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
     source_url: https://toolchain.run/collections#yc-agent-startups
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-008
     claim: 'Staging draft evidence: registry draft applied to tech:current: license.spdx (source: https://joincurrent.io/pricing).'
     source_url: https://joincurrent.io/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "Desktop app licence terms, Linux/Windows download details, and per-model list prices past Cloud credit were not pinned here."
+  - Desktop app licence terms, Linux/Windows download details, and per-model list prices past Cloud credit were not pinned here.
 spec:
-  interface: "gui"
-  install_methods: ["desktop app download", "iPhone app"]
-  primary_workflows: ["parallel agent sessions", "routines and check-ins", "cloud agent machines", "phone approval of agent work"]
+  interface: gui
+  install_methods:
+    - desktop app download
+    - iPhone app
+  primary_workflows:
+    - parallel agent sessions
+    - routines and check-ins
+    - cloud agent machines
+    - phone approval of agent work
   config_files: []
   ci_integration: false
   offline_capable: false

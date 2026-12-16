@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:figma-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Figma MCP Server
 aliases: []
@@ -18,11 +18,12 @@ maintainer:
   name: Figma
   type: company
   url: https://www.figma.com
-external_ids: {}
+external_ids:
+  github_repo: figma/mcp-server-guide
 links:
   official_site: https://developers.figma.com/docs/figma-mcp-server/
   documentation: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/
-  repository: null
+  repository: https://github.com/figma/mcp-server-guide
   changelog: https://www.figma.com/blog/introducing-figma-mcp-server/
   pricing: null
   security_advisories: null
@@ -59,7 +60,7 @@ software_status:
   note: 'Official Figma MCP: remote hosted server at https://mcp.figma.com/mcp plus a desktop-app variant with plan/seat requirements.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -138,6 +139,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP documentation repository for Figma MCP Server maintained by Figma: repo description is a guide on how to use the Figma MCP server, with client plugin configs."
+  source_url: https://github.com/figma/mcp-server-guide
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Desktop MCP transport details and exact per-plan rate limits/tool scopes were not pinned here; check current Figma developer docs.
 - Figma MCP pricing is tied to Figma plans/seats and was not pinned here.

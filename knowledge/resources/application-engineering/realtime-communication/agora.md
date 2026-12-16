@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agora"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Agora"
 aliases: ["Agora RTC"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["managed-saas", "api-first", "messaging", "free-tier"]
 maintainer: {name: "Agora", type: "company", url: "https://www.agora.io"}
-links: {official_site: "https://www.agora.io", documentation: "https://docs.agora.io/en", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.agora.io", documentation: "https://docs.agora.io/en", repository: "https://github.com/AgoraIO/AgoraRtcEngine_iOS", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -31,7 +31,7 @@ software_status:
   note: "Agora is a continuously updated managed SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: "Official iOS SDK repository for Agora maintained by Agora: description is iOS Package for Agora Video RTE SDK and README links official docs.agora.io documentation."
+    source_url: https://github.com/AgoraIO/AgoraRtcEngine_iOS
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-16
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Agora pricing per minute, region coverage, and compliance certifications were not verified in this revision."

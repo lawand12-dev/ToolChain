@@ -1,126 +1,192 @@
 ---
-schema_version: "2.0.0"
-id: "tech:boolean-py"
-record_revision: 3
-kind: "library"
-name: "boolean.py"
+schema_version: 2.0.0
+id: tech:boolean-py
+record_revision: 4
+kind: library
+name: boolean.py
 aliases: []
-summary: "Define boolean algebras, create and parse boolean expressions and create custom boolean DSL."
-primary_category: "application-engineering"
-subcategory: "backend-frameworks"
-tags: ["python"]
-external_ids: {pypi_package: "boolean-py", github_repo: "bastikr/boolean.py"}
+summary: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.
+primary_category: application-engineering
+subcategory: backend-frameworks
+tags:
+  - python
+external_ids:
+  pypi_package: boolean-py
+  github_repo: bastikr/boolean.py
 links:
   official_site: null
-  documentation: "https://github.com/bastikr/boolean.py/blob/HEAD/README.rst"
-  repository: "https://github.com/bastikr/boolean.py"
+  documentation: https://github.com/bastikr/boolean.py/blob/HEAD/README.rst
+  repository: https://github.com/bastikr/boolean.py
   changelog: null
   pricing: null
   security_advisories: null
 license:
-  spdx: "BSD-2-Clause"
+  spdx: BSD-2-Clause
   status: verified
-  evidence_ids: ["ev-001"]
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "License section gives SPDX-License-Identifier BSD-2-Clause; no price stated."
+  model: open_source_free
+  summary: License section gives SPDX-License-Identifier BSD-2-Clause; no price stated.
   status: verified
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the PyPI registry at version 5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-04-06"},{"major":"2","status":"eol","released_at":"2016-05-11","snapshot_path":"knowledge/versions/tech-boolean-py/2.md","migration_url":"https://pypi.org/pypi/boolean-py/json"},{"major":"3","status":"eol","released_at":"2016-12-19","snapshot_path":"knowledge/versions/tech-boolean-py/3.md","migration_url":"https://pypi.org/pypi/boolean-py/json"},{"major":"4","status":"eol","released_at":"2022-05-05","snapshot_path":"knowledge/versions/tech-boolean-py/4.md","migration_url":"https://pypi.org/pypi/boolean-py/json"},{"major":"5","status":"current","released_at":"2025-04-03"}]}
+  note: Listed on the PyPI registry at version 5.0 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: '5.0'
+  lts: null
+  tracked_majors:
+    - major: '1'
+      status: eol
+      released_at: '2016-04-06'
+    - major: '2'
+      status: eol
+      released_at: '2016-05-11'
+      snapshot_path: knowledge/versions/tech-boolean-py/2.md
+      migration_url: https://pypi.org/pypi/boolean-py/json
+    - major: '3'
+      status: eol
+      released_at: '2016-12-19'
+      snapshot_path: knowledge/versions/tech-boolean-py/3.md
+      migration_url: https://pypi.org/pypi/boolean-py/json
+    - major: '4'
+      status: eol
+      released_at: '2022-05-05'
+      snapshot_path: knowledge/versions/tech-boolean-py/4.md
+      migration_url: https://pypi.org/pypi/boolean-py/json
+    - major: '5'
+      status: current
+      released_at: '2025-04-03'
 fit:
   use_when:
-    - statement: "You are working on a pypi project and need: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a pypi project and need: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "License terms are unverified in this record; check the registry page before adopting."
-      evidence_ids: ["ev-001"]
+    - statement: License terms are unverified in this record; check the registry page before adopting.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:pytest
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:pytest-xdist
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:build
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:pycodestyle
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:sphinx
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
-security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+    evidence_ids:
+      - ev-011
+security:
+  execution_model: local_code
+  osv_ecosystem: PyPI
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official bastikr/boolean.py release v5.0 confirms version 5.0 of boolean-py.", source_url: "https://github.com/bastikr/boolean.py/releases/tag/v5.0", source_tier: "tier1_official_primary", version_scope: "5.0", observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official bastikr/boolean.py README presents boolean.py: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.", source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-003", claim: "Official bastikr/boolean.py LICENSE.txt file states BSD-2-Clause license terms for boolean-py.", source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {"id": "ev-004", "claim": "Official pricing page states: License section gives SPDX-License-Identifier BSD-2-Clause; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/bastikr/boolean.py", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {id: "ev-005", claim: "Official bastikr/boolean.py release v5.0 confirms version 5.0 of boolean-py.", source_url: "https://github.com/bastikr/boolean.py/releases/tag/v5.0", source_tier: "tier1_official_primary", version_scope: "5.0", observed_at: "2026-12-15"}
-  - id: "ev-006"
-    claim: "Official bastikr/boolean.py repository presents boolean.py under the bastikr account."
-    source_url: "https://github.com/bastikr/boolean.py"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official bastikr/boolean.py release v5.0 confirms version 5.0 of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/releases/tag/v5.0
+    source_tier: tier1_official_primary
+    version_scope: '5.0'
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: 'Official bastikr/boolean.py README presents boolean.py: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.'
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/README.rst
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official bastikr/boolean.py setup.py lists pytest among the dependencies of boolean-py."
-    source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/setup.py"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official bastikr/boolean.py LICENSE.txt file states BSD-2-Clause license terms for boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/LICENSE.txt
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official bastikr/boolean.py setup.py lists pytest-xdist among the dependencies of boolean-py."
-    source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/setup.py"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: 'Official pricing page states: License section gives SPDX-License-Identifier BSD-2-Clause; no price stated. (accessed 2026-12-12).'
+    source_url: https://github.com/bastikr/boolean.py
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official bastikr/boolean.py setup.py lists build among the dependencies of boolean-py."
-    source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/setup.py"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: Official bastikr/boolean.py repository presents boolean.py under the bastikr account.
+    source_url: https://github.com/bastikr/boolean.py
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official bastikr/boolean.py setup.py lists pycodestyle among the dependencies of boolean-py."
-    source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/setup.py"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official bastikr/boolean.py setup.py lists pytest among the dependencies of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official bastikr/boolean.py setup.py lists Sphinx among the dependencies of boolean-py."
-    source_url: "https://github.com/bastikr/boolean.py/blob/HEAD/setup.py"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official bastikr/boolean.py setup.py lists pytest-xdist among the dependencies of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official bastikr/boolean.py releases page lists published releases and their dates for boolean.py."
-    source_url: "https://github.com/bastikr/boolean.py/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official bastikr/boolean.py setup.py lists build among the dependencies of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/setup.py
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official bastikr/boolean.py setup.py lists pycodestyle among the dependencies of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official bastikr/boolean.py setup.py lists Sphinx among the dependencies of boolean-py.
+    source_url: https://github.com/bastikr/boolean.py/blob/HEAD/setup.py
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official bastikr/boolean.py releases page lists published releases and their dates for boolean.py.
+    source_url: https://github.com/bastikr/boolean.py/releases
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
-  - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+  - License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption.
 spec:
-  package_ecosystem: "PyPI"
-  package_name: "boolean-py"
-  install_command: "pip install boolean-py"
-  module_formats: ["wheel", "sdist"]
+  package_ecosystem: PyPI
+  package_name: boolean-py
+  install_command: pip install boolean-py
+  module_formats:
+    - wheel
+    - sdist
 maintainer:
   name: Sebastian Kraemer
   type: unknown

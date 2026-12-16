@@ -1,126 +1,156 @@
 ---
-schema_version: "2.0.0"
-id: "tech:gosec"
-record_revision: 2
-kind: "developer_tool"
-name: "gosec"
-aliases: ["securego-gosec"]
-summary: "gosec is a Go security scanner that audits source code for common vulnerabilities such as injection risks, weak cryptography, and insecure file handling via AST checks."
-primary_category: "quality-security"
-subcategory: "static-analysis-typing"
-tags: ["open-source", "go", "security", "sast", "vulnerability-scanning", "cli-first", "ci-cd", "code-review"]
+schema_version: 2.0.0
+id: tech:gosec
+record_revision: 3
+kind: developer_tool
+name: gosec
+aliases:
+  - securego-gosec
+summary: gosec is a Go security scanner that audits source code for common vulnerabilities such as injection risks, weak cryptography, and insecure file handling via AST checks.
+primary_category: quality-security
+subcategory: static-analysis-typing
+tags:
+  - open-source
+  - go
+  - security
+  - sast
+  - vulnerability-scanning
+  - cli-first
+  - ci-cd
+  - code-review
 maintainer:
-  name: "Gosec Contributors"
-  type: "community"
+  name: Gosec Contributors
+  type: community
 external_ids:
-  github_repo: "securego/gosec"
+  github_repo: securego/gosec
 links:
   official_site: null
-  documentation: "https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec"
-  repository: "https://github.com/securego/gosec"
+  documentation: https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec
+  repository: https://github.com/securego/gosec
   changelog: null
   pricing: null
-  security_advisories: "https://github.com/securego/gosec/security/advisories"
+  security_advisories: https://github.com/securego/gosec/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source Go security scanner."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows"]
-languages: ["Go"]
+  model: open_source_free
+  summary: MIT-licensed open-source Go security scanner.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Go
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "AST-based checks (G101-G505 and successors) with `-exclude`, `-include`, and SARIF/JSON output for CI."
+  note: AST-based checks (G101-G505 and successors) with `-exclude`, `-include`, and SARIF/JSON output for CI.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "2.30.0"
+  scheme: semver
+  latest_stable: 2.30.0
   lts: null
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2018-07-27"
+      released_at: '2018-07-27'
     - major: '2'
       status: current
-      released_at: "2019-05-02"
+      released_at: '2019-05-02'
 fit:
   use_when:
-    - statement: "A Go codebase wants SAST checks for hardcoded credentials, weak crypto, SQL construction, and unsafe file permissions in CI."
-      evidence_ids: ["ev-002"]
+    - statement: A Go codebase wants SAST checks for hardcoded credentials, weak crypto, SQL construction, and unsafe file permissions in CI.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Non-Go codebases, or deep taint/dataflow analysis where CodeQL/Semgrep rules fit better."
-      evidence_ids: ["ev-002"]
+    - statement: Non-Go codebases, or deep taint/dataflow analysis where CodeQL/Semgrep rules fit better.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Fast, Go-aware security rules with CI-friendly output, balanced against AST-only precision limits and false positives to triage."
-      evidence_ids: ["ev-002"]
+    - statement: Fast, Go-aware security rules with CI-friendly output, balanced against AST-only precision limits and false positives to triage.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:semgrep"
-    relation: "alternative_to"
+  - target_id: tech:semgrep
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Compare gosec Go-specific AST checks with Semgrep pattern-based SAST rules."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:codeql"
-    relation: "alternative_to"
+    conditions: Compare gosec Go-specific AST checks with Semgrep pattern-based SAST rules.
+    status: conditional
+    evidence_ids:
+      - ev-002
+  - target_id: tech:codeql
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Compare gosec lightweight checks with CodeQL query-based dataflow analysis."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
-  - target_id: "tech:go"
-    relation: "works_with"
+    conditions: Compare gosec lightweight checks with CodeQL query-based dataflow analysis.
+    status: conditional
+    evidence_ids:
+      - ev-002
+  - target_id: tech:go
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "gosec scans Go source packages."
-    status: "conditional"
-    evidence_ids: ["ev-002"]
+    conditions: gosec scans Go source packages.
+    status: conditional
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "Go"
+  execution_model: local_code
+  osv_ecosystem: Go
   openssf_scorecard: null
-  permissions_required: ["workspace_read"]
-  trust_notes: "gosec statically analyses Go source without executing target code; triage findings before trusting suppressions."
+  permissions_required:
+    - workspace_read
+  trust_notes: gosec statically analyses Go source without executing target code; triage findings before trusting suppressions.
 evidence:
-  - id: "ev-001"
-    claim: "gosec is released on GitHub under the MIT license."
-    source_url: "https://github.com/securego/gosec"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: gosec is released on GitHub under the MIT license.
+    source_url: https://github.com/securego/gosec
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "The gosec documentation/help describes rule IDs (G1xx-G5xx) and scanning Go packages from the command line."
-    source_url: "https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: The gosec documentation/help describes rule IDs (G1xx-G5xx) and scanning Go packages from the command line.
+    source_url: https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec
+    source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "Official securego/gosec release v2.30.0 confirms latest stable version 2.30.0."
-    source_url: "https://github.com/securego/gosec/releases/tag/v2.30.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.30.0"
-    observed_at: "2026-12-15"
-  - id: "ev-004"
-    claim: "Official securego/gosec releases page publishes the 2.x release history used for tracked majors."
-    source_url: "https://github.com/securego/gosec/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "2.x"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Official securego/gosec release v2.30.0 confirms latest stable version 2.30.0.
+    source_url: https://github.com/securego/gosec/releases/tag/v2.30.0
+    source_tier: tier1_official_primary
+    version_scope: 2.30.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official securego/gosec releases page publishes the 2.x release history used for tracked majors.
+    source_url: https://github.com/securego/gosec/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning."
-  - "New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade."
+  - Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning.
+  - New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade.
 spec:
-  interface: "cli"
-  install_methods: ["go_install", "homebrew", "docker", "github_action"]
-  primary_workflows: ["sast", "vulnerability_scanning", "sarif_reporting"]
+  interface: cli
+  install_methods:
+    - go_install
+    - homebrew
+    - docker
+    - github_action
+  primary_workflows:
+    - sast
+    - vulnerability_scanning
+    - sarif_reporting
   config_files: []
   ci_integration: true
   offline_capable: true

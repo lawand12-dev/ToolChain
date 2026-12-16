@@ -1,100 +1,150 @@
 ---
-schema_version: "2.0.0"
-id: "tech:js-cookie"
-record_revision: 3
-kind: "library"
-name: "js-cookie"
+schema_version: 2.0.0
+id: tech:js-cookie
+record_revision: 4
+kind: library
+name: js-cookie
 aliases: []
-summary: "A simple, lightweight JavaScript API for handling cookies."
-primary_category: "application-engineering"
-subcategory: "frontend-frameworks"
-tags: ["open-source"]
-external_ids: {npm_package: "js-cookie", github_repo: "js-cookie/js-cookie"}
+summary: A simple, lightweight JavaScript API for handling cookies.
+primary_category: application-engineering
+subcategory: frontend-frameworks
+tags:
+  - open-source
+external_ids:
+  npm_package: js-cookie
+  github_repo: js-cookie/js-cookie
 links:
   official_site: null
-  documentation: "https://github.com/js-cookie/js-cookie/blob/HEAD/README.md"
-  repository: "https://github.com/js-cookie/js-cookie"
+  documentation: https://github.com/js-cookie/js-cookie/blob/HEAD/README.md
+  repository: https://github.com/js-cookie/js-cookie
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: "MIT", status: "verified", evidence_ids: ["ev-001"]}
-pricing: {model: "open_source_free", summary: "MIT licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT licensed open-source package.
+  status: verified
+  evidence_ids:
+    - ev-001
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the npm registry at version 3.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.0.8","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-04-15"},{"major":"2","status":"unknown","released_at":"2015-06-22"},{"major":"3","status":"current","released_at":"2021-07-26"}]}
+  note: Listed on the npm registry at version 3.0.8 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 3.0.8
+  lts: null
+  tracked_majors:
+    - major: '1'
+      status: eol
+      released_at: '2015-04-15'
+    - major: '2'
+      status: unknown
+      released_at: '2015-06-22'
+    - major: '3'
+      status: current
+      released_at: '2021-07-26'
 fit:
   use_when:
-    - statement: "You are working on a npm project and need: A simple, lightweight JavaScript API for handling cookies."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a npm project and need: A simple, lightweight JavaScript API for handling cookies.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review."
-      evidence_ids: ["ev-001"]
+    - statement: Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:okta-okta-auth-js
     relation: works_with
     status: conditional
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:segment-analytics-next
     relation: works_with
     status: conditional
-    evidence_ids: ["ev-007"]
-  - target_id: "tech:cookie"
-    relation: "alternative_to"
+    evidence_ids:
+      - ev-002
+  - target_id: tech:cookie
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "js-cookie handles cookies in the browser while cookie parses and serializes cookies on the server."
-    status: "conditional"
-    evidence_ids: ["ev-008"]
-security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+    conditions: js-cookie handles cookies in the browser while cookie parses and serializes cookies on the server.
+    status: conditional
+    evidence_ids:
+      - ev-008
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official js-cookie/js-cookie LICENSE at HEAD states MIT terms for js-cookie.", source_url: "https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official js-cookie/js-cookie release v3.0.8 confirms js-cookie version 3.0.8.", source_url: "https://github.com/js-cookie/js-cookie/releases/tag/v3.0.8", source_tier: "tier1_official_primary", version_scope: "3.0.8", observed_at: "2026-12-15"}
-  - {id: "ev-003", claim: "Official js-cookie/js-cookie package.json manifest at HEAD identifies the js-cookie package.", source_url: "https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - id: "ev-004"
-    claim: "Official js-cookie/js-cookie repository is published under the js-cookie GitHub account and hosts the js-cookie source."
-    source_url: "https://github.com/js-cookie/js-cookie"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official js-cookie/js-cookie LICENSE at HEAD states MIT terms for js-cookie.
+    source_url: https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official js-cookie/js-cookie releases page lists versioned js-cookie releases with their publication history."
-    source_url: "https://github.com/js-cookie/js-cookie/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: Official js-cookie/js-cookie release v3.0.8 confirms js-cookie version 3.0.8.
+    source_url: https://github.com/js-cookie/js-cookie/releases/tag/v3.0.8
+    source_tier: tier1_official_primary
+    version_scope: 3.0.8
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official js-cookie/js-cookie package.json manifest at HEAD identifies the js-cookie package.
+    source_url: https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official js-cookie/js-cookie README describes js-cookie as a simple, lightweight JavaScript API for handling cookies."
-    source_url: "https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/README.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official js-cookie/js-cookie repository is published under the js-cookie GitHub account and hosts the js-cookie source.
+    source_url: https://github.com/js-cookie/js-cookie
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official js-cookie/js-cookie release v3.0.8 confirms js-cookie version 3.0.8."
-    source_url: "https://github.com/js-cookie/js-cookie/releases/tag/v3.0.8"
-    source_tier: "tier1_official_primary"
-    version_scope: "3.0.8"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official jshttp/cookie README describes cookie parsing and serialization for HTTP servers."
-    source_url: "https://github.com/jshttp/cookie/blob/HEAD/README.md"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official js-cookie/js-cookie releases page lists versioned js-cookie releases with their publication history.
+    source_url: https://github.com/js-cookie/js-cookie/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official js-cookie/js-cookie README describes js-cookie as a simple, lightweight JavaScript API for handling cookies.
+    source_url: https://raw.githubusercontent.com/js-cookie/js-cookie/HEAD/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official jshttp/cookie README describes cookie parsing and serialization for HTTP servers.
+    source_url: https://github.com/jshttp/cookie/blob/HEAD/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
 spec:
-  package_ecosystem: "npm"
-  package_name: "js-cookie"
-  install_command: "npm install js-cookie"
-  module_formats: ["esm", "cjs"]
+  package_ecosystem: npm
+  package_name: js-cookie
+  install_command: npm install js-cookie
+  module_formats:
+    - esm
+    - cjs
 maintainer:
   name: carhartl
   type: unknown

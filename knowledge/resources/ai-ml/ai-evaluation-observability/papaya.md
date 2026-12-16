@@ -1,168 +1,162 @@
 ---
-schema_version: "2.0.0"
-id: "tech:papaya"
-record_revision: 2
-kind: "cloud_service"
-name: "Papaya"
+schema_version: 2.0.0
+id: tech:papaya
+record_revision: 3
+kind: cloud_service
+name: Papaya
 aliases: []
-summary: "Agent observability platform that continuously monitors production agent traces, scores quality/latency/cost impact, and turns ranked fixes into automated pull requests."
-primary_category: "ai-ml"
-subcategory: "ai-evaluation-observability"
-tags: ["managed-saas", "free-tier", "observability", "evaluation", "y-combinator"]
+summary: Agent observability platform that continuously monitors production agent traces, scores quality/latency/cost impact, and turns ranked fixes into automated pull requests.
+primary_category: ai-ml
+subcategory: ai-evaluation-observability
+tags:
+  - managed-saas
+  - free-tier
+  - observability
+  - evaluation
+  - y-combinator
 maintainer:
-  name: "Papaya"
-  type: "company"
-  url: "https://papaya.fyi"
+  name: Papaya
+  type: company
+  url: https://papaya.fyi
 links:
-  official_site: "https://papaya.fyi"
-  documentation: "https://papaya.fyi/docs"
+  official_site: https://papaya.fyi
+  documentation: https://papaya.fyi/docs
   repository: null
   changelog: null
-  pricing: "https://papaya.fyi/pricing"
+  pricing: https://papaya.fyi/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Trace-volume/agent-count tiers: start free, upgrade when agent traffic justifies it; Enterprise adds PII redaction, SLA, and unlimited agents."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: 'Trace-volume/agent-count tiers: start free, upgrade when agent traffic justifies it; Enterprise adds PII redaction, SLA, and unlimited agents.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Developer"
+    - name: Developer
       price_usd_month: 0
-      summary: "Free; 1 agent, up to 1,000 traces/month, continuous monitoring, ranked recommendations, observability dashboards, quality/latency/cost scoring."
-    - name: "Business"
+      summary: Free; 1 agent, up to 1,000 traces/month, continuous monitoring, ranked recommendations, observability dashboards, quality/latency/cost scoring.
+    - name: Business
       price_usd_month: 500
-      summary: "$500/month; up to 3 agents and 50,000 traces/month, plus automated PR creation, Slack integration, proactive recommendations, SSO."
-    - name: "Enterprise"
+      summary: $500/month; up to 3 agents and 50,000 traces/month, plus automated PR creation, Slack integration, proactive recommendations, SSO.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom; unlimited agents, PII redaction, SLA guarantees, white-glove onboarding, priority support, dedicated CSM."
-platforms: ["cloud", "browser"]
+      summary: Custom; unlimited agents, PII redaction, SLA guarantees, white-glove onboarding, priority support, dedicated CSM.
+platforms:
+  - cloud
+  - browser
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted agent-monitoring rolls continuously; pricing page headline: simple pricing for agents that keep getting better."
+  note: 'Hosted agent-monitoring rolls continuously; pricing page headline: simple pricing for agents that keep getting better.'
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Production agents degrade silently and you want continuous trace monitoring with ranked, impact-scored fixes instead of manual log-diving."
-      evidence_ids: ["ev-001"]
-    - statement: "You want improvements shipped back as automated PRs and shared proactively to the team (Slack on Business)."
-      evidence_ids: ["ev-001"]
+    - statement: Production agents degrade silently and you want continuous trace monitoring with ranked, impact-scored fixes instead of manual log-diving.
+      evidence_ids:
+        - ev-001
+    - statement: You want improvements shipped back as automated PRs and shared proactively to the team (Slack on Business).
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You have no production agent traffic yet, or only need offline evals/datasets rather than live monitoring."
-      evidence_ids: ["ev-001"]
-    - statement: "Trace content is too sensitive to leave your boundary before Enterprise PII redaction terms are agreed."
-      evidence_ids: ["ev-001"]
+    - statement: You have no production agent traffic yet, or only need offline evals/datasets rather than live monitoring.
+      evidence_ids:
+        - ev-001
+    - statement: Trace content is too sensitive to leave your boundary before Enterprise PII redaction terms are agreed.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Continuous monitoring plus impact-scored recommendations and automated PRs, traded against trace-volume pricing jumps ($0/1k traces to $500/50k) and shipping traces to a vendor platform."
-      evidence_ids: ["ev-002"]
+    - statement: Continuous monitoring plus impact-scored recommendations and automated PRs, traded against trace-volume pricing jumps ($0/1k traces to $500/50k) and shipping traces to a vendor platform.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:acyclic-labs
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:agnost
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:autosana
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:cekura
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:confident-ai
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["production_trace_ingestion", "outbound_https"]
-  trust_notes: "Traces carry production agent behavior (and potentially user content): Enterprise adds PII redaction per the pricing page, so confirm redaction/retention terms before enabling on sensitive agents, and review automated PRs like any other change."
+  permissions_required:
+    - production_trace_ingestion
+    - outbound_https
+  trust_notes: 'Traces carry production agent behavior (and potentially user content): Enterprise adds PII redaction per the pricing page, so confirm redaction/retention terms before enabling on sensitive agents, and review automated PRs like any other change.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring.
+    source_url: https://papaya.fyi/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom.
+    source_url: https://papaya.fyi/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Papaya (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/papaya"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Papaya (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/papaya
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists Papaya (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/papaya"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom."
-    source_url: "https://papaya.fyi/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official YC page lists Papaya (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/papaya"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Exact trace-ingestion SDK/API and retention periods were not pinned here; check official docs before sending production traces."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Exact trace-ingestion SDK/API and retention periods were not pinned here; check official docs before sending production traces.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["trace ingestion (docs at papaya.fyi/docs)", "dashboards", "Slack integration", "automated PRs"]
-  auth_methods: ["account_login", "sso"]
+  api_styles:
+    - trace ingestion (docs at papaya.fyi/docs)
+    - dashboards
+    - Slack integration
+    - automated PRs
+  auth_methods:
+    - account_login
+    - sso
   regions_summary: null
   compliance_certifications: []
-  sla_uptime: "Enterprise includes SLA guarantees (no numeric figure pinned here)"
-  free_tier_limits: "Developer free: 1 agent, up to 1,000 traces/month (per pricing page)."
-  data_portability: "Recommendations land as PRs/issues in your workflow; trace history and scoring state are Papaya-managed and subject to plan retention."
+  sla_uptime: Enterprise includes SLA guarantees (no numeric figure pinned here)
+  free_tier_limits: 'Developer free: 1 agent, up to 1,000 traces/month (per pricing page).'
+  data_portability: Recommendations land as PRs/issues in your workflow; trace history and scoring state are Papaya-managed and subject to plan retention.
 ---
 
 # Papaya

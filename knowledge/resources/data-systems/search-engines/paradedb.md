@@ -1,36 +1,49 @@
 ---
-schema_version: "2.0.0"
-id: "tech:paradedb"
-record_revision: 2
-kind: "database_engine"
-name: "ParadeDB"
-aliases: ["pg_search"]
-summary: "Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, and joins fast inside the same database."
-primary_category: "data-systems"
-subcategory: "search-engines"
-tags: ["open-source", "self-hosted", "managed-saas", "postgresql", "sql", "full-text-search", "vector-search", "hybrid-search", "acid", "y-combinator"]
+schema_version: 2.0.0
+id: tech:paradedb
+record_revision: 3
+kind: database_engine
+name: ParadeDB
+aliases:
+  - pg_search
+summary: Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, and joins fast inside the same database.
+primary_category: data-systems
+subcategory: search-engines
+tags:
+  - open-source
+  - self-hosted
+  - managed-saas
+  - postgresql
+  - sql
+  - full-text-search
+  - vector-search
+  - hybrid-search
+  - acid
+  - y-combinator
 maintainer:
-  name: "ParadeDB"
-  type: "company"
-  url: "https://paradedb.com"
+  name: ParadeDB
+  type: company
+  url: https://paradedb.com
 external_ids:
-  github_repo: "paradedb/paradedb"
+  github_repo: paradedb/paradedb
 links:
-  official_site: "https://paradedb.com"
-  documentation: "https://www.paradedb.com/docs/start/introduction"
-  repository: "https://github.com/paradedb/paradedb"
-  changelog: "https://github.com/paradedb/paradedb/releases"
-  pricing: "https://www.paradedb.com/pricing"
+  official_site: https://paradedb.com
+  documentation: https://www.paradedb.com/docs/start/introduction
+  repository: https://github.com/paradedb/paradedb
+  changelog: https://github.com/paradedb/paradedb/releases
+  pricing: https://www.paradedb.com/pricing
   security_advisories: null
 license:
-  spdx: "AGPL-3.0-only"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: AGPL-3.0-only
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "freemium"
-  summary: "Community self-managed edition is free under AGPL-3.0; Cloud is in private preview with pricing on approval and Enterprise/BYOC are custom sales terms."
-  status: "unknown"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Community self-managed edition is free under AGPL-3.0; Cloud is in private preview with pricing on approval and Enterprise/BYOC are custom sales terms.
+  status: unknown
+  evidence_ids:
+    - ev-002
   tiers:
     - name: Community
       price_usd_month: 0
@@ -41,120 +54,145 @@ pricing:
     - name: Enterprise
       price_usd_month: null
       summary: Self-managed; custom pricing. Includes everything in Community, read replica support, high availability, dedicated support and SLA.
-platforms: ["linux", "macos", "windows", "cloud"]
-languages: ["SQL"]
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - SQL
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Community single-node deployments have no index replication; Enterprise/Cloud add physical replication for HA and read replicas."
+  note: Community single-node deployments have no index replication; Enterprise/Cloud add physical replication for HA and read replicas.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "0.28.0"
+  scheme: semver
+  latest_stable: 0.28.0
   lts: null
   tracked_majors:
     - major: '0'
       status: current
-      released_at: "2023-07-16"
+      released_at: '2023-07-16'
 fit:
   use_when:
-    - statement: "Application data and search must stay in one Postgres database, with writes updating the search index transactionally and no external sync pipeline."
-      evidence_ids: ["ev-001"]
-    - statement: "You need BM25 full-text, faceted/filtered search, or hybrid text+vector ranking composed with SQL joins, aggregations, and existing schema/tools."
-      evidence_ids: ["ev-001"]
+    - statement: Application data and search must stay in one Postgres database, with writes updating the search index transactionally and no external sync pipeline.
+      evidence_ids:
+        - ev-001
+    - statement: You need BM25 full-text, faceted/filtered search, or hybrid text+vector ranking composed with SQL joins, aggregations, and existing schema/tools.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You need a standalone distributed search cluster independent of Postgres, or index replication on the free single-node Community edition."
-      evidence_ids: ["ev-002"]
-    - statement: "AGPL-3.0 obligations for the Community edition are incompatible with your deployment/distribution model."
-      evidence_ids: ["ev-004"]
+    - statement: You need a standalone distributed search cluster independent of Postgres, or index replication on the free single-node Community edition.
+      evidence_ids:
+        - ev-002
+    - statement: AGPL-3.0 obligations for the Community edition are incompatible with your deployment/distribution model.
+      evidence_ids:
+        - ev-004
   tradeoffs:
-    - statement: "SQL-native search removes dual-write sync and preserves ACID, traded against Postgres-centric scaling and Community-edition HA limits."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: SQL-native search removes dual-write sync and preserves ACID, traded against Postgres-centric scaling and Community-edition HA limits.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:postgresql"
-    relation: "works_with"
+  - target_id: tech:postgresql
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "ParadeDB runs inside Postgres as the pg_search extension and is used through normal Postgres clients and SQL."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:elasticsearch"
-    relation: "alternative_to"
+    conditions: ParadeDB runs inside Postgres as the pg_search extension and is used through normal Postgres clients and SQL.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:elasticsearch
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both serve full-text search; ParadeDB keeps search in Postgres with SQL/joins instead of a separate search cluster."
-    status: "conditional"
-    evidence_ids: ["ev-001", "ev-003"]
-  - target_id: "tech:opensearch"
-    relation: "alternative_to"
+    conditions: Both serve full-text search; ParadeDB keeps search in Postgres with SQL/joins instead of a separate search cluster.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-003
+  - target_id: tech:opensearch
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "ParadeDB provides text and vector search inside Postgres while OpenSearch is a standalone distributed search and vector database; both are alternatives for full-text and vector search workloads."
-    status: "conditional"
-    evidence_ids: ["ev-001", "ev-007"]
+    conditions: ParadeDB provides text and vector search inside Postgres while OpenSearch is a standalone distributed search and vector database; both are alternatives for full-text and vector search workloads.
+    status: conditional
+    evidence_ids:
+      - ev-001
+      - ev-007
 security:
-  execution_model: "network_service"
+  execution_model: network_service
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["postgres_database_access", "network_socket (Postgres port)"]
-  trust_notes: "Run it inside your Postgres security boundary: keep the port private, patch the extension with Postgres, and check AGPL obligations before network-facing redistribution."
+  permissions_required:
+    - postgres_database_access
+    - network_socket (Postgres port)
+  trust_notes: 'Run it inside your Postgres security boundary: keep the port private, patch the extension with Postgres, and check AGPL obligations before network-facing redistribution.'
 evidence:
-  - id: "ev-001"
-    claim: "Official ParadeDB site describes text/vector search, filters, facets, and joins with a custom pg_search index inside Postgres, updating automatically with writes and preserving ACID."
-    source_url: "https://www.paradedb.com"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing page lists Community free forever under AGPL-3.0 (single-node), Cloud in private preview with pricing on approval, and Enterprise/BYOC via sales."
-    source_url: "https://www.paradedb.com/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official ParadeDB site describes text/vector search, filters, facets, and joins with a custom pg_search index inside Postgres, updating automatically with writes and preserving ACID.
+    source_url: https://www.paradedb.com
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing page lists Community free forever under AGPL-3.0 (single-node), Cloud in private preview with pricing on approval, and Enterprise/BYOC via sales.
+    source_url: https://www.paradedb.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists ParadeDB in Summer 2023 (S23) as making text and vector search, filters, facets, and joins fast in Postgres."
-    source_url: "https://www.ycombinator.com/companies/paradedb"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists ParadeDB in Summer 2023 (S23) as making text and vector search, filters, facets, and joins fast in Postgres.
+    source_url: https://www.ycombinator.com/companies/paradedb
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "The paradedb/paradedb GitHub LICENSE is GNU Affero GPL version 3, GitHub releases latest resolves to v0.28.0, and docs note native vector search in 0.28.0+."
-    source_url: "https://raw.githubusercontent.com/paradedb/paradedb/main/LICENSE"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.28.0"
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official paradedb/paradedb releases page publishes the release history used for tracked majors."
-    source_url: "https://github.com/paradedb/paradedb/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: The paradedb/paradedb GitHub LICENSE is GNU Affero GPL version 3, GitHub releases latest resolves to v0.28.0, and docs note native vector search in 0.28.0+.
+    source_url: https://raw.githubusercontent.com/paradedb/paradedb/main/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: 0.28.0
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official paradedb/paradedb releases page publishes the release history used for tracked majors.
+    source_url: https://github.com/paradedb/paradedb/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:paradedb: pricing.tiers (source: https://www.paradedb.com/pricing).'
     source_url: https://www.paradedb.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: "ev-007"
-    claim: "Official OpenSearch site presents OpenSearch Vector Engine for machine learning and generative AI applications."
-    source_url: "https://opensearch.org/"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: Official OpenSearch site presents OpenSearch Vector Engine for machine learning and generative AI applications.
+    source_url: https://opensearch.org/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Cloud/Enterprise prices (private preview/on approval), supported Postgres version matrix, and backup/PITR specifics were not pinned here."
+  - Cloud/Enterprise prices (private preview/on approval), supported Postgres version matrix, and backup/PITR specifics were not pinned here.
 spec:
-  data_model: "relational_search"
-  query_languages: ["SQL"]
+  data_model: relational_search
+  query_languages:
+    - SQL
   acid_support: true
-  deployment_modes: ["self_hosted", "managed"]
-  indexing_engines: ["pg_search BM25 inverted index", "vector index (0.28.0+)"]
-  replication_modes: ["physical replication (Enterprise/Cloud)", "logical replication to ParadeDB Cloud as subscriber"]
-  wire_protocol: "PostgreSQL wire protocol"
-  extension_ecosystem: "pg_search Postgres extension"
+  deployment_modes:
+    - self_hosted
+    - managed
+  indexing_engines:
+    - pg_search BM25 inverted index
+    - vector index (0.28.0+)
+  replication_modes:
+    - physical replication (Enterprise/Cloud)
+    - logical replication to ParadeDB Cloud as subscriber
+  wire_protocol: PostgreSQL wire protocol
+  extension_ecosystem: pg_search Postgres extension
   backup_pitr: null
 ---
 

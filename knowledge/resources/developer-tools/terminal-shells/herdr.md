@@ -1,159 +1,190 @@
 ---
-schema_version: "2.0.0"
-id: "tech:herdr"
-record_revision: 2
-kind: "developer_tool"
-name: "Herdr"
+schema_version: 2.0.0
+id: tech:herdr
+record_revision: 3
+kind: developer_tool
+name: Herdr
 aliases: []
-summary: "App and TUI runtime for coding agents: keeps real terminals running in a background server (herdr-core) across machines you reach over SSH, marks each pane working/blocked/idle, and lets agents spawn and message helper agents."
-primary_category: "developer-tools"
-subcategory: "terminal-shells"
-tags: ["open-source", "terminal", "cli-first", "y-combinator"]
+summary: 'App and TUI runtime for coding agents: keeps real terminals running in a background server (herdr-core) across machines you reach over SSH, marks each pane working/blocked/idle, and lets agents spawn and message helper agents.'
+primary_category: developer-tools
+subcategory: terminal-shells
+tags:
+  - open-source
+  - terminal
+  - cli-first
+  - y-combinator
 maintainer:
-  name: "herdrdev"
-  type: "community"
-  url: "https://herdr.dev"
+  name: herdrdev
+  type: community
+  url: https://herdr.dev
 external_ids:
-  github_repo: "herdrdev/herdr"
+  github_repo: herdrdev/herdr
 links:
-  official_site: "https://herdr.dev"
-  documentation: "https://herdr.dev/docs"
-  repository: "https://github.com/herdrdev/herdr"
+  official_site: https://herdr.dev
+  documentation: https://herdr.dev/docs
+  repository: https://github.com/herdrdev/herdr
   changelog: null
   pricing: null
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-004"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-004
 pricing:
-  model: "open_source_free"
-  summary: "Open source under Apache 2.0: the app, herdr-core, and Herdr TUI are free to read, change, and build on."
-  status: "verified"
-  evidence_ids: ["ev-002"]
-platforms: ["linux", "macos", "windows"]
+  model: open_source_free
+  summary: 'Open source under Apache 2.0: the app, herdr-core, and Herdr TUI are free to read, change, and build on.'
+  status: verified
+  evidence_ids:
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 0.9.5
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You run several coding agents (Claude Code, Codex, Cursor, OpenCode) across local/SSH machines and need persistent terminals, blocked-state visibility, and agent-to-agent helper handoffs."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You run several coding agents (Claude Code, Codex, Cursor, OpenCode) across local/SSH machines and need persistent terminals, blocked-state visibility, and agent-to-agent helper handoffs.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "You want a hosted/cloud IDE rather than a local terminal runtime, or a single-agent workflow with no multi-machine needs."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: You want a hosted/cloud IDE rather than a local terminal runtime, or a single-agent workflow with no multi-machine needs.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Persistent multi-machine agent terminals you shape via plain config files, traded against operating herdr-core yourself and SSH reachability for remote machines."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Persistent multi-machine agent terminals you shape via plain config files, traded against operating herdr-core yourself and SSH reachability for remote machines.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:caution
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
 security:
-  execution_model: "local_code"
+  execution_model: local_code
   osv_ecosystem: null
   openssf_scorecard: null
   permissions_required: []
   trust_notes: null
 evidence:
-  - id: "ev-001"
-    claim: "Official site: app for running coding agents on macOS/Windows/Linux and phone, over SSH, with agents kept running in herdr-core; Apache 2.0 open source."
-    source_url: "https://herdr.dev"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official site: app for running coding agents on macOS/Windows/Linux and phone, over SSH, with agents kept running in herdr-core; Apache 2.0 open source.'
+    source_url: https://herdr.dev
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official guide/docs describe detach/reattach, multi-machine sidebar over SSH, plain-file config in ~/.config/herdr-app, and the `hc` helper-agent CLI."
-    source_url: "https://herdr.dev/guide"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official guide/docs describe detach/reattach, multi-machine sidebar over SSH, plain-file config in ~/.config/herdr-app, and the `hc` helper-agent CLI.
+    source_url: https://herdr.dev/guide
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official Y Combinator directory page lists Herdr in the Fall 2026 batch."
-    source_url: "https://www.ycombinator.com/companies/herdr"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists Herdr in the Fall 2026 batch.
+    source_url: https://www.ycombinator.com/companies/herdr
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Apache License 2.0 text fetched from the herdrdev/herdr repository LICENSE file (repo also badges Apache-2.0)."
-    source_url: "https://raw.githubusercontent.com/herdrdev/herdr/master/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Apache License 2.0 text fetched from the herdrdev/herdr repository LICENSE file (repo also badges Apache-2.0).
+    source_url: https://raw.githubusercontent.com/herdrdev/herdr/master/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-005"
-    claim: "Official Herdr site describes an app for running coding agents on macOS, Windows, Linux, and phone over SSH."
-    source_url: "https://herdr.dev"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-005
+    claim: Official Herdr site describes an app for running coding agents on macOS, Windows, Linux, and phone over SSH.
+    source_url: https://herdr.dev
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Herdr guide describes detach and reattach, multi-machine sidebar over SSH, and plain-file configuration."
-    source_url: "https://herdr.dev/guide"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official Herdr guide describes detach and reattach, multi-machine sidebar over SSH, and plain-file configuration.
+    source_url: https://herdr.dev/guide
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official herdrdev/herdr LICENSE file states Apache License Version 2.0 terms."
-    source_url: "https://raw.githubusercontent.com/herdrdev/herdr/HEAD/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official herdrdev/herdr LICENSE file states Apache License Version 2.0 terms.
+    source_url: https://raw.githubusercontent.com/herdrdev/herdr/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official herdrdev/herdr repository contains the Herdr coding-agent terminal application."
-    source_url: "https://github.com/herdrdev/herdr"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official herdrdev/herdr repository contains the Herdr coding-agent terminal application.
+    source_url: https://github.com/herdrdev/herdr
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official Herdr site states agents keep running in herdr-core while attached from a phone or desktop."
-    source_url: "https://herdr.dev"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official Herdr site states agents keep running in herdr-core while attached from a phone or desktop.
+    source_url: https://herdr.dev
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official herdrdev/herdr release v0.9.5 confirms Herdr version 0.9.5."
-    source_url: "https://github.com/herdrdev/herdr/releases/tag/v0.9.5"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.9.5"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official herdrdev/herdr release v0.9.5 confirms Herdr version 0.9.5.
+    source_url: https://github.com/herdrdev/herdr/releases/tag/v0.9.5
+    source_tier: tier1_official_primary
+    version_scope: 0.9.5
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact latest stable release version was not pinned here (releases roll; see GitHub releases)."
+  - Exact latest stable release version was not pinned here (releases roll; see GitHub releases).
 spec:
-  interface: "tui"
-  install_methods: ["curl install script", "Homebrew", "mise", "GitHub release binaries"]
+  interface: tui
+  install_methods:
+    - curl install script
+    - Homebrew
+    - mise
+    - GitHub release binaries
   primary_workflows:
-    - "run agents in persistent panes across local/SSH machines"
-    - "detach without stopping agent terminals"
-    - "agent-to-agent helper spawn/steer/report via hc CLI"
-  config_files: ["~/.config/herdr-app/settings.json", "~/.config/herdr-app/keys.json", "~/.config/herdr-app/layouts/", "~/.config/herdr-app/mods/"]
+    - run agents in persistent panes across local/SSH machines
+    - detach without stopping agent terminals
+    - agent-to-agent helper spawn/steer/report via hc CLI
+  config_files:
+    - ~/.config/herdr-app/settings.json
+    - ~/.config/herdr-app/keys.json
+    - ~/.config/herdr-app/layouts/
+    - ~/.config/herdr-app/mods/
   ci_integration: null
   offline_capable: true
   lsp_or_ide_support: null

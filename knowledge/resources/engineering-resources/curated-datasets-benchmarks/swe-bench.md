@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:swe-bench
-record_revision: 2
+record_revision: 3
 kind: engineering_resource
 name: SWE-bench & SWE-bench Verified
 aliases:
@@ -61,7 +61,10 @@ verification:
 versions:
   scheme: unversioned
   latest_stable: Verified
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-08-17"}]
+  tracked_majors:
+    - major: '5'
+      status: current
+      released_at: '2026-08-17'
   lts: null
 fit:
   use_when:
@@ -107,95 +110,118 @@ relationships:
   - target_id: tech:beautifulsoup4
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:chardet
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:datasets
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:gitpython
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:python-dotenv
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
   - target_id: tech:pyyaml
     relation: requires
     status: unknown
-    evidence_ids: ["ev-012"]
+    evidence_ids:
+      - ev-012
   - target_id: tech:requests
     relation: requires
     status: unknown
-    evidence_ids: ["ev-013"]
+    evidence_ids:
+      - ev-013
   - target_id: tech:rich
     relation: requires
     status: unknown
-    evidence_ids: ["ev-014"]
+    evidence_ids:
+      - ev-014
   - target_id: tech:typer
     relation: requires
     status: unknown
-    evidence_ids: ["ev-015"]
+    evidence_ids:
+      - ev-015
   - target_id: tech:tenacity
     relation: requires
     status: unknown
-    evidence_ids: ["ev-016"]
+    evidence_ids:
+      - ev-016
   - target_id: tech:tqdm
     relation: requires
     status: unknown
-    evidence_ids: ["ev-017"]
+    evidence_ids:
+      - ev-017
   - target_id: tech:protobuf
     relation: requires
     status: unknown
-    evidence_ids: ["ev-018"]
+    evidence_ids:
+      - ev-018
   - target_id: tech:tiktoken
     relation: requires
     status: unknown
-    evidence_ids: ["ev-019"]
+    evidence_ids:
+      - ev-019
   - target_id: tech:transformers
     relation: requires
     status: unknown
-    evidence_ids: ["ev-020"]
+    evidence_ids:
+      - ev-020
   - target_id: tech:openai-api
     relation: requires
     status: unknown
-    evidence_ids: ["ev-021"]
+    evidence_ids:
+      - ev-021
   - target_id: tech:anthropic-api
     relation: requires
     status: unknown
-    evidence_ids: ["ev-022"]
+    evidence_ids:
+      - ev-022
   - target_id: tech:jedi
     relation: requires
     status: unknown
-    evidence_ids: ["ev-023"]
+    evidence_ids:
+      - ev-023
   - target_id: tech:pytorch
     relation: requires
     status: unknown
-    evidence_ids: ["ev-024"]
+    evidence_ids:
+      - ev-024
   - target_id: tech:peft
     relation: requires
     status: unknown
-    evidence_ids: ["ev-025"]
+    evidence_ids:
+      - ev-025
   - target_id: tech:flash-attention
     relation: requires
     status: unknown
-    evidence_ids: ["ev-026"]
+    evidence_ids:
+      - ev-026
   - target_id: tech:pytest
     relation: requires
     status: unknown
-    evidence_ids: ["ev-027"]
+    evidence_ids:
+      - ev-027
   - target_id: tech:pytest-cov
     relation: requires
     status: unknown
-    evidence_ids: ["ev-028"]
+    evidence_ids:
+      - ev-028
   - target_id: tech:mkdocs-material
     relation: requires
     status: unknown
-    evidence_ids: ["ev-029"]
+    evidence_ids:
+      - ev-029
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -210,175 +236,169 @@ evidence:
     source_url: https://www.swebench.com
     source_tier: tier1_official_primary
     version_scope: all
-    observed_at: 2026-12-01
+    observed_at: '2026-12-01'
   - id: ev-002
     claim: Official changelog or releases page for SWE-bench & SWE-bench Verified lists versioned releases and changes.
     source_url: https://github.com/SWE-bench/SWE-bench/releases
     source_tier: tier1_official_primary
     version_scope: Verified
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-003
     claim: Official documentation for SWE-bench & SWE-bench Verified describes setup, features, and usage workflows.
     source_url: https://www.swebench.com/SWE-bench/
     source_tier: tier1_official_primary
     version_scope: Verified
-    observed_at: 2026-12-11
+    observed_at: '2026-12-11'
   - id: ev-004
     claim: Official repository for SWE-bench & SWE-bench Verified contains source code, README, and project documentation.
     source_url: https://github.com/SWE-bench/SWE-bench
     source_tier: tier1_official_primary
     version_scope: Verified
-    observed_at: 2026-12-11
-  - id: "ev-005"
-    claim: "Official SWE-bench/SWE-bench releases page publishes the 5.x release history used for tracked majors."
-    source_url: "https://github.com/SWE-bench/SWE-bench/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official SWE-bench/SWE-bench releases page publishes the 5.x release history used for tracked majors."
-    source_url: "https://github.com/SWE-bench/SWE-bench/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official swebench package manifest lists beautifulsoup4 as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official SWE-bench/SWE-bench releases page publishes the 5.x release history used for tracked majors.
+    source_url: https://github.com/SWE-bench/SWE-bench/releases
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official swebench package manifest lists beautifulsoup4 as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official swebench package manifest lists chardet as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official swebench package manifest lists chardet as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official swebench package manifest lists datasets as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official swebench package manifest lists datasets as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official swebench package manifest lists GitPython as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official swebench package manifest lists GitPython as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official swebench package manifest lists python-dotenv as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official swebench package manifest lists python-dotenv as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-012"
-    claim: "Official swebench package manifest lists PyYAML as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-012
+    claim: Official swebench package manifest lists PyYAML as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-013"
-    claim: "Official swebench package manifest lists requests as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-013
+    claim: Official swebench package manifest lists requests as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-014"
-    claim: "Official swebench package manifest lists rich as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-014
+    claim: Official swebench package manifest lists rich as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-015"
-    claim: "Official swebench package manifest lists typer as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-015
+    claim: Official swebench package manifest lists typer as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-016"
-    claim: "Official swebench package manifest lists tenacity as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-016
+    claim: Official swebench package manifest lists tenacity as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-017"
-    claim: "Official swebench package manifest lists tqdm as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-017
+    claim: Official swebench package manifest lists tqdm as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-018"
-    claim: "Official swebench package manifest lists protobuf as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-018
+    claim: Official swebench package manifest lists protobuf as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-019"
-    claim: "Official swebench package manifest lists tiktoken as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-019
+    claim: Official swebench package manifest lists tiktoken as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-020"
-    claim: "Official swebench package manifest lists transformers as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-020
+    claim: Official swebench package manifest lists transformers as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-021"
-    claim: "Official swebench package manifest lists openai as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-021
+    claim: Official swebench package manifest lists openai as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-022"
-    claim: "Official swebench package manifest lists anthropic as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-022
+    claim: Official swebench package manifest lists anthropic as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-023"
-    claim: "Official swebench package manifest lists jedi as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-023
+    claim: Official swebench package manifest lists jedi as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-024"
-    claim: "Official swebench package manifest lists torch>=2.0.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-024
+    claim: Official swebench package manifest lists torch>=2.0.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-025"
-    claim: "Official swebench package manifest lists peft as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-025
+    claim: Official swebench package manifest lists peft as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-026"
-    claim: "Official swebench package manifest lists flash_attn>=2.0.0 as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-026
+    claim: Official swebench package manifest lists flash_attn>=2.0.0 as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-027"
-    claim: "Official swebench package manifest lists pytest as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-027
+    claim: Official swebench package manifest lists pytest as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-028"
-    claim: "Official swebench package manifest lists pytest-cov as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-028
+    claim: Official swebench package manifest lists pytest-cov as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-029"
-    claim: "Official swebench package manifest lists mkdocs-material as a dependency."
-    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-029
+    claim: Official swebench package manifest lists mkdocs-material as a dependency.
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
   - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
 spec:

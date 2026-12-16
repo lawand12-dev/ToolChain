@@ -1,139 +1,170 @@
 ---
-schema_version: "2.0.0"
-id: "tech:lightsprint"
-record_revision: 3
-kind: "cloud_service"
-name: "LightSprint"
+schema_version: 2.0.0
+id: tech:lightsprint
+record_revision: 4
+kind: cloud_service
+name: LightSprint
 aliases: []
-summary: "Shared cloud workspace where PMs, designers, and ops build on an existing codebase with AI agents in isolated sandboxes while engineering approves every merge."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["managed-saas", "free-tier", "api-first", "mcp", "y-combinator"]
+summary: Shared cloud workspace where PMs, designers, and ops build on an existing codebase with AI agents in isolated sandboxes while engineering approves every merge.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - mcp
+  - y-combinator
 maintainer:
-  name: "LightSprint"
-  type: "company"
-  url: "https://lightsprint.ai"
+  name: LightSprint
+  type: company
+  url: https://lightsprint.ai
 links:
-  official_site: "https://lightsprint.ai"
-  documentation: "https://app.lightsprint.ai/docs/"
+  official_site: https://lightsprint.ai
+  documentation: https://app.lightsprint.ai/docs/
   repository: null
   changelog: null
-  pricing: "https://lightsprint.ai/pricing"
+  pricing: https://lightsprint.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Freemium per-seat workspace pricing; inference is bring-your-own-key/subscription or OpenRouter with no markup, paid for as infrastructure, credits, and controls."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Freemium per-seat workspace pricing; inference is bring-your-own-key/subscription or OpenRouter with no markup, paid for as infrastructure, credits, and controls.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0/month, 5 free tasks and plans weekly, BYO AI key/subscription, live sandbox preview, 1 workspace, GitHub integration."
-    - name: "Pro"
+      summary: $0/month, 5 free tasks and plans weekly, BYO AI key/subscription, live sandbox preview, 1 workspace, GitHub integration.
+    - name: Pro
       price_usd_month: 40
-      summary: "$40/month per seat (up to 20 seats), unlimited tasks/plans, 10M credits per seat shared across the team, multi-repo, automations, QA recordings, MCP integrations."
-    - name: "Enterprise"
+      summary: $40/month per seat (up to 20 seats), unlimited tasks/plans, 10M credits per seat shared across the team, multi-repo, automations, QA recordings, MCP integrations.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom pricing; custom seats/sandboxes, SSO/SAML, audit logs, on-premise/VPC deployment, custom LLM gateway, egress proxy, priority support."
-platforms: ["browser", "cloud", "linux", "macos", "windows"]
+      summary: Custom pricing; custom seats/sandboxes, SSO/SAML, audit logs, on-premise/VPC deployment, custom LLM gateway, egress proxy, priority support.
+platforms:
+  - browser
+  - cloud
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted workspace rolls continuously; no pinned service version is recorded here."
+  note: Hosted workspace rolls continuously; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Non-engineers (PMs/designers/ops) should ship changes on a real codebase via agents while engineering keeps merge approval."
-      evidence_ids: ["ev-001"]
-    - statement: "A team wants shared agent sessions, shared skills/context, live previews, and automated QA instead of solo IDE-bound agents."
-      evidence_ids: ["ev-001"]
+    - statement: Non-engineers (PMs/designers/ops) should ship changes on a real codebase via agents while engineering keeps merge approval.
+      evidence_ids:
+        - ev-001
+    - statement: A team wants shared agent sessions, shared skills/context, live previews, and automated QA instead of solo IDE-bound agents.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "A single developer only needs a local coding agent with no team workspace, previews, or approval workflow."
-      evidence_ids: ["ev-001"]
-    - statement: "You cannot grant a hosted workspace access to your repositories/models, or need fully on-premise execution below Enterprise."
-      evidence_ids: ["ev-002"]
+    - statement: A single developer only needs a local coding agent with no team workspace, previews, or approval workflow.
+      evidence_ids:
+        - ev-001
+    - statement: You cannot grant a hosted workspace access to your repositories/models, or need fully on-premise execution below Enterprise.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Team-wide agent collaboration and guardrails, traded against per-seat pricing plus your own model subscription/API costs."
-      evidence_ids: ["ev-002"]
+    - statement: Team-wide agent collaboration and guardrails, traded against per-seat pricing plus your own model subscription/API costs.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:paradev"
-    relation: "alternative_to"
+  - target_id: tech:paradev
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:devin"
-    relation: "alternative_to"
+    conditions: LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:devin
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both use cloud agents to ship changes on a codebase; LightSprint is a shared team workspace where non-engineers build while engineering approves merges."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:replit"
-    relation: "alternative_to"
+    conditions: Both use cloud agents to ship changes on a codebase; LightSprint is a shared team workspace where non-engineers build while engineering approves merges.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:replit
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "Both run agents in cloud sandboxes on your codebase; LightSprint focuses on team approval workflows and bring-your-own model keys."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: Both run agents in cloud sandboxes on your codebase; LightSprint focuses on team approval workflows and bring-your-own model keys.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["repository_access", "model_provider_credentials", "outbound_https"]
-  trust_notes: "Work runs in isolated cloud sandboxes destroyed after completion per the homepage; control which repos/models are reachable, use egress controls on Enterprise, and keep engineering merge approval mandatory."
+  permissions_required:
+    - repository_access
+    - model_provider_credentials
+    - outbound_https
+  trust_notes: Work runs in isolated cloud sandboxes destroyed after completion per the homepage; control which repos/models are reachable, use egress controls on Enterprise, and keep engineering merge approval mandatory.
 evidence:
-  - id: "ev-001"
-    claim: "Official LightSprint site describes a shared cloud workspace where PMs, designers and ops build with agents on an existing codebase while engineering approves every merge."
-    source_url: "https://lightsprint.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0/month, Pro at $40/month per seat, and Enterprise custom, with BYO model keys/subscriptions and no inference markup."
-    source_url: "https://lightsprint.ai/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official LightSprint site describes a shared cloud workspace where PMs, designers and ops build with agents on an existing codebase while engineering approves every merge.
+    source_url: https://lightsprint.ai
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0/month, Pro at $40/month per seat, and Enterprise custom, with BYO model keys/subscriptions and no inference markup.
+    source_url: https://lightsprint.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists LightSprint in the Spring 2026 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/lightsprint"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists LightSprint in the Spring 2026 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/lightsprint
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official LightSprint terms page presents the terms governing the shared cloud workspace service."
-    source_url: "https://lightsprint.ai/terms"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official LightSprint terms page presents the terms governing the shared cloud workspace service.
+    source_url: https://lightsprint.ai/terms
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Public REST API/SDK surface and exact auth methods were not pinned here; check official docs before integrating."
-  - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  - Public REST API/SDK surface and exact auth methods were not pinned here; check official docs before integrating.
+  - Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["hosted workspace", "MCP integrations", "GitHub/GitLab/Bitbucket delivery"]
-  auth_methods: ["api_key", "sso (Enterprise)"]
+  api_styles:
+    - hosted workspace
+    - MCP integrations
+    - GitHub/GitLab/Bitbucket delivery
+  auth_methods:
+    - api_key
+    - sso (Enterprise)
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "5 free tasks and plans weekly, 1 workspace, BYO AI key/subscription."
-  data_portability: "Changes ship as PRs to your existing Git hosting; shared skills/context and previews are provider-managed workspace state."
+  free_tier_limits: 5 free tasks and plans weekly, 1 workspace, BYO AI key/subscription.
+  data_portability: Changes ship as PRs to your existing Git hosting; shared skills/context and previews are provider-managed workspace state.
 ---
 
 # LightSprint

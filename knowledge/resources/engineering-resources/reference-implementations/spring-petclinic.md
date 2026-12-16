@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:spring-petclinic"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Spring PetClinic"
 aliases: ["spring petclinic", "petclinic"]
@@ -35,7 +35,7 @@ software_status:
   note: "Canonical Spring Boot sample (owners/pets/visits/vets) long used to demonstrate Spring MVC, Data JPA, and Security basics."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official spring-projects/spring-petclinic repository publishes the Spring PetClinic sample application under the Apache-2.0 licence.", source_url: "https://github.com/spring-projects/spring-petclinic", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Spring PetClinic README describes running the sample and the Spring technologies it demonstrates (Boot, MVC, Data JPA, Thymeleaf).", source_url: "https://github.com/spring-projects/spring-petclinic/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The repository LICENSE.txt contains the Apache License, Version 2.0, January 2004 text.", source_url: "https://github.com/spring-projects/spring-petclinic/blob/main/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The build.gradle applies the java and org.springframework.boot plugins (Spring Boot plugin version 4.2.0) with a Java 17 toolchain.", source_url: "https://github.com/spring-projects/spring-petclinic/blob/main/build.gradle", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact Spring Boot version pinned by the main branch changes over time and was not pinned for this record on 2026-12-11; check the build file in the repository."
 spec:

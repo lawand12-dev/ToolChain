@@ -1,158 +1,159 @@
 ---
-schema_version: "2.0.0"
-id: "tech:rystic"
-record_revision: 2
-kind: "cloud_service"
-name: "Rystic"
+schema_version: 2.0.0
+id: tech:rystic
+record_revision: 3
+kind: cloud_service
+name: Rystic
 aliases: []
-summary: "Simulator platform for testing AI agents against simulated GitHub, Linear, Slack, and verified UIs with settable state and fault/latency injection, instead of live APIs."
-primary_category: "agent-ecosystem"
-subcategory: "agent-sandboxes-evals"
-tags: ["managed-saas", "free-tier", "testing", "evaluation", "sandbox", "y-combinator"]
+summary: Simulator platform for testing AI agents against simulated GitHub, Linear, Slack, and verified UIs with settable state and fault/latency injection, instead of live APIs.
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+  - managed-saas
+  - free-tier
+  - testing
+  - evaluation
+  - sandbox
+  - y-combinator
 maintainer:
-  name: "Rystic"
-  type: "company"
-  url: "https://www.rystic.ai"
+  name: Rystic
+  type: company
+  url: https://www.rystic.ai
 links:
-  official_site: "https://www.rystic.ai"
-  documentation: "https://www.rystic.ai/docs"
+  official_site: https://www.rystic.ai
+  documentation: https://www.rystic.ai/docs
   repository: null
   changelog: null
-  pricing: "https://www.rystic.ai/pricing"
+  pricing: https://www.rystic.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Seat-based simulator access: Free covers GitHub/Linear/Slack for 10 hours/month, Pro adds the full catalog, verified UIs, and $100 usage credit per seat."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: 'Seat-based simulator access: Free covers GitHub/Linear/Slack for 10 hours/month, Pro adds the full catalog, verified UIs, and $100 usage credit per seat.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0; GitHub/Linear/Slack simulators, 1 seat, 10 hours/month, every scenario, settable state, latency/fault injection, no card."
-    - name: "Pro"
+      summary: $0; GitHub/Linear/Slack simulators, 1 seat, 10 hours/month, every scenario, settable state, latency/fault injection, no card.
+    - name: Pro
       price_usd_month: 89.99
-      summary: "$89.99/seat/month; full simulator catalog, verified UIs, $100 usage credit/seat, $0.012 per simulator-minute past the pool, 14-day card-required trial."
-    - name: "Enterprise"
+      summary: $89.99/seat/month; full simulator catalog, verified UIs, $100 usage credit/seat, $0.012 per simulator-minute past the pool, 14-day card-required trial.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom; every simulator plus custom builds, unlimited seats local and CI, fully offline runs, RL-environment resale rights, one-week trial then contract."
-platforms: ["cloud", "linux", "macos", "windows"]
+      summary: Custom; every simulator plus custom builds, unlimited seats local and CI, fully offline runs, RL-environment resale rights, one-week trial then contract.
+platforms:
+  - cloud
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Installable CLI plus hosted simulators; pricing footer states YC F26. Tagline: test against a simulator, not the live API."
+  note: 'Installable CLI plus hosted simulators; pricing footer states YC F26. Tagline: test against a simulator, not the live API.'
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You evaluate agents that act through GitHub/Linear/Slack (or verified UIs) and need deterministic, settable state plus latency/fault injection on demand."
-      evidence_ids: ["ev-001"]
-    - statement: "You want RL environments/agent evals at scale, including fully offline local/CI execution on Enterprise."
-      evidence_ids: ["ev-001"]
+    - statement: You evaluate agents that act through GitHub/Linear/Slack (or verified UIs) and need deterministic, settable state plus latency/fault injection on demand.
+      evidence_ids:
+        - ev-001
+    - statement: You want RL environments/agent evals at scale, including fully offline local/CI execution on Enterprise.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your evals must hit the real third-party APIs and their live data behavior; simulators deliberately replace that."
-      evidence_ids: ["ev-001"]
-    - statement: "You only need unit tests/mocks inside one repo with no simulated external services or UIs."
-      evidence_ids: ["ev-001"]
+    - statement: Your evals must hit the real third-party APIs and their live data behavior; simulators deliberately replace that.
+      evidence_ids:
+        - ev-001
+    - statement: You only need unit tests/mocks inside one repo with no simulated external services or UIs.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Deterministic simulated services/UIs with fault injection and offline Enterprise mode, traded against simulator fidelity limits and per-seat plus simulator-minute pricing on Pro."
-      evidence_ids: ["ev-002"]
+    - statement: Deterministic simulated services/UIs with fault injection and offline Enterprise mode, traded against simulator fidelity limits and per-seat plus simulator-minute pricing on Pro.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:ardent
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:boxes-dev
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:cactus-compute
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:dedalus-labs
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["simulator_scenarios", "outbound_https"]
-  trust_notes: "Simulators replace live third-party APIs in tests, which reduces accidental production side effects; still keep real credentials out of scenarios, and note Enterprise offline mode keeps runs fully local/CI for sensitive evals."
+  permissions_required:
+    - simulator_scenarios
+    - outbound_https
+  trust_notes: Simulators replace live third-party APIs in tests, which reduces accidental production side effects; still keep real credentials out of scenarios, and note Enterprise offline mode keeps runs fully local/CI for sensitive evals.
 evidence:
-  - id: "ev-001"
-    claim: "Official Rystic pricing page describes simulators for GitHub, Linear, and Slack (plus a full catalog on Pro) with settable state, latency/fault injection, and verified UIs; footer states YC F26."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Rystic pricing page describes simulators for GitHub, Linear, and Slack (plus a full catalog on Pro) with settable state, latency/fault injection, and verified UIs; footer states YC F26.
+    source_url: https://www.rystic.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free $0 (10 hours/month, 1 seat), Pro $89.99/seat/month with $100 credit/seat, and Enterprise custom with offline local/CI runs."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free $0 (10 hours/month, 1 seat), Pro $89.99/seat/month with $100 credit/seat, and Enterprise custom with offline local/CI runs.
+    source_url: https://www.rystic.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Rystic in the F26 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/rystic"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Rystic in the F26 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/rystic
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Rystic pricing page describes simulators for GitHub, Linear, and Slack (plus a full catalog on Pro) with settable state, latency/fault injection, and verified UIs; footer states YC F26."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists Free $0 (10 hours/month, 1 seat), Pro $89.99/seat/month with $100 credit/seat, and Enterprise custom with offline local/CI runs."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists Rystic in the F26 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/rystic"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Rystic pricing page describes simulators for GitHub, Linear, and Slack (plus a full catalog on Pro) with settable state, latency/fault injection, and verified UIs; footer states YC F26."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists Free $0 (10 hours/month, 1 seat), Pro $89.99/seat/month with $100 credit/seat, and Enterprise custom with offline local/CI runs."
-    source_url: "https://www.rystic.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Exact CLI commands/API surface were not pinned here; check official docs/simulator catalog before designing evals around specific simulators."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Exact CLI commands/API surface were not pinned here; check official docs/simulator catalog before designing evals around specific simulators.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["simulator services (GitHub/Linear/Slack catalog)", "CLI", "verified UIs"]
-  auth_methods: ["github_oauth", "google_oauth"]
+  api_styles:
+    - simulator services (GitHub/Linear/Slack catalog)
+    - CLI
+    - verified UIs
+  auth_methods:
+    - github_oauth
+    - google_oauth
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Free: GitHub/Linear/Slack, 1 seat, 10 hours/month, every scenario (per pricing page)."
-  data_portability: "Scenarios/state are platform objects; export scenario definitions/fixtures before leaving, as simulator runtime state is Rystic-managed (Enterprise can run offline)."
+  free_tier_limits: 'Free: GitHub/Linear/Slack, 1 seat, 10 hours/month, every scenario (per pricing page).'
+  data_portability: Scenarios/state are platform objects; export scenario definitions/fixtures before leaving, as simulator runtime state is Rystic-managed (Enterprise can run offline).
 ---
 
 # Rystic

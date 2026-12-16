@@ -1,131 +1,154 @@
 ---
-schema_version: "2.0.0"
-id: "tech:ardent"
-record_revision: 2
-kind: "cloud_service"
-name: "Ardent"
-aliases: ["TryArdent"]
-summary: "Hosted Postgres branching service that clones production databases in seconds so coding agents can test migrations, backfills, and data fixes on isolated copies."
-primary_category: "agent-ecosystem"
-subcategory: "agent-sandboxes-evals"
-tags: ["managed-saas", "free-tier", "api-first", "database", "y-combinator"]
+schema_version: 2.0.0
+id: tech:ardent
+record_revision: 3
+kind: cloud_service
+name: Ardent
+aliases:
+  - TryArdent
+summary: Hosted Postgres branching service that clones production databases in seconds so coding agents can test migrations, backfills, and data fixes on isolated copies.
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - database
+  - y-combinator
 maintainer:
-  name: "Ardent"
-  type: "company"
-  url: "https://www.tryardent.com"
+  name: Ardent
+  type: company
+  url: https://www.tryardent.com
 links:
-  official_site: "https://www.tryardent.com"
+  official_site: https://www.tryardent.com
   documentation: https://docs.tryardent.com/
   repository: null
   changelog: null
-  pricing: "https://www.tryardent.com/pricing"
+  pricing: https://www.tryardent.com/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Base plan plus compute/storage usage; never pay for idle resources. Compute is billed per CU-hour and storage per GB-month after included usage."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: Base plan plus compute/storage usage; never pay for idle resources. Compute is billed per CU-hour and storage per GB-month after included usage.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Starter"
+    - name: Starter
       price_usd_month: 0
-      summary: "$0 plus compute & storage, $30 one-time credit, up to 3 projects, branches in <6s, community support."
-    - name: "Scale"
+      summary: $0 plus compute & storage, $30 one-time credit, up to 3 projects, branches in <6s, community support.
+    - name: Scale
       price_usd_month: 250
-      summary: "$250/month plus compute & storage, $100/month in credits, unlimited projects, branches in <6s, Slack support."
-    - name: "Enterprise"
+      summary: $250/month plus compute & storage, $100/month in credits, unlimited projects, branches in <6s, Slack support.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom pricing; unlimited compute/storage, custom BYOC, custom SLAs, deploy behind VPC, team access controls, dedicated support."
-platforms: ["cloud", "linux", "macos", "windows"]
+      summary: Custom pricing; unlimited compute/storage, custom BYOC, custom SLAs, deploy behind VPC, team access controls, dedicated support.
+platforms:
+  - cloud
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted service rolls continuously; no pinned service version is recorded here."
+  note: Hosted service rolls continuously; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  status: partially_verified
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
   tracked_majors: []
 fit:
   use_when:
-    - statement: "Coding agents must validate database code against a 1:1 copy of production Postgres without test seed drift."
-      evidence_ids: ["ev-001"]
-    - statement: "You need many parallel, isolated Postgres clones (migrations, backfills, data cleaning) with fast creation and scale-to-zero compute."
-      evidence_ids: ["ev-001"]
+    - statement: Coding agents must validate database code against a 1:1 copy of production Postgres without test seed drift.
+      evidence_ids:
+        - ev-001
+    - statement: You need many parallel, isolated Postgres clones (migrations, backfills, data cleaning) with fast creation and scale-to-zero compute.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You only need small seed fixtures or unit-test databases rather than production-faithful clones."
-      evidence_ids: ["ev-001"]
-    - statement: "The database is not Postgres, or must never leave your own infrastructure (BYOC is Enterprise-only per pricing)."
-      evidence_ids: ["ev-002"]
+    - statement: You only need small seed fixtures or unit-test databases rather than production-faithful clones.
+      evidence_ids:
+        - ev-001
+    - statement: The database is not Postgres, or must never leave your own infrastructure (BYOC is Enterprise-only per pricing).
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Seconds-fast, storage-efficient clones and zero production blast radius, traded against per-CU-hour compute and per-GB-month storage billing."
-      evidence_ids: ["ev-002"]
+    - statement: Seconds-fast, storage-efficient clones and zero production blast radius, traded against per-CU-hour compute and per-GB-month storage billing.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:supabase"
-    relation: "works_with"
+  - target_id: tech:supabase
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Ardent clones Postgres databases for parallel agent testing and lists Supabase among the supported Postgres sources."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: Ardent clones Postgres databases for parallel agent testing and lists Supabase among the supported Postgres sources.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["database_connection_credentials", "api_token", "outbound_https"]
-  trust_notes: "Clones contain production data: scope connection credentials, prefer Enterprise VPC/BYOC deployment for sensitive data, and delete branches when agent work finishes."
+  permissions_required:
+    - database_connection_credentials
+    - api_token
+    - outbound_https
+  trust_notes: 'Clones contain production data: scope connection credentials, prefer Enterprise VPC/BYOC deployment for sensitive data, and delete branches when agent work finishes.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Ardent site describes instant isolated clones of any Postgres database for parallel agent testing, with Supabase, AWS RDS, and PlanetScale support."
-    source_url: "https://www.tryardent.com"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Starter at $0 plus usage, Scale at $250/month plus usage, and Enterprise custom; compute $0.40/CU-hr and storage $0.70/GB-mo."
-    source_url: "https://www.tryardent.com/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Ardent site describes instant isolated clones of any Postgres database for parallel agent testing, with Supabase, AWS RDS, and PlanetScale support.
+    source_url: https://www.tryardent.com
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Starter at $0 plus usage, Scale at $250/month plus usage, and Enterprise custom; compute $0.40/CU-hr and storage $0.70/GB-mo.
+    source_url: https://www.tryardent.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists Ardent in the Spring 2026 batch (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/ardent"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists Ardent in the Spring 2026 batch (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/ardent
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
+    observed_at: '2026-12-12'
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ardent: links.documentation (source: https://docs.tryardent.com/).'
     source_url: https://docs.tryardent.com/
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: '2026-12-13'
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:ardent: license.spdx (source: https://www.tryardent.com/pricing).'
     source_url: https://www.tryardent.com/pricing
     source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: '2026-12-14'
 unknowns:
-  - "API/SDK surface, exact auth methods, regions, and docs portal were not pinned here; check official docs before integrating."
-  - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  - API/SDK surface, exact auth methods, regions, and docs portal were not pinned here; check official docs before integrating.
+  - Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST API"]
-  auth_methods: ["api_key"]
+  api_styles:
+    - REST API
+  auth_methods:
+    - api_key
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Starter at $0 plus usage, $30 one-time credit, up to 3 projects."
-  data_portability: "Branches are provider-managed clones of your Postgres (Supabase/RDS/PlanetScale sources); export data via your source database before leaving."
+  free_tier_limits: Starter at $0 plus usage, $30 one-time credit, up to 3 projects.
+  data_portability: Branches are provider-managed clones of your Postgres (Supabase/RDS/PlanetScale sources); export data via your source database before leaving.
 ---
 
 # Ardent

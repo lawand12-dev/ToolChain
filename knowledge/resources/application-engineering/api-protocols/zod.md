@@ -1,161 +1,161 @@
 ---
-schema_version: "2.0.0"
-id: "tech:zod"
-record_revision: 2
-kind: "library"
-name: "Zod"
+schema_version: 2.0.0
+id: tech:zod
+record_revision: 3
+kind: library
+name: Zod
 aliases:
-  - "zod"
-summary: "TypeScript-first schema declaration and validation library deriving static types from runtime schemas, now on the v4 line."
-primary_category: "application-engineering"
-subcategory: "api-protocols"
+  - zod
+summary: TypeScript-first schema declaration and validation library deriving static types from runtime schemas, now on the v4 line.
+primary_category: application-engineering
+subcategory: api-protocols
 tags:
-  - "open-source"
-  - "typescript"
-  - "typed"
-  - "javascript"
+  - open-source
+  - typescript
+  - typed
+  - javascript
 maintainer:
-  name: "Colin McDonnell (ZodOpenSource)"
-  type: "community"
-  url: "https://github.com/colinhacks/zod"
+  name: Colin McDonnell (ZodOpenSource)
+  type: community
+  url: https://github.com/colinhacks/zod
 external_ids:
-  github_repo: "colinhacks/zod"
-  npm_package: "zod"
-  purl: "pkg:npm/zod"
-  context7_id: "/colinhacks/zod"
+  github_repo: colinhacks/zod
+  npm_package: zod
+  purl: pkg:npm/zod
+  context7_id: /colinhacks/zod
 links:
-  official_site: "https://zod.dev"
-  documentation: "https://zod.dev/v4"
-  repository: "https://github.com/colinhacks/zod"
-  changelog: "https://github.com/colinhacks/zod/releases"
+  official_site: https://zod.dev
+  documentation: https://zod.dev/v4
+  repository: https://github.com/colinhacks/zod
+  changelog: https://github.com/colinhacks/zod/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
+  spdx: MIT
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed npm library with no runtime dependencies; free for commercial use."
-  status: "verified"
+  model: open_source_free
+  summary: MIT-licensed npm library with no runtime dependencies; free for commercial use.
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 platforms:
-  - "browser"
-  - "linux"
-  - "macos"
-  - "windows"
-  - "edge"
+  - browser
+  - linux
+  - macos
+  - windows
+  - edge
 languages:
-  - "TypeScript"
-  - "JavaScript"
+  - TypeScript
+  - JavaScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "v4 is the current major line (tree-shakeable zod/mini submodule); pin exact 4.x versions in lockfiles."
+  note: v4 is the current major line (tree-shakeable zod/mini submodule); pin exact 4.x versions in lockfiles.
 verification:
-  status: "verified"
-  last_verified_at: "2026-12-11"
+  status: verified
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "4.6.7"
+  scheme: semver
+  latest_stable: 4.6.7
   lts: null
   tracked_majors:
-    - major: "4"
-      status: "current"
+    - major: '4'
+      status: current
       released_at: null
       eol_at: null
       snapshot_path: null
-      migration_url: "https://zod.dev"
+      migration_url: https://zod.dev
 fit:
   use_when:
-    - statement: "You validate API inputs, env vars, or LLM outputs at runtime and want the static type inferred from one schema."
+    - statement: You validate API inputs, env vars, or LLM outputs at runtime and want the static type inferred from one schema.
       evidence_ids:
-        - "ev-002"
-    - statement: "You need framework-agnostic parsing shared by Hono routes, tRPC procedures, and AI SDK structured outputs."
+        - ev-002
+    - statement: You need framework-agnostic parsing shared by Hono routes, tRPC procedures, and AI SDK structured outputs.
       evidence_ids:
-        - "ev-002"
+        - ev-002
   avoid_when:
-    - statement: "Your stack is Python (use Pydantic) or you need database-level constraints (use SQL/ORM checks)."
+    - statement: Your stack is Python (use Pydantic) or you need database-level constraints (use SQL/ORM checks).
       evidence_ids:
-        - "ev-002"
-    - statement: "You already standardised on ArkType or Valibot across the codebase and see no migration gain."
+        - ev-002
+    - statement: You already standardised on ArkType or Valibot across the codebase and see no migration gain.
       evidence_ids:
-        - "ev-001"
+        - ev-001
   tradeoffs:
-    - statement: "v4 moved many string checks to top-level helpers (z.email(), z.uuid()); plan a mechanical migration from v3."
+    - statement: v4 moved many string checks to top-level helpers (z.email(), z.uuid()); plan a mechanical migration from v3.
       evidence_ids:
-        - "ev-002"
+        - ev-002
 relationships:
-  - target_id: "tech:typescript"
-    relation: "works_with"
-    source_version_range: ">=4.0"
-    target_version_range: ">=5.5"
-    conditions: "Bundled types infer static TS types from schemas via z.infer."
-    status: "verified"
+  - target_id: tech:typescript
+    relation: works_with
+    source_version_range: '>=4.0'
+    target_version_range: '>=5.5'
+    conditions: Bundled types infer static TS types from schemas via z.infer.
+    status: verified
     evidence_ids:
-      - "ev-002"
-  - target_id: "tech:hono"
-    relation: "works_with"
-    source_version_range: ">=4.0"
+      - ev-002
+  - target_id: tech:hono
+    relation: works_with
+    source_version_range: '>=4.0'
     target_version_range: null
-    conditions: "Hono validators commonly parse requests with Zod schemas (e.g. @hono/zod-validator)."
-    status: "verified"
+    conditions: Hono validators commonly parse requests with Zod schemas (e.g. @hono/zod-validator).
+    status: verified
     evidence_ids:
-      - "ev-002"
-  - target_id: "tech:vercel-ai-sdk"
-    relation: "works_with"
-    source_version_range: ">=4.0"
+      - ev-002
+  - target_id: tech:vercel-ai-sdk
+    relation: works_with
+    source_version_range: '>=4.0'
     target_version_range: null
-    conditions: "AI SDK structured outputs accept Zod schemas as the output schema definition."
-    status: "verified"
+    conditions: AI SDK structured outputs accept Zod schemas as the output schema definition.
+    status: verified
     evidence_ids:
-      - "ev-004"
+      - ev-004
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: 5.5
   permissions_required: []
-  trust_notes: "Validate all untrusted boundaries with parse() (throws) or safeParse; never infer trust from TypeScript types alone."
+  trust_notes: Validate all untrusted boundaries with parse() (throws) or safeParse; never infer trust from TypeScript types alone.
 evidence:
-  - id: "ev-001"
-    claim: "npm registry lists zod latest 4.6.7 under the MIT license."
-    source_url: "https://www.npmjs.com/package/zod"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.6.7"
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "Official Zod site documents schema declaration, parsing, error handling, and type inference for v4."
-    source_url: "https://zod.dev"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.x"
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "GitHub repository colinhacks/zod is the official Zod source with v4 release line."
-    source_url: "https://github.com/colinhacks/zod"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.x"
-    observed_at: "2026-12-11"
-  - id: "ev-004"
-    claim: "GitHub releases page lists the 4.x release train culminating in the current 4.6.x line."
-    source_url: "https://github.com/colinhacks/zod/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "4.6.7"
-    observed_at: "2026-12-11"
+  - id: ev-001
+    claim: npm registry lists zod latest 4.6.7 under the MIT license.
+    source_url: https://www.npmjs.com/package/zod
+    source_tier: tier2_registry_advisory
+    version_scope: 4.6.7
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Zod site documents schema declaration, parsing, error handling, and type inference for v4.
+    source_url: https://zod.dev
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: GitHub repository colinhacks/zod is the official Zod source with v4 release line.
+    source_url: https://github.com/colinhacks/zod
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: GitHub releases page lists the 4.x release train culminating in the current 4.6.x line.
+    source_url: https://github.com/colinhacks/zod/releases
+    source_tier: tier1_official_primary
+    version_scope: 4.6.7
+    observed_at: '2026-12-11'
 unknowns:
-  - "v3-to-v4 breaking renames (string checks to top-level helpers) need codemod review in large codebases."
+  - v3-to-v4 breaking renames (string checks to top-level helpers) need codemod review in large codebases.
 spec:
-  package_ecosystem: "npm"
-  package_name: "zod"
-  install_command: "npm install zod@4.6.7"
+  package_ecosystem: npm
+  package_name: zod
+  install_command: npm install zod@4.6.7
   module_formats:
-    - "esm"
-    - "cjs"
-  runtime_requirements: "Modern browsers and Node; TypeScript >=5.5 recommended for bundled v4 types"
+    - esm
+    - cjs
+  runtime_requirements: Modern browsers and Node; TypeScript >=5.5 recommended for bundled v4 types
   tree_shakeable: true
-  typescript_types: "bundled"
+  typescript_types: bundled
   zero_dependencies: true
 ---
 

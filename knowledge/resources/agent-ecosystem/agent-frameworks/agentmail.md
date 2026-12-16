@@ -1,141 +1,187 @@
 ---
-schema_version: "2.0.0"
-id: "tech:agentmail"
-record_revision: 3
-kind: "cloud_service"
-name: "AgentMail"
-aliases: ["agentmail.to"]
-summary: "API-first email provider giving AI agents programmatic inboxes to send, receive, thread, and search email autonomously via REST API, SDKs, and MCP."
-primary_category: "agent-ecosystem"
-subcategory: "agent-frameworks"
-tags: ["managed-saas", "free-tier", "api-first", "email", "mcp", "y-combinator"]
+schema_version: 2.0.0
+id: tech:agentmail
+record_revision: 5
+kind: cloud_service
+name: AgentMail
+aliases:
+  - agentmail.to
+summary: API-first email provider giving AI agents programmatic inboxes to send, receive, thread, and search email autonomously via REST API, SDKs, and MCP.
+primary_category: agent-ecosystem
+subcategory: agent-frameworks
+tags:
+  - managed-saas
+  - free-tier
+  - api-first
+  - email
+  - mcp
+  - y-combinator
 maintainer:
-  name: "AgentMail"
-  type: "company"
-  url: "https://agentmail.to"
+  name: AgentMail
+  type: company
+  url: https://agentmail.to
 links:
-  official_site: "https://agentmail.to"
-  documentation: "https://docs.agentmail.to"
-  repository: null
+  official_site: https://agentmail.to
+  documentation: https://docs.agentmail.to
+  repository: https://github.com/agentmail-to/agentmail-python
   changelog: null
-  pricing: "https://agentmail.to/pricing"
+  pricing: https://agentmail.to/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Freemium inboxes-and-email pricing: free, developer, and startup plans with add-ons per inbox, domain, sends, and seat; enterprise custom."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: 'Freemium inboxes-and-email pricing: free, developer, and startup plans with add-ons per inbox, domain, sends, and seat; enterprise custom.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free"
+    - name: Free
       price_usd_month: 0
-      summary: "$0/month, 3 inboxes, 1 custom domain, 3,000 emails/month, 100 emails/day, 3 GB storage, no credit card required."
-    - name: "Developer"
+      summary: $0/month, 3 inboxes, 1 custom domain, 3,000 emails/month, 100 emails/day, 3 GB storage, no credit card required.
+    - name: Developer
       price_usd_month: 20
-      summary: "$20/month, 10 inboxes, 10,000 emails/month, 1,000 emails/day, 10 GB storage, 10 custom domains, 2 organization seats."
-    - name: "Startup"
+      summary: $20/month, 10 inboxes, 10,000 emails/month, 1,000 emails/day, 10 GB storage, 10 custom domains, 2 organization seats.
+    - name: Startup
       price_usd_month: 200
-      summary: "$200/month, 150 inboxes, 15,000 emails/day, 150 custom domains, 10 organization seats, SOC 2 report, unlimited storage."
-    - name: "Enterprise"
+      summary: $200/month, 150 inboxes, 15,000 emails/day, 150 custom domains, 10 organization seats, SOC 2 report, unlimited storage.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom pricing: unlimited inboxes, bulk discounts, white-label platform, EU region, BYO cloud, dedicated IPs, OIDC/SAML SSO, SLA."
-platforms: ["browser", "cloud"]
-languages: ["Python", "TypeScript"]
+      summary: 'Custom pricing: unlimited inboxes, bulk discounts, white-label platform, EU region, BYO cloud, dedicated IPs, OIDC/SAML SSO, SLA.'
+platforms:
+  - browser
+  - cloud
+languages:
+  - Python
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted email platform rolls continuously; no pinned service version is recorded here."
+  note: Hosted email platform rolls continuously; no pinned service version is recorded here.
 verification:
-  status: "partially_verified"
-  last_verified_at: '2026-12-15'
+  status: partially_verified
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Agents need their own verifiable email addresses to sign up, receive confirmations, authenticate, and hold threaded conversations."
-      evidence_ids: ["ev-001", "ev-003"]
-    - statement: "You need programmatic inbox creation, send/receive APIs, webhooks/WebSockets, and SDK or MCP access without legacy per-seat mailbox limits."
-      evidence_ids: ["ev-001"]
+    - statement: Agents need their own verifiable email addresses to sign up, receive confirmations, authenticate, and hold threaded conversations.
+      evidence_ids:
+        - ev-001
+        - ev-003
+    - statement: You need programmatic inbox creation, send/receive APIs, webhooks/WebSockets, and SDK or MCP access without legacy per-seat mailbox limits.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You only send application transactional email and do not need agent-owned inboxes with two-way threaded mail."
-      evidence_ids: ["ev-001"]
-    - statement: "Policy requires keeping all mailbox data in an existing on-premise mail system rather than a hosted API."
-      evidence_ids: ["ev-001"]
+    - statement: You only send application transactional email and do not need agent-owned inboxes with two-way threaded mail.
+      evidence_ids:
+        - ev-001
+    - statement: Policy requires keeping all mailbox data in an existing on-premise mail system rather than a hosted API.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Agent-native inboxes and threading, traded against hosted mailbox custody and plan limits on inboxes, sends, and seats."
-      evidence_ids: ["ev-002"]
+    - statement: Agent-native inboxes and threading, traded against hosted mailbox custody and plan limits on inboxes, sends, and seats.
+      evidence_ids:
+        - ev-002
 relationships:
-  - target_id: "tech:resend"
-    relation: "alternative_to"
+  - target_id: tech:resend
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "AgentMail gives AI agents programmatic inboxes via REST, SDKs and MCP, while Resend is a transactional email delivery API for applications."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:sendgrid"
-    relation: "alternative_to"
+    conditions: AgentMail gives AI agents programmatic inboxes via REST, SDKs and MCP, while Resend is a transactional email delivery API for applications.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:sendgrid
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "AgentMail gives AI agents programmatic inboxes, while SendGrid is an email delivery API for application mail."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
-  - target_id: "tech:mailgun"
-    relation: "alternative_to"
+    conditions: AgentMail gives AI agents programmatic inboxes, while SendGrid is an email delivery API for application mail.
+    status: conditional
+    evidence_ids:
+      - ev-001
+  - target_id: tech:mailgun
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: "AgentMail targets agent inboxes over REST and MCP, while Mailgun provides transactional email delivery APIs for applications."
-    status: "conditional"
-    evidence_ids: ["ev-001"]
+    conditions: AgentMail targets agent inboxes over REST and MCP, while Mailgun provides transactional email delivery APIs for applications.
+    status: conditional
+    evidence_ids:
+      - ev-001
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["agentmail_api_key", "outbound_https", "custom_domain_dns_records"]
-  trust_notes: "Scope inbox/API keys per agent or tenant, verify signed webhooks, and keep DKIM/SPF/DMARC records in DNS under change control."
+  permissions_required:
+    - agentmail_api_key
+    - outbound_https
+    - custom_domain_dns_records
+  trust_notes: Scope inbox/API keys per agent or tenant, verify signed webhooks, and keep DKIM/SPF/DMARC records in DNS under change control.
 evidence:
-  - id: "ev-001"
-    claim: "Official AgentMail site describes an email inbox API for AI agents with programmatic inbox creation, threading, webhooks/WebSockets, custom domains, Python/TypeScript SDKs, and an MCP server."
-    source_url: "https://agentmail.to"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free at $0/month, Developer at $20/month, and Startup at $200/month, with Enterprise custom and per-inbox/domain/send/seat add-ons."
-    source_url: "https://agentmail.to/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official AgentMail site describes an email inbox API for AI agents with programmatic inbox creation, threading, webhooks/WebSockets, custom domains, Python/TypeScript SDKs, and an MCP server.
+    source_url: https://agentmail.to
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free at $0/month, Developer at $20/month, and Startup at $200/month, with Enterprise custom and per-inbox/domain/send/seat add-ons.
+    source_url: https://agentmail.to/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists AgentMail in Summer 2025 (S25) as the email inbox API for AI agents, giving agents their own inboxes like Gmail for humans."
-    source_url: "https://www.ycombinator.com/companies/agentmail"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists AgentMail in Summer 2025 (S25) as the email inbox API for AI agents, giving agents their own inboxes like Gmail for humans.
+    source_url: https://www.ycombinator.com/companies/agentmail
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official AgentMail documentation covers the inbox API for AI agents, including sending, receiving, and threading email."
-    source_url: "https://docs.agentmail.to"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official AgentMail documentation covers the inbox API for AI agents, including sending, receiving, and threading email.
+    source_url: https://docs.agentmail.to
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: 'Official SDK repository for AgentMail maintained by AgentMail (agentmail-to org, agentmail.to): README is the Agentmail Python Library providing access to the Agentmail APIs.'
+    source_url: https://github.com/agentmail-to/agentmail-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-16'
 unknowns:
-  - "Exact Python/TypeScript SDK package names, hosted service license, and regions beyond Enterprise EU/BYO cloud were not pinned here."
+  - Exact Python/TypeScript SDK package names, hosted service license, and regions beyond Enterprise EU/BYO cloud were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["REST API", "Python SDK", "TypeScript SDK", "MCP server", "webhooks", "WebSockets", "IMAP/SMTP"]
-  auth_methods: ["api_key", "social_sso", "mfa", "oidc/saml_sso (Enterprise)"]
-  regions_summary: "EU region cloud and BYO cloud deployment are Enterprise features; default regions were not pinned here."
-  compliance_certifications: ["SOC 2 report (Startup and Enterprise)"]
-  sla_uptime: "SLA on Enterprise only"
-  free_tier_limits: "3 inboxes, 3,000 emails/month, 100 emails/day, and 3 GB storage on Free."
-  data_portability: "Mail, threads, and attachments are provider-hosted; export via API/IMAP before a move because inboxes are AgentMail identities."
+  api_styles:
+    - REST API
+    - Python SDK
+    - TypeScript SDK
+    - MCP server
+    - webhooks
+    - WebSockets
+    - IMAP/SMTP
+  auth_methods:
+    - api_key
+    - social_sso
+    - mfa
+    - oidc/saml_sso (Enterprise)
+  regions_summary: EU region cloud and BYO cloud deployment are Enterprise features; default regions were not pinned here.
+  compliance_certifications:
+    - SOC 2 report (Startup and Enterprise)
+  sla_uptime: SLA on Enterprise only
+  free_tier_limits: 3 inboxes, 3,000 emails/month, 100 emails/day, and 3 GB storage on Free.
+  data_portability: Mail, threads, and attachments are provider-hosted; export via API/IMAP before a move because inboxes are AgentMail identities.
 ---
 
 # AgentMail

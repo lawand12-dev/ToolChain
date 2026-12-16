@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:hubspot-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: HubSpot MCP Server
 aliases: []
@@ -17,11 +17,12 @@ maintainer:
   name: HubSpot
   type: company
   url: https://www.hubspot.com
-external_ids: {}
+external_ids:
+  github_repo: HubSpot/mcp-server
 links:
   official_site: https://developers.hubspot.com/ai-tools/mcp
   documentation: https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server
-  repository: null
+  repository: https://github.com/HubSpot/mcp-server
   changelog: https://developers.hubspot.com/changelog/mcp-server-beta
   pricing: null
   security_advisories: null
@@ -59,7 +60,7 @@ software_status:
   note: Official HubSpot remote MCP server in public beta per HubSpot changelog; tool availability varies by subscription and permissions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -138,6 +139,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP repository for HubSpot MCP Server maintained by HubSpot: GitHub repo description is MCP Server for HubSpot under the HubSpot org."
+  source_url: https://github.com/HubSpot/mcp-server
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact remote endpoint URL per connector and transport details were not pinned here.
 - Per-subscription tool availability, scopes, and any MCP pricing were not pinned here.

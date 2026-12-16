@@ -1,243 +1,250 @@
 ---
-schema_version: "2.0.0"
-id: "plugin:oh-my-claudecode"
-record_revision: 2
-kind: "plugin_extension"
-name: "Oh My Claudecode"
+schema_version: 2.0.0
+id: plugin:oh-my-claudecode
+record_revision: 3
+kind: plugin_extension
+name: Oh My Claudecode
 aliases:
-  - "oh-my-claudecode"
-  - "OMC"
-  - "oh-my-claude-sisyphus"
-summary: "Multi-agent orchestration plugin for Claude Code bundling autopilot/team skills, agent teams, and worker spawning across Codex, Gemini, Cursor, and other CLIs."
-primary_category: "agent-ecosystem"
-subcategory: "agent-plugins"
+  - oh-my-claudecode
+  - OMC
+  - oh-my-claude-sisyphus
+summary: Multi-agent orchestration plugin for Claude Code bundling autopilot/team skills, agent teams, and worker spawning across Codex, Gemini, Cursor, and other CLIs.
+primary_category: agent-ecosystem
+subcategory: agent-plugins
 tags:
-  - "agent-plugin"
-  - "agent-skill"
-  - "multi-agent"
-  - "coding-agent"
-  - "open-source"
+  - agent-plugin
+  - agent-skill
+  - multi-agent
+  - coding-agent
+  - open-source
 maintainer:
-  name: "Yeachan Heo"
-  type: "individual"
-  url: "https://github.com/Yeachan-Heo"
+  name: Yeachan Heo
+  type: individual
+  url: https://github.com/Yeachan-Heo
 external_ids:
-  github_repo: "Yeachan-Heo/oh-my-claudecode"
-  npm_package: "oh-my-claude-sisyphus"
-  purl: "pkg:npm/oh-my-claude-sisyphus"
+  github_repo: Yeachan-Heo/oh-my-claudecode
+  npm_package: oh-my-claude-sisyphus
+  purl: pkg:npm/oh-my-claude-sisyphus
 links:
   official_site: null
-  documentation: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md"
-  repository: "https://github.com/Yeachan-Heo/oh-my-claudecode"
-  changelog: "https://github.com/Yeachan-Heo/oh-my-claudecode/releases"
+  documentation: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md
+  repository: https://github.com/Yeachan-Heo/oh-my-claudecode
+  changelog: https://github.com/Yeachan-Heo/oh-my-claudecode/releases
   pricing: null
   security_advisories: null
 license:
-  spdx: "MIT"
-  status: "verified"
+  spdx: MIT
+  status: verified
   evidence_ids:
-    - "ev-001"
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed plugin and npm runtime; underlying model/API usage in Claude Code and spawned CLIs follows those vendors' terms."
-  status: "verified"
+  model: open_source_free
+  summary: MIT-licensed plugin and npm runtime; underlying model/API usage in Claude Code and spawned CLIs follows those vendors' terms.
+  status: verified
   evidence_ids:
-    - "ev-001"
-    - "ev-003"
+    - ev-001
+    - ev-003
 platforms:
-  - "linux"
-  - "macos"
-  - "windows"
+  - linux
+  - macos
+  - windows
 languages:
-  - "TypeScript"
-  - "Markdown"
-  - "Shell"
+  - TypeScript
+  - Markdown
+  - Shell
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Plugin manifest and npm runtime both at 5.8.10; project branded oh-my-claudecode while the npm package is oh-my-claude-sisyphus."
+  note: Plugin manifest and npm runtime both at 5.8.10; project branded oh-my-claudecode while the npm package is oh-my-claude-sisyphus.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
-  scheme: "semver"
-  latest_stable: "5.8.10"
+  scheme: semver
+  latest_stable: 5.8.10
   lts: null
   tracked_majors:
-    - major: "5"
-      status: "current"
+    - major: '5'
+      status: current
       released_at: null
       eol_at: null
       snapshot_path: null
       migration_url: null
 fit:
   use_when:
-    - statement: "You want Claude Code autopilot and team orchestration that spawns worker CLIs (Codex, Gemini, Cursor) on demand."
+    - statement: You want Claude Code autopilot and team orchestration that spawns worker CLIs (Codex, Gemini, Cursor) on demand.
       evidence_ids:
-        - "ev-002"
-    - statement: "You need dozens of bundled skills (architect, autopilot, arena, babysit) behind one plugin install."
+        - ev-002
+    - statement: You need dozens of bundled skills (architect, autopilot, arena, babysit) behind one plugin install.
       evidence_ids:
-        - "ev-001"
+        - ev-001
   avoid_when:
-    - statement: "You run a single-agent setup with no need for multi-agent teams or worker spawning."
+    - statement: You run a single-agent setup with no need for multi-agent teams or worker spawning.
       evidence_ids:
-        - "ev-002"
-    - statement: "You cannot install the peer CLIs (codex, gemini, cursor-agent) the team workers delegate to."
+        - ev-002
+    - statement: You cannot install the peer CLIs (codex, gemini, cursor-agent) the team workers delegate to.
       evidence_ids:
-        - "ev-002"
+        - ev-002
   tradeoffs:
-    - statement: "Orchestration power trades against subscription burn: parallel workers multiply model usage per task."
+    - statement: 'Orchestration power trades against subscription burn: parallel workers multiply model usage per task.'
       evidence_ids:
-        - "ev-002"
+        - ev-002
 relationships:
-  - target_id: "plugin:claude-code-plugins"
-    relation: "works_with"
+  - target_id: plugin:claude-code-plugins
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Installs through the Claude Code plugin marketplace system as oh-my-claudecode."
-    status: "verified"
+    conditions: Installs through the Claude Code plugin marketplace system as oh-my-claudecode.
+    status: verified
     evidence_ids:
-      - "ev-002"
-  - target_id: "tech:claude-code"
-    relation: "requires"
+      - ev-002
+  - target_id: tech:claude-code
+    relation: requires
     source_version_range: null
     target_version_range: null
-    conditions: "The plugin extends Claude Code sessions; terminal commands run via the omc CLI runtime."
-    status: "verified"
+    conditions: The plugin extends Claude Code sessions; terminal commands run via the omc CLI runtime.
+    status: verified
     evidence_ids:
-      - "ev-002"
-  - target_id: "tech:cursor"
-    relation: "works_with"
+      - ev-002
+  - target_id: tech:cursor
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "Team workers can delegate implementation/review stages to cursor-agent."
-    status: "verified"
+    conditions: Team workers can delegate implementation/review stages to cursor-agent.
+    status: verified
     evidence_ids:
-      - "ev-002"
+      - ev-002
   - target_id: tech:modelcontextprotocol-sdk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:ajv
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:better-sqlite3
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:chalk
     relation: requires
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
   - target_id: tech:commander
     relation: requires
     status: unknown
-    evidence_ids: ["ev-009"]
+    evidence_ids:
+      - ev-009
   - target_id: tech:tsx
     relation: requires
     status: unknown
-    evidence_ids: ["ev-010"]
+    evidence_ids:
+      - ev-010
   - target_id: tech:zod
     relation: requires
     status: unknown
-    evidence_ids: ["ev-011"]
+    evidence_ids:
+      - ev-011
 security:
-  execution_model: "local_code"
-  osv_ecosystem: "npm"
+  execution_model: local_code
+  osv_ecosystem: npm
   openssf_scorecard: null
   permissions_required:
-    - "shell_execution"
-    - "subagent_execution"
-    - "filesystem_write"
-  trust_notes: "OMC spawns subagents and external CLIs with your credentials; review hooks/skills and pin 5.8.10 before fleet use."
+    - shell_execution
+    - subagent_execution
+    - filesystem_write
+  trust_notes: OMC spawns subagents and external CLIs with your credentials; review hooks/skills and pin 5.8.10 before fleet use.
 evidence:
-  - id: "ev-001"
-    claim: "plugin.json declares name oh-my-claudecode, version 5.8.10, MIT license, and multi-agent orchestration skills."
-    source_url: "https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/.claude-plugin/plugin.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "README documents marketplace install (/plugin marketplace add then /plugin install oh-my-claudecode) and team worker CLIs."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.x"
-    observed_at: "2026-12-11"
-  - id: "ev-003"
-    claim: "npm registry lists oh-my-claude-sisyphus latest 5.8.10 under MIT from the oh-my-claudecode repository."
-    source_url: "https://www.npmjs.com/package/oh-my-claude-sisyphus"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-11"
-  - id: "ev-004"
-    claim: "GitHub release tags for Yeachan-Heo/oh-my-claudecode reach v5.8.10."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/releases/tag/v5.8.10"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-11"
-  - id: "ev-005"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists @modelcontextprotocol/sdk ^1.32.0 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists ajv ^8.18.0 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists better-sqlite3 ^12.10.0 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists chalk ^5.3.0 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists commander ^12.1.0 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-010"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists tsx ^4.19.2 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
-  - id: "ev-011"
-    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists zod ^3.23.8 as a dependency of oh-my-claude-sisyphus."
-    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
-    source_tier: "tier1_official_primary"
-    version_scope: "5.8.10"
-    observed_at: "2026-12-15"
+  - id: ev-001
+    claim: plugin.json declares name oh-my-claudecode, version 5.8.10, MIT license, and multi-agent orchestration skills.
+    source_url: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/.claude-plugin/plugin.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: README documents marketplace install (/plugin marketplace add then /plugin install oh-my-claudecode) and team worker CLIs.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: npm registry lists oh-my-claude-sisyphus latest 5.8.10 under MIT from the oh-my-claudecode repository.
+    source_url: https://www.npmjs.com/package/oh-my-claude-sisyphus
+    source_tier: tier2_registry_advisory
+    version_scope: 5.8.10
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: GitHub release tags for Yeachan-Heo/oh-my-claudecode reach v5.8.10.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/releases/tag/v5.8.10
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists @modelcontextprotocol/sdk ^1.32.0 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists ajv ^8.18.0 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists better-sqlite3 ^12.10.0 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists chalk ^5.3.0 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists commander ^12.1.0 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-010
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists tsx ^4.19.2 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
+  - id: ev-011
+    claim: Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists zod ^3.23.8 as a dependency of oh-my-claude-sisyphus.
+    source_url: https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json
+    source_tier: tier1_official_primary
+    version_scope: 5.8.10
+    observed_at: '2026-12-15'
 unknowns:
-  - "Worker CLI availability and pricing change per vendor; verify codex/gemini/cursor-agent installs before enabling teams."
+  - Worker CLI availability and pricing change per vendor; verify codex/gemini/cursor-agent installs before enabling teams.
 spec:
-  host_product_id: "claude-code"
-  extension_format: ".claude-plugin/plugin.json plus skills/, commands/, hooks/ and omc CLI runtime (oh-my-claude-sisyphus)"
-  install_method: "/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode"
-  marketplace_url: "https://github.com/Yeachan-Heo/oh-my-claudecode"
+  host_product_id: claude-code
+  extension_format: .claude-plugin/plugin.json plus skills/, commands/, hooks/ and omc CLI runtime (oh-my-claude-sisyphus)
+  install_method: /plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
+  marketplace_url: https://github.com/Yeachan-Heo/oh-my-claudecode
   permissions_manifest:
-    - "skills"
-    - "commands"
-    - "hooks"
-    - "subagents"
-    - "worker_clis"
+    - skills
+    - commands
+    - hooks
+    - subagents
+    - worker_clis
   config_keys:
-    - "name"
-    - "version"
-    - "skills"
-    - "mcpServers"
-    - "OMC_PLUGIN_ROOT"
+    - name
+    - version
+    - skills
+    - mcpServers
+    - OMC_PLUGIN_ROOT
 ---
 
 # Oh My Claudecode

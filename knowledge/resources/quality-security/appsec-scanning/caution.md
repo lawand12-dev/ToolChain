@@ -1,167 +1,200 @@
 ---
-schema_version: "2.0.0"
-id: "tech:caution"
-record_revision: 2
-kind: "cloud_service"
-name: "Caution"
-aliases: ["Caution Hosting"]
-summary: "Verifiable compute hosting that runs containerized apps in AWS Nitro Enclaves with reproducible builds and hardware attestation tying source code to what runs."
-primary_category: "quality-security"
-subcategory: "appsec-scanning"
-tags: ["managed-saas", "security", "self-hosted", "y-combinator"]
+schema_version: 2.0.0
+id: tech:caution
+record_revision: 3
+kind: cloud_service
+name: Caution
+aliases:
+  - Caution Hosting
+summary: Verifiable compute hosting that runs containerized apps in AWS Nitro Enclaves with reproducible builds and hardware attestation tying source code to what runs.
+primary_category: quality-security
+subcategory: appsec-scanning
+tags:
+  - managed-saas
+  - security
+  - self-hosted
+  - y-combinator
 maintainer:
-  name: "Caution"
-  type: "company"
-  url: "https://caution.co"
+  name: Caution
+  type: company
+  url: https://caution.co
 links:
-  official_site: "https://caution.co"
-  documentation: "https://docs.caution.co"
-  repository: "https://git.caution.co/public/platform"
+  official_site: https://caution.co
+  documentation: https://docs.caution.co
+  repository: https://git.caution.co/public/platform
   changelog: null
-  pricing: "https://caution.co/pricing.html"
+  pricing: https://caution.co/pricing.html
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Fully managed is prepaid usage (compute from $210/mo at 730h for m5.xlarge, 1.5x AWS on-demand); BYOC is $250/first enclave/mo plus AWS costs."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: Fully managed is prepaid usage (compute from $210/mo at 730h for m5.xlarge, 1.5x AWS on-demand); BYOC is $250/first enclave/mo plus AWS costs.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Fully managed"
+    - name: Fully managed
       price_usd_month: 210
-      summary: "From $210/mo estimated for 2 vCPU/14 GiB at 730 running hours; prepaid credits, no platform fee, builds $0.26/hr, egress $0.09/GB."
-    - name: "Bring your own compute"
+      summary: From $210/mo estimated for 2 vCPU/14 GiB at 730 running hours; prepaid credits, no platform fee, builds $0.26/hr, egress $0.09/GB.
+    - name: Bring your own compute
       price_usd_month: 250
-      summary: "$250/month for the first enclave and $125 per additional enclave (up to five), plus AWS infrastructure paid directly."
-    - name: "Enterprise"
+      summary: $250/month for the first enclave and $125 per additional enclave (up to five), plus AWS infrastructure paid directly.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom pricing when you host and manage everything on your own infrastructure."
-platforms: ["cloud", "linux"]
-languages: ["TypeScript"]
+      summary: Custom pricing when you host and manage everything on your own infrastructure.
+platforms:
+  - cloud
+  - linux
+languages:
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Runs on AWS Nitro Enclaves today (GCP/Azure/Intel TDX/AMD SEV-SNP listed as coming); platform code is published as open source on Caution's own Git."
+  note: Runs on AWS Nitro Enclaves today (GCP/Azure/Intel TDX/AMD SEV-SNP listed as coming); platform code is published as open source on Caution's own Git.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You handle sensitive data or critical logic (custody/signing, payments, PHI, private AI inference) and must prove production matches reviewed source."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You want confidential-compute deployment from Git push in minutes without building your own enclave platform."
-      evidence_ids: ["ev-001"]
+    - statement: You handle sensitive data or critical logic (custody/signing, payments, PHI, private AI inference) and must prove production matches reviewed source.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want confidential-compute deployment from Git push in minutes without building your own enclave platform.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Your workload has no sensitivity/verification requirement; ordinary cloud hosting is cheaper and simpler."
-      evidence_ids: ["ev-001"]
-    - statement: "You need non-AWS hardware today; other clouds/TEEs are listed as coming next."
-      evidence_ids: ["ev-002"]
+    - statement: Your workload has no sensitivity/verification requirement; ordinary cloud hosting is cheaper and simpler.
+      evidence_ids:
+        - ev-001
+    - statement: You need non-AWS hardware today; other clouds/TEEs are listed as coming next.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Hardware-backed isolation plus independent verification of every layer, traded against enclave sizing limits and per-deployment billing."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Hardware-backed isolation plus independent verification of every layer, traded against enclave sizing limits and per-deployment billing.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:gitnexus
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
 security:
-  execution_model: "network_service"
+  execution_model: network_service
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["aws_account", "git_push_access", "outbound_network"]
-  trust_notes: "Verification requires reproducible builds: keep build inputs pinned, verify attestation with caution verify, and choose Enterprise/BYOC when Caution must have no access."
+  permissions_required:
+    - aws_account
+    - git_push_access
+    - outbound_network
+  trust_notes: 'Verification requires reproducible builds: keep build inputs pinned, verify attestation with caution verify, and choose Enterprise/BYOC when Caution must have no access.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Caution site describes verifiable hosting in trusted execution environments: deploy from Git in minutes, reproducible builds, and hardware attestation proving what runs."
-    source_url: "https://caution.co"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official Caution site describes verifiable hosting in trusted execution environments: deploy from Git in minutes, reproducible builds, and hardware attestation proving what runs.'
+    source_url: https://caution.co
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists fully managed compute from $210/mo (m5.xlarge, 730h, 1.5x AWS on-demand), BYOC at $250 first enclave plus $125/additional, and Enterprise custom."
-    source_url: "https://caution.co/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists fully managed compute from $210/mo (m5.xlarge, 730h, 1.5x AWS on-demand), BYOC at $250 first enclave plus $125/additional, and Enterprise custom.
+    source_url: https://caution.co/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Caution (caution.co) as a Summer 2026 company."
-    source_url: "https://www.ycombinator.com/companies/caution"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Caution (caution.co) as a Summer 2026 company.
+    source_url: https://www.ycombinator.com/companies/caution
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Caution site describes verifiable hosting in trusted execution environments with hardware attestation."
-    source_url: "https://caution.co"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Caution site describes verifiable hosting in trusted execution environments with hardware attestation.
+    source_url: https://caution.co
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Caution pricing page lists fully managed and bring-your-own-compute deployment options."
-    source_url: "https://caution.co/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Caution pricing page lists fully managed and bring-your-own-compute deployment options.
+    source_url: https://caution.co/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Caution site describes deploying from Git with reproducible builds and attestation of what runs."
-    source_url: "https://caution.co"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official Caution site describes deploying from Git with reproducible builds and attestation of what runs.
+    source_url: https://caution.co
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Caution pricing page lists managed compute and enterprise deployment tiers."
-    source_url: "https://caution.co/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official Caution pricing page lists managed compute and enterprise deployment tiers.
+    source_url: https://caution.co/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Caution site presents trusted-execution-environment hosting for verifiable deployments."
-    source_url: "https://caution.co"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Caution site presents trusted-execution-environment hosting for verifiable deployments.
+    source_url: https://caution.co
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official Caution pricing page describes fully managed enclave pricing and bring-your-own-compute options."
-    source_url: "https://caution.co/pricing.html"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official Caution pricing page describes fully managed enclave pricing and bring-your-own-compute options.
+    source_url: https://caution.co/pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Licence of the published platform code and non-AWS hardware timelines were not pinned here."
+  - Licence of the published platform code and non-AWS hardware timelines were not pinned here.
 spec:
-  service_model: "paas"
+  service_model: paas
   self_hostable: true
-  api_styles: ["CLI", "Git-push deployment", "dashboard"]
-  auth_methods: ["api_key", "oauth2"]
-  regions_summary: "Fully managed enclaves run on dedicated EC2 instances in Caution's AWS account in us-west-2; BYOC/Enterprise regions follow your AWS account."
+  api_styles:
+    - CLI
+    - Git-push deployment
+    - dashboard
+  auth_methods:
+    - api_key
+    - oauth2
+  regions_summary: Fully managed enclaves run on dedicated EC2 instances in Caution's AWS account in us-west-2; BYOC/Enterprise regions follow your AWS account.
   compliance_certifications: []
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Apps are containerized and deployable elsewhere; reproducible-build inputs and attestation evidence should be retained for independent verification."
+  data_portability: Apps are containerized and deployable elsewhere; reproducible-build inputs and attestation evidence should be retained for independent verification.
 ---
 
 # Caution

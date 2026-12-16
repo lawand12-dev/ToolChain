@@ -18,7 +18,7 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 
 ### Exposed read-only tools
 
-1. `list_taxonomy(category?, detail?)`: 9 categories, 85 subcategories, counts, and 12 kinds. Slugs only by default; `detail: "full"` adds labels and descriptions.
+1. `list_taxonomy(category?, detail?)`: 12 categories, 112 subcategories, counts, and 12 kinds. Slugs only by default; `detail: "full"` adds labels and descriptions.
 2. `search_resources(query?, category?, subcategory?, kind?, tags?, license_spdx?, compatible_with?, limit?, cursor?, fields?)`: hard filters first, deterministic ranking, compact Layer 1 cards with match reasons and `meta.next_cursor`.
 3. `get_resource(id, detail?, section?, software_version?, installed_version?, include_evidence?)`: `summary` (default), `sections` (names + one-line hints), `section`, or `full`; redirects resolve automatically.
 4. `get_resources(ids, detail?, section?, include_evidence?)`: batch fetch up to 10 IDs in one call; unknown IDs return in `missing_ids`.

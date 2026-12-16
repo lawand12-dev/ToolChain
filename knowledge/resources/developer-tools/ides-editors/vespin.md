@@ -1,149 +1,181 @@
 ---
-schema_version: "2.0.0"
-id: "tech:vespin"
-record_revision: 2
-kind: "developer_tool"
-name: "Vespin"
-aliases: ["ReviewStage/vespin"]
-summary: "Unified Mac/web workspace where a Chief of Staff and area Managers delegate coding tasks to Claude Code, Codex, Cursor, and Gemini agents that open pull requests."
-primary_category: "developer-tools"
-subcategory: "ides-editors"
-tags: ["desktop", "coding-agent", "multi-agent", "cli-first", "open-source", "y-combinator"]
+schema_version: 2.0.0
+id: tech:vespin
+record_revision: 3
+kind: developer_tool
+name: Vespin
+aliases:
+  - ReviewStage/vespin
+summary: Unified Mac/web workspace where a Chief of Staff and area Managers delegate coding tasks to Claude Code, Codex, Cursor, and Gemini agents that open pull requests.
+primary_category: developer-tools
+subcategory: ides-editors
+tags:
+  - desktop
+  - coding-agent
+  - multi-agent
+  - cli-first
+  - open-source
+  - y-combinator
 maintainer:
-  name: "Stage Inc."
-  type: "company"
-  url: "https://vespin.dev"
+  name: Stage Inc.
+  type: company
+  url: https://vespin.dev
 links:
-  official_site: "https://vespin.dev"
-  documentation: "https://vespin.dev/docs"
-  repository: "https://github.com/ReviewStage/vespin"
-  changelog: "https://vespin.dev/changelog"
+  official_site: https://vespin.dev
+  documentation: https://vespin.dev/docs
+  repository: https://github.com/ReviewStage/vespin
+  changelog: https://vespin.dev/changelog
   pricing: null
   security_advisories: null
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "Vespin app is Apache-2.0 open-source in ReviewStage/vespin and downloadable for Mac from vespin.dev; hosted-cloud pricing is not listed on the official pages checked."
-  status: "unknown"
-  evidence_ids: ["ev-002","ev-010"]
+  model: open_source_free
+  summary: Vespin app is Apache-2.0 open-source in ReviewStage/vespin and downloadable for Mac from vespin.dev; hosted-cloud pricing is not listed on the official pages checked.
+  status: unknown
+  evidence_ids:
+    - ev-002
+    - ev-010
   tiers:
     - name: Free
       price_usd_month: 0
       summary: Apache-2.0 licensed app with Mac download; no hosted price published on pages checked.
-platforms: ["macos", "browser", "linux"]
-languages: ["TypeScript"]
+platforms:
+  - macos
+  - browser
+  - linux
+languages:
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Apache-2.0 app (macOS 14+) with web app, CLI, Slack, and MCP surfaces; agents run in cloud sandboxes or on your own machines."
+  note: Apache-2.0 app (macOS 14+) with web app, CLI, Slack, and MCP surfaces; agents run in cloud sandboxes or on your own machines.
 verification:
-  status: "partially_verified"
+  status: partially_verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: 0.62.0
   lts: null
-  tracked_majors: [{major: "0", status: "current", released_at: null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You want one workspace/Inbox where coding agents work in parallel on cloud sandboxes and open pull requests for your review."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You run agents on your own subscriptions/keys, from the Mac app, web, Slack, CLI, or MCP, including on your own machines."
-      evidence_ids: ["ev-002"]
+    - statement: You want one workspace/Inbox where coding agents work in parallel on cloud sandboxes and open pull requests for your review.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You run agents on your own subscriptions/keys, from the Mac app, web, Slack, CLI, or MCP, including on your own machines.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You need a traditional editor/IDE for hand-written code rather than agent task delegation and review."
-      evidence_ids: ["ev-001"]
-    - statement: "You require Windows desktop support; the Mac app requires macOS 14+ (web works on phone browsers)."
-      evidence_ids: ["ev-001"]
+    - statement: You need a traditional editor/IDE for hand-written code rather than agent task delegation and review.
+      evidence_ids:
+        - ev-001
+    - statement: You require Windows desktop support; the Mac app requires macOS 14+ (web works on phone browsers).
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Managed agent delegation with memory per area, traded against a proprietary-feeling workspace model even though the app is Apache-2.0."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Managed agent delegation with memory per area, traded against a proprietary-feeling workspace model even though the app is Apache-2.0.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:caution
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-008
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["github_access", "agent_provider_keys", "workspace_filesystem"]
-  trust_notes: "Agents open PRs as you and can use your machines: review Inbox/PR output before merging, scope GitHub access, and keep provider keys in Vespin's agent settings."
+  permissions_required:
+    - github_access
+    - agent_provider_keys
+    - workspace_filesystem
+  trust_notes: 'Agents open PRs as you and can use your machines: review Inbox/PR output before merging, scope GitHub access, and keep provider keys in Vespin''s agent settings.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Vespin site describes a unified workspace for teams and agents with Chief of Staff, Managers, Inbox, tasks, automations, memory, and an Apache-2.0 Mac app."
-    source_url: "https://vespin.dev"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Vespin site describes a unified workspace for teams and agents with Chief of Staff, Managers, Inbox, tasks, automations, memory, and an Apache-2.0 Mac app.
+    source_url: https://vespin.dev
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official docs explain agents (Claude Code, Codex, Cursor, Gemini) work on branches in cloud sandboxes or your machines and open PRs, on your plans/keys without Vespin billing model usage."
-    source_url: "https://vespin.dev/docs"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Vespin (vespin.dev) as a Spring 2026 company."
-    source_url: "https://www.ycombinator.com/companies/vespin"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official docs explain agents (Claude Code, Codex, Cursor, Gemini) work on branches in cloud sandboxes or your machines and open PRs, on your plans/keys without Vespin billing model usage.
+    source_url: https://vespin.dev/docs
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Vespin (vespin.dev) as a Spring 2026 company.
+    source_url: https://www.ycombinator.com/companies/vespin
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Vespin site describes a unified workspace for teams and agents with inbox, tasks, automations, and memory."
-    source_url: "https://vespin.dev"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Vespin site describes a unified workspace for teams and agents with inbox, tasks, automations, and memory.
+    source_url: https://vespin.dev
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Vespin documentation describes agents working on branches in cloud sandboxes or local machines and opening PRs."
-    source_url: "https://vespin.dev/docs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official Vespin documentation describes agents working on branches in cloud sandboxes or local machines and opening PRs.
+    source_url: https://vespin.dev/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official ReviewStage/vespin LICENSE file states Apache License Version 2.0 terms."
-    source_url: "https://raw.githubusercontent.com/ReviewStage/vespin/HEAD/LICENSE"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official ReviewStage/vespin LICENSE file states Apache License Version 2.0 terms.
+    source_url: https://raw.githubusercontent.com/ReviewStage/vespin/HEAD/LICENSE
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official ReviewStage/vespin repository contains the Vespin Mac app and workspace tooling."
-    source_url: "https://github.com/ReviewStage/vespin"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official ReviewStage/vespin repository contains the Vespin Mac app and workspace tooling.
+    source_url: https://github.com/ReviewStage/vespin
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official Vespin documentation explains agents use your own plans and keys without Vespin model-usage billing."
-    source_url: "https://vespin.dev/docs"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official Vespin documentation explains agents use your own plans and keys without Vespin model-usage billing.
+    source_url: https://vespin.dev/docs
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official ReviewStage/vespin release v0.62.0 confirms Vespin version 0.62.0."
-    source_url: "https://github.com/ReviewStage/vespin/releases/tag/v0.62.0"
-    source_tier: "tier1_official_primary"
-    version_scope: "0.62.0"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official ReviewStage/vespin release v0.62.0 confirms Vespin version 0.62.0.
+    source_url: https://github.com/ReviewStage/vespin/releases/tag/v0.62.0
+    source_tier: tier1_official_primary
+    version_scope: 0.62.0
+    observed_at: '2026-12-15'
   - id: ev-010
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ReviewStage/vespin). ReviewStage/vespin LICENSE fetched via GitHub MCP is Apache-2.0 (repo found by GitHub search as the inbox-for-coding-ag…'
     source_url: https://github.com/ReviewStage/vespin
@@ -151,11 +183,18 @@ evidence:
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
-  - "Hosted/workspace plan pricing beyond bring-your-own model plans was not pinned here."
+  - Hosted/workspace plan pricing beyond bring-your-own model plans was not pinned here.
 spec:
-  interface: "gui"
-  install_methods: ["macOS app download", "web app", "CLI"]
-  primary_workflows: ["delegate tasks to coding agents", "inbox review of agent questions and PRs", "automations from Slack/terminal/webhooks", "agent memory per area"]
+  interface: gui
+  install_methods:
+    - macOS app download
+    - web app
+    - CLI
+  primary_workflows:
+    - delegate tasks to coding agents
+    - inbox review of agent questions and PRs
+    - automations from Slack/terminal/webhooks
+    - agent memory per area
   config_files: []
   ci_integration: true
   offline_capable: false

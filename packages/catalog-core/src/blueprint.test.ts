@@ -27,10 +27,10 @@ describe("checkVersionStatus", () => {
     expect(next).toBeDefined();
     const v15 = checkVersionStatus(next!, "15.1.0");
     expect(v15.installed_status).toBe("maintenance");
-    expect(v15.latest_stable).toBe("16.4.6");
+    expect(v15.latest_stable).toBe("16.5.1");
     expect(v15.version_snapshot?.applies_to_major).toBe("15");
 
-    const v16 = checkVersionStatus(next!, "16.4.6");
+    const v16 = checkVersionStatus(next!, "16.5.1");
     expect(v16.installed_status).toBe("current");
     expect(v16.upgrade_recommended).toBe(false);
   });

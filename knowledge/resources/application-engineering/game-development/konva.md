@@ -1,97 +1,180 @@
 ---
-schema_version: "2.0.0"
-id: "tech:konva"
-record_revision: 3
-kind: "library"
-name: "Konva"
+schema_version: 2.0.0
+id: tech:konva
+record_revision: 4
+kind: library
+name: Konva
 aliases: []
-summary: "Canvas 2D library with node-based scene graph for interactive graphics."
-primary_category: "application-engineering"
-subcategory: "game-development"
-tags: ["open-source"]
-external_ids: {npm_package: "konva", github_repo: "konvajs/konva"}
+summary: Canvas 2D library with node-based scene graph for interactive graphics.
+primary_category: application-engineering
+subcategory: game-development
+tags:
+  - open-source
+external_ids:
+  npm_package: konva
+  github_repo: konvajs/konva
 links:
-  official_site: "https://konvajs.org/"
-  documentation: "https://konvajs.org/docs/index.html"
-  repository: "https://github.com/konvajs/konva"
+  official_site: https://konvajs.org/
+  documentation: https://konvajs.org/docs/index.html
+  repository: https://github.com/konvajs/konva
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: "MIT", status: "verified", evidence_ids: ["ev-001"]}
-pricing: {model: "open_source_free", summary: "MIT licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT licensed open-source package.
+  status: verified
+  evidence_ids:
+    - ev-001
 platforms: []
 languages: []
 software_status:
   state: active
   replaced_by: null
-  note: "Listed on the npm registry at version 10.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"10.14.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-28"},{"major":"1","status":"eol","released_at":"2016-07-05","snapshot_path":"knowledge/versions/tech-konva/1.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"2","status":"eol","released_at":"2018-03-15","snapshot_path":"knowledge/versions/tech-konva/2.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"3","status":"eol","released_at":"2019-02-25","snapshot_path":"knowledge/versions/tech-konva/3.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"4","status":"eol","released_at":"2019-08-05","snapshot_path":"knowledge/versions/tech-konva/4.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"5","status":"eol","released_at":"2020-04-21","snapshot_path":"knowledge/versions/tech-konva/5.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"6","status":"eol","released_at":"2020-05-08","snapshot_path":"knowledge/versions/tech-konva/6.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"7","status":"eol","released_at":"2020-06-23","snapshot_path":"knowledge/versions/tech-konva/7.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"8","status":"eol","released_at":"2021-05-21","snapshot_path":"knowledge/versions/tech-konva/8.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"9","status":"unknown","released_at":"2023-04-14"},{"major":"10","status":"current","released_at":"2025-09-05"}]}
+  note: Listed on the npm registry at version 10.14.0 (accessed 2026-12-12); maintenance cadence not independently verified.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-15'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: 10.14.0
+  lts: null
+  tracked_majors:
+    - major: '0'
+      status: eol
+      released_at: '2015-01-28'
+    - major: '1'
+      status: eol
+      released_at: '2016-07-05'
+      snapshot_path: knowledge/versions/tech-konva/1.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '2'
+      status: eol
+      released_at: '2018-03-15'
+      snapshot_path: knowledge/versions/tech-konva/2.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '3'
+      status: eol
+      released_at: '2019-02-25'
+      snapshot_path: knowledge/versions/tech-konva/3.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '4'
+      status: eol
+      released_at: '2019-08-05'
+      snapshot_path: knowledge/versions/tech-konva/4.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '5'
+      status: eol
+      released_at: '2020-04-21'
+      snapshot_path: knowledge/versions/tech-konva/5.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '6'
+      status: eol
+      released_at: '2020-05-08'
+      snapshot_path: knowledge/versions/tech-konva/6.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '7'
+      status: eol
+      released_at: '2020-06-23'
+      snapshot_path: knowledge/versions/tech-konva/7.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '8'
+      status: eol
+      released_at: '2021-05-21'
+      snapshot_path: knowledge/versions/tech-konva/8.md
+      migration_url: https://registry.npmjs.org/konva
+    - major: '9'
+      status: unknown
+      released_at: '2023-04-14'
+    - major: '10'
+      status: current
+      released_at: '2025-09-05'
 fit:
   use_when:
-    - statement: "You are working on a npm project and need: Canvas 2D library with node-based scene graph for interactive graphics."
-      evidence_ids: ["ev-002"]
+    - statement: 'You are working on a npm project and need: Canvas 2D library with node-based scene graph for interactive graphics.'
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review."
-      evidence_ids: ["ev-001"]
+    - statement: Your license policy cannot accept MIT terms, or you forbid adopting packages without independent security review.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
-      evidence_ids: ["ev-002"]
+    - statement: High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:react
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:vue
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:svelte
     relation: integrates_with
     status: unknown
-    evidence_ids: ["ev-007"]
-security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+    evidence_ids:
+      - ev-005
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: 'Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.'
 evidence:
-  - {id: "ev-001", claim: "Official konvajs/konva LICENSE at 10.14.0 states MIT license terms.", source_url: "https://github.com/konvajs/konva/blob/10.14.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "10.14.0", observed_at: "2026-12-15"}
-  - {id: "ev-002", claim: "Official konvajs/konva releases page publishes versioned releases and release activity for Konva.", source_url: "https://github.com/konvajs/konva/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
-  - {id: "ev-003", claim: "Official konvajs/konva release 10.14.0 confirms latest stable version 10.14.0.", source_url: "https://github.com/konvajs/konva/releases/tag/10.14.0", source_tier: "tier1_official_primary", version_scope: "10.14.0", observed_at: "2026-12-15"}
-  - id: "ev-004"
-    claim: "Official konvajs/konva repository contains the Konva source code and project documentation."
-    source_url: "https://github.com/konvajs/konva"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official konvajs/konva LICENSE at 10.14.0 states MIT license terms.
+    source_url: https://github.com/konvajs/konva/blob/10.14.0/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: 10.14.0
+    observed_at: '2026-12-15'
+  - id: ev-002
+    claim: Official konvajs/konva releases page publishes versioned releases and release activity for Konva.
+    source_url: https://github.com/konvajs/konva/releases
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-15'
+  - id: ev-003
+    claim: Official konvajs/konva release 10.14.0 confirms latest stable version 10.14.0.
+    source_url: https://github.com/konvajs/konva/releases/tag/10.14.0
+    source_tier: tier1_official_primary
+    version_scope: 10.14.0
+    observed_at: '2026-12-15'
+  - id: ev-004
+    claim: Official konvajs/konva repository contains the Konva source code and project documentation.
+    source_url: https://github.com/konvajs/konva
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
-    source_url: "https://konvajs.org/"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: 'Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular.'
+    source_url: https://konvajs.org/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
-    source_url: "https://konvajs.org/"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
-    source_url: "https://konvajs.org/"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official konvajs/konva releases page lists releases with publication dates used for lifecycle classification of tracked majors."
-    source_url: "https://github.com/konvajs/konva/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "10.x"
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official konvajs/konva releases page lists releases with publication dates used for lifecycle classification of tracked majors.
+    source_url: https://github.com/konvajs/konva/releases
+    source_tier: tier1_official_primary
+    version_scope: 10.x
+    observed_at: '2026-12-15'
 unknowns:
-  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
 spec:
-  package_ecosystem: "npm"
-  package_name: "konva"
-  install_command: "npm install konva"
-  module_formats: ["esm"]
+  package_ecosystem: npm
+  package_name: konva
+  install_command: npm install konva
+  module_formats:
+    - esm
 maintainer:
   name: lavrton
   type: unknown

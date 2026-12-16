@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adobe-commerce"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Adobe Commerce (Magento)"
 aliases: ["Adobe Commerce", "Magento Commerce"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "commerce-platforms"
 tags: ["self-hosted", "fullstack", "payments", "api-first", "managed-saas"]
 maintainer: {name: "Adobe", type: "company", url: "https://business.adobe.com"}
-links: {official_site: "https://business.adobe.com/products/commerce/adobe-commerce.html", documentation: "https://experienceleague.adobe.com/docs/commerce.html", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://business.adobe.com/products/commerce/adobe-commerce.html", documentation: "https://experienceleague.adobe.com/docs/commerce.html", repository: "https://github.com/magento/magento2", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -38,7 +38,7 @@ software_status:
   note: "Adobe Commerce is the paid enterprise edition; the separately licensed Magento Open Source codebase is a different product record scope."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official repository for Adobe Commerce (Magento) maintained by Adobe via magento org: README shows Adobe branding and Magento Open Source; description cites Adobe CLA."
+    source_url: "https://github.com/magento/magento2"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-16"
 unknowns:
   - "Exact latest Adobe Commerce patch version was not verified in this revision; check Adobe Commerce release notes."
   - "Exact licence pricing, edition boundaries, and Adobe-managed cloud terms were not verified in this revision."

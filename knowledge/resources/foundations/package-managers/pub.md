@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pub"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Pub (Dart)"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Ships with the Dart SDK (`dart pub`) and powers Flutter's package resolution too."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-16", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
 fit:
   use_when:
@@ -45,6 +45,8 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The dart-lang/pub repository LICENSE states Pub is distributed under the BSD 3-clause license.", "source_url": "https://github.com/dart-lang/pub/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Dart documentation describes Pub as the package manager for Dart applications and shared packages using pubspec.yaml.", "source_url": "https://dart.dev/tools/pub/cmd/pub-get", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "The repository README on the main branch states 'Pub is the package manager for Dart' and links the pub tool documentation at dart.dev/tools/pub/cmd.", "source_url": "https://github.com/dart-lang/pub/blob/main/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-16"}
+  - {"id": "ev-004", "claim": "The Dart packages documentation describes using the pub package manager to get packages from pub.dev, the local filesystem, or Git repositories, with pubspec.yaml and dart pub get.", "source_url": "https://dart.dev/tools/pub/packages", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-16"}
 unknowns:
   - "The exact latest stable Pub release tracks Dart SDK releases; no independent latest_stable is recorded — check Dart SDK releases before pinning."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:airtable-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Airtable MCP Server
 aliases: []
@@ -17,11 +17,12 @@ maintainer:
   name: Airtable
   type: company
   url: https://www.airtable.com
-external_ids: {}
+external_ids:
+  github_repo: Airtable/airtable-mcp-cli
 links:
   official_site: https://airtable.com/developers/agents/mcp/getting-started
   documentation: https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server
-  repository: null
+  repository: https://github.com/Airtable/airtable-mcp-cli
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,7 +57,7 @@ software_status:
   note: Official Airtable-hosted MCP server; MCP permissions mirror the connected user's Airtable permission level.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -135,6 +136,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP CLI repository for Airtable MCP Server maintained by Airtable: repo description calls it the official Airtable CLI and README says it discovers commands from the Airtable MCP server."
+  source_url: https://github.com/Airtable/airtable-mcp-cli
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact remote endpoint URL and per-client connection steps were not pinned during this verification.
 - The full tool list, rate limits, and batch limits per plan were not pinned here.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:databricks-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Databricks MCP Server
 aliases: []
@@ -13,11 +13,12 @@ maintainer:
   name: Databricks
   type: company
   url: https://www.databricks.com
-external_ids: {}
+external_ids:
+  github_repo: databrickslabs/mcp
 links:
   official_site: https://www.databricks.com
   documentation: https://docs.databricks.com/aws/en/agents/mcp-tools/
-  repository: null
+  repository: https://github.com/databrickslabs/mcp
   changelog: null
   pricing: null
   security_advisories: null
@@ -41,7 +42,7 @@ software_status:
   note: "Databricks Managed MCP servers entered Public Preview in January 2026 per Databricks release notes; exact workspace endpoints and tools were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -100,6 +101,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official MCP repository for Databricks MCP Server maintained by Databricks Labs: README is titled Databricks MCP servers and covers Databricks managed MCP servers."
+  source_url: https://github.com/databrickslabs/mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list, exact workspace endpoints, and per-tool mutation behaviour were not pinned beyond official documentation references.

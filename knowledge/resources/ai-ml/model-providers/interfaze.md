@@ -1,161 +1,163 @@
 ---
-schema_version: "2.0.0"
-id: "tech:interfaze"
-record_revision: 2
-kind: "cloud_service"
-name: "Interfaze"
-aliases: ["Interfaze 1", "Interfaze 1.1 Lite"]
-summary: "Multimodal model API (Interfaze 1 and open-weight 1.1 Lite) for deterministic OCR, structured extraction, audio, and document tasks with typed, verifiable output."
-primary_category: "ai-ml"
-subcategory: "model-providers"
-tags: ["managed-saas", "api-first", "llm-api", "llm-sdk", "open-weights", "y-combinator"]
+schema_version: 2.0.0
+id: tech:interfaze
+record_revision: 3
+kind: cloud_service
+name: Interfaze
+aliases:
+  - Interfaze 1
+  - Interfaze 1.1 Lite
+summary: Multimodal model API (Interfaze 1 and open-weight 1.1 Lite) for deterministic OCR, structured extraction, audio, and document tasks with typed, verifiable output.
+primary_category: ai-ml
+subcategory: model-providers
+tags:
+  - managed-saas
+  - api-first
+  - llm-api
+  - llm-sdk
+  - open-weights
+  - y-combinator
 maintainer:
-  name: "Interfaze"
-  type: "company"
-  url: "https://interfaze.ai"
+  name: Interfaze
+  type: company
+  url: https://interfaze.ai
 links:
-  official_site: "https://interfaze.ai"
-  documentation: "https://interfaze.ai/docs"
+  official_site: https://interfaze.ai
+  documentation: https://interfaze.ai/docs
   repository: null
   changelog: null
-  pricing: "https://interfaze.ai/pricing"
+  pricing: https://interfaze.ai/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Token-based, no minimums or seat fees: Interfaze 1 is $1.50/MTok input and $3.50/MTok output; 1.1 Lite is $0.85/$1.50 per MTok."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: 'Token-based, no minimums or seat fees: Interfaze 1 is $1.50/MTok input and $3.50/MTok output; 1.1 Lite is $0.85/$1.50 per MTok.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
     - name: Enterprise
       price_usd_month: null
       summary: Custom plans for teams running at scale or with compliance requirements; volume discounts, unlimited rate limiting, SLAs available, self-hosted/VPC deployment available, and priority 24×7×365 support.
-platforms: ["cloud", "browser", "linux"]
-languages: ["TypeScript", "Python"]
+platforms:
+  - cloud
+  - browser
+  - linux
+languages:
+  - TypeScript
+  - Python
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted model API plus optional dedicated/VPC deployments; 1.1 Lite weights are open weight and self-hostable on one 80 GB GPU."
+  note: Hosted model API plus optional dedicated/VPC deployments; 1.1 Lite weights are open weight and self-hostable on one 80 GB GPU.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You need OCR, structured field extraction, transcription, or classification with confidence scores and bounding boxes in one call."
-      evidence_ids: ["ev-001", "ev-002"]
-    - statement: "You want an OpenAI-compatible API usable from the OpenAI SDK, Vercel AI SDK, or LangChain unchanged."
-      evidence_ids: ["ev-001"]
+    - statement: You need OCR, structured field extraction, transcription, or classification with confidence scores and bounding boxes in one call.
+      evidence_ids:
+        - ev-001
+        - ev-002
+    - statement: You want an OpenAI-compatible API usable from the OpenAI SDK, Vercel AI SDK, or LangChain unchanged.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "You need a general chat/reasoning model rather than deterministic document and media extraction tasks."
-      evidence_ids: ["ev-001"]
-    - statement: "You cannot send documents/media to a hosted API and no VPC/self-hosted deployment is budgeted."
-      evidence_ids: ["ev-002"]
+    - statement: You need a general chat/reasoning model rather than deterministic document and media extraction tasks.
+      evidence_ids:
+        - ev-001
+    - statement: You cannot send documents/media to a hosted API and no VPC/self-hosted deployment is budgeted.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Verifiable typed output and included sandbox/browser/caching, traded against per-token pricing and provider-specific task semantics."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Verifiable typed output and included sandbox/browser/caching, traded against per-token pricing and provider-specific task semantics.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:posthog
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:supabase
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:unsloth
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:archil
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:assistant-ui
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["api_key", "outbound_network"]
-  trust_notes: "Request logging is on by default: enable zero data retention (x-interfaze-zdr header) per request for sensitive documents, and prefer dedicated/VPC deployment where required."
+  permissions_required:
+    - api_key
+    - outbound_network
+  trust_notes: 'Request logging is on by default: enable zero data retention (x-interfaze-zdr header) per request for sensitive documents, and prefer dedicated/VPC deployment where required.'
 evidence:
-  - id: "ev-001"
-    claim: "Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes."
-    source_url: "https://interfaze.ai"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes.
+    source_url: https://interfaze.ai
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50."
-    source_url: "https://interfaze.ai/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: 'Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50.'
+    source_url: https://interfaze.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company."
-    source_url: "https://www.ycombinator.com/companies/interfaze"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company.
+    source_url: https://www.ycombinator.com/companies/interfaze
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes."
-    source_url: "https://interfaze.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50."
-    source_url: "https://interfaze.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company."
-    source_url: "https://www.ycombinator.com/companies/interfaze"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes."
-    source_url: "https://interfaze.ai"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50."
-    source_url: "https://interfaze.ai/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company."
-    source_url: "https://www.ycombinator.com/companies/interfaze"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-12'
 unknowns:
-  - "Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting."
+  - Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["REST", "OpenAI-compatible API", "official SDKs"]
-  auth_methods: ["api_key"]
-  regions_summary: "Global availability on the hosted API; region lock is listed for dedicated deployments."
-  compliance_certifications: ["SOC 2", "HIPAA"]
+  api_styles:
+    - REST
+    - OpenAI-compatible API
+    - official SDKs
+  auth_methods:
+    - api_key
+  regions_summary: Global availability on the hosted API; region lock is listed for dedicated deployments.
+  compliance_certifications:
+    - SOC 2
+    - HIPAA
   sla_uptime: null
   free_tier_limits: null
-  data_portability: "Structured outputs return via API; prompts/responses are dashboard-logged unless zero data retention is enabled."
+  data_portability: Structured outputs return via API; prompts/responses are dashboard-logged unless zero data retention is enabled.
 ---
 
 # Interfaze

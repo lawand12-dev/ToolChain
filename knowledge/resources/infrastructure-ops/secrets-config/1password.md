@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:1password"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "1Password (Secrets Automation)"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://1password.com"
   documentation: "https://developer.1password.com/docs/"
-  repository: null
+  repository: "https://github.com/1Password/connect"
   changelog: null
   pricing: "https://1password.com/pricing"
   security_advisories: null
@@ -52,7 +52,7 @@ software_status:
   note: "Hosted service rolls continuously; CLI/SDK/Connect components release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -128,6 +128,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Connect repository for 1Password (Secrets Automation) maintained by 1Password: description is Access your 1Password secrets using a 1Password Connect Server; README links developer docs."
+    source_url: "https://github.com/1Password/connect"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-16"
 unknowns:
   - "Exact current Secrets Automation plan/pricing, vault limits, and regional/residency options are not pinned here; check official 1Password pricing/docs before standardising pipelines on it."
 spec:

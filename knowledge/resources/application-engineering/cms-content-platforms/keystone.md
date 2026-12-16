@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:keystone"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "KeystoneJS"
 aliases: ["Keystone"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-16"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "KeystoneJS is distributed under the MIT License in the keystonejs/keystone repository on GitHub.", source_url: "https://github.com/keystonejs/keystone", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Keystone documentation covers creating an app, lists and fields, Prisma databases, the admin UI, and GraphQL APIs.", source_url: "https://keystonejs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "The repository README banner presents Keystone as 'The superpowered CMS for developers' and links the @keystone-6/core npm package.", source_url: "https://github.com/keystonejs/keystone/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
+  - {id: "ev-004", claim: "The repository LICENSE file is the MIT License, copyright 2024 Thinkmill Labs Pty Ltd.", source_url: "https://github.com/keystonejs/keystone/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-16"}
 unknowns:
   - "Exact latest stable Keystone patch version was not verified in this revision; check the official Keystone releases."
   - "Per-provider Prisma limitations for PostgreSQL, MySQL, and SQLite were not pinned in this revision."

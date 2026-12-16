@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:turbopack"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: Turbopack
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Developed inside the vercel/next.js monorepo; enabled per-project in Next.js.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-16', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
 fit:
   use_when:
@@ -44,6 +44,8 @@ security: {execution_model: local_code, osv_ecosystem: npm, openssf_scorecard: n
 evidence:
   - {id: ev-001, claim: 'Turbopack is developed in the vercel/next.js monorepo, whose LICENSE states the project is distributed under the MIT License.', source_url: 'https://github.com/vercel/next.js/blob/main/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Next.js documentation describes Turbopack as an incremental bundler written in Rust, optimised for Next.js development and production builds.', source_url: 'https://nextjs.org/docs/app/api-reference/turbopack', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {id: ev-003, claim: 'The Turbopack crate README in vercel/next.js (canary branch) is headed "Turbopack" and carries a "MADE BY Vercel" badge.', source_url: 'https://github.com/vercel/next.js/blob/canary/turbopack/crates/turbopack/README.md', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-16'}
+  - {id: ev-004, claim: 'The turbopack crate directory listing in vercel/next.js shows Cargo.toml, README.md, an examples directory, and a src directory.', source_url: 'https://github.com/vercel/next.js/tree/canary/turbopack/crates/turbopack', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-16'}
 unknowns:
   - Turbopack is developed inside the Next.js monorepo, so its repository link is null; the exact latest stable minor was not recorded.
 spec:

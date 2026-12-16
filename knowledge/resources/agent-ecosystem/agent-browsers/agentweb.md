@@ -1,154 +1,174 @@
 ---
-schema_version: "2.0.0"
-id: "tech:agentweb"
-record_revision: 2
-kind: "cloud_service"
-name: "AgentWeb"
+schema_version: 2.0.0
+id: tech:agentweb
+record_revision: 3
+kind: cloud_service
+name: AgentWeb
 aliases: []
-summary: "Web action index for AI agents: real websites indexed as callable, verified actions (find/run/execute over MCP or REST) with maintained Action Maps and proof/receipts per step \u2014 execution without general browsing."
-primary_category: "agent-ecosystem"
-subcategory: "agent-browsers"
-tags: ["managed-saas", "browser-automation", "mcp", "api-first", "y-combinator"]
+summary: 'Web action index for AI agents: real websites indexed as callable, verified actions (find/run/execute over MCP or REST) with maintained Action Maps and proof/receipts per step — execution without general browsing.'
+primary_category: agent-ecosystem
+subcategory: agent-browsers
+tags:
+  - managed-saas
+  - browser-automation
+  - mcp
+  - api-first
+  - y-combinator
 maintainer:
-  name: "AgentWeb (Agent Web Labs, Inc.)"
-  type: "company"
-  url: "https://www.agentweb.us"
+  name: AgentWeb (Agent Web Labs, Inc.)
+  type: company
+  url: https://www.agentweb.us
 links:
-  official_site: "https://www.agentweb.us"
-  documentation: "https://docs.agentweb.us/quickstart"
-  repository: "https://github.com/AgentWeb-Labs/agentweb-mcp"
+  official_site: https://www.agentweb.us
+  documentation: https://docs.agentweb.us/quickstart
+  repository: https://github.com/AgentWeb-Labs/agentweb-mcp
   changelog: null
-  pricing: "https://agentweb.us/pricing"
+  pricing: https://agentweb.us/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "usage_based"
-  summary: "Custom scoped pricing with one shared workspace balance: 1 credit per completed action (reads free up to 20/hr/account), failed actions refunded, no published per-action/monthly price; signing up is free."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: usage_based
+  summary: 'Custom scoped pricing with one shared workspace balance: 1 credit per completed action (reads free up to 20/hr/account), failed actions refunded, no published per-action/monthly price; signing up is free.'
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
     - name: Custom pricing
       price_usd_month: null
       summary: Custom plan scoped to workload, volume and terms; no fixed monthly or per-action price is published. May include a performance SLA, custom action maps, advanced usage insights, dedicated support and migration.
-platforms: ["cloud"]
+platforms:
+  - cloud
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
   note: null
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "Your agent must complete supported website tasks (order/book/search/submit) reliably with verified receipts, via MCP (`find_actions`/`run`/`execute`) or REST, instead of brittle browsing."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Your agent must complete supported website tasks (order/book/search/submit) reliably with verified receipts, via MCP (`find_actions`/`run`/`execute`) or REST, instead of brittle browsing.
+      evidence_ids:
+        - ev-001
+        - ev-002
   avoid_when:
-    - statement: "The target site/action is not in AgentWeb's mapped index (a mapped domain does not mean every workflow exists), or a first-party API already covers the workflow, or you need a general browser."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: The target site/action is not in AgentWeb's mapped index (a mapped domain does not mean every workflow exists), or a first-party API already covers the workflow, or you need a general browser.
+      evidence_ids:
+        - ev-001
+        - ev-002
   tradeoffs:
-    - statement: "Maintained, verified web actions traded against custom unpublished pricing and coverage limited to indexed sites/actions."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Maintained, verified web actions traded against custom unpublished pricing and coverage limited to indexed sites/actions.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
   - target_id: tech:agent-relay
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-004
   - target_id: tech:agentmail
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:antinuous
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:codag
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-003
 security:
-  execution_model: "remote_api"
+  execution_model: remote_api
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["outbound_https"]
+  permissions_required:
+    - outbound_https
   trust_notes: null
 evidence:
-  - id: "ev-001"
-    claim: "Official site/docs: AgentWeb is the action index for the web \u2014 callable verified actions via maintained Action Maps, MCP and API, with proof per step; not a general browser."
-    source_url: "https://www.agentweb.us"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: 'Official site/docs: AgentWeb is the action index for the web — callable verified actions via maintained Action Maps, MCP and API, with proof per step; not a general browser.'
+    source_url: https://www.agentweb.us
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing: custom expired-scoped pricing, 1 credit per completed action, reads free to 20/hr, failed actions never billed, no published per-action price."
-    source_url: "https://agentweb.us/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: 'Official pricing: custom expired-scoped pricing, 1 credit per completed action, reads free to 20/hr, failed actions never billed, no published per-action price.'
+    source_url: https://agentweb.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official Y Combinator directory page lists AgentWeb in the Winter 2027 batch."
-    source_url: "https://www.ycombinator.com/companies/agentweb"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official Y Combinator directory page lists AgentWeb in the Winter 2027 batch.
+    source_url: https://www.ycombinator.com/companies/agentweb
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official AgentWeb site describes AgentWeb as the action index for the web, with callable verified actions via MCP and API."
-    source_url: "https://www.agentweb.us"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official AgentWeb site describes AgentWeb as the action index for the web, with callable verified actions via MCP and API.
+    source_url: https://www.agentweb.us
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official AgentWeb documentation describes connecting MCP and API clients to verified website actions with proof per step."
-    source_url: "https://docs.agentweb.us/quickstart"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official AgentWeb documentation describes connecting MCP and API clients to verified website actions with proof per step.
+    source_url: https://docs.agentweb.us/quickstart
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official AgentWeb pricing describes custom pricing with one credit per completed action and failed actions never billed."
-    source_url: "https://agentweb.us/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official AgentWeb pricing describes custom pricing with one credit per completed action and failed actions never billed.
+    source_url: https://agentweb.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official Y Combinator directory page lists AgentWeb in the Winter 2027 batch."
-    source_url: "https://www.ycombinator.com/companies/agentweb"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official AgentWeb pricing states reads are free up to 20 per hour and no published per-action price is listed.
+    source_url: https://agentweb.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official AgentWeb pricing states reads are free up to 20 per hour and no published per-action price is listed."
-    source_url: "https://agentweb.us/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-009
+    claim: Official AgentWeb pricing page describes custom scoped pricing with failed actions never billed.
+    source_url: https://www.agentweb.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official AgentWeb pricing page describes custom scoped pricing with failed actions never billed."
-    source_url: "https://www.agentweb.us/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Dollar price per credit/action is custom and unpublished on fetched pages."
-  - "Proprietary service license terms were not pinned here."
+  - Dollar price per credit/action is custom and unpublished on fetched pages.
+  - Proprietary service license terms were not pinned here.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: false
-  api_styles: ["MCP", "REST API"]
-  auth_methods: ["api_key", "oauth2"]
+  api_styles:
+    - MCP
+    - REST API
+  auth_methods:
+    - api_key
+    - oauth2
   regions_summary: null
   compliance_certifications: []
   sla_uptime: null
-  free_tier_limits: "Account creation free; credits bought in dashboard as workspace balance"
-  data_portability: "Only verifiably completed actions billed; receipts per session in dashboard/Usage tab"
+  free_tier_limits: Account creation free; credits bought in dashboard as workspace balance
+  data_portability: Only verifiably completed actions billed; receipts per session in dashboard/Usage tab
 ---
 
 # AgentWeb

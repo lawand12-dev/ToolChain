@@ -1,166 +1,171 @@
 ---
-schema_version: "2.0.0"
-id: "tech:openhack"
-record_revision: 2
-kind: "cloud_service"
-name: "OpenHack"
+schema_version: 2.0.0
+id: tech:openhack
+record_revision: 3
+kind: cloud_service
+name: OpenHack
 aliases: []
-summary: "AI security engineer platform that scans codebases with AI, manages and autofixes vulnerabilities, reviews PRs for security, and reports secret/supply-chain risk."
-primary_category: "quality-security"
-subcategory: "appsec-scanning"
-tags: ["managed-saas", "free-tier", "security", "sast", "vulnerability-scanning", "code-review", "y-combinator"]
+summary: AI security engineer platform that scans codebases with AI, manages and autofixes vulnerabilities, reviews PRs for security, and reports secret/supply-chain risk.
+primary_category: quality-security
+subcategory: appsec-scanning
+tags:
+  - managed-saas
+  - free-tier
+  - security
+  - sast
+  - vulnerability-scanning
+  - code-review
+  - y-combinator
 maintainer:
-  name: "OpenHack"
-  type: "company"
-  url: "https://openhack.com"
+  name: OpenHack
+  type: company
+  url: https://openhack.com
 links:
-  official_site: "https://openhack.com"
-  documentation: "https://openhack.com/docs"
-  repository: "https://github.com/openhackai/openhack"
+  official_site: https://openhack.com
+  documentation: https://openhack.com/docs
+  repository: https://github.com/openhackai/openhack
   changelog: null
-  pricing: "https://openhack.com/pricing"
+  pricing: https://openhack.com/pricing
   security_advisories: null
 license:
   spdx: Proprietary
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  status: unknown
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "freemium"
-  summary: "Free pay-as-you-go tier with usage beyond included allowances; Enterprise is custom with pooled AI credits at custom allowances/rates."
-  status: "verified"
-  evidence_ids: ["ev-002"]
+  model: freemium
+  summary: Free pay-as-you-go tier with usage beyond included allowances; Enterprise is custom with pooled AI credits at custom allowances/rates.
+  status: verified
+  evidence_ids:
+    - ev-002
   tiers:
-    - name: "Free (Pay as you go)"
+    - name: Free (Pay as you go)
       price_usd_month: 0
-      summary: "$0; 1 project, 5 free PR security reviews/month, 1 free full scan (one-time), basic SCA, OpenHack CLI access."
-    - name: "Enterprise"
+      summary: $0; 1 project, 5 free PR security reviews/month, 1 free full scan (one-time), basic SCA, OpenHack CLI access.
+    - name: Enterprise
       price_usd_month: null
-      summary: "Custom pricing; unlimited repos/projects/read-only users, AI codebase scanning (Mythos), vuln management/autofix, SSO/SAML, audit logs, BYO infra/key, custom SLA."
-platforms: ["cloud", "linux", "macos", "windows"]
+      summary: Custom pricing; unlimited repos/projects/read-only users, AI codebase scanning (Mythos), vuln management/autofix, SSO/SAML, audit logs, BYO infra/key, custom SLA.
+platforms:
+  - cloud
+  - linux
+  - macos
+  - windows
 languages: []
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Hosted platform plus CLI; pricing page displays SOC2/HIPAA/GDPR compliance report badges via its trust site."
+  note: Hosted platform plus CLI; pricing page displays SOC2/HIPAA/GDPR compliance report badges via its trust site.
 verification:
-  status: "partially_verified"
-  last_verified_at: "2026-12-15"
+  status: partially_verified
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "unversioned"
+  scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
+  tracked_majors:
+    - major: '0'
+      status: current
+      released_at: null
 fit:
   use_when:
-    - statement: "You ship fast and want AI codebase scanning, vulnerability management with autofix PRs, and security review on pull requests without hiring a large AppSec team."
-      evidence_ids: ["ev-001"]
-    - statement: "You need secret scanning (including git history), SBOM export, malicious-dependency detection, and compliance reports (SOC2/HIPAA/GDPR) in one platform."
-      evidence_ids: ["ev-001"]
+    - statement: You ship fast and want AI codebase scanning, vulnerability management with autofix PRs, and security review on pull requests without hiring a large AppSec team.
+      evidence_ids:
+        - ev-001
+    - statement: You need secret scanning (including git history), SBOM export, malicious-dependency detection, and compliance reports (SOC2/HIPAA/GDPR) in one platform.
+      evidence_ids:
+        - ev-001
   avoid_when:
-    - statement: "Code cannot leave your VPC even for scanning and the Enterprise BYO-infrastructure option does not fit — self-host SAST/SCA tooling instead."
-      evidence_ids: ["ev-001"]
-    - statement: "You only need dependency CVE alerts on a package manager, with no codebase scanning, PR review, or autofix workflow."
-      evidence_ids: ["ev-001"]
+    - statement: Code cannot leave your VPC even for scanning and the Enterprise BYO-infrastructure option does not fit — self-host SAST/SCA tooling instead.
+      evidence_ids:
+        - ev-001
+    - statement: You only need dependency CVE alerts on a package manager, with no codebase scanning, PR review, or autofix workflow.
+      evidence_ids:
+        - ev-001
   tradeoffs:
-    - statement: "Always-on AI scanning plus autofix and PR reviews in one platform, traded against custom Enterprise pricing/pooled AI-credit rates and sending code context to a vendor platform (mitigated by BYO options)."
-      evidence_ids: ["ev-002"]
+    - statement: Always-on AI scanning plus autofix and PR reviews in one platform, traded against custom Enterprise pricing/pooled AI-credit rates and sending code context to a vendor platform (mitigated by BYO options).
+      evidence_ids:
+        - ev-002
 relationships:
   - target_id: tech:greptile
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-004"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:caution
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-002
   - target_id: tech:cubic
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-003
   - target_id: tech:ellipsis
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-001
   - target_id: tech:gitcafe
     relation: works_with
     status: unknown
-    evidence_ids: ["ev-008"]
+    evidence_ids:
+      - ev-002
 security:
-  execution_model: "mixed"
+  execution_model: mixed
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["repository_access", "outbound_https"]
-  trust_notes: "Codebase scanning sends repository context to the platform (Enterprise allows bring-your-own infrastructure/key and custom data residency): start with the free tier on a non-sensitive repo, review autofix PRs like any other change, and confirm retention terms before enterprise rollout."
+  permissions_required:
+    - repository_access
+    - outbound_https
+  trust_notes: 'Codebase scanning sends repository context to the platform (Enterprise allows bring-your-own infrastructure/key and custom data residency): start with the free tier on a non-sensitive repo, review autofix PRs like any other change, and confirm retention terms before enterprise rollout.'
 evidence:
-  - id: "ev-001"
-    claim: "Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
+  - id: ev-001
+    claim: Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer.
+    source_url: https://openhack.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-002"
-    claim: "Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-002
+    claim: Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits.
+    source_url: https://openhack.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-003"
-    claim: "Official YC page lists OpenHack (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/openhack"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-003
+    claim: Official YC page lists OpenHack (per triage verification, 2026-12-12).
+    source_url: https://www.ycombinator.com/companies/openhack
+    source_tier: tier4_community_unverified
     version_scope: null
-    observed_at: "2026-12-12"
-  - id: "ev-004"
-    claim: "Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-12'
+  - id: ev-009
+    claim: Official openhackai/OpenHack repository presents OpenHack as an open-source agentic security scanner for source code.
+    source_url: https://github.com/openhackai/openhack
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official YC page lists OpenHack (per triage verification, 2026-12-12)."
-    source_url: "https://www.ycombinator.com/companies/openhack"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits."
-    source_url: "https://openhack.com/pricing"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-009"
-    claim: "Official openhackai/OpenHack repository presents OpenHack as an open-source agentic security scanner for source code."
-    source_url: "https://github.com/openhackai/openhack"
-    source_tier: "tier1_official_primary"
-    version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Enterprise/workload rates beyond the free allowances are custom and were not pinned here; obtain a quote for scan/PR-review volume."
-  - "Exact model-routing and data-retention behavior for AI scanning was not pinned here; check official docs/privacy terms before connecting production repositories."
-  - "Hosted service license identifier recorded as unknown per record policy."
+  - Enterprise/workload rates beyond the free allowances are custom and were not pinned here; obtain a quote for scan/PR-review volume.
+  - Exact model-routing and data-retention behavior for AI scanning was not pinned here; check official docs/privacy terms before connecting production repositories.
+  - Hosted service license identifier recorded as unknown per record policy.
 spec:
-  service_model: "saas_api"
+  service_model: saas_api
   self_hostable: true
-  api_styles: ["web platform", "CLI", "GitHub/Slack/Linear integrations"]
-  auth_methods: ["account_login", "sso", "saml"]
-  regions_summary: "Enterprise offers custom data residency (per pricing page)"
-  compliance_certifications: ["SOC2, HIPAA, GDPR compliance reports (Enterprise, per comparison table)"]
-  sla_uptime: "Enterprise offers custom SLA with priority phone/email support"
-  free_tier_limits: "Free: 1 project, 5 free PR reviews/month, 1 free one-time full scan, basic SCA (per pricing page)."
-  data_portability: "Findings export as SBOM/reports and fixes land as PRs in your repos; project context, AI-credit pools, and history are OpenHack-managed."
+  api_styles:
+    - web platform
+    - CLI
+    - GitHub/Slack/Linear integrations
+  auth_methods:
+    - account_login
+    - sso
+    - saml
+  regions_summary: Enterprise offers custom data residency (per pricing page)
+  compliance_certifications:
+    - SOC2, HIPAA, GDPR compliance reports (Enterprise, per comparison table)
+  sla_uptime: Enterprise offers custom SLA with priority phone/email support
+  free_tier_limits: 'Free: 1 project, 5 free PR reviews/month, 1 free one-time full scan, basic SCA (per pricing page).'
+  data_portability: Findings export as SBOM/reports and fixes land as PRs in your repos; project context, AI-credit pools, and history are OpenHack-managed.
 ---
 
 # OpenHack

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:supabase
-record_revision: 4
+record_revision: 5
 kind: cloud_service
 name: Supabase
 aliases:
@@ -25,7 +25,7 @@ maintainer:
   url: https://supabase.com
 external_ids:
   context7_id: /supabase/supabase
-  npm_package: "@supabase/supabase-js"
+  npm_package: '@supabase/supabase-js'
   purl: pkg:npm/%40supabase/supabase-js
   github_repo: supabase/supabase
 links:
@@ -86,7 +86,10 @@ verification:
 versions:
   scheme: semver
   latest_stable: 2.x
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-10-11"}]
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: '2022-10-11'
   lts: null
 fit:
   use_when:
@@ -170,21 +173,15 @@ evidence:
     version_scope: null
     observed_at: '2026-12-11'
   - id: ev-006
-    claim: "Official Supabase JS client release v2.0.0 published 2022-10-11; v2.120.0 marked Latest 2026-11-30, confirming tracked major 2."
-    source_url: https://github.com/supabase/supabase-js/releases/tag/v2.0.0
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-13'
-  - id: ev-007
-    claim: "Official Supabase JS client release v2.0.0 published 2022-10-11; v2.120.0 marked Latest 2026-11-30, confirming tracked major 2."
+    claim: Official Supabase JS client release v2.0.0 published 2022-10-11; v2.120.0 marked Latest 2026-11-30, confirming tracked major 2.
     source_url: https://github.com/supabase/supabase-js/releases/tag/v2.0.0
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-13'
   - id: ev-008
-    claim: "Official Y Combinator directory page lists this company in the Summer 2020 batch (Active)."
+    claim: Official Y Combinator directory page lists this company in the Summer 2020 batch (Active).
     source_url: https://www.ycombinator.com/companies/supabase
-    source_tier: tier1_official_primary
+    source_tier: tier4_community_unverified
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

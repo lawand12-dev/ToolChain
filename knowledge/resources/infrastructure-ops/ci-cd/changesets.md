@@ -1,49 +1,63 @@
 ---
-schema_version: "2.0.0"
-id: "tech:changesets"
-record_revision: 2
-kind: "library"
-name: "Changesets"
+schema_version: 2.0.0
+id: tech:changesets
+record_revision: 3
+kind: library
+name: Changesets
 aliases: []
-summary: "Node.js changelog and version-management toolkit for monorepos that turns changeset markdown files into version bumps, changelogs, and publish PRs."
-primary_category: "infrastructure-ops"
-subcategory: "ci-cd"
-tags: ["open-source", "javascript", "nodejs", "git", "ci-cd", "monorepo"]
+summary: Node.js changelog and version-management toolkit for monorepos that turns changeset markdown files into version bumps, changelogs, and publish PRs.
+primary_category: infrastructure-ops
+subcategory: ci-cd
+tags:
+  - open-source
+  - javascript
+  - nodejs
+  - git
+  - ci-cd
+  - monorepo
 maintainer:
-  name: "Changesets contributors"
-  type: "community"
-  url: "https://github.com/changesets/changesets"
+  name: Changesets contributors
+  type: community
+  url: https://github.com/changesets/changesets
 external_ids:
-  github_repo: "changesets/changesets"
+  github_repo: changesets/changesets
 links:
   official_site: null
-  documentation: "https://github.com/changesets/changesets/tree/main/packages/cli"
-  repository: "https://github.com/changesets/changesets"
-  changelog: "https://github.com/changesets/changesets/releases"
+  documentation: https://github.com/changesets/changesets/tree/main/packages/cli
+  repository: https://github.com/changesets/changesets
+  changelog: https://github.com/changesets/changesets/releases
   pricing: null
-  security_advisories: "https://github.com/changesets/changesets/security/advisories"
+  security_advisories: https://github.com/changesets/changesets/security/advisories
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-001"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
 pricing:
-  model: "open_source_free"
-  summary: "MIT-licensed open-source CLI/library published on npm; no licence fees."
-  status: "verified"
-  evidence_ids: ["ev-001", "ev-002"]
-platforms: ["linux", "macos", "windows"]
-languages: ["JavaScript", "TypeScript"]
+  model: open_source_free
+  summary: MIT-licensed open-source CLI/library published on npm; no licence fees.
+  status: verified
+  evidence_ids:
+    - ev-001
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - JavaScript
+  - TypeScript
 software_status:
-  state: "active"
+  state: active
   replaced_by: null
-  note: "Changesets targets npm workspaces (and compatible JS monorepos); versioning logic is driven by committed .changeset/*.md files."
+  note: Changesets targets npm workspaces (and compatible JS monorepos); versioning logic is driven by committed .changeset/*.md files.
 verification:
-  status: "verified"
+  status: verified
   last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
-  scheme: "semver"
-  latest_stable: "3.2.0"
+  scheme: semver
+  latest_stable: 3.2.0
   lts: null
   tracked_majors:
     - major: '0'
@@ -52,8 +66,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-05-06'
-      snapshot_path: "knowledge/versions/tech-changesets/1.md"
-      migration_url: "https://registry.npmjs.org/%40changesets%2Fcli"
+      snapshot_path: knowledge/versions/tech-changesets/1.md
+      migration_url: https://registry.npmjs.org/%40changesets%2Fcli
     - major: '2'
       status: unknown
       released_at: '2019-09-13'
@@ -62,97 +76,109 @@ versions:
       released_at: '2026-08-11'
 fit:
   use_when:
-    - statement: "You maintain a JS/TS monorepo of published packages and want changesets in PRs to drive semver bumps, changelogs, and automated publish PRs."
-      evidence_ids: ["ev-002"]
+    - statement: You maintain a JS/TS monorepo of published packages and want changesets in PRs to drive semver bumps, changelogs, and automated publish PRs.
+      evidence_ids:
+        - ev-002
   avoid_when:
-    - statement: "You release a single application image/branch (no package versioning), or your stack is not an npm-workspace monorepo."
-      evidence_ids: ["ev-002"]
+    - statement: You release a single application image/branch (no package versioning), or your stack is not an npm-workspace monorepo.
+      evidence_ids:
+        - ev-002
   tradeoffs:
-    - statement: "Human-reviewed version intent captured in PRs, traded against adding a changeset step to every PR and release-workflow maintenance."
-      evidence_ids: ["ev-001", "ev-002"]
+    - statement: Human-reviewed version intent captured in PRs, traded against adding a changeset step to every PR and release-workflow maintenance.
+      evidence_ids:
+        - ev-001
+        - ev-002
 relationships:
-  - target_id: "tech:github-actions"
-    relation: "works_with"
+  - target_id: tech:github-actions
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: "The Changesets GitHub Action opens version/publish pull requests from merged changesets."
-    status: "verified"
-    evidence_ids: ["ev-002"]
+    conditions: The Changesets GitHub Action opens version/publish pull requests from merged changesets.
+    status: verified
+    evidence_ids:
+      - ev-002
   - target_id: tech:cac
     relation: requires
     status: unknown
-    evidence_ids: ["ev-005"]
+    evidence_ids:
+      - ev-005
   - target_id: tech:import-meta-resolve
     relation: requires
     status: unknown
-    evidence_ids: ["ev-006"]
+    evidence_ids:
+      - ev-006
   - target_id: tech:semver
     relation: requires
     status: unknown
-    evidence_ids: ["ev-007"]
+    evidence_ids:
+      - ev-007
 security:
-  execution_model: "local_code"
+  execution_model: local_code
   osv_ecosystem: null
   openssf_scorecard: null
-  permissions_required: ["git_repository_access", "npm_registry_credentials"]
-  trust_notes: "Release automation holds npm publish rights: use provenance/OIDC where supported, protect the main branch, and review auto-generated version PRs before merging."
+  permissions_required:
+    - git_repository_access
+    - npm_registry_credentials
+  trust_notes: 'Release automation holds npm publish rights: use provenance/OIDC where supported, protect the main branch, and review auto-generated version PRs before merging.'
 evidence:
-  - id: "ev-001"
-    claim: "The changesets/changesets repository publishes Changesets under the MIT license on GitHub."
-    source_url: "https://github.com/changesets/changesets"
-    source_tier: "tier1_official_primary"
-    version_scope: "all"
-    observed_at: "2026-12-11"
-  - id: "ev-002"
-    claim: "Official Changesets documentation in the repository covers adding changesets, versioning packages, changelogs, and the GitHub Action workflow."
-    source_url: "https://github.com/changesets/changesets/tree/main/packages/cli"
-    source_tier: "tier1_official_primary"
-    version_scope: "rolling"
-    observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "Latest stable version 3.2.0 confirmed via npm @changesets/cli latest dist-tag 3.2.0; changesets/changesets GitHub latest release tag @changesets/cli@3.2.0 agrees. (accessed 2026-12-12)."
-    source_url: https://www.npmjs.com/package/@changesets/cli
+  - id: ev-001
+    claim: The changesets/changesets repository publishes Changesets under the MIT license on GitHub.
+    source_url: https://github.com/changesets/changesets
     source_tier: tier1_official_primary
-    version_scope: "3.2.0"
+    version_scope: all
+    observed_at: '2026-12-11'
+  - id: ev-002
+    claim: Official Changesets documentation in the repository covers adding changesets, versioning packages, changelogs, and the GitHub Action workflow.
+    source_url: https://github.com/changesets/changesets/tree/main/packages/cli
+    source_tier: tier1_official_primary
+    version_scope: rolling
+    observed_at: '2026-12-11'
+  - id: ev-003
+    claim: Latest stable version 3.2.0 confirmed via npm @changesets/cli latest dist-tag 3.2.0; changesets/changesets GitHub latest release tag @changesets/cli@3.2.0 agrees. (accessed 2026-12-12).
+    source_url: https://www.npmjs.com/package/@changesets/cli
+    source_tier: tier2_registry_advisory
+    version_scope: 3.2.0
     observed_at: '2026-12-12'
-  - id: "ev-004"
-    claim: "Official changesets/changesets releases page publishes the 3.x release history used for tracked majors."
-    source_url: "https://github.com/changesets/changesets/releases"
-    source_tier: "tier1_official_primary"
-    version_scope: "3.x"
-    observed_at: "2026-12-15"
-  - id: "ev-005"
-    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency cac ^7.0.0."
-    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
-    source_tier: "tier1_official_primary"
+  - id: ev-004
+    claim: Official changesets/changesets releases page publishes the 3.x release history used for tracked majors.
+    source_url: https://github.com/changesets/changesets/releases
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: '2026-12-15'
+  - id: ev-005
+    claim: Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency cac ^7.0.0.
+    source_url: https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-006"
-    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency import-meta-resolve ^4.2.0."
-    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-006
+    claim: Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency import-meta-resolve ^4.2.0.
+    source_url: https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-007"
-    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency semver ^7.8.1."
-    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-007
+    claim: Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency semver ^7.8.1.
+    source_url: https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
-  - id: "ev-008"
-    claim: "Official changesets/changesets releases page publishes versioned releases used for lifecycle and tracked-major history."
-    source_url: "https://github.com/changesets/changesets/releases"
-    source_tier: "tier1_official_primary"
+    observed_at: '2026-12-15'
+  - id: ev-008
+    claim: Official changesets/changesets releases page publishes versioned releases used for lifecycle and tracked-major history.
+    source_url: https://github.com/changesets/changesets/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-15"
+    observed_at: '2026-12-15'
 unknowns:
-  - "Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning."
+  - Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning.
 spec:
-  package_ecosystem: "npm"
-  package_name: "@changesets/cli"
-  install_command: "npm install --save-dev @changesets/cli"
-  module_formats: ["esm", "commonjs"]
-  typescript_types: "bundled"
+  package_ecosystem: npm
+  package_name: '@changesets/cli'
+  install_command: npm install --save-dev @changesets/cli
+  module_formats:
+    - esm
+    - commonjs
+  typescript_types: bundled
 ---
 
 # Changesets

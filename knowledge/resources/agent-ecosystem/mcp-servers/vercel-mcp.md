@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:vercel-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Vercel MCP Server
 aliases: []
@@ -18,11 +18,12 @@ maintainer:
   name: Vercel
   type: company
   url: https://vercel.com
-external_ids: {}
+external_ids:
+  github_repo: vercel/vercel-mcp-overview
 links:
   official_site: https://vercel.com/docs/agent-resources/vercel-mcp
   documentation: https://vercel.com/docs/cli/mcp
-  repository: null
+  repository: https://github.com/vercel/vercel-mcp-overview
   changelog: null
   pricing: null
   security_advisories: null
@@ -54,7 +55,7 @@ software_status:
   note: Official hosted Vercel MCP server documented under Vercel Agent Resources; `vercel mcp` CLI helps set up MCP clients.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-15'
+  last_verified_at: '2026-12-16'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -132,6 +133,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official MCP documentation repository for Vercel MCP Server maintained by Vercel: description is a public overview of Vercel MCP server for the github.com/mcp directory."
+  source_url: https://github.com/vercel/vercel-mcp-overview
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-16'
 unknowns:
 - Exact current remote MCP endpoint URL and per-tool scopes were not pinned beyond official Vercel docs at verification time; recheck vercel.com/docs/agent-resources/vercel-mcp.
 - Exact auth flow variant (OAuth vs token) per client was not pinned here.
