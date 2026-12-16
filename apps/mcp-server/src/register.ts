@@ -44,6 +44,7 @@ import {
   neverUseForTool,
   pinForTool,
   prepareProjectBlueprintTool,
+  recordById,
   resolveEntityTool,
   searchFilterHash,
   searchResources,
@@ -328,7 +329,7 @@ export function registerTools(
 ): void {
   const catalog = catalogMeta(source);
   const decorate = (out: Record<string, unknown>) => withCatalog(out, catalog);
-  const resourceIds = source.records.map((r) => r.id);
+  const resourceIds = source.recordIds ? source.recordIds() : source.records.map((r) => r.id);
   const collectionSlugs = source.collections.map((c) => c.slug);
   const playbookSlugs = source.playbooks.map((p) => p.slug);
   const enabledTools = new Set(toolNamesForProfile(opts.profile ?? resolveToolProfile(opts.env)));
@@ -1288,7 +1289,7 @@ export function registerTools(
         id: (value) => prefixComplete(resourceIds, value),
         section: (value, ctx) => {
           const rid = ctx?.arguments?.["id"];
-          const rec = rid ? source.records.find((r) => r.id === rid) : undefined;
+          const rec = rid ? recordById(source, rid) : undefined;
           const names = (rec?._sections ?? []).map((s) => s.name);
           return prefixComplete(
             names.length > 0

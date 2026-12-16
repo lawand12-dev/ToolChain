@@ -396,8 +396,9 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
       if (ftsPath) {
         // FTS subset path: the full catalog JSON was never parsed.
         expect(handle.cache?.records).toBeUndefined();
+        expect(handle.cache?.searchRecords).toBeUndefined();
       } else {
-        expect(handle.cache?.records).toHaveLength(records.length);
+        expect(handle.cache?.searchRecords ?? handle.cache?.records).toHaveLength(records.length);
       }
       db.close();
     });
@@ -605,7 +606,7 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
     const handle: CatalogDb = { db };
     const result = searchCatalogWithMeta(handle, { query: "alpha", limit: 5 });
     expect(result.items.map((i) => i.record.id)).toEqual(["tech:legacy-alpha"]);
-    expect(handle.cache?.records).toHaveLength(1);
+    expect(handle.cache?.searchRecords ?? handle.cache?.records).toHaveLength(1);
     db.close();
   });
 

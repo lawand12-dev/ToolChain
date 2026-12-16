@@ -162,8 +162,9 @@ const asOfCache = new WeakMap<CatalogSource, string>();
 const byIdCache = new WeakMap<CatalogSource, Map<string, CatalogRecord>>();
 const subcategoryCountCache = new WeakMap<CatalogSource, Map<string, number>>();
 
-/** O(1) record lookup cached per source; replaces per-call linear scans. */
+/** O(1) record lookup cached per source; prefers lazy SQLite lookup when available. */
 export function recordById(source: CatalogSource, id: string): CatalogRecord | undefined {
+  if (source.getRecord) return source.getRecord(id);
   let byId = byIdCache.get(source);
   if (!byId) {
     byId = new Map(source.records.map((record) => [record.id, record]));
@@ -175,10 +176,14 @@ export function recordById(source: CatalogSource, id: string): CatalogRecord | u
 function subcategoryCounts(source: CatalogSource): Map<string, number> {
   let counts = subcategoryCountCache.get(source);
   if (!counts) {
-    counts = new Map();
-    for (const record of source.records) {
-      if (record.subcategory) {
-        counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+    if (source.subcategoryCounts) {
+      counts = source.subcategoryCounts();
+    } else {
+      counts = new Map();
+      for (const record of source.records) {
+        if (record.subcategory) {
+          counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+        }
       }
     }
     subcategoryCountCache.set(source, counts);
@@ -190,6 +195,11 @@ function subcategoryCounts(source: CatalogSource): Map<string, number> {
 export function catalogAsOf(source: CatalogSource): string {
   const cached = asOfCache.get(source);
   if (cached) return cached;
+  if (source.latestCheckedAt) {
+    const asOf = source.latestCheckedAt();
+    asOfCache.set(source, asOf);
+    return asOf;
+  }
   let latest = "";
   for (const r of source.records) {
     const day = (r.lifecycle?.checked_at ?? "").slice(0, 10);
@@ -767,9 +777,11 @@ export function compareResourcesTool(
   opts: { format?: "json" | "human" } = {},
 ) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
-  const known = resolved.filter((id) => source.records.some((r) => r.id === id));
-  const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
-  const result = compareResources(source.records, known.slice(0, 5), dimensions);
+  const fetched = resolved.map((id) => recordById(source, id));
+  const known = resolved.filter((_, idx) => fetched[idx] !== undefined);
+  const missing = ids.filter((_, idx) => fetched[idx] === undefined);
+  const subset = fetched.filter((r): r is CatalogRecord => r !== undefined);
+  const result = compareResources(subset, known.slice(0, 5), dimensions);
   if (dimensions && !(dimensions.length === 1 && dimensions[0] === "auto")) {
     const allowed = new Set<string>([
       ...COMPARE_DIMENSION_CATALOG.defaults,

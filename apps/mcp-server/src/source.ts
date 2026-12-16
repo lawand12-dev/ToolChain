@@ -34,6 +34,18 @@ export type CatalogSource = {
   resolveId(raw: string): { canonicalId: string; redirectedFrom: string | null };
   /** Full search with pagination metadata. */
   search(filters: SearchFilters): CatalogSearchResult;
+  /** Optional O(1) lookup avoiding full-catalog materialization on SQLite backends. */
+  getRecord?(id: string): CatalogRecord | undefined;
+  /** Optional O(1) total record count. */
+  recordCount?(): number;
+  /** Optional sorted canonical IDs without deserializing full records. */
+  recordIds?(): string[];
+  /** Optional (id, record_revision) pairs for O(1) snapshot fingerprinting. */
+  recordRevisions?(): { id: string; record_revision: number }[];
+  /** Optional subcategory counts computed directly in SQL. */
+  subcategoryCounts?(): Map<string, number>;
+  /** Optional latest lifecycle_checked_at day (YYYY-MM-DD). */
+  latestCheckedAt?(): string;
 };
 
 export type JsonCatalogData = {

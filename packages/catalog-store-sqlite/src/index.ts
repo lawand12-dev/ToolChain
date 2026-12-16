@@ -2,6 +2,7 @@ export type { InsertStatements, PreparedStatement } from "./sql.js";
 export {
   buildSqlDump,
   FTS_POPULATE_SQL,
+  ftsExtraText,
   insertBrandAsset,
   insertBrandAssets,
   insertCollection,
@@ -18,6 +19,7 @@ export {
   insertTaxonomy,
   prepareInsertStatements,
   SCHEMA_SQL,
+  slimRecordForStorage,
 } from "./sql.js";
 export type {
   CatalogDb,
@@ -35,10 +37,15 @@ export {
   getResource,
   getSections,
   getVersionSnapshot,
+  latestCheckedAt,
   listCollections,
   listPlaybooks,
+  listRecordIds,
+  listRecordRevisions,
+  listSubcategoryCounts,
   listTaxonomy,
   openCatalog,
+  recordCount,
   resolveRedirectId,
   searchCatalog,
   searchCatalogWithMeta,

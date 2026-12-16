@@ -242,8 +242,10 @@ describe("prepared insert statements", () => {
       rowid: number;
     };
     insertResourceFts(stmts, rowid, rec);
-    const fts = db.prepare("SELECT name, categories FROM resources_fts WHERE rowid = ?").get(rowid);
-    expect(fts).toMatchObject({ name: "Supa'base", categories: "baas open-source" });
+    const ftsHit = db
+      .prepare("SELECT rowid FROM resources_fts WHERE resources_fts MATCH '\"baas\"'")
+      .get() as { rowid: number } | undefined;
+    expect(ftsHit?.rowid).toBe(rowid);
     db.close();
   });
 

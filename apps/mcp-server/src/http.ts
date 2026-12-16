@@ -17,12 +17,14 @@ import type {
   PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain-run/catalog-schema/types";
+import { openCatalog } from "@toolchain-run/catalog-store-sqlite";
 import { z } from "zod";
 import { registerTools, resolveToolProfile, toolNamesForProfile } from "./register";
 import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";
 import { loadSkillMarkdown } from "./skill";
-import type { JsonCatalogData } from "./source";
+import type { CatalogSource, JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
+import { sqliteSource } from "./source-sqlite";
 
 // Per-instance sliding-window limiter keyed by client IP. In-memory only:
 // serverless instances reset on cold start and scale out independently, so
@@ -139,6 +141,45 @@ type CategoriesIndex = {
 };
 
 let cache: JsonCatalogData | null = null;
+let cachedSource: CatalogSource | null = null;
+
+function findFirstExistingPath(candidates: string[]): string | null {
+  const roots = candidateRoots();
+  for (const root of roots) {
+    for (const rel of candidates) {
+      const abs = join(root, rel);
+      if (existsSync(abs)) return abs;
+    }
+  }
+  return null;
+}
+
+/**
+ * Load the shared read-only CatalogSource for HTTP requests.
+ * Prefers the compiled SQLite snapshot (0.3ms open + FTS5 + lazy reads)
+ * over parsing the full 60+ MB JSON dump, falling back to JSON only when
+ * no SQLite file is bundled.
+ */
+export function loadHttpSource(): CatalogSource {
+  if (cachedSource) return cachedSource;
+  const dbPath =
+    process.env["CATALOG_DB"] ||
+    findFirstExistingPath([
+      "generated/catalog.sqlite",
+      "apps/mcp-server/dist/catalog.sqlite",
+      "apps/catalog-web/public/downloads/latest/catalog.sqlite",
+    ]);
+  if (dbPath && existsSync(dbPath)) {
+    try {
+      cachedSource = sqliteSource(openCatalog(dbPath));
+      return cachedSource;
+    } catch {
+      // Fall back to JSON artifacts if SQLite cannot be opened in this runtime.
+    }
+  }
+  cachedSource = jsonSource(loadData());
+  return cachedSource;
+}
 
 function candidateRoots(): string[] {
   const roots = [process.cwd()];
@@ -224,10 +265,7 @@ function buildHttpMcpServer(): McpServer {
     capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
     instructions: SERVER_INSTRUCTIONS,
   });
-  // Remote HTTP defaults to the core profile. The server is built once per
-  // request handler, so there is no per-request profile switching; operators
-  // opt into the full profile by setting TOOLCHAIN_PROFILE=full (env wins).
-  registerTools(server, jsonSource(loadData()), {
+  registerTools(server, loadHttpSource(), {
     profile: resolveToolProfile(process.env, "core"),
   });
   return server;
@@ -259,12 +297,13 @@ export async function GET(): Promise<Response> {
 /** Liveness/readiness probe for `/api/status`: catalog size + tool surface, no per-record data. */
 export async function STATUS(): Promise<Response> {
   try {
-    const data = loadData();
+    const source = loadHttpSource();
+    const recordTotal = source.recordCount ? source.recordCount() : source.records.length;
     return new Response(
       JSON.stringify({
         ok: true,
         catalog_version: SERVER_INFO.version,
-        records: data.records.length,
+        records: recordTotal,
         tools: toolNamesForProfile(resolveToolProfile(process.env, "core")).length,
         generated_at: new Date().toISOString(),
       }),
