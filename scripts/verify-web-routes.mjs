@@ -31,6 +31,7 @@ export const HTML_ROUTES = [
 export const STATIC_ROUTES = [
   "/catalog.json",
   "/server.json",
+  "/install.sh",
   "/llms.txt",
   "/llms-full.txt",
   "/opensearch.xml",
@@ -43,10 +44,12 @@ export const STATIC_ROUTES = [
 // nothing binary is served from the deployment anymore.
 export const BINARY_ROUTES = [];
 
-export const API_ROUTES = ["/api/mcp"];
+export const API_ROUTES = ["/api/mcp", "/api/mcp/full", "/api/v1/search"];
 
 function stripTrailingSlashes(value) {
-  return value.replace(/\/+$/, "");
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
+  return value.slice(0, end);
 }
 
 export function readBase(args = [], env = process.env) {
@@ -70,8 +73,8 @@ export function buildRouteChecks({ skipApi = false } = {}) {
   ];
 }
 
-async function checkMcpToolsList(base) {
-  const url = `${base}/api/mcp`;
+async function checkMcpToolsList(base, path, requiredTools) {
+  const url = `${base}${path}`;
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -83,19 +86,37 @@ async function checkMcpToolsList(base) {
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) {
-      return `POST /api/mcp tools/list -> ${response.status} ${response.statusText}`;
+      return `POST ${path} tools/list -> ${response.status} ${response.statusText}`;
     }
     const payload = await response.json();
     const toolNames = (payload.result?.tools ?? []).map((tool) => tool?.name);
-    for (const required of ["search_resources", "check_dependencies"]) {
+    for (const required of requiredTools) {
       if (!toolNames.includes(required)) {
-        return `POST /api/mcp tools/list missing tool ${required} (got ${toolNames.length})`;
+        return `POST ${path} tools/list missing tool ${required} (got ${toolNames.length})`;
       }
     }
-    process.stdout.write(`ok  POST /api/mcp tools/list (${toolNames.length} tools)\n`);
+    process.stdout.write(`ok  POST ${path} tools/list (${toolNames.length} tools)\n`);
     return null;
   } catch (error) {
-    return `POST /api/mcp tools/list -> ${error instanceof Error ? error.message : String(error)}`;
+    return `POST ${path} tools/list -> ${error instanceof Error ? error.message : String(error)}`;
+  }
+}
+
+async function checkRestSearch(base) {
+  const path = "/api/v1/search?q=postgres&limit=1";
+  try {
+    const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(20_000) });
+    if (!response.ok) {
+      return `GET  ${path} -> ${response.status} ${response.statusText}`;
+    }
+    const payload = await response.json();
+    if (!Array.isArray(payload.items) || payload.items.length === 0) {
+      return `GET  ${path} -> expected non-empty items array`;
+    }
+    process.stdout.write(`ok  GET  ${path} (${response.status})\n`);
+    return null;
+  } catch (error) {
+    return `GET  ${path} -> ${error instanceof Error ? error.message : String(error)}`;
   }
 }
 
@@ -140,8 +161,18 @@ if (isMain) {
   }
 
   if (!skipApi) {
-    const mcpFailure = await checkMcpToolsList(base);
-    if (mcpFailure) failures.push(mcpFailure);
+    const apiFailures = await Promise.all([
+      checkMcpToolsList(base, "/api/mcp", ["search_resources", "preflight", "pin_for"]),
+      checkMcpToolsList(base, "/api/mcp/full", [
+        "search_resources",
+        "check_dependencies",
+        "vet_mcp",
+      ]),
+      checkRestSearch(base),
+    ]);
+    for (const failure of apiFailures) {
+      if (failure) failures.push(failure);
+    }
   }
 
   if (failures.length > 0) {
@@ -150,7 +181,7 @@ if (isMain) {
     process.exit(1);
   }
 
-  const totalChecks = routeChecks.length + (skipApi ? 0 : 1);
+  const totalChecks = routeChecks.length + (skipApi ? 0 : 3);
   process.stdout.write(
     `\nAll ${totalChecks} route checks passed against ${base}${skipApi ? " (API check skipped)" : ""}.\n`,
   );
