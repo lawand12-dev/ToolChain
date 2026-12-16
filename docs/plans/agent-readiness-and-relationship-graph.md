@@ -148,6 +148,13 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, MCP reg
 - [ ] Backfill `controlled_by_mcp` and `agent_access` links for existing MCP servers already in `knowledge/resources/agent-ecosystem/mcp-servers/` (such as GitHub, Stripe, HubSpot, Figma, Intercom, Miro, Airtable, Vercel, Supabase).
 - [ ] Close the existing `ROADMAP.md` graph-density gap (`relationships_lt_3: 2245`, `no_relationships: 498`) by backfilling `belongs_to_ecosystem`, `controlled_by_mcp`, and symmetric `alternative_to` edges via staging draft lanes.
 
+### Phase 0.5 — Source Trustworthiness & Elite Completeness Rules (Enforceable Gate)
+
+- [x] Codify authoritative rules in `docs/system/operations/source-trust-and-data-rules.md` (ST-01 through ST-07, claim-to-source matrix, v2.0 + v2.1 `elite` definitions) and upgrade `docs/system/catalog/record-authoring.md` from v1 to v2.
+- [x] Implement deterministic rules engine in `packages/catalog-schema/src/source-trust.ts` + Vitest suite (`source-trust.test.ts`) and CLI gate `scripts/check-source-trust.ts` (`npm run check:trust`, `--diff`, `--strict`).
+- [ ] Wire `npm run check:trust -- --diff` into CI pull-request checks so no new or edited record can introduce directories/blogs (`ycombinator.com`, `medium.com`, `g2.com`), registries mislabeled as Tier 1, duplicate evidence padding, or `verified` records lacking a valid Tier 1 source.
+- [ ] Run a targeted cleanup pass on existing legacy violations flagged by `npm run check:trust` (re-sourcing `ycombinator.com` startup directory citations to official sites, fixing `verified_without_tier1` records, and reclassifying Tier 1 registry links to `tier2_registry_advisory`), then flip CI to `--strict` and integrate zero-trust-error checks into `packages/catalog-core/src/perfect.ts` (`elite` tier).
+
 ### Phase 4 — Team Policy-as-Code (`.toolchain.json`), Pairwise Stack Conflicts & Anti-Context-Rot
 
 - [ ] Define `.toolchain.json` repo policy schema (`ecosystem`, `runtime_target`, `license_policy`, `max_cvss_block`, `require_official_mcp`, `block_ai_training_default`, `allowlist`, `blocklist`, and `decisions[]` locking past stack ADRs against agent context rot).

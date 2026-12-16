@@ -108,6 +108,7 @@ Before every commit, verify:
 - [ ] Files <800 lines, functions <50 lines, nesting ≤4 levels.
 - [ ] Tests pass (target 80%+ coverage).
 - [ ] Format and lint: `biome check --apply` (covers JS/TS/JSON/MD); `npx tsc --noEmit` for TypeScript types.
+- [ ] Catalog edits pass `npm run validate`, `npm run check:data`, and `npm run check:trust -- --diff` (see `docs/system/operations/source-trust-and-data-rules.md`).
 
 ## Git workflow
 

@@ -26,7 +26,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 - [`system/catalog/`](system/catalog/): data model, entry format, authoring, search, and resource serving.
 - [`system/ingestion/`](system/ingestion/): discovery and freshness workflows.
 - [`system/interfaces/`](system/interfaces/): MCP and agent integration contracts.
-- [`system/operations/`](system/operations/): trust, governance, validation, and scope.
+- [`system/operations/`](system/operations/): trust, governance, validation, and scope (including [`source-trust-and-data-rules.md`](system/operations/source-trust-and-data-rules.md)).
 
 ## Plans and roadmap
 

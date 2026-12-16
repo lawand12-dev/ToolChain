@@ -1,126 +1,152 @@
-# Record authoring
+# Record Authoring (Schema v2)
 
 ## One Markdown file per resource
 
-Each tool, framework, language, MCP server, skill, plugin, or repository gets one file under `catalog/entries/<kind>/`. For example:
+Each canonical resource lives in `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`. For example:
 
 ```text
-catalog/entries/languages/python.md
-catalog/entries/frameworks/fastapi.md
-catalog/entries/libraries/sqlalchemy.md
-catalog/entries/testing/pytest.md
+knowledge/resources/languages-and-runtimes/programming-languages/rust.md
+knowledge/resources/frameworks-and-libraries/web-frameworks/nextjs.md
+knowledge/resources/ai-and-agents/mcp-servers/github-mcp-server.md
+knowledge/resources/data-and-storage/relational-databases/postgresql.md
 ```
 
-The file has two parts:
+Each file has two parts:
 
-1. **YAML frontmatter** contains the stable ID, type, aliases, searchable fields, links, claim evidence, and compatibility data. The build parses this and validates it against the published JSON Schema.
-2. **Markdown body** explains the resource in plain language. The website renders it; search indexes it; the MCP can return relevant passages with the structured profile.
+1. **YAML frontmatter** — validated against `knowledge/schemas/resource.base.schema.json` (plus kind-specific schemas under `knowledge/schemas/kinds/`). Carries the canonical `id` (`<prefix>:<slug>`), `kind`, `primary_category`, `subcategory`, `links`, `license`, `pricing`, `versions`, `fit`, `relationships`, `security`, `verification`, `evidence`, and `unknowns`.
+2. **Markdown body** — 9 required H2 sections explaining the resource in concise, original engineering prose.
 
-The Markdown file is the source contributors edit. The build produces normalized JSON, SQLite/FTS5, and website pages. Never hand-edit generated records or the database.
+The Markdown file is the sole human-editable source. Never hand-edit `generated/` JSON or SQLite outputs; regenerate them with `npm run build:catalog`.
 
-## Required body sections
+## Required H2 body sections
+
+Every record must contain all 9 required H2 sections (validated by `scripts/validate-references.ts`):
 
 ```markdown
-## What it is
+## Overview
 
-One short, original explanation. Do not copy vendor documentation.
+## When to Use
 
-## When it fits
+## When to Avoid
 
-Explain the situations where the documented capabilities match a project's needs.
+## Installation and Setup
 
-## Trade-offs and limits
+## Configuration and Usage
 
-State concrete drawbacks and things the record cannot verify.
+## Limitations and Trade-offs
 
-## Setup
+## Security and Trust
 
-Link to official setup instructions and explain only verified, useful steps.
+## Version Notes
 
-## Related options
-
-Link to other catalog IDs and explain the condition under which each is an alternative.
+## Sources and Unknowns
 ```
 
-The frontmatter carries exact facts; body sections explain them for people. Use evidence IDs in body notes where a factual statement depends on a specific source. Do not use prose as a substitute for a structured compatibility, license, price, permission, or freshness field.
+Frontmatter holds structured facts; body sections explain context and trade-offs for humans and retrieval snippets. Never use prose as a substitute for structured `versions`, `license`, `pricing`, `relationships`, or `security` fields.
 
-## Frontmatter shape
-
-The [resource JSON Schema](../../../packages/catalog-schema/resource.schema.json) is authoritative. This abbreviated example illustrates the format; replace all example values and add fields required by the resource kind.
+## Canonical frontmatter example (v2)
 
 ```yaml
 ---
-schema_version: "1.0.0"
-id: framework.python.example
+schema_version: "2.0.0"
+id: tech:example-framework
 kind: framework
 name: Example Framework
-aliases: []
-summary: "A short, source-backed description of the framework."
-categories: [python, web]
+aliases: [example, example-js]
+summary: "Short, original, source-backed engineering summary."
+primary_category: frameworks-and-libraries
+subcategory: web-frameworks
+tags: [typescript, fullstack]
+languages: [typescript]
 links:
-  official_site: "https://example.invalid/"
-  documentation: "https://example.invalid/docs"
-  repository: "https://example.invalid/source"
-evidence:
-  - id: ev-example-capability
-    claim: "The project documentation describes the listed capability."
-    source_url: "https://example.invalid/docs"
-    source_type: official_documentation
-    scope:
-      versions: ["replace-with-verified-version-scope"]
-    observed_at: "2026-01-01"
-    verification: verified_from_official_source
-    confidence: high
+  official_site: "https://example.dev"
+  documentation: "https://example.dev/docs"
+  repository: "https://github.com/example-org/example"
+  pricing: null
+  changelog: "https://github.com/example-org/example/releases"
 license:
-  spdx: null
-  status: unknown
-  evidence_ids: []
+  spdx: MIT
+  status: verified
+  commercial_ok: true
+  copyleft: false
+  evidence_ids: [ev-001]
+pricing:
+  model: free_oss
+  status: verified
+  tiers: []
+  evidence_ids: [ev-001]
 lifecycle:
   status: active
-  checked_at: "2026-01-01"
-profile:
-  runtime: []
-  capabilities:
-    - statement: "replace-with-capability"
-      evidence_ids: [ev-example-capability]
-  use_when: []
-  avoid_when: []
-  unknowns: []
-  compatibility: []
+  last_checked_at: "2026-12-16"
+verification:
+  status: verified
+  last_verified_at: "2026-12-16"
+  review_interval_days: 90
+versions:
+  scheme: semver
+  latest_stable: "2.4.0"
+  tracked_majors:
+    - major: "2"
+      status: current
+      released_at: "2026-06-01"
+fit:
+  use_when:
+    - statement: "Building full-stack TypeScript web apps with server rendering."
+      evidence_ids: [ev-002]
+  avoid_when:
+    - statement: "Deploying to memory-constrained edge runtimes without Node APIs."
+      evidence_ids: [ev-002]
+  tradeoffs:
+    - statement: "Tighter framework conventions reduce boilerplate at the cost of custom router flexibility."
+      evidence_ids: [ev-002]
+relationships:
+  - target_id: tech:react
+    relation: requires
+    source_version_range: ">=2.0.0"
+    target_version_range: ">=19.0.0"
+    status: verified
+    evidence_ids: [ev-002]
+  - target_id: tech:astro
+    relation: alternative_to
+    status: verified
+    evidence_ids: [ev-002]
+evidence:
+  - id: ev-001
+    claim: "Repository LICENSE file declares MIT license and latest release tag v2.4.0."
+    source_url: "https://github.com/example-org/example"
+    source_tier: tier1_official_primary
+    version_scope: "2.4.0"
+    observed_at: "2026-12-16"
+  - id: ev-002
+    claim: "Official documentation covers installation, React 19 requirement, and runtime constraints."
+    source_url: "https://example.dev/docs"
+    source_tier: tier1_official_primary
+    version_scope: "2.x"
+    observed_at: "2026-12-16"
+unknowns:
+  - "Independent third-party security audit status is not published."
 ---
-
-## What it is
-
-Write an original explanation here.
-
-## When it fits
-
-Describe the conditions for fit and cite the evidence IDs.
-
-## Trade-offs and limits
-
-State known limits and unresolved questions.
-
-## Setup
-
-Link to the official setup guide.
-
-## Related options
-
-Use stable catalog IDs and explain the comparison condition.
 ```
 
-Use `unknown` when a value has not been verified. Do not invent a value just to make a field look complete. Each changing claim should reference evidence with its source URL, version scope, verification state, and check date. Price and software license are separate fields. See [trust and governance](../operations/trust-and-governance.md) for allowed evidence states.
+## Mandatory source trust and completeness rules
 
-## Build pipeline
+All new and edited records must follow [`source-trust-and-data-rules.md`](../operations/source-trust-and-data-rules.md):
 
-For each pull request and release:
+- **Never cite directories, review sites, social posts, or blogspam** (`ycombinator.com`, `producthunt.com`, `g2.com`, `crunchbase.com`, `medium.com`, `reddit.com`, `x.com`, `wikipedia.org`, URL shorteners) as `tier1_official_primary` or `tier2_registry_advisory`.
+- **Use `tier2_registry_advisory` for registries and advisory DBs** (`npmjs.com`, `pypi.org`, `crates.io`, `osv.dev`, `nvd.nist.gov`, `endoflife.date`), never `tier1_official_primary`.
+- **Keep `unknown` explicit:** Never guess a version, license, pricing tier, or compatibility edge. Record unknowns in `unknowns[]`.
+- **Keep `verification.status` honest:** A record cannot be `verified` without at least one valid `tier1_official_primary` source.
 
-1. Parse Markdown frontmatter and body.
-2. Validate frontmatter against the JSON Schema and check required section headings.
-3. Check stable IDs, references, duplicates, and source URLs.
-4. Generate normalized JSON and rebuild the SQLite FTS5 index.
-5. Generate public pages from the same Markdown and structured profile.
-6. Verify generated artifacts are reproducible and the MCP can return the structured profile plus evidence links.
+## Build and verification gates
 
-Link checks show whether a URL responds; they do not prove that it supports a claim. Human review remains responsible for interpretation, fit, compatibility, price/licensing, and security judgments.
+Run all gates before opening a PR or committing catalog edits:
+
+```bash
+npm run validate
+npm run check:data
+npm run check:trust -- --diff
+npx tsx scripts/check-urls.ts --diff
+npm run report:perfect
+```
+
+Link checks prove a URL responds with HTTP 200; `check:trust` proves the source domain and tier obey ToolChain provenance rules. Human review remains responsible for engineering fit, version traps, licensing nuance, and security judgment.
