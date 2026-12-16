@@ -19,7 +19,14 @@ import type {
 } from "@toolchain-run/catalog-schema/types";
 import { openCatalog } from "@toolchain-run/catalog-store-sqlite";
 import { z } from "zod";
-import { registerTools, resolveToolProfile, toolNamesForProfile } from "./register";
+import {
+  parseToolProfile,
+  registerTools,
+  resolveToolProfile,
+  type ToolchainProfile,
+  toolNamesForProfile,
+} from "./register";
+import { handleRestGet, handleRestOptions, handleRestPost } from "./rest";
 import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";
 import { loadSkillMarkdown } from "./skill";
 import type { CatalogSource, JsonCatalogData } from "./source";
@@ -260,14 +267,38 @@ export function loadData(): JsonCatalogData {
   return cache;
 }
 
-function buildHttpMcpServer(): McpServer {
+/**
+ * Resolve the MCP tool profile for one HTTP request.
+ * Precedence: `?profile=` query param -> `/api/mcp/<profile>` path suffix ->
+ * `X-Toolchain-Profile` header -> `TOOLCHAIN_PROFILE` env -> `"core"`.
+ */
+export function resolveRequestProfile(
+  request?: Request,
+  env: Record<string, string | undefined> = process.env,
+): ToolchainProfile {
+  if (request) {
+    try {
+      const url = new URL(request.url);
+      const fromQuery = parseToolProfile(url.searchParams.get("profile"));
+      if (fromQuery) return fromQuery;
+      const match = url.pathname.match(/\/api\/mcp\/([a-z-]+)\/?$/i);
+      const fromPath = parseToolProfile(match?.[1]);
+      if (fromPath) return fromPath;
+    } catch {
+      // ignore malformed URL
+    }
+    const fromHeader = parseToolProfile(request.headers.get("x-toolchain-profile"));
+    if (fromHeader) return fromHeader;
+  }
+  return resolveToolProfile(env, "core");
+}
+
+function buildHttpMcpServer(profile: ToolchainProfile): McpServer {
   const server = new McpServer(SERVER_INFO, {
     capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
     instructions: SERVER_INSTRUCTIONS,
   });
-  registerTools(server, loadHttpSource(), {
-    profile: resolveToolProfile(process.env, "core"),
-  });
+  registerTools(server, loadHttpSource(), { profile });
   return server;
 }
 
@@ -371,7 +402,7 @@ export async function POST(
     const transport = new WebStandardStreamableHTTPServerTransport({
       enableJsonResponse: true,
     });
-    const server = buildHttpMcpServer();
+    const server = buildHttpMcpServer(resolveRequestProfile(request));
     await server.connect(transport);
     try {
       return await transport.handleRequest(request);
@@ -393,4 +424,50 @@ export async function POST(
       { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
+}
+
+export async function REST_OPTIONS(): Promise<Response> {
+  return handleRestOptions();
+}
+
+export async function REST_GET(
+  request: Request,
+  limiter: RateLimiter = defaultRateLimiter,
+): Promise<Response> {
+  const activeLimiter: RateLimiter =
+    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+      ? limiter
+      : defaultRateLimiter;
+  const decision = activeLimiter.tryAcquire(getClientIp(request));
+  if (!decision.allowed) {
+    return new Response(JSON.stringify({ error: "rate_limited" }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+      },
+    });
+  }
+  return handleRestGet(request, loadHttpSource());
+}
+
+export async function REST_POST(
+  request: Request,
+  limiter: RateLimiter = defaultRateLimiter,
+): Promise<Response> {
+  const activeLimiter: RateLimiter =
+    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+      ? limiter
+      : defaultRateLimiter;
+  const decision = activeLimiter.tryAcquire(getClientIp(request));
+  if (!decision.allowed) {
+    return new Response(JSON.stringify({ error: "rate_limited" }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+      },
+    });
+  }
+  return handleRestPost(request, loadHttpSource());
 }

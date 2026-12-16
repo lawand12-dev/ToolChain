@@ -35,6 +35,7 @@ import {
   listStackRecipes,
   PERFECT_TIERS,
   parseRepoPolicy,
+  pinFor,
   planMigration,
   prepareProjectBlueprint,
   resolveEntity,
@@ -67,7 +68,7 @@ import {
   summarizePlaybook,
 } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
-import { type AgentTarget, agentInstall } from "./init";
+import { type AgentTarget, agentInstall, type InitProfile } from "./init";
 import {
   buildPerfectPayload,
   formatPerfectHuman,
@@ -208,8 +209,13 @@ const CLI_VERSION: string = pkg.version;
 const program = new Command();
 
 program.option("--compact", "emit single-line JSON instead of pretty JSON");
+program.option("--pretty", "force pretty-printed JSON even when stdout is piped");
 program.hook("preAction", () => {
-  FORMAT.compact = Boolean(program.opts()["compact"]);
+  const opts = program.opts();
+  // Auto-compact JSON when piped to a non-TTY agent/script unless --pretty is set.
+  if (opts["pretty"]) FORMAT.compact = false;
+  else if (opts["compact"]) FORMAT.compact = true;
+  else FORMAT.compact = !process.stdout.isTTY;
 });
 program
   .name("catalog")
@@ -1257,53 +1263,130 @@ program
   });
 
 program
+  .command("pin")
+  .description(
+    "Return the verified catalog pin and manifest snippet (exit 0=pass, 2=block, 3=unknown)",
+  )
+  .argument("<id-or-name>", "Canonical resource ID (tech:nextjs) or package/tool name")
+  .option(
+    "--license-policy <policy>",
+    "License policy: any | no-copyleft | permissive-only",
+    "no-copyleft",
+  )
+  .option("--desired <version>", "Desired version to validate against tracked majors")
+  .option("--range-style <style>", "Range style: exact | catalog", "exact")
+  .option("--max-cvss <n>", "Block when max CVSS >= n", "9.0")
+  .action(
+    (
+      target: string,
+      opts: { licensePolicy: string; desired?: string; rangeStyle: string; maxCvss: string },
+    ) => {
+      const c = db();
+      const maxCvss = Number(opts.maxCvss);
+      const isCanonical = target.includes(":");
+      const res = isCanonical
+        ? (() => {
+            const { canonicalId } = resolveRedirectId(c, target);
+            const rec = storeGet(c, canonicalId);
+            return pinFor(rec ? [rec] : [], {
+              id: canonicalId,
+              licensePolicy: opts.licensePolicy as LicensePolicy,
+              desiredVersion: opts.desired,
+              rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
+              maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
+            });
+          })()
+        : pinFor(allRecords(c), {
+            name: target,
+            licensePolicy: opts.licensePolicy as LicensePolicy,
+            desiredVersion: opts.desired,
+            rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
+            maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
+          });
+      out(json(res));
+      if (res.status === "block") process.exitCode = 2;
+      else if (res.status === "unknown") process.exitCode = 3;
+      c.db.close();
+    },
+  );
+
+program
   .command("init")
-  .description("Print or write the MCP server config and skill for an agent client")
+  .description(
+    "Print or write the MCP server config, skill, and optional firewall hooks for an agent",
+  )
   .option(
     "--agent <agent>",
-    "Agent target: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | generic",
+    "Agent target: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | antigravity | cline | roo | goose | kiro | generic",
     "generic",
+  )
+  .option(
+    "--profile <profile>",
+    "Remote MCP tool profile: core | firewall | architect | full",
+    "core",
+  )
+  .option(
+    "--hooks",
+    "Also emit agent firewall hook config (e.g. .claude/settings.json, .cursor/hooks.json)",
   )
   .option("--dir <dir>", "Target project directory", ".")
   .option("--write", "Write the files; without it the payload is printed only")
-  .action((opts: { agent: string; dir: string; write?: boolean }) => {
-    const agents: AgentTarget[] = [
-      "claude",
-      "cursor",
-      "codex",
-      "opencode",
-      "vscode",
-      "windsurf",
-      "gemini",
-      "copilot",
-      "zed",
-      "generic",
-    ];
-    const agent = opts.agent as AgentTarget;
-    if (!agents.includes(agent)) {
-      process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);
-      process.exitCode = 1;
-      return;
-    }
-    const { files, notes } = agentInstall(agent);
-    if (!opts.write) {
-      out(json({ agent, wrote: false, files, notes }));
-      return;
-    }
-    const written: string[] = [];
-    const skipped: string[] = [];
-    for (const file of files) {
-      const target = join(opts.dir, file.path);
-      if (existsSync(target)) {
-        skipped.push(file.path);
-        continue;
+  .action(
+    (opts: { agent: string; profile: string; hooks?: boolean; dir: string; write?: boolean }) => {
+      const agents: AgentTarget[] = [
+        "claude",
+        "cursor",
+        "codex",
+        "opencode",
+        "vscode",
+        "windsurf",
+        "gemini",
+        "copilot",
+        "zed",
+        "antigravity",
+        "cline",
+        "roo",
+        "goose",
+        "kiro",
+        "generic",
+      ];
+      const profiles: InitProfile[] = ["core", "firewall", "architect", "full"];
+      const agent = opts.agent as AgentTarget;
+      const profile = opts.profile as InitProfile;
+      if (!agents.includes(agent)) {
+        process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);
+        process.exitCode = 1;
+        return;
       }
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, file.content, "utf8");
-      written.push(file.path);
-    }
-    out(json({ agent, wrote: true, written, skipped, notes }));
-  });
+      if (!profiles.includes(profile)) {
+        process.stderr.write(
+          `unknown profile: ${opts.profile}. Use one of: ${profiles.join(", ")}\n`,
+        );
+        process.exitCode = 1;
+        return;
+      }
+      const { files, notes } = agentInstall(agent, { profile, hooks: Boolean(opts.hooks) });
+      if (!opts.write) {
+        out(json({ agent, profile, hooks: Boolean(opts.hooks), wrote: false, files, notes }));
+        return;
+      }
+      const written: string[] = [];
+      const skipped: string[] = [];
+      for (const file of files) {
+        const target = join(opts.dir, file.path);
+        if (existsSync(target)) {
+          skipped.push(file.path);
+          continue;
+        }
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, file.content, "utf8");
+        written.push(file.path);
+      }
+      out(
+        json({ agent, profile, hooks: Boolean(opts.hooks), wrote: true, written, skipped, notes }),
+      );
+    },
+  );
 
 program
   .command("choices")

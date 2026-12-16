@@ -16,6 +16,7 @@ import type {
 } from "@toolchain-run/catalog-core";
 import {
   analyzeChangeImpact,
+  analyzeStackHealth,
   auditMcpConfigs,
   auditProjectManifests,
   buildPreflightReceipt,
@@ -25,15 +26,20 @@ import {
   compareResources,
   conflictsFor,
   contextPack,
+  estimateStackCost,
   evaluateDependencyProposals,
   evaluateToolDecision,
   findDependencyPath,
   formatHumanComparisonBrief,
+  generateDecisionAdr,
   getEcosystemView,
+  getStackRecipe,
   getVersionDelta,
+  listStackRecipes,
   maintenanceRiskFor,
   neverUseFor,
   pinFor,
+  planMigration,
   prepareProjectBlueprint,
   recordEdges,
   recordFreshness,
@@ -1680,4 +1686,59 @@ export function auditProjectManifestTool(
     },
     omitted: ["resolved_dependencies", "cyclonedx_bom"],
   };
+}
+
+/** Deterministic stack TCO & pricing-cliff estimator across solo/seed/growth. */
+export function estimateStackCostTool(
+  source: CatalogSource,
+  ids: string[],
+  opts: { seats?: number } = {},
+) {
+  const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
+  const stages = opts.seats
+    ? [{ label: `Custom (${opts.seats} seats)`, seats: opts.seats }]
+    : undefined;
+  return estimateStackCost(source.records, resolved, stages ? { stages } : {});
+}
+
+/** Cross-tool migration & exit planner using lock-in, importers, and graph edges. */
+export function planMigrationTool(source: CatalogSource, fromId: string, toId: string) {
+  const from = source.resolveId(fromId).canonicalId;
+  const to = source.resolveId(toId).canonicalId;
+  return planMigration(source.records, from, to);
+}
+
+/** Emit an evidence-cited Markdown Architecture Decision Record comparing candidates. */
+export function generateAdrTool(
+  source: CatalogSource,
+  opts: { chosenId: string; alternativeIds?: string[]; rationale: string; date?: string },
+) {
+  const chosen = source.resolveId(opts.chosenId).canonicalId;
+  const rejectedIds = (opts.alternativeIds ?? []).map((id) => source.resolveId(id).canonicalId);
+  return generateDecisionAdr(source.records, {
+    chosenId: chosen,
+    rejectedIds,
+    rationale: opts.rationale,
+    date: opts.date,
+  });
+}
+
+/** List stage-aware company/stack recipes or resolve one recipe against live records. */
+export function getStackRecipeTool(source: CatalogSource, slug?: string) {
+  if (!slug) return { recipes: listStackRecipes() };
+  const recipe = getStackRecipe(source.records, slug);
+  if (!recipe) {
+    return {
+      found: false,
+      slug,
+      available_slugs: listStackRecipes().map((r) => r.slug),
+    };
+  }
+  return { found: true, ...recipe };
+}
+
+/** Analyze stack health: EOL majors, CVEs, copyleft risks, MCP gaps, vendor concentration. */
+export function analyzeStackHealthTool(source: CatalogSource, ids: string[]) {
+  const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
+  return analyzeStackHealth(source.records, resolved);
 }

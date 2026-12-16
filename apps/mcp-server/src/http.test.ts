@@ -1,7 +1,17 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
-import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
+import {
+  createRateLimiter,
+  GET,
+  getClientIp,
+  POST,
+  REST_GET,
+  REST_POST,
+  rateLimitPerMinFromEnv,
+  resolveRequestProfile,
+  STATUS,
+} from "./http";
 
 // These transport tests exercise the full 24-tool surface via the env opt-in;
 // remote HTTP now defaults to the slim core profile (see the STATUS default
@@ -66,7 +76,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(25);
+    expect(body.tools).toBe(30);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -116,15 +126,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(25);
+    expect(JSON.parse(text).result.tools).toHaveLength(30);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // Measured 24,288 bytes after vet_mcp/verify_completion/audit_mcp_configs
-    // (24 tools, full profile; core profile stays 7 tools), then 25,081 bytes
-    // after offset/limit pagination params on get_playbook/get_resources,
-    // then 25,319 bytes after input caps on audit/vet/audit_mcp_configs,
-    // and ~26,250 bytes after get_ecosystem + v2.1 search filters.
-    // Re-measure tools/list before raising again.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(27_000);
+    // 30 tools in full profile (core = 7, firewall = 7, architect = 11).
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(32_000);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -140,7 +145,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(25);
+    expect(tools).toHaveLength(30);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
@@ -385,5 +390,75 @@ describe("HTTP rate limiter", () => {
     expect(res.status).toBe(429);
     const body = (await res.json()) as { id: unknown };
     expect(body.id).toBeNull();
+  });
+});
+
+describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
+  it("switches MCP tool profile via query param, path suffix, and header", async () => {
+    expect(
+      resolveRequestProfile(new Request("https://toolchain.run/api/mcp?profile=firewall"), {}),
+    ).toBe("firewall");
+    expect(resolveRequestProfile(new Request("https://toolchain.run/api/mcp/architect"), {})).toBe(
+      "architect",
+    );
+    expect(
+      resolveRequestProfile(
+        new Request("https://toolchain.run/api/mcp", {
+          headers: { "X-Toolchain-Profile": "full" },
+        }),
+        {},
+      ),
+    ).toBe("full");
+
+    const fwReq = new Request("https://toolchain.run/api/mcp/firewall", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+    });
+    const fwRes = await POST(fwReq);
+    const fwTools = ((await fwRes.json()) as { result: { tools: { name: string }[] } }).result
+      .tools;
+    expect(fwTools.map((t) => t.name)).toContain("check_dependencies");
+    expect(fwTools.map((t) => t.name)).toContain("vet_mcp");
+    expect(fwTools).toHaveLength(7);
+  });
+
+  it("serves REST v1 GET search, pin, resource, ecosystem, recipes and POST check", async () => {
+    const searchRes = await REST_GET(
+      new Request("https://toolchain.run/api/v1/search?q=postgres&limit=3"),
+    );
+    expect(searchRes.status).toBe(200);
+    const searchBody = (await searchRes.json()) as {
+      items: unknown[];
+      catalog: { version: string };
+    };
+    expect(searchBody.items.length).toBeGreaterThan(0);
+    expect(searchBody.catalog.version).toMatch(/^sha256:/);
+
+    const pinRes = await REST_GET(new Request("https://toolchain.run/api/v1/pin/tech:nextjs"));
+    expect(pinRes.status).toBe(200);
+    const pinBody = (await pinRes.json()) as { id: string; pinned_version: string };
+    expect(pinBody.id).toBe("tech:nextjs");
+    expect(pinBody.pinned_version).toBeTruthy();
+
+    const ecoRes = await REST_GET(new Request("https://toolchain.run/api/v1/ecosystem/rust"));
+    expect(ecoRes.status).toBe(200);
+    const ecoBody = (await ecoRes.json()) as { ecosystem: string; total_native: number };
+    expect(ecoBody.ecosystem).toBe("rust");
+    expect(ecoBody.total_native).toBeGreaterThan(0);
+
+    const checkRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ proposals: [{ name: "zod" }] }),
+      }),
+    );
+    expect(checkRes.status).toBe(200);
+    const checkBody = (await checkRes.json()) as { checks: { verdict: string }[] };
+    expect(checkBody.checks).toHaveLength(1);
   });
 });
