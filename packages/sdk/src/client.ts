@@ -63,12 +63,18 @@ export class ToolchainApiError extends Error {
   }
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
+  return value.slice(0, end);
+}
+
 export class ToolchainClient {
   readonly baseUrl: string;
   private readonly fetchImpl: FetchLike;
 
   constructor(options: ToolchainClientOptions = {}) {
-    this.baseUrl = (options.baseUrl ?? DEFAULT_API_BASE).replace(/\/+$/, "");
+    this.baseUrl = stripTrailingSlashes(options.baseUrl ?? DEFAULT_API_BASE);
     this.fetchImpl = options.fetch ?? (globalThis.fetch as unknown as FetchLike);
   }
 
