@@ -31,7 +31,7 @@ For any tool in ToolChain, both **human decision-makers** (founders, CTOs, engin
 
 ## Research Findings: Blind Spots Included in This Plan
 
-Research into 2025/2026 AI agent-readiness standards, developer portals, and SaaS/GTM technology evaluation matrices identified 13 high-impact decision factors that most directories omit and that cause real production, organizational, or financial failures:
+Research into 2025/2026 AI agent-readiness standards, developer portals, MCP registry reliability (`mcpcanary.com` Q4 2026, Port 2025, Stack Overflow 2025), OWASP MCP03:2025, enterprise procurement checklists, and SaaS/GTM evaluation matrices identified 21 high-impact decision factors that most directories omit:
 
 1. **Mutation Safety (`sandbox_mode`, `dry_run`, `idempotency_keys`):** Agents retry on network timeouts and loop during testing. Tools without isolated sandboxes, dry-run modes, or `Idempotency-Key` headers risk duplicate charges, duplicate CRM records, or corrupted workspaces.
 2. **Auth Granularity (`oauth2_pkce`, `granular_scopes`):** Whether an agent can be granted least-privilege scopes (for example `read:pages` without `delete:workspace`) versus requiring a coarse admin API key.
@@ -46,6 +46,14 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, and Saa
 11. **Pairwise Stack Conflict Auditing (`check_stack_conflicts`):** Auditing 5 tools individually can return 5 `PASS` verdicts while missing conflicts _between_ them (such as `Prisma` on Edge without a driver adapter, `Next.js` + `Vite`, or mismatched React major peer constraints).
 12. **Hard CI Enforcement (Confirmed by `ROADMAP.md` Wave E):** ToolChain's own `trap-eval-real-2026-12-13.md` showed agents still obeyed prompt-mandated EOL versions (`Apollo 4.x`, `Pydantic 1.x`) despite MCP tool warnings, proving advice alone is insufficient without hard CI/hook enforcement backed by `.toolchain.json`.
 13. **Human & Organizational Decision Ergonomics (`human_fit`, `admin_overhead`, `migration_effort`):** Humans deciding between tools like **Linear vs Jira** or **Notion vs Obsidian** do not only evaluate APIs; they fail when a tool mismatches team size, requires a dedicated admin (Jira sprawl), locks non-technical stakeholders out, or lacks an official importer when migrating off an incumbent.
+14. **MCP Undeclared Auth & Live Health Decay (`auth_required`, `health_status`, `verification_method`):** Q4 2026 inspection of 30,516 official MCP registry remote endpoints found 10.9% broken, 40% of 6-month-old entries broken, and 78% of auth-gated servers failing to declare they require a key. Handshake success does not prove a real tool call works.
+15. **MCP Rug-Pull & OWASP MCP03:2025 Tool-Poisoning Defense (`approved_definition_hash`, `destructive_tools_present`):** Attackers mutate approved MCP tool descriptions or schemas after initial vetting. Pinning a SHA-256 hash over normalized tool names, descriptions, and input/output schemas in `.toolchain.json` and failing closed on drift blocks rug-pulls deterministically.
+16. **Enterprise Procurement & Regulatory Blockers (`compliance_posture`):** Verifiable, trust-center-sourced status for `SOC 2 Type II`, `ISO 27001`, `HIPAA BAA`, `PCI DSS`, `GDPR DPA`, public pen-test reports, SSO/MFA availability, and breach-notification SLA.
+17. **Self-Service Exit Without Support Gate (`self_service_export_without_support`):** Whether a team can export all records and relationships via API/CSV/JSON on their own without contacting vendor support or paying reactivation fees.
+18. **Self-Hosting Operational Burden & SaaS SLAs (`self_host_complexity`, `min_ops_dependencies`, `uptime_sla_percent`, `status_page_url`):** Distinguishes single-binary self-hosting (`SQLite`, `PocketBase`) from multi-service clusters (`PostHog` needing ClickHouse + Kafka + Redis + Postgres) and exposes uptime SLA tiers for managed SaaS.
+19. **Commercial Growth Predictability (`billing_metric`, `scale_cost_warning`):** Sticker price hides 2x and 5x scale cliffs (per-contact marketing jumps, per-seat colleague taxes, storage/API overages, mandatory plan upgrades).
+20. **Emerging Agent Discovery Standards (`A2A Agent Cards`, `SEP-2127 /.well-known/ai-catalog.json`):** Keep autonomous A2A agents distinct from MCP servers and Agent Skills (`SKILL.md`), and publish `/.well-known/ai-catalog.json` + `/server-card` alongside `server.json`.
+21. **Radical Provenance & Anti-Bias Correction Loop:** Only 3% of engineers fully trust internal portal metadata (Port 2025), and 46% distrust AI-tool accuracy (Stack Overflow 2025). Every assertion must carry `verification_method` (`static_only`, `handshake_only`, `live_tool_call`, `official_doc`), `observed_at`, zero sponsorship, and a fast error-correction loop.
 
 ## Milestones
 
@@ -81,13 +89,20 @@ Research into 2025/2026 AI agent-readiness standards, developer portals, and Saa
   - `llms_txt_url` (`httpsUrl | null`), `skill_ids` (`string[]`)
   - `human_only_gaps` (`string[]`)
 - [ ] Extend `lock_in` and `pricing` in `resource.base.schema.json`:
-  - `lock_in.export_formats` (`string[]`), `lock_in.bulk_export_api` (`boolean | null`), `lock_in.self_hostable` (`boolean | null`), `lock_in.local_dev_parity` (`"full" | "partial" | "cloud_only" | "unknown"`)
-  - `pricing.pricing_traps` (`["sso_tax", "seat_tier_cliff", "usage_spike_risk", "egress_fees", "api_gated_by_tier"]`)
+  - `lock_in.export_formats` (`string[]`), `lock_in.bulk_export_api` (`boolean | null`), `lock_in.self_service_export_without_support` (`boolean | null`), `lock_in.self_hostable` (`boolean | null`), `lock_in.self_host_complexity` (`"single_binary" | "docker_compose" | "kubernetes_cluster" | "not_applicable" | "unknown"`), `lock_in.min_ops_dependencies` (`string[]`), `lock_in.local_dev_parity` (`"full" | "partial" | "cloud_only" | "unknown"`)
+  - `pricing.billing_metric` (`"per_seat" | "per_active_user" | "per_record" | "per_gb" | "per_api_call" | "flat" | "free" | "unknown"`), `pricing.pricing_traps` (`["sso_tax", "seat_tier_cliff", "usage_spike_risk", "egress_fees", "api_gated_by_tier"]`), `pricing.scale_cost_warning` (`string | null`)
   - `license.license_history` (`array` of `{ date, from_spdx, to_spdx, note, evidence_id }`)
-- [ ] Extend `security` for SaaS/enterprise and supply-chain evaluation:
+- [ ] Extend `security` and `operations` for SaaS/enterprise, MCP rug-pull, and supply-chain evaluation:
+  - `compliance_certifications`: sourced array (`"soc2_type2"`, `"iso27001"`, `"hipaa_baa"`, `"pci_dss"`, `"gdpr_dpa"`) + `trust_center_url` + `pen_test_public` (`boolean | null`) + `sso_enterprise_gated` (`boolean | null`) + `breach_notification_sla` (`string | null`)
+  - `uptime_sla_percent` (`number | null`), `status_page_url` (`httpsUrl | null`)
   - `ai_training_opt_out` (`"default_off" | "opt_out_available" | "enterprise_only" | "trains_by_default" | "unknown"`)
   - `data_residency_regions` (`string[]`), `byok_supported` (`boolean | null`)
   - `install_scripts_required` (`boolean | null` — flags npm `postinstall` / native build scripts), `requires_native_build` (`boolean | null`), `maintainer_bus_factor` (`"single_maintainer" | "small_team" | "foundation_or_org" | "unknown"`), `ownership_transfer_flag` (`boolean | null`)
+- [ ] Extend `mcp_server` kind schema (`knowledge/schemas/kinds/mcp_server.schema.json`) for live reliability and OWASP MCP03:2025 defense:
+  - `auth_required` (`boolean | null`), `auth_env_vars` (`string[]`), `destructive_tools_present` (`boolean | null`)
+  - `health_status` (`"healthy" | "degraded" | "broken" | "auth_gated_untested" | "unknown"`), `last_health_check_at` (ISO date), `verification_method` (`"static_only" | "handshake_only" | "live_tool_call"`)
+  - `approved_definition_hash` (SHA-256 over normalized tool names, descriptions, and JSON schemas) to detect post-approval rug-pulls in `vet_mcp` and `audit_mcp_configs`
+- [ ] Plan future entity & discovery support for **A2A Agent Cards** (`a2a_agent` kind or `agent_card_url`) and **SEP-2127** (`/.well-known/ai-catalog.json` + `/server-card`) without conflating agents, MCP servers, and Agent Skills.
 - [ ] Add `runtime_targets` controlled array enum (`"node"`, `"bun"`, `"deno"`, `"cloudflare-workers"`, `"vercel-edge"`, `"browser"`, `"wasm"`, `"aws-lambda"`, `"native-binary"`, `"jvm"`, `"cpython"`, `"cloud-saas"`) so Edge/Serverless/Wasm incompatibilities are caught deterministically.
 - [ ] Add optional `human_fit` block for human buyers, founders, CTOs, and engineering managers choosing between products (such as Linear vs Jira, Notion vs Coda, HubSpot vs Attio):
   - `team_sizes`: `["solo", "startup_2_20", "growth_20_200", "enterprise_200_plus"]`
