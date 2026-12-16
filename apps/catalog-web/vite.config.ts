@@ -4,5 +4,8 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    port: 4321,
+  },
   build: { outDir: "dist" },
 });

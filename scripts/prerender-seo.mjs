@@ -119,8 +119,8 @@ const showcaseRecords = SHOWCASE_IDS.map((id) => records.find((r) => r.id === id
 writeRoute(
   "index.html",
   renderPage({
-    title: "ToolChain: Pre-Coding Stack Verification for AI Agents",
-    description: `Open-source pre-coding knowledge layer for AI coding agents and developers. Verify versions, SPDX licenses, trade-offs, and compatibility across ${records.length} records and ${categoriesIndex.total_verified_edges ?? 0} edges via MCP and CLI.`,
+    title: "ToolChain: Engineering Firewall & Stack Architect for AI Agents",
+    description: `The engineering firewall and stack architect for AI coding agents. Block copyleft and EOL dependencies, vet MCP servers, traverse ${categoriesIndex.total_verified_edges ?? 0} compatibility edges, and catch ${playbooks.length} production failure playbooks across ${records.length} verified records.`,
     canonicalPath: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -130,7 +130,7 @@ writeRoute(
           name: "ToolChain",
           url: SITE,
           description:
-            "Deterministic, read-only MCP server and CLI for verifying versions, licenses, trade-offs, and compatibility before coding agents install dependencies.",
+            "Deterministic dependency firewall, compatibility graph, upgrade delta engine, and production playbook server for AI coding agents over MCP and CLI.",
         },
         {
           "@type": "SoftwareApplication",
@@ -144,11 +144,11 @@ writeRoute(
             price: "0",
             priceCurrency: "USD",
           },
-          description: `Read-only Streamable HTTP and offline stdio MCP server exposing ${records.length} verified engineering records, ${collections.length} reference stacks, and ${playbooks.length} problem playbooks.`,
+          description: `Read-only Streamable HTTP and offline stdio MCP server exposing 24 firewall, vetting, compatibility, upgrade delta, and playbook tools across ${records.length} verified records.`,
         },
       ],
     },
-    bodyHtml: `<h1>Stop coding agents from guessing your stack</h1><p>ToolChain is an open-source, deterministic pre-coding knowledge layer serving ${records.length} verified engineering records, ${categoriesIndex.total_verified_edges ?? 0} compatibility edges, ${collections.length} reference stacks, and ${playbooks.length} playbooks via Streamable HTTP MCP (https://toolchain.run/api/mcp), offline stdio MCP, and CLI.</p><h2>10 verified catalog examples</h2><ul>${showcaseRecords.map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.id)}, v${escapeHtml(r.versions?.latest_stable ?? "unknown")}, ${escapeHtml(r.license?.spdx ?? "unknown")}): ${escapeHtml(r.summary)}</li>`).join("")}</ul>`,
+    bodyHtml: `<h1>The engineering firewall and stack architect for coding agents</h1><p>ToolChain blocks copyleft and EOL dependencies, vets MCP servers, traverses ${categoriesIndex.total_verified_edges ?? 0} compatibility edges, and surfaces ${playbooks.length} production failure playbooks across ${records.length} verified records via Streamable HTTP MCP (https://toolchain.run/api/mcp), offline stdio MCP, and CLI.</p><h2>10 live firewall and trade-off examples</h2><ul>${showcaseRecords.map((r) => `<li><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.id)}, v${escapeHtml(r.versions?.latest_stable ?? "unknown")}, ${escapeHtml(r.license?.spdx ?? "unknown")}): ${escapeHtml(r.summary)}</li>`).join("")}</ul>`,
   }),
 );
 sitemapUrls.push({ loc: `${SITE}/`, lastmod: today, priority: "1.0" });

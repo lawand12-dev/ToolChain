@@ -1,6 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import * as url from "node:url";
 import type { ErrorObject, ValidateFunction } from "ajv";
 import Ajv from "ajv";
 import Ajv2020 from "ajv/dist/2020";
@@ -25,12 +25,12 @@ export type ValidationResult = {
 
 function findSchemasRoot(): string | null {
   const candidates = [
-    resolve(process.cwd(), "knowledge/schemas"),
-    resolve(dirname(fileURLToPath(import.meta.url)), "../../../knowledge/schemas"),
-    resolve(dirname(fileURLToPath(import.meta.url)), "../../../../knowledge/schemas"),
+    path.resolve(process.cwd(), "knowledge/schemas"),
+    path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "../../../knowledge/schemas"),
+    path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "../../../../knowledge/schemas"),
   ];
   for (const dir of candidates) {
-    if (existsSync(join(dir, "resource.base.schema.json"))) return dir;
+    if (fs.existsSync(path.join(dir, "resource.base.schema.json"))) return dir;
   }
   return null;
 }
@@ -44,12 +44,12 @@ function loadValidator(relPath: string): ValidateFunction {
   if (!root) {
     throw new Error(`Unable to locate knowledge/schemas directory for ${relPath}`);
   }
-  const rootAbs = resolve(root);
-  const absPath = resolve(join(rootAbs, relPath));
-  if (absPath !== rootAbs && !absPath.startsWith(rootAbs + sep)) {
+  const rootAbs = path.resolve(root);
+  const absPath = path.resolve(path.join(rootAbs, relPath));
+  if (absPath !== rootAbs && !absPath.startsWith(rootAbs + path.sep)) {
     throw new Error(`schema path escapes schemas root: ${relPath}`);
   }
-  const raw = JSON.parse(readFileSync(absPath, "utf8")) as Record<string, unknown>;
+  const raw = JSON.parse(fs.readFileSync(absPath, "utf8")) as Record<string, unknown>;
   const fn = ajv2020.compile(raw);
   validatorCache.set(relPath, fn);
   return fn;
@@ -77,7 +77,7 @@ export function validateResourceV2(obj: unknown): ValidationResult {
     if (typeof kind === "string" && spec !== undefined && /^[a-z][a-z0-9_]*$/.test(kind)) {
       const root = findSchemasRoot();
       const kindRel = `kinds/${kind}.schema.json`;
-      if (root && existsSync(join(root, kindRel))) {
+      if (root && fs.existsSync(path.join(root, kindRel))) {
         try {
           const validateSpec = loadValidator(kindRel);
           const specValid = validateSpec(spec) as boolean;
