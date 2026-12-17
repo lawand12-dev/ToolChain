@@ -59,6 +59,13 @@ export {
   parseUvLockManifest,
 } from "./audit-parsers-extra.js";
 export type {
+  BreakingChangeNote,
+  PatchChange,
+  ProposeUpgradePatchInput,
+  UpgradePatchProposal,
+} from "./auto-fix.js";
+export { buildUnifiedDiff, proposeUpgradePatch } from "./auto-fix.js";
+export type {
   BlueprintCandidate,
   BlueprintLayer,
   BlueprintRequest,
@@ -67,6 +74,8 @@ export type {
 } from "./blueprint.js";
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
+export type { CompatibilityProof } from "./compat-proof.js";
+export { parseNpmResolveProof, parseUvResolveProof } from "./compat-proof.js";
 export type {
   ContextPackOptions,
   ContextPackResult,
@@ -99,6 +108,20 @@ export {
   planMigration,
   STACK_RECIPES,
 } from "./decision-intel.js";
+export type { AdvisoryDeltaEntry } from "./deltas.js";
+export {
+  applyDeltasToFirewallResults,
+  parseDeltasNdjson,
+  verifySignedDeltas,
+} from "./deltas.js";
+export type { DependencyGraph, RemediationPath } from "./dep-graph.js";
+export {
+  findRemediationPath,
+  parseLockfileGraph,
+  parsePackageLockGraph,
+  parsePnpmLockGraph,
+  parseTomlLockGraph,
+} from "./dep-graph.js";
 export type { EcosystemSummary, EcosystemToolCard } from "./ecosystems.js";
 export {
   getEcosystemView,
@@ -199,6 +222,8 @@ export {
   formatStackAdr,
   formatToolchainLockJson,
 } from "./onboarding.js";
+export type { CatalogOverlay, OverlayRecordOverride } from "./overlay.js";
+export { applyCatalogOverlay, parseCatalogOverlay } from "./overlay.js";
 export type {
   PerfectTarget,
   PerfectTier,
@@ -233,6 +258,19 @@ export type {
   PreflightTrap,
 } from "./preflight.js";
 export { preflightTask } from "./preflight.js";
+export type {
+  ProvenanceReport,
+  SlsaProvenanceStatement,
+  TrustTier,
+} from "./provenance.js";
+export {
+  buildSlsaProvenanceStatement,
+  computeProvenanceScore,
+  generateEd25519KeyPair,
+  sha256Digest,
+  signArtifactBuffer,
+  verifyArtifactBuffer,
+} from "./provenance.js";
 export type { MatchClassifier, MatchConfidence } from "./rank.js";
 export {
   applyFiltersAndRank,
@@ -299,6 +337,13 @@ export {
   toSearchResult,
   zeroHitDiagnostics,
 } from "./search.js";
+export {
+  computeBinaryVector256,
+  decodeBinaryVector,
+  encodeBinaryVector,
+  fuseReciprocalRank,
+  hammingSimilarity256,
+} from "./semantic.js";
 export type {
   DependencyIdentity,
   DependencyIdentityDiff,

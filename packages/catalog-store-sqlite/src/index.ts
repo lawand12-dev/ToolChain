@@ -40,6 +40,7 @@ export {
   getResource,
   getSections,
   getVersionSnapshot,
+  hybridSearchCatalog,
   latestCheckedAt,
   listCollections,
   listPlaybooks,
@@ -54,5 +55,6 @@ export {
   searchCatalog,
   searchCatalogWithMeta,
   searchFts,
+  searchSemanticVectors,
   toFtsQuery,
 } from "./store.js";

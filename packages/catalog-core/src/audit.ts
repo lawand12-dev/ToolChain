@@ -21,6 +21,7 @@ import {
   parsePnpmLockManifest,
   parseUvLockManifest,
 } from "./audit-parsers-extra.js";
+import { findRemediationPath, parseLockfileGraph, type RemediationPath } from "./dep-graph.js";
 import { maxAdvisorySeverity } from "./filter.js";
 import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";
@@ -197,6 +198,8 @@ export type ProjectAuditReport = {
   license_alerts: LicenseAlert[];
   lock_findings: LockDriftFinding[];
   stack_conflicts: StackConflict[];
+  /** Shortest root->target transitive remediation paths from parsed lockfile graphs. */
+  remediation_paths?: RemediationPath[];
   recommended_playbooks: {
     slug: string;
     title: string;
@@ -2603,6 +2606,33 @@ export function auditProjectManifests(
 
   const lockFindings = opts.lockJson !== undefined ? checkLockDrift(resolved, opts.lockJson) : [];
 
+  const lockGraphs = inputs
+    .map((inp) =>
+      inp.content && inp.filename ? parseLockfileGraph(inp.filename, inp.content) : null,
+    )
+    .filter((g): g is NonNullable<typeof g> => g !== null);
+  const remediationPaths: RemediationPath[] = [];
+  if (lockGraphs.length > 0) {
+    const flagged = new Map<string, string | null>();
+    for (const d of eolOrOutdated) {
+      flagged.set(d.package_name.toLowerCase(), d.version_check.latest_stable ?? null);
+    }
+    for (const a of advisoryFindings) {
+      if (!flagged.has(a.package_name.toLowerCase())) {
+        flagged.set(a.package_name.toLowerCase(), null);
+      }
+    }
+    for (const [pkg, fixed] of flagged) {
+      for (const graph of lockGraphs) {
+        const path = findRemediationPath(graph, pkg, fixed);
+        if (path) {
+          remediationPaths.push(path);
+          break;
+        }
+      }
+    }
+  }
+
   const clock = resolveAuditClock(opts.now);
   const timestamp = clock.toISOString();
   const rootComponent = opts.sbom?.rootComponent ?? deriveAuditRootComponent(inputs);
@@ -2629,6 +2659,7 @@ export function auditProjectManifests(
     license_alerts: licenseAlerts,
     lock_findings: lockFindings,
     stack_conflicts: stackConflicts,
+    ...(remediationPaths.length > 0 ? { remediation_paths: remediationPaths } : {}),
     recommended_playbooks: recommendedPlaybooks,
     sbom,
     cyclonedx_bom: {

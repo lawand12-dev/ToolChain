@@ -1,7 +1,14 @@
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 import { deflateRawSync } from "node:zlib";
 
-import { inferManifestFile, inferRecordEcosystems, recordEdges } from "@toolchain-run/catalog-core";
+import {
+  computeBinaryVector256,
+  computeProvenanceScore,
+  encodeBinaryVector,
+  inferManifestFile,
+  inferRecordEcosystems,
+  recordEdges,
+} from "@toolchain-run/catalog-core";
 import type {
   BrandAssetEntry,
   BrandAssetsRegistry,
@@ -32,7 +39,9 @@ CREATE TABLE IF NOT EXISTS resources (
   body TEXT,
   json TEXT NOT NULL,
   json_z BLOB,
-  body_z BLOB
+  body_z BLOB,
+  vec_bin BLOB,
+  provenance_score INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS categories (
@@ -166,6 +175,7 @@ CREATE INDEX IF NOT EXISTS idx_resource_lookup_keys_key ON resource_lookup_keys(
 CREATE INDEX IF NOT EXISTS idx_resources_kind ON resources(kind);
 CREATE INDEX IF NOT EXISTS idx_resources_primary_category ON resources(primary_category);
 CREATE INDEX IF NOT EXISTS idx_resources_lifecycle ON resources(lifecycle_status);
+CREATE INDEX IF NOT EXISTS idx_resources_provenance_score ON resources(provenance_score);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories, extra, content='', tokenize="unicode61 separators '_'");
 `.trim();
@@ -534,7 +544,7 @@ export interface InsertStatements {
 export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements {
   return {
     resource: db.prepare(
-      "INSERT INTO resources (id, kind, name, summary, primary_category, subcategory, record_revision, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json, json_z, body_z) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO resources (id, kind, name, summary, primary_category, subcategory, record_revision, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json, json_z, body_z, vec_bin, provenance_score) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ),
     category: db.prepare("INSERT INTO categories (resource_id, category) VALUES (?, ?)"),
     evidence: db.prepare(
@@ -585,6 +595,15 @@ function compressBlob(text: string): Uint8Array {
 export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
   const rawBody = r._body ?? "";
   const rawJson = JSON.stringify(slimRecordForStorage(r));
+  const vecText = [
+    r.name,
+    r.summary,
+    ...(r.aliases ?? []),
+    ...(r.categories ?? []),
+    ...(r.tags ?? []),
+  ].join(" ");
+  const vecBin = encodeBinaryVector(computeBinaryVector256(vecText));
+  const provScore = computeProvenanceScore(r).score;
   stmts.resource.run(
     paramString(r.id),
     paramString(r.kind),
@@ -603,6 +622,8 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
     "",
     compressBlob(rawJson),
     rawBody.length > 0 ? compressBlob(rawBody) : null,
+    vecBin,
+    provScore,
   );
   for (const c of r.categories) stmts.category.run(paramString(r.id), paramString(c));
   for (const ev of r.evidence) {
