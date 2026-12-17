@@ -63,9 +63,29 @@ fn mcp_pin_record_verify_and_detect_rug_pull_drift() {
         mcp_pin::PinVerifyStatus::Drift { expected, actual } => {
             assert_eq!(expected.sha256, entry.sha256);
             assert_ne!(expected.sha256, actual.sha256);
+            let diff = mcp_pin::diff_pin_entries(&expected, &actual);
+            assert_eq!(diff.drift_kind, "capability_expansion");
+            assert!(diff
+                .expanded_capabilities
+                .iter()
+                .any(|c| c.contains("secret_access") || c.contains("prompt_injection_signal")));
         }
         other => panic!("expected Drift, got {other:?}"),
     }
+
+    // Verify new shell runners & Boolean SPDX parity
+    let npx_props = hook::parse_install_command("npx -y react-router@6.28.0 init");
+    assert_eq!(npx_props.len(), 1);
+    assert_eq!(npx_props[0].name, "react-router");
+    let py_pip = hook::parse_install_command("python3 -m pip install pydantic==1.10.0");
+    assert_eq!(py_pip.len(), 1);
+    assert_eq!(py_pip[0].name, "pydantic");
+    let uvx_props = hook::parse_install_command("uvx ruff@0.9.0 check .");
+    assert_eq!(uvx_props.len(), 1);
+    assert_eq!(uvx_props[0].name, "ruff");
+    assert!(verdict::is_permissive_spdx("MIT OR GPL-3.0-only"));
+    assert!(!verdict::is_copyleft_spdx("MIT OR GPL-3.0-only"));
+    assert!(verdict::is_copyleft_spdx("MIT AND GPL-3.0-only"));
 
     let unpinned = mcp_pin::verify_pin(&pins, "other-mcp", clean_a).expect("unpinned");
     assert!(matches!(unpinned, mcp_pin::PinVerifyStatus::Unpinned(_)));

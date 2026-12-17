@@ -49,6 +49,8 @@ fn record(
         npm_package: npm.map(|s| s.to_string()),
         pypi_package: None,
         advisories_json: None,
+        crates_crate: None,
+        alternatives: Vec::new(),
     }
 }
 

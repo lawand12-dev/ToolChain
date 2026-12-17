@@ -1,6 +1,6 @@
 use crate::db::FirewallDb;
 use crate::policy::{load_repo_policy, RepoPolicy};
-use crate::verdict::{evaluate, parse_spec, FirewallVerdict, LicensePolicy, Proposal};
+use crate::verdict::{evaluate_db, parse_spec, FirewallVerdict, LicensePolicy, Proposal};
 use serde_json::{json, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -61,22 +61,45 @@ fn ecosystem_start(tokens: &[String]) -> Option<(Ecosystem, usize)> {
     let cmd = tokens.get(i)?;
     let base = cmd.rsplit('/').next().unwrap_or(cmd);
     let arg = |offset: usize| tokens.get(i + offset).map(|s| s.as_str());
-    match (base, arg(1), arg(2)) {
-        ("npm" | "pnpm" | "yarn" | "bun", Some("add" | "install" | "i"), _) => {
+    match (base, arg(1), arg(2), arg(3)) {
+        ("npm" | "pnpm" | "yarn" | "bun", Some("add" | "install" | "i"), _, _) => {
             Some((Ecosystem::Js, i + 2))
         }
-        ("pip" | "pip3", Some("install"), _) => Some((Ecosystem::Pip, i + 2)),
-        ("uv", Some("pip"), Some("install")) => Some((Ecosystem::Pip, i + 3)),
-        ("uv", Some("add"), _) => Some((Ecosystem::Pip, i + 2)),
-        ("poetry", Some("add"), _) => Some((Ecosystem::Pip, i + 2)),
-        ("pipenv", Some("install"), _) => Some((Ecosystem::Pip, i + 2)),
-        ("cargo", Some("add"), _) => Some((Ecosystem::Cargo, i + 2)),
-        ("go", Some("get"), _) => Some((Ecosystem::Go, i + 2)),
-        ("composer", Some("require"), _) => Some((Ecosystem::Php, i + 2)),
-        ("bundle", Some("add"), _) => Some((Ecosystem::Ruby, i + 2)),
-        ("dotnet", Some("add"), Some("package")) => Some((Ecosystem::Dotnet, i + 3)),
+        ("pnpm" | "yarn", Some("dlx"), _, _) => Some((Ecosystem::Js, i + 2)),
+        ("npx" | "bunx" | "pnpx", Some(_), _, _) => Some((Ecosystem::Js, i + 1)),
+        ("deno", Some("add" | "install"), _, _) => Some((Ecosystem::Js, i + 2)),
+        ("pip" | "pip3", Some("install"), _, _) => Some((Ecosystem::Pip, i + 2)),
+        ("python" | "python3", Some("-m"), Some("pip"), Some("install")) => {
+            Some((Ecosystem::Pip, i + 4))
+        }
+        ("uv", Some("pip"), Some("install"), _) => Some((Ecosystem::Pip, i + 3)),
+        ("uv", Some("add"), _, _) => Some((Ecosystem::Pip, i + 2)),
+        ("uvx", Some(_), _, _) => Some((Ecosystem::Pip, i + 1)),
+        ("pipx", Some("install" | "run"), _, _) => Some((Ecosystem::Pip, i + 2)),
+        ("poetry", Some("add"), _, _) => Some((Ecosystem::Pip, i + 2)),
+        ("pipenv", Some("install"), _, _) => Some((Ecosystem::Pip, i + 2)),
+        ("cargo", Some("add" | "install"), _, _) => Some((Ecosystem::Cargo, i + 2)),
+        ("go", Some("get" | "install"), _, _) => Some((Ecosystem::Go, i + 2)),
+        ("composer", Some("require"), _, _) => Some((Ecosystem::Php, i + 2)),
+        ("bundle", Some("add"), _, _) => Some((Ecosystem::Ruby, i + 2)),
+        ("gem", Some("install"), _, _) => Some((Ecosystem::Ruby, i + 2)),
+        ("dotnet", Some("add"), Some("package"), _) => Some((Ecosystem::Dotnet, i + 3)),
         _ => None,
     }
+}
+
+fn is_single_runner(tokens: &[String]) -> bool {
+    let mut i = 0;
+    while i < tokens.len() && (tokens[i] == "sudo" || is_env_assignment(&tokens[i])) {
+        i += 1;
+    }
+    let Some(cmd) = tokens.get(i) else {
+        return false;
+    };
+    let base = cmd.rsplit('/').next().unwrap_or(cmd);
+    let arg1 = tokens.get(i + 1).map(|s| s.as_str());
+    matches!(base, "npx" | "bunx" | "pnpx" | "uvx")
+        || matches!((base, arg1), ("pnpm" | "yarn", Some("dlx")) | ("pipx", Some("run")))
 }
 
 /// Extract install proposals from a shell command string (simple whitespace
@@ -97,6 +120,7 @@ pub fn parse_install_command(command: &str) -> Vec<Proposal> {
         let Some((ecosystem, start)) = ecosystem_start(&tokens) else {
             continue;
         };
+        let single_runner = is_single_runner(&tokens);
         let mut idx = start;
         while idx < tokens.len() {
             let token = tokens[idx].clone();
@@ -104,6 +128,9 @@ pub fn parse_install_command(command: &str) -> Vec<Proposal> {
             if VALUE_FLAGS.contains(&token.as_str()) {
                 idx += 1; // also skip the flag value
                 continue;
+            }
+            if token == "--" {
+                break;
             }
             if token.starts_with('-') {
                 continue;
@@ -135,6 +162,10 @@ pub fn parse_install_command(command: &str) -> Vec<Proposal> {
             }
             let _ = matches!(ecosystem, Ecosystem::Php | Ecosystem::Ruby | Ecosystem::Dotnet);
             proposals.push(proposal);
+            // For runners like `npx pkg arg1 arg2`, only the first positional token is the package.
+            if single_runner {
+                break;
+            }
         }
     }
     proposals
@@ -264,12 +295,30 @@ pub fn parse_manifest_content(file_path: &str, content: &str) -> Vec<Proposal> {
                 if let Some((k, v)) = trimmed.split_once(':') {
                     let name = k.trim().trim_matches('"');
                     let ver = v.trim().trim_matches('"');
+                    let is_semver_like = ver
+                        .trim_start_matches(|c| matches!(c, '^' | '~' | '>' | '<' | '=' | 'v'))
+                        .chars()
+                        .next()
+                        .is_some_and(|c| c.is_ascii_digit())
+                        && !ver.contains(' ');
                     if !name.is_empty()
-                        && !ver.is_empty()
-                        && ver.chars().any(|c| c.is_ascii_digit())
+                        && is_semver_like
                         && !matches!(
                             name,
-                            "name" | "version" | "description" | "license" | "main" | "module" | "node"
+                            "name"
+                                | "version"
+                                | "description"
+                                | "license"
+                                | "main"
+                                | "module"
+                                | "node"
+                                | "npm"
+                                | "pnpm"
+                                | "yarn"
+                                | "scripts"
+                                | "engines"
+                                | "bin"
+                                | "exports"
                         )
                     {
                         out.push(Proposal {
@@ -375,7 +424,7 @@ pub fn evaluate_proposals_with_policy(
     let license_policy = policy.effective_license_policy();
     let max_cvss = policy.effective_max_cvss();
     for proposal in proposals {
-        let result = evaluate(&db.records, proposal, &license_policy, max_cvss);
+        let result = evaluate_db(db, proposal, &license_policy, max_cvss);
         let rec_id = result.record_id.as_deref();
 
         if policy.is_blocklisted(&proposal.name, rec_id) {
@@ -412,6 +461,9 @@ pub fn evaluate_proposals_with_policy(
             );
             if let Some(pin) = &result.pinned_version {
                 reason.push_str(&format!(" Pin: {pin}."));
+            }
+            if !result.alternatives.is_empty() {
+                reason.push_str(&format!(" Alternatives: {}.", result.alternatives.join(", ")));
             }
             return Some(reason);
         }
@@ -628,7 +680,7 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             if !Path::new(db_path).exists() {
                 return None;
             }
-            let db = FirewallDb::open(db_path).ok()?;
+            let db = FirewallDb::open_indexed(db_path).ok()?;
             let context = session_start_context(&cwd, &db, today_days());
             Some(
                 json!({
@@ -668,7 +720,7 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             if !Path::new(db_path).exists() {
                 return None;
             }
-            let db = FirewallDb::open(db_path).ok()?;
+            let db = FirewallDb::open_indexed(db_path).ok()?;
             let proposals = match tool_name {
                 "Bash" | "bash" | "run_command" => {
                     let command = tool_input.get("command").and_then(|v| v.as_str())?;
@@ -695,7 +747,7 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             if !Path::new(db_path).exists() {
                 return None;
             }
-            let db = FirewallDb::open(db_path).ok()?;
+            let db = FirewallDb::open_indexed(db_path).ok()?;
             let policy = load_repo_policy(&cwd).unwrap_or_default();
             let command = input.get("command").and_then(|v| v.as_str())?;
             let proposals = parse_install_command(command);
@@ -725,7 +777,7 @@ pub fn process_hook_input(input: &Value, db_path: &str) -> Option<String> {
             if !Path::new(db_path).exists() {
                 return None;
             }
-            let db = FirewallDb::open(db_path).ok()?;
+            let db = FirewallDb::open_indexed(db_path).ok()?;
             let proposals = manifest_proposals_from_tool_input(input);
             let reason = evaluate_proposals_with_policy(&db, &proposals, &policy)?;
             Some(

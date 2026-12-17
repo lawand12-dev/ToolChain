@@ -25,6 +25,8 @@ struct Cli {
         default_value = "./generated/firewall.sqlite"
     )]
     db: String,
+    #[arg(long, global = true, default_value_t = false)]
+    json: bool,
     #[command(subcommand)]
     command: Option<Command>,
 }
@@ -103,6 +105,7 @@ fn main() {
 
     let cli = Cli::parse();
     let db_path = cli.db.clone();
+    let json_mode = cli.json;
     match cli.command {
         Some(Command::Check {
             specs,
@@ -116,7 +119,7 @@ fn main() {
                 );
                 process::exit(2);
             }
-            let db = match FirewallDb::open(&db_path) {
+            let db = match FirewallDb::open_indexed(&db_path) {
                 Ok(db) => db,
                 Err(e) => {
                     eprintln!("error: failed to open firewall DB at {db_path}: {e}");
@@ -127,7 +130,7 @@ fn main() {
                 .iter()
                 .map(|spec| {
                     let proposal = verdict::parse_spec(spec);
-                    verdict::evaluate(&db.records, &proposal, &license_policy, max_cvss)
+                    verdict::evaluate_db(&db, &proposal, &license_policy, max_cvss)
                 })
                 .collect();
             let any_blocked = results
@@ -190,17 +193,29 @@ fn main() {
                 let active = shim::active_shims(&shim_dir);
                 let path_var = env::var("PATH").unwrap_or_default();
                 let in_path = env::split_paths(&path_var).any(|p| p == shim_dir);
-                println!("Shim dir: {}", shim_dir.display());
-                println!("In PATH:  {}", if in_path { "yes" } else { "no" });
-                println!("DB path:  {}", shim::default_db_path());
-                println!(
-                    "Active:   {}",
-                    if active.is_empty() {
-                        "(none)".to_string()
-                    } else {
-                        active.join(", ")
-                    }
-                );
+                if json_mode {
+                    println!(
+                        "{}",
+                        serde_json::json!({
+                            "shim_dir": shim_dir.display().to_string(),
+                            "in_path": in_path,
+                            "db_path": shim::default_db_path(),
+                            "active": active,
+                        })
+                    );
+                } else {
+                    println!("Shim dir: {}", shim_dir.display());
+                    println!("In PATH:  {}", if in_path { "yes" } else { "no" });
+                    println!("DB path:  {}", shim::default_db_path());
+                    println!(
+                        "Active:   {}",
+                        if active.is_empty() {
+                            "(none)".to_string()
+                        } else {
+                            active.join(", ")
+                        }
+                    );
+                }
             }
         },
         Some(Command::McpPin { action }) => match action {
@@ -237,24 +252,75 @@ fn main() {
                 };
                 match mcp_pin::verify_pin(&pins, &server, &raw) {
                     Ok(mcp_pin::PinVerifyStatus::Match(entry)) => {
-                        println!(
-                            "PASS: MCP server `{server}` matches pin ({} tools, sha256:{})",
-                            entry.tool_count, entry.sha256
-                        );
+                        if json_mode {
+                            println!(
+                                "{}",
+                                serde_json::json!({
+                                    "status": "match",
+                                    "server": server,
+                                    "tool_count": entry.tool_count,
+                                    "sha256": entry.sha256,
+                                })
+                            );
+                        } else {
+                            println!(
+                                "PASS: MCP server `{server}` matches pin ({} tools, sha256:{})",
+                                entry.tool_count, entry.sha256
+                            );
+                        }
                     }
                     Ok(mcp_pin::PinVerifyStatus::Unpinned(actual)) => {
-                        eprintln!(
-                            "UNKNOWN: MCP server `{server}` has no recorded pin in {} (current sha256:{})",
-                            pins.display(),
-                            actual.sha256
-                        );
+                        if json_mode {
+                            println!(
+                                "{}",
+                                serde_json::json!({
+                                    "status": "unpinned",
+                                    "server": server,
+                                    "tool_count": actual.tool_count,
+                                    "sha256": actual.sha256,
+                                })
+                            );
+                        } else {
+                            eprintln!(
+                                "UNKNOWN: MCP server `{server}` has no recorded pin in {} (current sha256:{})",
+                                pins.display(),
+                                actual.sha256
+                            );
+                        }
                         process::exit(3);
                     }
                     Ok(mcp_pin::PinVerifyStatus::Drift { expected, actual }) => {
-                        eprintln!(
-                            "BLOCK: OWASP MCP03 schema drift detected for `{server}`!\n  expected: sha256:{} ({} tools)\n  actual:   sha256:{} ({} tools)",
-                            expected.sha256, expected.tool_count, actual.sha256, actual.tool_count
-                        );
+                        let diff = mcp_pin::diff_pin_entries(&expected, &actual);
+                        if json_mode {
+                            println!(
+                                "{}",
+                                serde_json::json!({
+                                    "status": "drift",
+                                    "server": server,
+                                    "expected_sha256": expected.sha256,
+                                    "actual_sha256": actual.sha256,
+                                    "diff": diff,
+                                })
+                            );
+                        } else {
+                            eprintln!(
+                                "BLOCK: OWASP MCP03 schema drift ({}) detected for `{server}`!\n  expected: sha256:{} ({} tools)\n  actual:   sha256:{} ({} tools)",
+                                diff.drift_kind,
+                                expected.sha256,
+                                expected.tool_count,
+                                actual.sha256,
+                                actual.tool_count
+                            );
+                            if !diff.expanded_capabilities.is_empty() {
+                                eprintln!(
+                                    "  expanded capabilities: {}",
+                                    diff.expanded_capabilities.join(", ")
+                                );
+                            }
+                            if !diff.added_tools.is_empty() {
+                                eprintln!("  added tools: {}", diff.added_tools.join(", "));
+                            }
+                        }
                         process::exit(2);
                     }
                     Err(e) => {

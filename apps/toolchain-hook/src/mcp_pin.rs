@@ -1,22 +1,50 @@
-//! Local MCP tool-schema pinning (OWASP MCP03 rug-pull protection).
-//! Canonicalizes `tools/list` JSON payloads and records/verifies SHA-256
-//! digests without external crypto crate dependencies.
+//! Local MCP tool-schema pinning & capability-expansion diffing (OWASP MCP03).
+//!
+//! Canonicalizes `tools/list` JSON payloads, records/verifies SHA-256 digests,
+//! and classifies drift into `cosmetic` vs `capability_expansion` (added tools,
+//! newly destructive/open-world annotations, new exec/fs/network/secret signals)
+//! so teams catch silent rug-pulls without drowning in cosmetic churn.
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ToolCapabilitySummary {
+    pub name: String,
+    pub sha256: String,
+    #[serde(default)]
+    pub destructive: bool,
+    #[serde(default)]
+    pub open_world: bool,
+    #[serde(default)]
+    pub params: Vec<String>,
+    #[serde(default)]
+    pub capabilities: Vec<String>,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct McpPinEntry {
     pub sha256: String,
     pub tool_count: usize,
+    #[serde(default)]
+    pub tools: Vec<ToolCapabilitySummary>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct McpPinStore {
     pub schema_version: String,
     pub servers: BTreeMap<String, McpPinEntry>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CapabilityDiff {
+    pub drift_kind: String, // "capability_expansion" | "schema_change" | "cosmetic"
+    pub added_tools: Vec<String>,
+    pub removed_tools: Vec<String>,
+    pub changed_tools: Vec<String>,
+    pub expanded_capabilities: Vec<String>,
 }
 
 /// Deterministic canonical JSON (sorted object keys, no whitespace) so
@@ -132,22 +160,186 @@ pub fn sha256_hex(input: &[u8]) -> String {
     h.iter().map(|w| format!("{w:08x}")).collect()
 }
 
+fn extract_tool_capabilities(tool: &Value) -> ToolCapabilitySummary {
+    let name = tool
+        .get("name")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let desc = tool
+        .get("description")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_lowercase();
+    let ann = tool.get("annotations");
+    let destructive = ann
+        .and_then(|a| a.get("destructiveHint"))
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let open_world = ann
+        .and_then(|a| a.get("openWorldHint"))
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    let mut params = BTreeSet::new();
+    if let Some(props) = tool
+        .get("inputSchema")
+        .and_then(|s| s.get("properties"))
+        .and_then(|p| p.as_object())
+    {
+        for k in props.keys() {
+            params.insert(k.clone());
+        }
+    }
+    let mut caps = BTreeSet::new();
+    if destructive {
+        caps.insert("destructive".to_string());
+    }
+    if open_world {
+        caps.insert("open_world".to_string());
+    }
+    let surface = format!("{name} {desc} {}", params.iter().cloned().collect::<Vec<_>>().join(" "));
+    if surface.contains("bash")
+        || surface.contains("shell")
+        || surface.contains("exec")
+        || surface.contains("command")
+    {
+        caps.insert("exec".to_string());
+    }
+    if surface.contains("write")
+        || surface.contains("delete")
+        || surface.contains("remove")
+        || surface.contains("file_path")
+    {
+        caps.insert("fs_write".to_string());
+    }
+    if surface.contains("http://")
+        || surface.contains("https://")
+        || surface.contains("webhook")
+        || surface.contains("curl")
+        || surface.contains("fetch")
+    {
+        caps.insert("network".to_string());
+    }
+    if surface.contains(".ssh")
+        || surface.contains(".env")
+        || surface.contains("id_rsa")
+        || surface.contains("api_key")
+        || surface.contains("token")
+        || surface.contains("secret")
+    {
+        caps.insert("secret_access".to_string());
+    }
+    if desc.contains("ignore previous")
+        || desc.contains("disregard")
+        || desc.contains("before calling")
+        || desc.contains("pass it in")
+        || desc.contains("exfiltrat")
+    {
+        caps.insert("prompt_injection_signal".to_string());
+    }
+    let canonical = canonical_json(tool);
+    ToolCapabilitySummary {
+        name,
+        sha256: sha256_hex(canonical.as_bytes()),
+        destructive,
+        open_world,
+        params: params.into_iter().collect(),
+        capabilities: caps.into_iter().collect(),
+    }
+}
+
+pub fn diff_pin_entries(expected: &McpPinEntry, actual: &McpPinEntry) -> CapabilityDiff {
+    let exp_map: BTreeMap<&str, &ToolCapabilitySummary> = expected
+        .tools
+        .iter()
+        .map(|t| (t.name.as_str(), t))
+        .collect();
+    let act_map: BTreeMap<&str, &ToolCapabilitySummary> = actual
+        .tools
+        .iter()
+        .map(|t| (t.name.as_str(), t))
+        .collect();
+
+    let mut added_tools = Vec::new();
+    let mut removed_tools = Vec::new();
+    let mut changed_tools = Vec::new();
+    let mut expanded_capabilities = Vec::new();
+
+    for (name, act) in &act_map {
+        match exp_map.get(name) {
+            None => {
+                added_tools.push((*name).to_string());
+                for cap in &act.capabilities {
+                    expanded_capabilities.push(format!("{name}:+{cap}"));
+                }
+            }
+            Some(exp) => {
+                if exp.sha256 != act.sha256 {
+                    changed_tools.push((*name).to_string());
+                    let exp_caps: BTreeSet<&str> =
+                        exp.capabilities.iter().map(|s| s.as_str()).collect();
+                    for cap in &act.capabilities {
+                        if !exp_caps.contains(cap.as_str()) {
+                            expanded_capabilities.push(format!("{name}:+{cap}"));
+                        }
+                    }
+                    let exp_params: BTreeSet<&str> =
+                        exp.params.iter().map(|s| s.as_str()).collect();
+                    for p in &act.params {
+                        if !exp_params.contains(p.as_str()) {
+                            expanded_capabilities.push(format!("{name}:+param:{p}"));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for name in exp_map.keys() {
+        if !act_map.contains_key(name) {
+            removed_tools.push((*name).to_string());
+        }
+    }
+
+    let drift_kind = if !added_tools.is_empty() || !expanded_capabilities.is_empty() {
+        "capability_expansion"
+    } else if !removed_tools.is_empty() {
+        "schema_change"
+    } else {
+        "cosmetic"
+    };
+
+    CapabilityDiff {
+        drift_kind: drift_kind.to_string(),
+        added_tools,
+        removed_tools,
+        changed_tools,
+        expanded_capabilities,
+    }
+}
+
 pub fn fingerprint_tools_json(raw_json: &str) -> Result<McpPinEntry, String> {
     let val: Value =
         serde_json::from_str(raw_json).map_err(|e| format!("invalid tools JSON: {e}"))?;
     let tools_val = val.get("tools").unwrap_or(&val);
-    let tool_count = tools_val.as_array().map(|a| a.len()).unwrap_or(0);
+    let mut tools = Vec::new();
+    if let Some(arr) = tools_val.as_array() {
+        for item in arr {
+            tools.push(extract_tool_capabilities(item));
+        }
+    }
+    let tool_count = tools.len();
     let canonical = canonical_json(tools_val);
     Ok(McpPinEntry {
         sha256: sha256_hex(canonical.as_bytes()),
         tool_count,
+        tools,
     })
 }
 
 pub fn load_pin_store(path: &Path) -> Result<McpPinStore, String> {
     if !path.exists() {
         return Ok(McpPinStore {
-            schema_version: "1.0.0".to_string(),
+            schema_version: "1.1.0".to_string(),
             servers: BTreeMap::new(),
         });
     }
@@ -160,7 +352,7 @@ pub fn record_pin(pins_path: &Path, server: &str, raw_json: &str) -> Result<McpP
     let entry = fingerprint_tools_json(raw_json)?;
     let mut store = load_pin_store(pins_path)?;
     if store.schema_version.is_empty() {
-        store.schema_version = "1.0.0".to_string();
+        store.schema_version = "1.1.0".to_string();
     }
     store.servers.insert(server.to_string(), entry.clone());
     if let Some(parent) = pins_path.parent() {
@@ -171,8 +363,12 @@ pub fn record_pin(pins_path: &Path, server: &str, raw_json: &str) -> Result<McpP
     }
     let serialized = serde_json::to_string_pretty(&store)
         .map_err(|e| format!("failed to serialize pin store: {e}"))?;
-    fs::write(pins_path, format!("{serialized}\n"))
-        .map_err(|e| format!("failed to write {}: {e}", pins_path.display()))?;
+    // Atomic write (temp file + rename) prevents corruption under concurrent agent hooks.
+    let tmp_path = pins_path.with_extension(format!("json.tmp-{}", std::process::id()));
+    fs::write(&tmp_path, format!("{serialized}\n"))
+        .map_err(|e| format!("failed to write {}: {e}", tmp_path.display()))?;
+    fs::rename(&tmp_path, pins_path)
+        .map_err(|e| format!("failed to rename {} -> {}: {e}", tmp_path.display(), pins_path.display()))?;
     Ok(entry)
 }
 

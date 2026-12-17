@@ -127,7 +127,7 @@ pub fn evaluate_shim_command(
     if !Path::new(db_path).exists() {
         return ShimDecision::Allow; // fail-open when DB is not installed
     }
-    let Ok(db) = FirewallDb::open(db_path) else {
+    let Ok(db) = FirewallDb::open_indexed(db_path) else {
         return ShimDecision::Allow;
     };
 

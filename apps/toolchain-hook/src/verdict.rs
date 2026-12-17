@@ -1,10 +1,30 @@
-use crate::db::Record;
+use crate::db::{FirewallDb, Record};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
 const PERMISSIVE_SPDX: &[&str] = &[
-    "MIT", "MIT-0", "BSD-1-CLAUSE", "BSD-2-CLAUSE", "BSD-3-CLAUSE", "APACHE-2.0", "ISC", "0BSD",
-    "UNLICENSE", "CC0-1.0",
+    "MIT",
+    "MIT-0",
+    "BSD-1-CLAUSE",
+    "BSD-2-CLAUSE",
+    "BSD-2-CLAUSE-PATENT",
+    "BSD-3-CLAUSE",
+    "BSD-3-CLAUSE-CLEAR",
+    "APACHE-2.0",
+    "ISC",
+    "0BSD",
+    "UNLICENSE",
+    "CC0-1.0",
+    "ZLIB",
+    "BSL-1.0",
+    "WTFPL",
+    "POSTGRESQL",
+    "ARTISTIC-2.0",
+    "NCSA",
+    "PYTHON-2.0",
+    "PSF-2.0",
+    "BLUEOAK-1.0.0",
+    "UPL-1.0",
 ];
 const BLOCK_LIFECYCLE: &[&str] = &["deprecated", "unavailable", "disputed", "deleted"];
 const BLOCK_SOFTWARE_STATUS: &[&str] = &["deprecated", "archived", "discontinued"];
@@ -49,6 +69,8 @@ pub struct CheckResult {
     pub reason_codes: Vec<String>,
     pub record_id: Option<String>,
     pub pinned_version: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub alternatives: Vec<String>,
     pub note: String,
 }
 
@@ -87,6 +109,9 @@ fn match_keys(record: &Record) -> HashSet<String> {
         add(v);
     }
     if let Some(v) = &record.pypi_package {
+        add(v);
+    }
+    if let Some(v) = &record.crates_crate {
         add(v);
     }
     keys
@@ -131,22 +156,157 @@ fn first_int_group(raw: &str) -> Option<String> {
     start.map(|s| raw[s..].to_string())
 }
 
-fn spdx_tokens(spdx: &str) -> Vec<String> {
-    spdx.to_uppercase()
-        .split(|c: char| !(c.is_ascii_uppercase() || c.is_ascii_digit() || c == '.' || c == '-'))
-        .filter(|t| !t.is_empty() && *t != "OR" && *t != "AND" && *t != "WITH")
-        .map(|t| t.to_string())
-        .collect()
+// --- Boolean SPDX expression evaluator (parity with packages/catalog-schema/src/license.ts) ---
+
+#[derive(Debug)]
+enum SpdxTok {
+    LParen,
+    RParen,
+    And,
+    Or,
+    With,
+    Id(String),
 }
 
-fn is_permissive_spdx(spdx: &str) -> bool {
-    let tokens = spdx_tokens(spdx);
-    !tokens.is_empty() && tokens.iter().all(|t| PERMISSIVE_SPDX.contains(&t.as_str()))
+enum SpdxNode {
+    Id(String),
+    And(Box<SpdxNode>, Box<SpdxNode>),
+    Or(Box<SpdxNode>, Box<SpdxNode>),
 }
 
-fn is_copyleft_spdx(spdx: &str) -> bool {
-    let up = spdx.to_uppercase();
-    up.contains("AGPL") || up.contains("GPL") || up.contains("SSPL")
+fn tokenize_spdx(expr: &str) -> Vec<SpdxTok> {
+    let mut out = Vec::new();
+    let bytes = expr.trim().as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b.is_ascii_whitespace() {
+            i += 1;
+            continue;
+        }
+        match b {
+            b'(' => {
+                out.push(SpdxTok::LParen);
+                i += 1;
+            }
+            b')' => {
+                out.push(SpdxTok::RParen);
+                i += 1;
+            }
+            b'/' | b',' | b';' => {
+                out.push(SpdxTok::Or);
+                i += 1;
+            }
+            _ => {
+                let start = i;
+                while i < bytes.len()
+                    && !bytes[i].is_ascii_whitespace()
+                    && !matches!(bytes[i], b'(' | b')' | b'/' | b',' | b';')
+                {
+                    i += 1;
+                }
+                let word = String::from_utf8_lossy(&bytes[start..i]).to_uppercase();
+                match word.as_str() {
+                    "AND" => out.push(SpdxTok::And),
+                    "OR" => out.push(SpdxTok::Or),
+                    "WITH" => out.push(SpdxTok::With),
+                    _ => out.push(SpdxTok::Id(word)),
+                }
+            }
+        }
+    }
+    out
+}
+
+fn parse_spdx_or(toks: &[SpdxTok], pos: &mut usize) -> Option<SpdxNode> {
+    let mut left = parse_spdx_and(toks, pos)?;
+    while matches!(toks.get(*pos), Some(SpdxTok::Or)) {
+        *pos += 1;
+        let Some(right) = parse_spdx_and(toks, pos) else {
+            break;
+        };
+        left = SpdxNode::Or(Box::new(left), Box::new(right));
+    }
+    Some(left)
+}
+
+fn parse_spdx_and(toks: &[SpdxTok], pos: &mut usize) -> Option<SpdxNode> {
+    let mut left = parse_spdx_atom(toks, pos)?;
+    loop {
+        match toks.get(*pos) {
+            Some(SpdxTok::And) => {
+                *pos += 1;
+                let Some(right) = parse_spdx_atom(toks, pos) else {
+                    break;
+                };
+                left = SpdxNode::And(Box::new(left), Box::new(right));
+            }
+            Some(SpdxTok::Id(_)) | Some(SpdxTok::LParen) => {
+                let Some(right) = parse_spdx_atom(toks, pos) else {
+                    break;
+                };
+                left = SpdxNode::And(Box::new(left), Box::new(right));
+            }
+            _ => break,
+        }
+    }
+    Some(left)
+}
+
+fn parse_spdx_atom(toks: &[SpdxTok], pos: &mut usize) -> Option<SpdxNode> {
+    match toks.get(*pos)? {
+        SpdxTok::LParen => {
+            *pos += 1;
+            let inner = parse_spdx_or(toks, pos);
+            if matches!(toks.get(*pos), Some(SpdxTok::RParen)) {
+                *pos += 1;
+            }
+            inner
+        }
+        SpdxTok::Id(raw) => {
+            let clean = raw.trim_end_matches('+').to_string();
+            *pos += 1;
+            if matches!(toks.get(*pos), Some(SpdxTok::With)) {
+                *pos += 1;
+                if matches!(toks.get(*pos), Some(SpdxTok::Id(_))) {
+                    *pos += 1;
+                }
+            }
+            Some(SpdxNode::Id(clean))
+        }
+        _ => {
+            *pos += 1;
+            None
+        }
+    }
+}
+
+fn eval_spdx<F: Fn(&str) -> bool>(node: &SpdxNode, pred: &F) -> bool {
+    match node {
+        SpdxNode::Id(id) => pred(id),
+        SpdxNode::Or(l, r) => eval_spdx(l, pred) || eval_spdx(r, pred),
+        SpdxNode::And(l, r) => eval_spdx(l, pred) && eval_spdx(r, pred),
+    }
+}
+
+pub fn is_permissive_spdx(spdx: &str) -> bool {
+    let toks = tokenize_spdx(spdx);
+    let mut pos = 0;
+    let Some(ast) = parse_spdx_or(&toks, &mut pos) else {
+        return false;
+    };
+    eval_spdx(&ast, &|id| PERMISSIVE_SPDX.contains(&id))
+}
+
+pub fn is_copyleft_spdx(spdx: &str) -> bool {
+    let toks = tokenize_spdx(spdx);
+    let mut pos = 0;
+    let Some(ast) = parse_spdx_or(&toks, &mut pos) else {
+        return false;
+    };
+    !eval_spdx(&ast, &|id| {
+        !(id.contains("AGPL") || id.contains("GPL") || id.contains("SSPL"))
+    })
 }
 
 fn deprecated_label(record: &Record) -> Option<String> {
@@ -178,22 +338,17 @@ fn unresolved(proposal: &Proposal, reason: &str) -> CheckResult {
         reason_codes: vec![reason.to_string()],
         record_id: None,
         pinned_version: None,
+        alternatives: Vec::new(),
         note,
     }
 }
 
-pub fn evaluate(
-    records: &[Record],
+pub fn evaluate_record(
+    record: &Record,
     proposal: &Proposal,
     policy: &LicensePolicy,
     max_cvss_block: f64,
 ) -> CheckResult {
-    let record = match resolve(records, proposal) {
-        Resolution::NotFound => return unresolved(proposal, "not-in-catalog"),
-        Resolution::Ambiguous => return unresolved(proposal, "ambiguous-name"),
-        Resolution::Resolved(r) => r,
-    };
-
     let version_raw = proposal
         .version
         .as_deref()
@@ -257,6 +412,7 @@ pub fn evaluate(
             reason_codes: block_codes,
             record_id: Some(record.id.clone()),
             pinned_version: record.pinned_version.clone(),
+            alternatives: record.alternatives.clone(),
             note: format!("{} blocked: {}.", record.name, detail),
         };
     }
@@ -268,6 +424,7 @@ pub fn evaluate(
             reason_codes: vec!["license-unknown".to_string()],
             record_id: Some(record.id.clone()),
             pinned_version: record.pinned_version.clone(),
+            alternatives: Vec::new(),
             note: format!(
                 "{} unresolved: license is unknown under {} policy; verify before installing.",
                 record.name,
@@ -292,8 +449,56 @@ pub fn evaluate(
         reason_codes: Vec::new(),
         record_id: Some(record.id.clone()),
         pinned_version: record.pinned_version.clone(),
+        alternatives: Vec::new(),
         note,
     }
+}
+
+/// Fast indexed evaluation against `FirewallDb` (O(log N) when `lookup_keys` index exists).
+pub fn evaluate_db(
+    db: &FirewallDb,
+    proposal: &Proposal,
+    policy: &LicensePolicy,
+    max_cvss_block: f64,
+) -> CheckResult {
+    if !db.is_indexed() {
+        return evaluate(&db.records, proposal, policy, max_cvss_block);
+    }
+    if let Some(id) = &proposal.id {
+        if let Some(record) = db.lookup_by_id(id) {
+            return evaluate_record(&record, proposal, policy, max_cvss_block);
+        }
+    }
+    let key = norm_key(&proposal.name);
+    if key.is_empty() {
+        return unresolved(proposal, "not-in-catalog");
+    }
+    let stripped = key.strip_prefix('/').unwrap_or(&key).to_string();
+    let keys = if stripped == key {
+        vec![key]
+    } else {
+        vec![key, stripped]
+    };
+    let hits = db.lookup_by_keys(&keys);
+    match hits.len() {
+        0 => unresolved(proposal, "not-in-catalog"),
+        1 => evaluate_record(&hits[0], proposal, policy, max_cvss_block),
+        _ => unresolved(proposal, "ambiguous-name"),
+    }
+}
+
+pub fn evaluate(
+    records: &[Record],
+    proposal: &Proposal,
+    policy: &LicensePolicy,
+    max_cvss_block: f64,
+) -> CheckResult {
+    let record = match resolve(records, proposal) {
+        Resolution::NotFound => return unresolved(proposal, "not-in-catalog"),
+        Resolution::Ambiguous => return unresolved(proposal, "ambiguous-name"),
+        Resolution::Resolved(r) => r,
+    };
+    evaluate_record(record, proposal, policy, max_cvss_block)
 }
 
 /// Parse `name@version`, scoped `@scope/name@version`, and pip `name==v` / `name>=v`.
