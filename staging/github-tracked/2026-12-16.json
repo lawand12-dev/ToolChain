@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-16",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-tracked.ts",
+  "summary": {
+    "observed_at": "2026-12-16",
+    "limit": 400,
+    "selected": 19,
+    "succeeded": 0,
+    "failed": 1,
+    "stopped_early_rate_limit": true,
+    "drafted": {
+      "versions_latest_stable": 0,
+      "versions_tracked_majors": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-16",
+      "limit": 400,
+      "selected": 19,
+      "succeeded": 0,
+      "failed": 1,
+      "stopped_early_rate_limit": true,
+      "drafted": {
+        "versions_latest_stable": 0,
+        "versions_tracked_majors": 0
+      }
+    }
+  ],
+  "drafts": [],
+  "errors": [
+    {
+      "record_id": "tech:openssh",
+      "source_url": "https://api.github.com/repos/openssh/openssh-portable/releases?per_page=100",
+      "reason": "GitHub API rate limit exhausted"
+    }
+  ]
+}

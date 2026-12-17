@@ -1,0 +1,1663 @@
+[
+ {
+  "id": "mcp:docs7",
+  "tier": "thin",
+  "gaps": [
+   "pricing_unknown",
+   "missing_docs_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/docs7.md",
+  "kind": "mcp_server",
+  "name": "Docs7 MCP",
+  "maintainer": {
+   "name": "Upstash",
+   "type": "company",
+   "url": "https://upstash.com"
+  },
+  "links": {
+   "official_site": "https://docs7.dev",
+   "documentation": null,
+   "repository": "https://github.com/upstash/docs7",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@upstash/docs7",
+   "purl": "pkg:npm/%40upstash/docs7",
+   "github_repo": "upstash/docs7"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "unknown",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.6.1",
+   "tracked_majors": []
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "mcp:upstash-context7",
+   "tech:boxen",
+   "tech:commander",
+   "tech:ignore",
+   "tech:open",
+   "tech:ora",
+   "tech:picocolors"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs7.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs7.dev"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@upstash%2Fdocs7"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-009",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40upstash%2Fdocs7"
+   ],
+   [
+    "ev-010",
+    "tier2_registry_advisory",
+    "https://newreleases.io/project/github/arabold/docs-mcp-server/release/v3.6.1"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Availability/pricing: docs7.dev is waitlist/coming-soon (API key by email); no public pricing tiers were pinned.",
+   "Packaging split: unscoped npm docs7 returned 404 and @upstash/docs7 is a docs-site CLI (dev/login/deploy, latest 0.1.15, MIT), so whether/how it exposes the MCP server was not verified.",
+   "Transport/auth beyond homepage stdio npx example (hosted remote URL, OAuth/API-key requirements) was not pinned; remote_url is null here.",
+   "License MIT is verified for the @upstash/docs7 npm package; a separate LICENSE for the pre-launch MCP service was not fetched (repo root LICENSE 404 on main)."
+  ]
+ },
+ {
+  "id": "plugin:tabnine",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-plugins/tabnine.md",
+  "kind": "plugin_extension",
+  "name": "Tabnine",
+  "maintainer": {
+   "name": "Tabnine",
+   "type": "company",
+   "url": "https://www.tabnine.com"
+  },
+  "links": {
+   "official_site": "https://www.tabnine.com",
+   "documentation": "https://docs.tabnine.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:vscode",
+   "plugin:continue"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.tabnine.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.tabnine.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.tabnine.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not pinned during this verification; check the official extension listing or documentation.",
+   "Additional plan, pricing, and limit details were not pinned here."
+  ]
+ },
+ {
+  "id": "resource:arc-agi",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/arc-agi.md",
+  "kind": "engineering_resource",
+  "name": "ARC-AGI",
+  "maintainer": {
+   "name": "ARC Prize Foundation",
+   "type": "foundation",
+   "url": "https://arcprize.org"
+  },
+  "links": {
+   "official_site": "https://arcprize.org/",
+   "documentation": "https://arcprize.org/guide",
+   "repository": "https://github.com/arcprize/ARC-AGI",
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "arcprize/ARC-AGI"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.9.6",
+   "tracked_majors": []
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/arcprize/ARC-AGI"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arcprize.org/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/arcprize/ARC-AGI/releases/latest"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/arcprize/ARC-AGI"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://arcprize.org/guide"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://github.com/arcprize/ARC-AGI/releases/tag/v0.9.6"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence/access terms and current ARC-AGI version naming were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks.",
+   "Latest stable dataset revision was not pinned for this record; cite the ARC-AGI version, split, and attempt budget you scored."
+  ]
+ },
+ {
+  "id": "resource:chatbot-arena",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/chatbot-arena.md",
+  "kind": "engineering_resource",
+  "name": "Chatbot Arena (LMSYS)",
+  "maintainer": {
+   "name": "LMSYS Organization",
+   "type": "community",
+   "url": "https://lmarena.ai/"
+  },
+  "links": {
+   "official_site": "https://lmarena.ai/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "resource:helm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://lmarena.ai/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/2403.04132"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://lmarena.ai/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence/access terms for arena code and conversation/vote datasets were not pinned for this record on 2026-12-11; a canonical public repository was not confirmed, so repository is null.",
+   "Leaderboard methodology details (sampling, rating model version, vote windows) change over time; cite the leaderboard snapshot/date you quote."
+  ]
+ },
+ {
+  "id": "resource:cifar-10",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/cifar-10.md",
+  "kind": "engineering_resource",
+  "name": "CIFAR-10/100",
+  "maintainer": {
+   "name": "Alex Krizhevsky",
+   "type": "individual",
+   "url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+  },
+  "links": {
+   "official_site": "https://www.cs.toronto.edu/~kriz/cifar.html",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pytorch"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.cs.toronto.edu/~kriz/cifar.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.cs.toronto.edu/~kriz/cifar.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "A single licence expression covering the images and labels was not verified for this record on 2026-12-11; confirm terms on the official page before redistributing a derived copy.",
+   "Always cite whether CIFAR-10 or CIFAR-100 (and fine vs coarse labels for CIFAR-100) produced a score; the two are not interchangeable."
+  ]
+ },
+ {
+  "id": "resource:claude-md",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/claude-md.md",
+  "kind": "engineering_resource",
+  "name": "CLAUDE.md convention",
+  "maintainer": {
+   "name": "Anthropic",
+   "type": "company",
+   "url": "https://www.anthropic.com"
+  },
+  "links": {
+   "official_site": "https://code.claude.com",
+   "documentation": "https://code.claude.com/docs/en/memory",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:agents-md",
+   "resource:cursor-rules",
+   "tech:claude-code"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://code.claude.com/docs/en/memory"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://code.claude.com/docs/en/overview"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://code.claude.com/docs/en/memory"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence among enterprise/user/project/nested CLAUDE.md and AGENTS.md varies by Claude Code version/client; not pinned here.",
+   "Exact latest Claude Code memory behavior was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:clickbench",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/clickbench.md",
+  "kind": "engineering_resource",
+  "name": "ClickBench",
+  "maintainer": {
+   "name": "ClickHouse team",
+   "type": "company",
+   "url": "https://clickbench.clickhouse.com"
+  },
+  "links": {
+   "official_site": "https://clickbench.clickhouse.com",
+   "documentation": "https://github.com/ClickHouse/ClickBench/blob/main/README.md",
+   "repository": "https://github.com/ClickHouse/ClickBench",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "ClickHouse/ClickBench"
+  },
+  "license_spdx": "CC-BY-NC-SA-4.0",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:clickhouse"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ClickHouse/ClickBench"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://clickbench.clickhouse.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/ClickHouse/ClickBench/master/LICENSE"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/ClickHouse/ClickBench/HEAD/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/ClickHouse/ClickBench/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for benchmark code and generated data was not verified for this record on 2026-12-11; confirm in the repository before redistributing data.",
+   "Latest stable query-set version was not pinned to a numbered release for this record; results pages are the living reference."
+  ]
+ },
+ {
+  "id": "resource:coco",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/coco.md",
+  "kind": "engineering_resource",
+  "name": "COCO",
+  "maintainer": {
+   "name": "COCO consortium",
+   "type": "foundation",
+   "url": "https://cocodataset.org/"
+  },
+  "links": {
+   "official_site": "https://cocodataset.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "CC-BY-4.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:imagenet",
+   "tech:pytorch",
+   "resource:open-images"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cocodataset.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/1404.2555"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/cocodataset/cocoapi/blob/master/license.txt"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cocodataset.org/#termsofuse"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "COCO image terms restrict use to research purposes, so no SPDX expression was pinned; confirm the current official terms before any commercial use.",
+   "Exact split year and task (2017/2020, detection/segmentation/captioning) must be cited with any score; latest stable was not pinned."
+  ]
+ },
+ {
+  "id": "resource:continue-rules",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/continue-rules.md",
+  "kind": "engineering_resource",
+  "name": "Continue rules (.continue/rules)",
+  "maintainer": {
+   "name": "Continue Dev, Inc.",
+   "type": "company",
+   "url": "https://continue.dev"
+  },
+  "links": {
+   "official_site": "https://continue.dev",
+   "documentation": "https://docs.continue.dev",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:agents-md",
+   "resource:trae-rules",
+   "resource:cursor-rules"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.continue.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://continue.dev"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.continue.dev/customize/deep-dives/rules"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence among .continue/rules, hub/team rules blocks, and AGENTS.md varies by Continue version/client; not pinned here.",
+   "Exact latest Continue version behavior for rules was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:copilot-instructions",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/copilot-instructions.md",
+  "kind": "engineering_resource",
+  "name": "Muse instructions (.github/muse-instructions.md)",
+  "maintainer": {
+   "name": "GitHub",
+   "type": "company",
+   "url": "https://github.com"
+  },
+  "links": {
+   "official_site": "https://github.com/features/copilot",
+   "documentation": "https://docs.github.com/en/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:github-copilot",
+   "resource:kiro-steering"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.github.com/en/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/features/copilot"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence between repository, path-specific, and personal instruction files varies by Copilot surface and was not pinned here.",
+   "Which Copilot surfaces honour the file in each plan was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:create-astro",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/starter-templates/create-astro.md",
+  "kind": "engineering_resource",
+  "name": "create-astro starter",
+  "maintainer": {
+   "name": "Astro contributors",
+   "type": "community",
+   "url": "https://github.com/withastro"
+  },
+  "links": {
+   "official_site": "https://astro.build/",
+   "documentation": "https://docs.astro.build/en/installation/",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.0.6",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:astro",
+   "tech:typescript"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.astro.build/en/installation/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://astro.build/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://astro.build/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://astro.build/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/create-astro"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in package/repository notices.",
+   "Latest stable release number was not pinned for this record; pin the create-astro version used to scaffold each project."
+  ]
+ },
+ {
+  "id": "resource:create-nuxt",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/starter-templates/create-nuxt.md",
+  "kind": "engineering_resource",
+  "name": "create-nuxt starter",
+  "maintainer": {
+   "name": "Nuxt contributors",
+   "type": "community",
+   "url": "https://github.com/nuxt"
+  },
+  "links": {
+   "official_site": "https://nuxt.com/",
+   "documentation": "https://nuxt.com/docs/getting-started/installation",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.25.1",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:nuxt",
+   "tech:vue"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://nuxt.com/docs/getting-started/installation"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://nuxt.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://nuxt.com/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://nuxt.com/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/create-nuxt"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in Nuxt package notices.",
+   "Latest stable release number was not pinned for this record; pin the create-nuxt/Nuxt versions used to scaffold each project."
+  ]
+ },
+ {
+  "id": "resource:create-vite",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/starter-templates/create-vite.md",
+  "kind": "engineering_resource",
+  "name": "create-vite",
+  "maintainer": {
+   "name": "Vite contributors",
+   "type": "community",
+   "url": "https://github.com/vitejs"
+  },
+  "links": {
+   "official_site": "https://vite.dev/",
+   "documentation": "https://vite.dev/guide/",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "9.4.1",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:vite",
+   "tech:react"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://vite.dev/guide/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://vite.dev/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://vite.dev/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://vite.dev/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/create-vite?activeTab=versions"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in package/repository notices.",
+   "Latest stable release number was not pinned for this record; pin the create-vite version used to scaffold each project."
+  ]
+ },
+ {
+  "id": "resource:cs50",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/cs50.md",
+  "kind": "engineering_resource",
+  "name": "Harvard CS50",
+  "maintainer": {
+   "name": "Harvard University CS50 staff",
+   "type": "community",
+   "url": "https://cs50.harvard.edu/x/"
+  },
+  "links": {
+   "official_site": "https://cs50.harvard.edu/x/",
+   "documentation": "https://cs50.harvard.edu/x/syllabus/",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "CC-BY-NC-SA-4.0",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:python",
+   "resource:teach-yourself-cs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cs50.harvard.edu/x/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/cs50"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cs50.harvard.edu/x/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://cs50.harvard.edu/x/syllabus/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://cs50.harvard.edu/x/license/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence/access terms for lectures, notes, and problem sets were not pinned for this record on 2026-12-11; confirm on the course site before redistributing materials.",
+   "Exact current syllabus/edition details (CS50x vs on-campus CS50) change over time and were not pinned for this record; check the course site."
+  ]
+ },
+ {
+  "id": "resource:cursor-rules",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/cursor-rules.md",
+  "kind": "engineering_resource",
+  "name": "Cursor Rules (.cursorrules)",
+  "maintainer": {
+   "name": "Cursor",
+   "type": "company",
+   "url": "https://cursor.com"
+  },
+  "links": {
+   "official_site": "https://docs.cursor.com",
+   "documentation": "https://docs.cursor.com/context/rules",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:cursor",
+   "resource:claude-md",
+   "resource:continue-rules",
+   "resource:trae-rules",
+   "resource:windsurf-rules"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.cursor.com/context/rules"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cursor.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.grok.com/build/agents-window/rules"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://cursor.com/docs/rules"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Cursor Rules are a Cursor-specific convention, not an open standard; exact precedence among .cursor/rules, legacy .cursorrules, and AGENTS.md varies by Cursor version/client.",
+   "Exact latest Cursor version behavior for rules was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:glue",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/glue.md",
+  "kind": "engineering_resource",
+  "name": "GLUE",
+  "maintainer": {
+   "name": "GLUE benchmark authors",
+   "type": "community",
+   "url": "https://gluebenchmark.com/"
+  },
+  "links": {
+   "official_site": "https://gluebenchmark.com/",
+   "documentation": "https://github.com/nyu-mll/glue-baselines/blob/master/README.md",
+   "repository": "https://github.com/nyu-mll/glue-baselines",
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "nyu-mll/glue-baselines"
+  },
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:transformers",
+   "resource:mmlu"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://gluebenchmark.com/tasks/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/1810.03830"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://gluebenchmark.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Component tasks originate from separate corpora with differing licence terms; no single SPDX expression covering all nine tasks and the baseline code was pinned for this record.",
+   "Always name the tasks, metrics, and dev-vs-test split behind any GLUE aggregate; WNLI has only 634 train examples and unstable dev behaviour."
+  ]
+ },
+ {
+  "id": "resource:imagenet",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/imagenet.md",
+  "kind": "engineering_resource",
+  "name": "ImageNet",
+  "maintainer": {
+   "name": "ImageNet project",
+   "type": "foundation",
+   "url": "https://www.image-net.org/"
+  },
+  "links": {
+   "official_site": "https://www.image-net.org/",
+   "documentation": "https://www.image-net.org/download.php",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:pytorch",
+   "resource:coco",
+   "resource:open-images"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.image-net.org/download.php"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/1409.0575"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.image-net.org/download"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence and permitted uses are governed by the gated ImageNet terms; no SPDX expression was pinned for this record. Confirm terms before redistributing or commercial use.",
+   "Which ImageNet subset/year and archive revision was used must be cited with any score; this record pins the ILSVRC 1000-class counts only."
+  ]
+ },
+ {
+  "id": "resource:javascript-info",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/javascript-info.md",
+  "kind": "engineering_resource",
+  "name": "JavaScript.info",
+  "maintainer": {
+   "name": "Ilya Kantor and contributors",
+   "type": "individual",
+   "url": "https://javascript.info"
+  },
+  "links": {
+   "official_site": "https://javascript.info/",
+   "documentation": null,
+   "repository": "https://github.com/javascript-tutorial/en.javascript.info",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "javascript-tutorial/en.javascript.info"
+  },
+  "license_spdx": "CC-BY-NC-4.0",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:javascript30",
+   "resource:you-dont-know-js"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/javascript-tutorial/en.javascript.info"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://javascript.info/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/javascript-tutorial/en.javascript.info/master/LICENSE.md"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/javascript-tutorial/en.javascript.info/HEAD/LICENSE.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for textbook text and code examples was not pinned for this record on 2026-12-11; confirm in the repository before redistributing excerpts.",
+   "Topic coverage changes over time and was not pinned section-by-section for this record; check the site table of contents."
+  ]
+ },
+ {
+  "id": "resource:javascript30",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/javascript30.md",
+  "kind": "engineering_resource",
+  "name": "JavaScript30",
+  "maintainer": {
+   "name": "Wes Bos",
+   "type": "individual",
+   "url": "https://github.com/wesbos"
+  },
+  "links": {
+   "official_site": "https://javascript30.com/",
+   "documentation": null,
+   "repository": "https://github.com/wesbos/JavaScript30",
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "wesbos/JavaScript30"
+  },
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "resource:javascript-info"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/wesbos/JavaScript30"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://javascript30.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://javascript30.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence and video access terms for course videos and code were not pinned for this record on 2026-12-11; confirm on the course site/repository before redistributing code.",
+   "Exact current project list/order was not pinned day-by-day for this record; check the course site and repository folders."
+  ]
+ },
+ {
+  "id": "resource:kiro-steering",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/kiro-steering.md",
+  "kind": "engineering_resource",
+  "name": "Kiro steering files",
+  "maintainer": {
+   "name": "Kiro (AWS)",
+   "type": "company",
+   "url": "https://kiro.dev"
+  },
+  "links": {
+   "official_site": "https://kiro.dev",
+   "documentation": "https://kiro.dev/docs/steering/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "resource:copilot-instructions"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://kiro.dev/docs/steering/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://kiro.dev/docs/steering/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://kiro.dev/docs/steering/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact inclusion behaviour differences across Kiro surfaces and CLI generations were not pinned beyond the docs table.",
+   "Which Kiro plans include steering sync to cloud sessions was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:mnist",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/mnist.md",
+  "kind": "engineering_resource",
+  "name": "MNIST",
+  "maintainer": {
+   "name": "Yann LeCun",
+   "type": "individual",
+   "url": "https://yann.lecun.com/exdb/mnist/"
+  },
+  "links": {
+   "official_site": "https://yann.lecun.com/exdb/mnist/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:pytorch",
+   "tech:tensorflow"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://yann.lecun.com/exdb/mnist/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/cvdfoundation/mnist"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://huggingface.co/api/datasets/ylecun/mnist"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "A single licence expression covering the images, labels, and page files was not verified for this record on 2026-12-11; confirm terms on the official page before redistributing a derived copy.",
+   "Variants such as EMNIST, Fashion-MNIST, and KMNIST are different datasets; cite MNIST specifically and do not mix its splits with variant splits."
+  ]
+ },
+ {
+  "id": "resource:roo-rules",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/roo-rules.md",
+  "kind": "engineering_resource",
+  "name": "Roo Code rules (.roo/rules)",
+  "maintainer": {
+   "name": "Roo Code",
+   "type": "community",
+   "url": "https://roocode.com"
+  },
+  "links": {
+   "official_site": "https://roocode.com",
+   "documentation": "https://docs.roocode.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:agents-md",
+   "tech:vscode"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.roocode.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://roocode.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/RooCodeInc/Roo-Code"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence among .roo/rules, legacy .roorules, global rules, and AGENTS.md varies by Roo Code version/client; not pinned here.",
+   "Exact latest Roo Code version behavior for rules was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:spiffe-specification",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/open-standards-specs/spiffe-specification.md",
+  "kind": "engineering_resource",
+  "name": "SPIFFE specification",
+  "maintainer": {
+   "name": "SPIFFE contributors",
+   "type": "community",
+   "url": "https://github.com/spiffe"
+  },
+  "links": {
+   "official_site": "https://spiffe.io/",
+   "documentation": "https://spiffe.io/docs/latest/try/",
+   "repository": "https://github.com/spiffe/spiffe",
+   "changelog": "https://github.com/spiffe/spiffe/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "spiffe/spiffe"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:istio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/spiffe/spiffe"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://spiffe.io/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/spiffe/spiffe/releases/latest"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://spiffe.io/docs/latest/try/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/spiffe/spiffe"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://istio.io/latest/docs/ops/integrations/spire/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression of the specification repository was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text.",
+   "Latest stable specification version was not pinned for this record; declare the SPIFFE/SVID versions your issuers and verifiers implement."
+  ]
+ },
+ {
+  "id": "resource:swe-smith",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/swe-smith.md",
+  "kind": "engineering_resource",
+  "name": "SWE-smith",
+  "maintainer": {
+   "name": "SWE-smith contributors",
+   "type": "community",
+   "url": "https://github.com/SWE-smith"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/SWE-smith/SWE-smith/blob/main/README.md",
+   "repository": "https://github.com/SWE-smith/SWE-smith",
+   "changelog": "https://github.com/SWE-smith/SWE-smith/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "SWE-smith/SWE-smith"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:swe-bench",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/SWE-smith/SWE-smith"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/SWE-smith/SWE-smith/blob/main/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/SWE-bench/SWE-smith"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/SWE-bench/SWE-smith/HEAD/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for code and generated dataset was not verified for this record on 2026-12-11; confirm in the repository before redistributing data.",
+   "Latest stable release and dataset version were not pinned for this record; cite the dataset revision you trained on."
+  ]
+ }
+]

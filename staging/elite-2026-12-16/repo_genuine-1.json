@@ -1,0 +1,1288 @@
+[
+ {
+  "id": "resource:oauth-2-specification",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/engineering-resources/open-standards-specs/oauth-2-specification.md",
+  "kind": "engineering_resource",
+  "name": "OAuth 2.0 (RFC 6749)",
+  "maintainer": {
+   "name": "Internet Engineering Task Force (IETF)",
+   "type": "foundation",
+   "url": "https://www.ietf.org"
+  },
+  "links": {
+   "official_site": "https://datatracker.ietf.org/doc/html/rfc6749",
+   "documentation": "https://www.rfc-editor.org/rfc/rfc6749.txt",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-IETF-Trust-Legal-Provisions",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "resource:openid-connect-specification",
+   "tech:okta",
+   "tech:auth0",
+   "resource:verifiable-credentials"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://datatracker.ietf.org/doc/html/rfc6749"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.rfc-editor.org/rfc/rfc6749.txt"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://openid.net/specs/openid-connect-core-1_0.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://datatracker.ietf.org/doc/html/rfc6749"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX licence expression was verified for this RFC document for this record on 2026-12-11; follow IETF document rights terms for reproduction.",
+   "Errata and successor profiles (for example PKCE and security best practices) modify deployments; cite the profile RFCs you implement alongside RFC 6749."
+  ]
+ },
+ {
+  "id": "resource:openid-connect-specification",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/engineering-resources/open-standards-specs/openid-connect-specification.md",
+  "kind": "engineering_resource",
+  "name": "OpenID Connect Core",
+  "maintainer": {
+   "name": "OpenID Foundation",
+   "type": "foundation",
+   "url": "https://openid.net"
+  },
+  "links": {
+   "official_site": "https://openid.net/specs/openid-connect-core-1_0.html",
+   "documentation": "https://openid.net/developers/specs/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-OpenID-Foundation-Specification-License",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:oauth-2-specification",
+   "tech:okta",
+   "tech:auth0"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://openid.net/specs/openid-connect-core-1_0.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://openid.net/developers/specs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.rfc-editor.org/rfc/rfc6749.txt"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://openid.net/specs/openid-connect-core-1_0.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow OpenID Foundation terms for reproduction.",
+   "Discovery and registration companion specs evolve separately from Core; record the exact document set your implementation targets."
+  ]
+ },
+ {
+  "id": "resource:terraform-aws-modules",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/engineering-resources/reference-implementations/terraform-aws-modules.md",
+  "kind": "engineering_resource",
+  "name": "terraform-aws-modules",
+  "maintainer": {
+   "name": "terraform-aws-modules contributors",
+   "type": "community",
+   "url": "https://github.com/terraform-aws-modules"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/terraform-aws-modules",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:aws",
+   "tech:terragrunt"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/terraform-aws-modules"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/terraform-aws-modules/terraform-aws-vpc"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/terraform-aws-modules"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression varies by module repository and was not pinned for this record on 2026-12-11; confirm per module before redistribution.",
+   "Latest stable version differs per module and was not pinned for this record; pin a module version constraint in every root module."
+  ]
+ },
+ {
+  "id": "tech:ada",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/languages/ada.md",
+  "kind": "language",
+  "name": "Ada",
+  "maintainer": {
+   "name": "AdaCore and the GNU Project",
+   "type": "community",
+   "url": "https://www.ada-lang.org"
+  },
+  "links": {
+   "official_site": "https://www.ada-lang.org",
+   "documentation": "https://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-3.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "2023",
+   "tracked_majors": [
+    {
+     "major": "2023",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:c",
+   "tech:rust",
+   "tech:cpp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.gnu.org/software/gnat/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.iso.org/standard/83621.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://webstore.iec.ch/en/publication/85296"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable GNAT minor release was not recorded; check docs.adacore.com before pinning a compiler version."
+  ]
+ },
+ {
+  "id": "tech:berkeley-db",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/berkeley-db.md",
+  "kind": "database_engine",
+  "name": "Berkeley DB",
+  "maintainer": {
+   "name": "Oracle Corporation",
+   "type": "company",
+   "url": "https://docs.oracle.com/database/bdb181/html/index.html"
+  },
+  "links": {
+   "official_site": "https://docs.oracle.com/database/bdb181/html/index.html",
+   "documentation": "https://docs.oracle.com/database/bdb181/html/gsg/C/index.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Sleepycat",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "18.1",
+   "tracked_majors": [
+    {
+     "major": "18",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:rocksdb",
+   "tech:lmdb",
+   "tech:sqlite"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.oracle.com/database/bdb181/html/installation/license_change.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.oracle.com/database/bdb181/html/gsg/C/index.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.oracle.com/database/bdb181/html/index.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.oracle.com/database/technologies/related/berkeleydb-downloads.html"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.oracle.com/database/technologies/related/berkeleydb/berkeleydb-licensing.html"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://docs.oracle.com/database/bdb181/html/installation/license_change.html"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://docs.oracle.com/database/bdb181/html/installation/license_change.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SPDX is null: from 18.1, OTN packages are AGPL v3 but OSDC packages use the Oracle Master Agreement, and pre-18.1 releases used older terms; confirm exact package terms.",
+   "Latest release and support status are not pinned here; fetched docs are 18.1.32 (Feb 2019). Check Oracle downloads/support before new adoption."
+  ]
+ },
+ {
+  "id": "tech:codegemma",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/open-weight-models/codegemma.md",
+  "kind": "ai_model",
+  "name": "CodeGemma",
+  "maintainer": {
+   "name": "Google DeepMind",
+   "type": "company",
+   "url": "https://deepmind.google"
+  },
+  "links": {
+   "official_site": "https://huggingface.co/google/codegemma-7b",
+   "documentation": "https://developers.googleblog.com/en/gemma-explained-overview-gemma-model-family-architectures/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-Gemma-Terms-of-Use",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gemma",
+   "tech:transformers",
+   "tech:codellama"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developers.googleblog.com/en/gemma-explained-overview-gemma-model-family-architectures/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://huggingface.co/google/codegemma-7b"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://huggingface.co/google/codegemma-7b"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Context window 8192 is the Gemma-family training length confirmed for CodeGemma; confirm per variant before relying on it.",
+   "max_output_tokens is recorded as 4096, a conservative generation budget within the shared context, not a reported architecture cap; verify per variant.",
+   "Latest stable version is not asserted here; checkpoint family is unversioned, pin the exact variant and revision."
+  ]
+ },
+ {
+  "id": "tech:jsonrpc",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/jsonrpc.md",
+  "kind": "engineering_resource",
+  "name": "JSON-RPC",
+  "maintainer": {
+   "name": "JSON-RPC community",
+   "type": "community",
+   "url": "https://www.jsonrpc.org"
+  },
+  "links": {
+   "official_site": "https://www.jsonrpc.org",
+   "documentation": "https://www.jsonrpc.org/specification",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-JSON-RPC-Specification-License",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:grpc",
+   "tech:graphql",
+   "tech:websockets",
+   "tech:soap"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.jsonrpc.org"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.jsonrpc.org/specification"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.jsonrpc.org/specification"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact specification errata and edition state were not pinned in this revision; check jsonrpc.org/specification.",
+   "Transport bindings and authentication profiles are deployment choices and were not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:mqtt",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/mqtt.md",
+  "kind": "engineering_resource",
+  "name": "MQTT",
+  "maintainer": {
+   "name": "OASIS Open",
+   "type": "foundation",
+   "url": "https://www.oasis-open.org"
+  },
+  "links": {
+   "official_site": "https://mqtt.org",
+   "documentation": "https://mqtt.org/getting-started/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-OASIS-Document-License",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "5.0",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:redis",
+   "tech:kafka",
+   "tech:nats"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://mqtt.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mqtt.org/getting-started/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://mqtt.org/mqtt-specification/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": []
+ },
+ {
+  "id": "tech:odata",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/odata.md",
+  "kind": "engineering_resource",
+  "name": "OData",
+  "maintainer": {
+   "name": "OASIS",
+   "type": "foundation",
+   "url": "https://www.odata.org"
+  },
+  "links": {
+   "official_site": "https://www.odata.org",
+   "documentation": "https://www.odata.org/documentation/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-OASIS-Document-License",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:graphql",
+   "tech:grpc",
+   "tech:soap"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.odata.org"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.odata.org/documentation/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current OASIS OData edition and errata were not pinned in this revision; check docs.oasis-open.org for the edition implemented.",
+   "Exact implementation profiles (for example SAP Gateway or Microsoft Dynamics) were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:proxmox",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/proxmox.md",
+  "kind": "developer_tool",
+  "name": "Proxmox VE",
+  "maintainer": {
+   "name": "Proxmox Server Solutions GmbH",
+   "type": "company",
+   "url": "https://www.proxmox.com"
+  },
+  "links": {
+   "official_site": "https://www.proxmox.com/en/proxmox-ve",
+   "documentation": "https://pve.proxmox.com/wiki/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "AGPL-3.0-only",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "9.3",
+   "tracked_majors": [
+    {
+     "major": "9",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:kubernetes",
+   "tech:docker",
+   "tech:openstack",
+   "tech:foreman"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://pve.proxmox.com/wiki/Main_Page"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://pve.proxmox.com/wiki/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.proxmox.com/en/downloads"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable Proxmox VE release number and subscription prices are not pinned here; check proxmox.com before pinning."
+  ]
+ },
+ {
+  "id": "tech:putty",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/putty.md",
+  "kind": "developer_tool",
+  "name": "PuTTY",
+  "maintainer": {
+   "name": "Simon Tatham and PuTTY contributors",
+   "type": "individual",
+   "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+  },
+  "links": {
+   "official_site": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+   "documentation": "https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.85",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:winscp",
+   "tech:openssh",
+   "tech:waveterm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://winscp.net/eng/docs/start"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest-stable pin intentionally left null in this record; re-check the official PuTTY site for the current release before citing a version.",
+   "No canonical GitHub repository is claimed here (repository null); official distribution is via the project site and its mirrors.",
+   "Relationships to sibling SSH tooling are omitted: no pre-existing OpenSSH/SSH record was verified in the baseline catalog at creation time.",
+   "putty.org is not treated as the official PuTTY domain here; official distribution is the chiark project site (and the project-run putty.software landing page)."
+  ]
+ },
+ {
+  "id": "tech:qmake",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/build-systems/qmake.md",
+  "kind": "runtime_toolchain",
+  "name": "qmake",
+  "maintainer": {
+   "name": "The Qt Company",
+   "type": "company",
+   "url": "https://www.qt.io"
+  },
+  "links": {
+   "official_site": "https://www.qt.io",
+   "documentation": "https://doc.qt.io/qt-6/qmake-manual.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cmake",
+   "tech:make",
+   "tech:meson"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.qt.io/licensing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://doc.qt.io/qt-6/qmake-manual.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.qt.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.qt.io/development/qt-for-small-business"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Qt/qmake licensing varies by module and edition (GPL/LGPL/commercial); verify terms for your Qt distribution before redistributing.",
+   "qmake versions track Qt releases rather than an independent scheme; no separate latest_stable is recorded."
+  ]
+ },
+ {
+  "id": "tech:rexx",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/languages/rexx.md",
+  "kind": "language",
+  "name": "REXX",
+  "maintainer": {
+   "name": "Rexx Language Association",
+   "type": "community",
+   "url": "https://rexxla.org/"
+  },
+  "links": {
+   "official_site": "https://www.oorexx.org/",
+   "documentation": "https://rexxla.org/products.srsp",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "CPL-1.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:python",
+   "tech:awk",
+   "tech:perl"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.oorexx.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://rexxla.org/products.srsp"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/ooRexx/oorexx"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/ooRexx/oorexx/master/CPLv1.0.txt"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: licensing varies between REXX implementations such as ooRexx and Regina.",
+   "Which REXX implementation and dialect features your target host provides was not recorded."
+  ]
+ },
+ {
+  "id": "tech:sbcl",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/sbcl.md",
+  "kind": "runtime_toolchain",
+  "name": "SBCL",
+  "maintainer": {
+   "name": "SBCL project",
+   "type": "community",
+   "url": "https://www.sbcl.org/"
+  },
+  "links": {
+   "official_site": "https://www.sbcl.org/",
+   "documentation": "https://sbcl.sourceforge.io/manual/index.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "BSD-2-Clause-FreeBSD",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.6.11",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:lisp",
+   "tech:clojure",
+   "tech:racket"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.sbcl.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sbcl.sourceforge.io/manual/index.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.sbcl.org/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.sbcl.org/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/sbcl/sbcl/master/COPYING"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: SBCL is public-domain based with additional component licences, so no single SPDX covers the whole system.",
+   "Repository link omitted: github.com/sbcl/sbcl is already used by the Common Lisp record, so it is set to null here per the unique-repository rule.",
+   "The exact latest stable SBCL minor was not recorded; check sbcl.org before pinning."
+  ]
+ },
+ {
+  "id": "tech:sdcc",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/compilers-toolchains/sdcc.md",
+  "kind": "runtime_toolchain",
+  "name": "SDCC",
+  "maintainer": {
+   "name": "SDCC community",
+   "type": "community",
+   "url": "https://sdcc.sourceforge.io/"
+  },
+  "links": {
+   "official_site": "https://sdcc.sourceforge.io/",
+   "documentation": "https://sdcc.sourceforge.net/doc/sdccman.pdf",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-3.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.6.0",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:c",
+   "tech:gcc",
+   "tech:clang"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://sdcc.sourceforge.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sdcc.sourceforge.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://sdcc.sourceforge.io/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable SDCC release minor was not recorded; check sdcc.sourceforge.io before pinning a toolchain version.",
+   "Which SDCC port (mcs51, z80, stm8, pic14/pic16) and device support your firmware needs was not recorded."
+  ]
+ },
+ {
+  "id": "tech:soap",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/soap.md",
+  "kind": "engineering_resource",
+  "name": "SOAP",
+  "maintainer": {
+   "name": "W3C",
+   "type": "foundation",
+   "url": "https://www.w3.org"
+  },
+  "links": {
+   "official_site": "https://www.w3.org/TR/soap12-part1/",
+   "documentation": "https://www.w3.org/TR/soap12-part2/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-W3C-Document-License",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:grpc",
+   "tech:jsonrpc",
+   "tech:graphql",
+   "tech:odata"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.w3.org/TR/soap12-part1/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.w3.org/TR/soap12-part2/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.w3.org/copyright/document-license-2023/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact interoperability profiles (for example WS-I Basic Profile) applicable per deployment were not pinned in this revision.",
+   "Exact current W3C errata state was not pinned in this revision; check the W3C SOAP 1.2 Recommendations."
+  ]
+ },
+ {
+  "id": "tech:stunnel",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/networking-edge/stunnel.md",
+  "kind": "developer_tool",
+  "name": "stunnel",
+  "maintainer": {
+   "name": "Micha\u0142 Trojnara (stunnel project)",
+   "type": "individual",
+   "url": "https://www.stunnel.org/"
+  },
+  "links": {
+   "official_site": "https://www.stunnel.org/",
+   "documentation": "https://www.stunnel.org/manual.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-2.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.82",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:socat",
+   "tech:haproxy",
+   "tech:traefik"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.stunnel.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.stunnel.org/manual.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.stunnel.org/downloads.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SPDX expression including the OpenSSL exception, latest stable release, and Windows installer details are not pinned here; check official stunnel downloads/COPYING."
+  ]
+ },
+ {
+  "id": "tech:typescript-compiler",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/typescript-compiler.md",
+  "kind": "developer_tool",
+  "name": "TypeScript Compiler (tsc)",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://www.typescriptlang.org"
+  },
+  "links": {
+   "official_site": "https://www.typescriptlang.org",
+   "documentation": "https://www.typescriptlang.org/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "typescript"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "7.0.2",
+   "tracked_majors": [
+    {
+     "major": "7",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:typescript",
+   "tech:biome",
+   "tech:eslint"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.typescriptlang.org/docs/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.typescriptlang.org/docs/handbook/compiler-configuration.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/microsoft/TypeScript/releases/tag/v7.0.2"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable TypeScript version was not pinned here (see tech:typescript); pin the typescript package version per project.",
+   "Native-port (tsgo/7.x) CLI flags versus classic tsc may differ; verify flags for the pinned major."
+  ]
+ }
+]

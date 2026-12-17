@@ -1,0 +1,1923 @@
+[
+ {
+  "id": "tech:reducto",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/rag-retrieval/reducto.md",
+  "kind": "cloud_service",
+  "name": "Reducto",
+  "maintainer": {
+   "name": "Reducto",
+   "type": "company",
+   "url": "https://reducto.ai"
+  },
+  "links": {
+   "official_site": "https://reducto.ai",
+   "documentation": "https://docs.reducto.ai/overview",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://reducto.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:unstructured"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://reducto.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://reducto.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/reducto"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.reducto.ai/overview"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://reducto.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-page/per-document rates and plan allowances are not pinned here; check the official pricing page.",
+   "Retention periods and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:relvy",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/relvy.md",
+  "kind": "cloud_service",
+  "name": "Relvy",
+  "maintainer": {
+   "name": "Relvy",
+   "type": "company",
+   "url": "https://relvy.ai"
+  },
+  "links": {
+   "official_site": "https://relvy.ai",
+   "documentation": "https://relvy.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://relvy.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:superlog",
+   "tech:traceroot"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://relvy.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://relvy.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/relvy-ai"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://relvy.ai/docs"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.relvy.ai/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.relvy.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Pricing could not be verified from the JS-rendered pricing page on 2026-12-12; no tiers are pinned here.",
+   "Exact integrations, authentication methods and docs URL were not pinned here; the YC launch text describes connecting to existing observability tools and Slack/on-call channels."
+  ]
+ },
+ {
+  "id": "tech:render",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/render.md",
+  "kind": "cloud_service",
+  "name": "Render",
+  "maintainer": {
+   "name": "Render",
+   "type": "company",
+   "url": "https://render.com"
+  },
+  "links": {
+   "official_site": "https://render.com",
+   "documentation": "https://render.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://render.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:fly-io",
+   "tech:heroku"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://render.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://render.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://render.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://render.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current instance pricing, free-tier limits, and region availability change over time; check official Render pricing docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:reportlab",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/reportlab.md",
+  "kind": "library",
+  "name": "reportlab",
+  "maintainer": {
+   "name": "Andy Robinson, Robin Becker, the ReportLab team and the community",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://www.reportlab.com/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "reportlab"
+  },
+  "license_spdx": "BSD License",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.1.3",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2009-02-04"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2014-02-14",
+     "snapshot_path": "knowledge/versions/tech-reportlab/3.md",
+     "migration_url": "https://pypi.org/pypi/reportlab/json"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2023-05-04"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2026-06-18"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pillow"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/reportlab/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/reportlab"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/reportlab/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/reportlab/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/reportlab/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/reportlab/json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://www.reportlab.com/"
+   ]
+  ],
+  "spec_package": "reportlab",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:requests-file",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/requests-file.md",
+  "kind": "library",
+  "name": "requests-file",
+  "maintainer": {
+   "name": "David Shea",
+   "type": "individual",
+   "url": "https://codeberg.org/dashea"
+  },
+  "links": {
+   "official_site": "https://codeberg.org/dashea/requests-file",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "requests-file"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.0.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2015-03-10",
+     "snapshot_path": "knowledge/versions/tech-requests-file/1.md",
+     "migration_url": "https://pypi.org/pypi/requests-file/json"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2024-01-29"
+    },
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": "2025-10-16"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:requests"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/requests-file/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/requests-file"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/requests-file/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/requests-file/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/requests-file/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://codeberg.org/dashea/requests-file"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/requests-file/json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://codeberg.org/dashea/requests-file"
+   ]
+  ],
+  "spec_package": "requests-file",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:respan",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/respan.md",
+  "kind": "cloud_service",
+  "name": "Respan",
+  "maintainer": {
+   "name": "Respan",
+   "type": "company",
+   "url": "https://respan.ai"
+  },
+  "links": {
+   "official_site": "https://respan.ai",
+   "documentation": "https://www.respan.ai/docs/documentation/overview",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://respan.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:langfuse"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://respan.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://respan.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/respan"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.respan.ai/docs/documentation/overview"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://respan.ai/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.respan.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact usage rates and free-tier allowances are not pinned here; check the official pricing page.",
+   "Supported instrumentation paths and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:revyl",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/browser-e2e-testing/revyl.md",
+  "kind": "cloud_service",
+  "name": "Revyl",
+  "maintainer": {
+   "name": "Revyl",
+   "type": "company",
+   "url": "https://revyl.com"
+  },
+  "links": {
+   "official_site": "https://revyl.com",
+   "documentation": "https://docs.revyl.com/welcome",
+   "repository": null,
+   "changelog": "https://revyl.com/changelog/",
+   "pricing": "https://revyl.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:browserstack",
+   "tech:limrun"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://revyl.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://revyl.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/revyl"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://revyl.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:ryvn",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/ryvn.md",
+  "kind": "cloud_service",
+  "name": "Ryvn",
+  "maintainer": {
+   "name": "Ryvn",
+   "type": "company",
+   "url": "https://ryvn.ai"
+  },
+  "links": {
+   "official_site": "https://ryvn.ai",
+   "documentation": "https://ryvn.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://ryvn.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:coolify"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://ryvn.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://ryvn.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/ryvn"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://ryvn.ai/docs"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://ryvn.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No public prices are listed on the pricing page (demo-gated Starter/Custom), so no pricing tiers are pinned here.",
+   "Exact API/auth surface beyond the Ryvn CLI, Helm/Terraform and GitOps support named on the pricing page was not pinned here."
+  ]
+ },
+ {
+  "id": "tech:scale-ai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/mlops-deployment/scale-ai.md",
+  "kind": "cloud_service",
+  "name": "Scale AI",
+  "maintainer": {
+   "name": "Scale AI, Inc.",
+   "type": "company",
+   "url": "https://scale.com"
+  },
+  "links": {
+   "official_site": "https://scale.com",
+   "documentation": "https://scale.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:cleanlab"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://scale.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://scale.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://api-reference.scale.com/docs/api-reference/introduction-to-scale-api"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://scale.com/demo"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://scale.com/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://api-reference.scale.com/docs/nucleus/pricing-tiers"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public pricing tiers, per-unit data/eval prices, and SLA terms were not pinned here; pricing is demo/enterprise-led.",
+   "Exact compliance certifications in scope for a given deployment were not pinned here; check scale.com/security and contract."
+  ]
+ },
+ {
+  "id": "tech:scheme",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/languages/scheme.md",
+  "kind": "language",
+  "name": "Scheme",
+  "maintainer": {
+   "name": "Scheme community",
+   "type": "community",
+   "url": "https://schemers.org/"
+  },
+  "links": {
+   "official_site": "https://schemers.org/",
+   "documentation": "https://r7rs.org/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:racket",
+   "tech:lisp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://schemers.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://r7rs.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://schemers.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: licensing varies between Scheme implementations such as Guile, Chicken, and Chez Scheme.",
+   "Which Scheme report (R5RS, R6RS, or R7RS) your chosen implementation conforms to was not recorded."
+  ]
+ },
+ {
+  "id": "tech:scramp",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/scramp.md",
+  "kind": "library",
+  "name": "scramp",
+  "maintainer": {
+   "name": "The Contributors",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://codeberg.org/tlocke/scramp",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "scramp"
+  },
+  "license_spdx": "MIT-0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.5.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2019-02-10"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2019-02-17"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/scramp/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/scramp"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/scramp/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/scramp/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://codeberg.org/tlocke/scramp"
+   ]
+  ],
+  "spec_package": "scramp",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:serialport-parser-readline",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/serialport-parser-readline.md",
+  "kind": "library",
+  "name": "Parser Readline",
+  "maintainer": {
+   "name": "reconbot",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://serialport.io",
+   "repository": "https://github.com/serialport/node-serialport",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@serialport/parser-readline",
+   "github_repo": "serialport/node-serialport"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "13.0.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2018-05-05"
+    },
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2018-08-29",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/2.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2019-05-16",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/3.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "8",
+     "status": "eol",
+     "released_at": "2019-09-18",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/8.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "9",
+     "status": "eol",
+     "released_at": "2020-05-10",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/9.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "10",
+     "status": "eol",
+     "released_at": "2021-12-11",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/10.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "11",
+     "status": "eol",
+     "released_at": "2023-04-29",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/11.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "12",
+     "status": "eol",
+     "released_at": "2023-08-29",
+     "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/12.md",
+     "migration_url": "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+    },
+    {
+     "major": "13",
+     "status": "current",
+     "released_at": "2024-12-24"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@serialport%2fparser-readline"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/@serialport/parser-readline"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/serialport/node-serialport"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40serialport%2Fparser-readline"
+   ]
+  ],
+  "spec_package": "@serialport/parser-readline",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:short-unique-id",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/short-unique-id.md",
+  "kind": "library",
+  "name": "Short Unique Id",
+  "maintainer": {
+   "name": "jeanlescure",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://shortunique.id",
+   "documentation": "https://www.npmjs.com/package/short-unique-id",
+   "repository": "https://github.com/jeanlescure/short-unique-id",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "short-unique-id",
+   "github_repo": "jeanlescure/short-unique-id"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.3.2",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2017-05-14"
+    },
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2020-03-04",
+     "snapshot_path": "knowledge/versions/tech-short-unique-id/2.md",
+     "migration_url": "https://registry.npmjs.org/short-unique-id"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2020-05-14",
+     "snapshot_path": "knowledge/versions/tech-short-unique-id/3.md",
+     "migration_url": "https://registry.npmjs.org/short-unique-id"
+    },
+    {
+     "major": "4",
+     "status": "eol",
+     "released_at": "2021-05-04",
+     "snapshot_path": "knowledge/versions/tech-short-unique-id/4.md",
+     "migration_url": "https://registry.npmjs.org/short-unique-id"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2023-09-04"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/short-unique-id"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/short-unique-id"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/short-unique-id"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/short-unique-id"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/simplyhexagonal/short-unique-id"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/short-unique-id"
+   ]
+  ],
+  "spec_package": "short-unique-id",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:silmaril",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/appsec-scanning/silmaril.md",
+  "kind": "cloud_service",
+  "name": "Silmaril",
+  "maintainer": {
+   "name": "Silmaril",
+   "type": "company",
+   "url": "https://silmaril.security"
+  },
+  "links": {
+   "official_site": "https://silmaril.security",
+   "documentation": "https://silmaril.security/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:guardrails"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://silmaril.security"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://silmaril.security/docs"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/silmaril"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://silmaril.security"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://silmaril.security/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public pricing, exact SOC scope behind site badges, and enforcement-mode latency guarantees were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:sinch",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/sinch.md",
+  "kind": "cloud_service",
+  "name": "Sinch",
+  "maintainer": {
+   "name": "Sinch",
+   "type": "company",
+   "url": "https://sinch.com"
+  },
+  "links": {
+   "official_site": "https://sinch.com",
+   "documentation": "https://developers.sinch.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:twilio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://sinch.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.sinch.com/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://sinch.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://sinch.com/pricing/sms/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://developers.sinch.com/docs/conversation/release-notes"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Sinch channel pricing and free allowances were not pinned in this revision.",
+   "Exact API authentication scopes per Sinch product were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:socat",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/networking-edge/socat.md",
+  "kind": "developer_tool",
+  "name": "socat",
+  "maintainer": {
+   "name": "Gerhard Rieger (socat project)",
+   "type": "individual",
+   "url": "https://www.dest-unreach.org/socat/"
+  },
+  "links": {
+   "official_site": "https://www.dest-unreach.org/socat/",
+   "documentation": "https://www.dest-unreach.org/socat/doc/socat.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-2.0-only",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.8.1.1",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:squid",
+   "tech:stunnel"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.dest-unreach.org/socat/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.dest-unreach.org/socat/doc/socat.html"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://repo.or.cz/socat"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.dest-unreach.org/socat/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SPDX variant of socat's GPL2 terms, latest stable release, and platform support matrix are not pinned here; check the official site/distribution COPYING for your version."
+  ]
+ },
+ {
+  "id": "tech:sora",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/sora.md",
+  "kind": "cloud_service",
+  "name": "OpenAI Sora",
+  "maintainer": {
+   "name": "OpenAI",
+   "type": "company",
+   "url": "https://openai.com"
+  },
+  "links": {
+   "official_site": "https://openai.com/sora",
+   "documentation": "https://developers.openai.com/learn/videogen",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:runway",
+   "tech:pika",
+   "tech:hedra",
+   "tech:veo"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developers.openai.com/learn/videogen"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://openai.com/sora"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model names, resolutions, durations, rate limits, and pricing change across releases; pin model and parameters from current OpenAI docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:sortedcontainers",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/sortedcontainers.md",
+  "kind": "library",
+  "name": "sortedcontainers",
+  "maintainer": {
+   "name": "Grant Jenks",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "sortedcontainers"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.4.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2014-03-18"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2015-10-21"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2018-05-18"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/sortedcontainers/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/sortedcontainers"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/sortedcontainers/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/sortedcontainers/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/sortedcontainers/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/grantjenks/python-sortedcontainers/HEAD/README.rst"
+   ]
+  ],
+  "spec_package": "sortedcontainers",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:speakeasy",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/speakeasy.md",
+  "kind": "library",
+  "name": "Speakeasy",
+  "maintainer": {
+   "name": "markbao",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/speakeasyjs/speakeasy",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "speakeasy",
+   "github_repo": "speakeasyjs/speakeasy"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.0.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2011-11-03"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2016-01-27"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:otplib"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/speakeasy"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/speakeasy"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/speakeasy"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/speakeasy"
+   ]
+  ],
+  "spec_package": "speakeasy",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:spice",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/formal-verification/spice.md",
+  "kind": "developer_tool",
+  "name": "SPICE",
+  "maintainer": {
+   "name": "ngspice community",
+   "type": "community",
+   "url": "https://ngspice.sourceforge.io/"
+  },
+  "links": {
+   "official_site": "https://ngspice.sourceforge.io/",
+   "documentation": "https://ngspice.sourceforge.io/docs.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "47",
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:verilog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://ngspice.sourceforge.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://ngspice.sourceforge.io/docs.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://ngspice.sourceforge.io/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://ngspice.sourceforge.io/download.html"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/imr/ngspice/master/COPYING"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: SPICE licensing varies between implementations such as ngspice and commercial simulators.",
+   "Which SPICE implementation and device model libraries your circuits require was not recorded."
+  ]
+ },
+ {
+  "id": "tech:spidermonkey",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/spidermonkey.md",
+  "kind": "runtime_toolchain",
+  "name": "SpiderMonkey",
+  "maintainer": {
+   "name": "Mozilla",
+   "type": "foundation",
+   "url": "https://www.mozilla.org"
+  },
+  "links": {
+   "official_site": "https://spidermonkey.dev",
+   "documentation": "https://firefox-source-docs.mozilla.org/js/index.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MPL-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "161.0",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:hermes",
+   "tech:chakracore",
+   "tech:v8"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.mozilla.org/en-US/MPL/2.0/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://spidermonkey.dev/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.firefox.com/en-US/firefox/161.0/releasenotes/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SpiderMonkey releases track Firefox trains inside mozilla-central; no standalone latest_stable is recorded."
+  ]
+ },
+ {
+  "id": "tech:splunk",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/splunk.md",
+  "kind": "cloud_service",
+  "name": "Splunk",
+  "maintainer": {
+   "name": "Splunk",
+   "type": "company",
+   "url": "https://www.splunk.com"
+  },
+  "links": {
+   "official_site": "https://www.splunk.com",
+   "documentation": "https://help.splunk.com/en",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.splunk.com/en_us/products/pricing.html",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 6,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:dynatrace",
+   "tech:axiom",
+   "tech:graylog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.splunk.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.splunk.com/en_us/products/pricing.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.splunk.com/en_us/products/pricing/pricing-models.html"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.splunk.com/en_us/products/pricing.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Splunk Platform, Security and ITSI prices are quote-based and were not pinned here; Observability Cloud edition prices are pinned in the summary only.",
+   "Official help site returned HTTP 403 to the fetcher on 2026-12-12; documentation URL is taken from the official pricing-page footer."
+  ]
+ },
+ {
+  "id": "tech:spur",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/browser-e2e-testing/spur.md",
+  "kind": "cloud_service",
+  "name": "Spur",
+  "maintainer": {
+   "name": "Spur",
+   "type": "company",
+   "url": "https://www.spurtest.com"
+  },
+  "links": {
+   "official_site": "https://www.spurtest.com",
+   "documentation": "https://docs.spurtest.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:autosana"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.spurtest.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.spurtest.com"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/spur"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.spurtest.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.spurtest.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No public pricing tiers were pinned (homepage: annual plans by test-run volume, Book a Demo for a quote), so pricing model is recorded as unknown.",
+   "Exact API/MCP auth surface beyond docs/homepage mentions of API-triggered runs and an MCP interface was not pinned here."
+  ]
+ },
+ {
+  "id": "tech:sql",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/languages/sql.md",
+  "kind": "language",
+  "name": "SQL",
+  "maintainer": {
+   "name": "ISO/IEC JTC 1",
+   "type": "foundation",
+   "url": "https://www.iso.org"
+  },
+  "links": {
+   "official_site": "https://www.iso.org",
+   "documentation": "https://www.iso.org/standard/63555.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "paid",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:sqlite",
+   "tech:mysql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.iso.org/standard/63555.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.iso.org/standard/63555.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.iso.org/standard/76583.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SQL has no single SPDX license because it is an ISO/IEC standard; the exact current edition/part in use must be checked per engine.",
+   "Dialect conformance varies by engine (PostgreSQL, MySQL, SQLite, commercial engines); verify extensions against your target engine."
+  ]
+ }
+]

@@ -1,0 +1,1725 @@
+[
+ {
+  "id": "resource:thealgorithms",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/thealgorithms.md",
+  "kind": "engineering_resource",
+  "name": "TheAlgorithms",
+  "maintainer": {
+   "name": "TheAlgorithms community contributors",
+   "type": "community",
+   "url": "https://github.com/TheAlgorithms"
+  },
+  "links": {
+   "official_site": "https://the-algorithms.com/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:ossu",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/TheAlgorithms"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://the-algorithms.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://the-algorithms.com/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/TheAlgorithms/Python/master/LICENSE.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single canonical repository exists for the whole collection (per-language repositories), so repository is null; many listed repositories show MIT, but licence terms were not pinned as one expression.",
+   "Coverage, quality, and update recency vary per language repository; cite the specific repository and commit you used."
+  ]
+ },
+ {
+  "id": "resource:trae-rules",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/trae-rules.md",
+  "kind": "engineering_resource",
+  "name": "Trae rules",
+  "maintainer": {
+   "name": "Trae",
+   "type": "company",
+   "url": "https://www.trae.ai"
+  },
+  "links": {
+   "official_site": "https://www.trae.ai",
+   "documentation": "https://docs.trae.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:agents-md",
+   "resource:cursor-rules",
+   "resource:continue-rules"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.trae.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.trae.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.trae.ai/ide/rules"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence among .trae/rules, user-level rules, and AGENTS.md varies by Trae version/client; not pinned here.",
+   "Exact latest Trae version behavior for rules was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:wikitext",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/wikitext.md",
+  "kind": "engineering_resource",
+  "name": "WikiText",
+  "maintainer": {
+   "name": "Salesforce AI Research",
+   "type": "company",
+   "url": "https://huggingface.co/datasets/Salesforce/wikitext"
+  },
+  "links": {
+   "official_site": "https://blog.einstein.ai/the-wikitext-long-term-dependency-language-modeling-dataset/",
+   "documentation": "https://huggingface.co/datasets/Salesforce/wikitext",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:pytorch",
+   "tech:huggingface"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://huggingface.co/datasets/Salesforce/wikitext"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/1609.07843"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://huggingface.co/datasets/Salesforce/wikitext"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SPDX is null: the Hugging Face header metadata lists cc-by-sa-3.0 and gfdl, while the dataset card states CC BY-SA 4.0; confirm canonical terms before redistribution.",
+   "Recommended subset/variant for a new eval is not pinned here; cite wikitext-2 vs 103, raw vs processed, dataset version, tokenizer, and harness with every score."
+  ]
+ },
+ {
+  "id": "resource:windsurf-rules",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/windsurf-rules.md",
+  "kind": "engineering_resource",
+  "name": "Windsurf Rules",
+  "maintainer": {
+   "name": "Windsurf (Cognition)",
+   "type": "company",
+   "url": "https://windsurf.com"
+  },
+  "links": {
+   "official_site": "https://docs.windsurf.com",
+   "documentation": "https://docs.windsurf.com/windsurf/cascade/memories",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:agents-md",
+   "resource:cursor-rules"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.windsurf.com/windsurf/cascade/memories"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://windsurf.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.devin.ai/desktop/devin-local/customizations"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact precedence among .windsurf/rules, legacy .windsurfrules, AGENTS.md, and Memories varies by Windsurf version/client; not pinned here.",
+   "Exact latest Windsurf version behavior for rules was not pinned here."
+  ]
+ },
+ {
+  "id": "resource:wmt",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/wmt.md",
+  "kind": "engineering_resource",
+  "name": "WMT (Workshop on Machine Translation)",
+  "maintainer": {
+   "name": "WMT workshop organisers",
+   "type": "foundation",
+   "url": "https://www.statmt.org/wmt23/"
+  },
+  "links": {
+   "official_site": "https://www.statmt.org/wmt23/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pytorch"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.statmt.org/wmt23/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/mjpost/sacreBLEU"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www2.statmt.org/wmt23/mtdata/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Data terms vary by edition, language pair and source corpus, so no single SPDX expression was pinned; check the edition page before reuse.",
+   "Exact edition, language pair, test set and metric version were not pinned beyond the WMT23 example; cite them with any score."
+  ]
+ },
+ {
+  "id": "skill:travisvn-awesome-claude-skills",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-skills/travisvn-awesome-claude-skills.md",
+  "kind": "agent_skill",
+  "name": "Awesome Claude Skills (travisvn)",
+  "maintainer": {
+   "name": "travisvn",
+   "type": "individual",
+   "url": "https://github.com/travisvn"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/travisvn/awesome-claude-skills/blob/main/README.md",
+   "repository": "https://github.com/travisvn/awesome-claude-skills",
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "travisvn/awesome-claude-skills"
+  },
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "resource:agentskills-spec",
+   "skill:anthropic-skills"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/travisvn/awesome-claude-skills/main/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/travisvn/awesome-claude-skills"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/travisvn/awesome-claude-skills"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No licence declared in GitHub metadata at check time (status unknown).",
+   "Curated list, not an installable pack; no single install command."
+  ]
+ },
+ {
+  "id": "tech:antlr4-python3-runtime",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/antlr4-python3-runtime.md",
+  "kind": "library",
+  "name": "antlr4-python3-runtime",
+  "maintainer": {
+   "name": "Terence Parr, Sam Harwell",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "antlr4-python3-runtime"
+  },
+  "license_spdx": "BSD",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.13.2",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2014-06-29"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:python",
+   "tech:lark"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/antlr4-python3-runtime/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/antlr4-python3-runtime"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/antlr4-python3-runtime/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/antlr4-python3-runtime/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/antlr4-python3-runtime/json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/antlr/antlr4"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/antlr4-python3-runtime/"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/antlr4-python3-runtime/"
+   ]
+  ],
+  "spec_package": "antlr4-python3-runtime",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.",
+   "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+  ]
+ },
+ {
+  "id": "tech:apl",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/languages/apl.md",
+  "kind": "language",
+  "name": "APL",
+  "maintainer": {
+   "name": "GNU APL project (Free Software Foundation)",
+   "type": "community",
+   "url": "https://www.gnu.org/software/apl/"
+  },
+  "links": {
+   "official_site": "https://www.gnu.org/software/apl/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-3.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:python",
+   "tech:fortran",
+   "tech:j"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.gnu.org/software/apl/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.gnu.org/software/apl/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.gnu.org/software/apl/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://ftp.gnu.org/gnu/apl/apl-2.0.tar.gz"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: GNU APL is free software while Dyalog APL is commercial.",
+   "The exact latest stable GNU APL minor was not recorded; check gnu.org/software/apl before pinning.",
+   "Dialect differences (GNU APL vs Dyalog vs classic IBM APL) were not recorded."
+  ]
+ },
+ {
+  "id": "tech:aqua-security",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "pricing_missing_tiers",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/cloud-security-platforms/aqua-security.md",
+  "kind": "cloud_service",
+  "name": "Aqua Security",
+  "maintainer": {
+   "name": "Aqua Security",
+   "type": "company",
+   "url": "https://www.aquasec.com"
+  },
+  "links": {
+   "official_site": "https://www.aquasec.com/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:trivy",
+   "tech:aws",
+   "tech:wiz"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.aquasec.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.aquasec.com/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.aquasec.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, included workload/cluster counts, and plan-gated features were not pinned here; confirm with Aqua Security.",
+   "SaaS versus self-managed deployment options, sensor requirements, and API/auth details per plan were not pinned here; verify before rollout."
+  ]
+ },
+ {
+  "id": "tech:ardent",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/ardent.md",
+  "kind": "cloud_service",
+  "name": "Ardent",
+  "maintainer": {
+   "name": "Ardent",
+   "type": "company",
+   "url": "https://www.tryardent.com"
+  },
+  "links": {
+   "official_site": "https://www.tryardent.com",
+   "documentation": "https://docs.tryardent.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.tryardent.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:supabase"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.tryardent.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.tryardent.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/ardent"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.tryardent.com/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.tryardent.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "API/SDK surface, exact auth methods, regions, and docs portal were not pinned here; check official docs before integrating.",
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  ]
+ },
+ {
+  "id": "tech:arduino",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/arduino.md",
+  "kind": "developer_tool",
+  "name": "Arduino",
+  "maintainer": {
+   "name": "Arduino",
+   "type": "company",
+   "url": "https://www.arduino.cc"
+  },
+  "links": {
+   "official_site": "https://www.arduino.cc",
+   "documentation": "https://docs.arduino.cc/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-3.0-only",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "2.3.6",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cpp",
+   "tech:esp-idf",
+   "tech:particle"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/arduino/Arduino/blob/master/license.txt"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.arduino.cc/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.arduino.cc/en/software"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.arduino.cc/en/software/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/arduino/arduino-ide/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: IDE, cores, and libraries carry different licences (GPL/LGPL/various).",
+   "Which upstream repository is canonical varies by component (IDE, cores, cli), so the repository link is null."
+  ]
+ },
+ {
+  "id": "tech:arm-gnu",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/compilers-toolchains/arm-gnu.md",
+  "kind": "runtime_toolchain",
+  "name": "Arm GNU Toolchain",
+  "maintainer": {
+   "name": "Arm",
+   "type": "company",
+   "url": "https://developer.arm.com/"
+  },
+  "links": {
+   "official_site": "https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "16.2.rel1",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:gcc",
+   "tech:clang"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://gitlab.arm.com/tooling/gnu-toolchains-for-arm/-/packages/5371"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: Arm GNU Toolchain bundles GCC/Binutils/GDB (GPL) and glibc/Newlib (LGPL/BSD-style) components under separate terms.",
+   "The exact latest Arm GNU Toolchain release for your host/target variant was not recorded; check Arm developer downloads before pinning."
+  ]
+ },
+ {
+  "id": "tech:artichoke",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/artichoke.md",
+  "kind": "runtime_toolchain",
+  "name": "Artichoke Ruby",
+  "maintainer": {
+   "name": "Artichoke community",
+   "type": "community",
+   "url": "https://github.com/artichoke/artichoke"
+  },
+  "links": {
+   "official_site": "https://artichoke.dev/",
+   "documentation": "https://www.artichokeruby.org/",
+   "repository": "https://github.com/artichoke/artichoke",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "artichoke/artichoke"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:ruby",
+   "tech:mruby"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/artichoke/artichoke"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://artichoke.dev/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/artichoke/artichoke"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/artichoke/artichoke"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/artichoke/artichoke"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Artichoke release in the repository.",
+   "Which MRI Ruby features and gems your workload needs remain uncovered was not recorded; verify against the pinned release."
+  ]
+ },
+ {
+  "id": "tech:assembly",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/languages/assembly.md",
+  "kind": "language",
+  "name": "Assembly",
+  "maintainer": {
+   "name": "Architecture vendors and assembler projects (e.g. GNU Binutils)",
+   "type": "community",
+   "url": "https://www.gnu.org/software/binutils/"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://sourceware.org/binutils/docs/as/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:c",
+   "tech:gcc",
+   "tech:forth"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://sourceware.org/binutils/docs/as/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sourceware.org/binutils/docs/as/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.gnu.org/software/binutils/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: assembly has no single licence or standard; each assembler toolchain carries its own terms.",
+   "The exact architecture(s) and assembler dialect you need were not recorded; syntax varies between GAS, NASM, and vendor assemblers."
+  ]
+ },
+ {
+  "id": "tech:augment-code",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/augment-code.md",
+  "kind": "developer_tool",
+  "name": "Augment Code",
+  "maintainer": {
+   "name": "Augment Code",
+   "type": "company",
+   "url": "https://www.augmentcode.com"
+  },
+  "links": {
+   "official_site": "https://www.augmentcode.com",
+   "documentation": "https://docs.augmentcode.com",
+   "repository": null,
+   "changelog": "https://www.augmentcode.com/changelog",
+   "pricing": "https://www.augmentcode.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:cursor",
+   "resource:mcp-specification"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.augmentcode.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.augmentcode.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.augmentcode.com"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Pricing page footer shows copyright Harness, Inc.; ownership/parent-company relationship was not pinned from fetched pages beyond that footer.",
+   "Exact current version numbers for extensions/CLI were not pinned; recorded as rolling."
+  ]
+ },
+ {
+  "id": "tech:autosana",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/browser-e2e-testing/autosana.md",
+  "kind": "cloud_service",
+  "name": "Autosana",
+  "maintainer": {
+   "name": "Autosana",
+   "type": "company",
+   "url": "https://autosana.ai"
+  },
+  "links": {
+   "official_site": "https://autosana.ai",
+   "documentation": "https://docs.autosana.ai/introduction",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://autosana.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:cypress",
+   "tech:spur"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://autosana.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://autosana.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/autosana"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.autosana.ai/introduction"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://autosana.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:balena",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/balena.md",
+  "kind": "developer_tool",
+  "name": "balena",
+  "maintainer": {
+   "name": "balena",
+   "type": "company",
+   "url": "https://www.balena.io/"
+  },
+  "links": {
+   "official_site": "https://www.balena.io/",
+   "documentation": "https://docs.balena.io/",
+   "repository": "https://github.com/balena-os/balenaos",
+   "changelog": null,
+   "pricing": "https://www.balena.io/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "balena-os/balenaos"
+  },
+  "license_spdx": null,
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:docker",
+   "tech:kubernetes"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.balena.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.balena.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.balena.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: balenaEngine, balenaOS, and balenaCloud carry different terms.",
+   "Exact current balenaCloud pricing tiers were not recorded."
+  ]
+ },
+ {
+  "id": "tech:beautifulsoup4",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/beautifulsoup4.md",
+  "kind": "library",
+  "name": "Beautiful Soup",
+  "maintainer": {
+   "name": "Leonard Richardson",
+   "type": "individual",
+   "url": "https://www.crummy.com/self/"
+  },
+  "links": {
+   "official_site": "https://www.crummy.com/software/BeautifulSoup/bs4/",
+   "documentation": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "beautifulsoup4"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.15.0",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2013-10-02"
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:lxml",
+   "tech:soupsieve",
+   "tech:chardet",
+   "tech:lxml",
+   "tech:selectolax",
+   "tech:bleach"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/beautifulsoup4"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/download/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/download/4.15/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://www.crummy.com/software/BeautifulSoup/"
+   ]
+  ],
+  "spec_package": "beautifulsoup4",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:blacksmith",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/ci-cd/blacksmith.md",
+  "kind": "cloud_service",
+  "name": "Blacksmith",
+  "maintainer": {
+   "name": "Blacksmith",
+   "type": "company",
+   "url": "https://blacksmith.sh"
+  },
+  "links": {
+   "official_site": "https://blacksmith.sh",
+   "documentation": "https://docs.blacksmith.sh/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://blacksmith.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:github-actions"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://blacksmith.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://blacksmith.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/blacksmith"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.blacksmith.sh/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://blacksmith.sh/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.blacksmith.sh/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-minute rates by machine type are not pinned here; check the official pricing page.",
+   "Supported runner images/labels and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:bytewax",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/stream-processing/bytewax.md",
+  "kind": "library",
+  "name": "Bytewax",
+  "maintainer": {
+   "name": "Bytewax",
+   "type": "company",
+   "url": "https://www.bytewax.io"
+  },
+  "links": {
+   "official_site": "https://www.bytewax.io/",
+   "documentation": "https://docs.bytewax.io/",
+   "repository": "https://github.com/bytewax/bytewax",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "bytewax/bytewax"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.21.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2022-02-04"
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:kafka",
+   "tech:dbt",
+   "tech:prometheus-client",
+   "tech:requests",
+   "tech:confluent-kafka"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/bytewax/bytewax"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.bytewax.io/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/bytewax/bytewax/releases/tag/v0.21.1"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/bytewax/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/bytewax/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/bytewax/json"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/bytewax/json"
+   ]
+  ],
+  "spec_package": "bytewax",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Bytewax Cloud pricing and supported connector versions were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:c",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/languages/c.md",
+  "kind": "language",
+  "name": "C",
+  "maintainer": {
+   "name": "ISO/IEC JTC 1/SC 22 Working Group 14",
+   "type": "foundation",
+   "url": "https://www.open-std.org/jtc1/sc22/wg14/"
+  },
+  "links": {
+   "official_site": "https://www.open-std.org/jtc1/sc22/wg14/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:rust",
+   "tech:ada",
+   "tech:c3",
+   "tech:d",
+   "tech:forth",
+   "tech:fortran",
+   "tech:odin",
+   "tech:pascal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.open-std.org/jtc1/sc22/wg14/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://gcc.gnu.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Which ISO/IEC 9899 edition a given compiler implements varies; the exact current edition weight was not recorded here."
+  ]
+ },
+ {
+  "id": "tech:cekura",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/cekura.md",
+  "kind": "cloud_service",
+  "name": "Cekura",
+  "maintainer": {
+   "name": "Cekura",
+   "type": "company",
+   "url": "https://cekura.ai"
+  },
+  "links": {
+   "official_site": "https://cekura.ai",
+   "documentation": "https://docs.cekura.ai/documentation/introduction",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cekura.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:langsmith"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cekura.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cekura.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/cekura-ai"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.cekura.ai/documentation/introduction"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://cekura.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact included credits/minutes per plan change over time; check the official pricing page.",
+   "Compliance certifications beyond pricing-page claims are not independently verified here."
+  ]
+ },
+ {
+  "id": "tech:chronosphere",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/chronosphere.md",
+  "kind": "cloud_service",
+  "name": "Chronosphere",
+  "maintainer": {
+   "name": "Chronosphere",
+   "type": "company",
+   "url": "https://chronosphere.io"
+  },
+  "links": {
+   "official_site": "https://chronosphere.io",
+   "documentation": "https://docs.chronosphere.io",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://chronosphere.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:opentelemetry",
+   "tech:prometheus",
+   "tech:observe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://chronosphere.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.chronosphere.io"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://chronosphere.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, ingestion allowances, retention, and regions are not pinned here; check official Chronosphere pricing/docs before budgeting or migrating dashboards/alerts."
+  ]
+ },
+ {
+  "id": "tech:cobol",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/languages/cobol.md",
+  "kind": "language",
+  "name": "COBOL",
+  "maintainer": {
+   "name": "COBOL community and standards bodies",
+   "type": "community",
+   "url": "https://www.cobol.org/"
+  },
+  "links": {
+   "official_site": "https://www.cobol.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:sql",
+   "tech:java"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.cobol.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://gnucobol.sourceforge.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/OCamlPro/gnucobol"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: licensing varies between COBOL compilers such as GnuCOBOL and commercial mainframe compilers.",
+   "The exact ISO COBOL edition your compiler implements was not recorded; check your compiler documentation."
+  ]
+ }
+]

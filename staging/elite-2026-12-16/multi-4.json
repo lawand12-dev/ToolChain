@@ -1,0 +1,1838 @@
+[
+ {
+  "id": "tech:extend",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/rag-retrieval/extend.md",
+  "kind": "cloud_service",
+  "name": "Extend",
+  "maintainer": {
+   "name": "Extend",
+   "type": "company",
+   "url": "https://extend.ai"
+  },
+  "links": {
+   "official_site": "https://extend.ai",
+   "documentation": "https://docs.extend.ai/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://extend.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:unstructured"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://extend.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://extend.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/extend"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.extend.ai/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://extend.ai/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.extend.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact pay-as-you-go rates and free allowances are not pinned here; check the official pricing page.",
+   "Retention periods and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:file-saver",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/file-saver.md",
+  "kind": "library",
+  "name": "FileSaver.js",
+  "maintainer": {
+   "name": "eli",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/eligrey/FileSaver.js#readme",
+   "repository": "https://github.com/eligrey/FileSaver",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "file-saver",
+   "github_repo": "eligrey/FileSaver"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.0.5",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2016-05-25"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2018-11-14"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/file-saver"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/file-saver"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/file-saver"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/file-saver"
+   ]
+  ],
+  "spec_package": "file-saver",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:flashdrive",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/flashdrive.md",
+  "kind": "cloud_service",
+  "name": "FlashDrive",
+  "maintainer": {
+   "name": "FlashDrive",
+   "type": "company",
+   "url": "https://flashdrive.com"
+  },
+  "links": {
+   "official_site": "https://flashdrive.com",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://flashdrive.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://flashdrive.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://flashdrive.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/flashdrive"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://flashdrive.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact agent-facing APIs/protocols (mounts, MCP, sync clients per OS) were not pinned here; check official docs before building agent workflows on it.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:formidable",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/formidable.md",
+  "kind": "library",
+  "name": "Formidable",
+  "maintainer": {
+   "name": "felixge",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://github.com/node-formidable/formidable",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "formidable"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.5.4",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2011-01-18"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2011-04-13",
+     "snapshot_path": "knowledge/versions/tech-formidable/1.md",
+     "migration_url": "https://registry.npmjs.org/formidable"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2021-10-30"
+    },
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": "2021-10-30"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:paralleldrive-cuid2"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/formidable"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/formidable"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/formidable"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/formidable"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/formidable"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/formidable"
+   ]
+  ],
+  "spec_package": "formidable",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:fortran",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/languages/fortran.md",
+  "kind": "language",
+  "name": "Fortran",
+  "maintainer": {
+   "name": "Fortran Standards Community",
+   "type": "unknown",
+   "url": "https://fortran-lang.org"
+  },
+  "links": {
+   "official_site": "https://fortran-lang.org",
+   "documentation": "https://gcc.gnu.org/onlinedocs/gfortran/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "date_based",
+   "latest_stable": "2023",
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:c",
+   "tech:cmake",
+   "tech:apl",
+   "tech:chapel"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://gcc.gnu.org/onlinedocs/gfortran/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fortran-lang.org/documentation/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://fortran-lang.org/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://fortran-lang.org"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: gfortran is GPLv3-or-later with the GCC Runtime Library Exception, while other Fortran compilers are commercial.",
+   "Adoption of the newest Fortran standard revision across vendor compilers was not recorded."
+  ]
+ },
+ {
+  "id": "tech:fusionauth",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/fusionauth.md",
+  "kind": "cloud_service",
+  "name": "FusionAuth",
+  "maintainer": {
+   "name": "FusionAuth",
+   "type": "company",
+   "url": "https://fusionauth.io"
+  },
+  "links": {
+   "official_site": "https://fusionauth.io",
+   "documentation": "https://fusionauth.io/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://fusionauth.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.69.4",
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:keycloak"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://fusionauth.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fusionauth.io/docs/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://fusionauth.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://fusionauth.io/docs/release-notes"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version and edition feature matrix were not pinned in this revision; check official FusionAuth releases/docs.",
+   "FusionAuth pricing, user limits, and community-versus-paid edition boundaries were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:fusionjs",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/fullstack-frameworks/fusionjs.md",
+  "kind": "framework",
+  "name": "FusionJS",
+  "maintainer": {
+   "name": "FusionJS contributors",
+   "type": "community",
+   "url": "https://fusionjs.com"
+  },
+  "links": {
+   "official_site": "https://fusionjs.com",
+   "documentation": "https://fusionjs.com/docs",
+   "repository": "https://github.com/fusionjs/fusionjs",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "fusionjs/fusionjs"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2017-11-04"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2018-02-09"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2019-03-06"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:nextjs",
+   "tech:react"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/fusionjs/fusionjs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fusionjs.com"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/fusionjs/fusionjs/releases"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://api.github.com/repos/fusionjs/fusionjs/releases?per_page=100&page=1"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable FusionJS version was not verified in this revision; check official FusionJS releases.",
+   "Exact current create-fusion-app scaffolding command was not pinned; follow the current FusionJS getting-started guide."
+  ]
+ },
+ {
+  "id": "tech:gaussdb",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/gaussdb.md",
+  "kind": "database_engine",
+  "name": "GaussDB",
+  "maintainer": {
+   "name": "Huawei",
+   "type": "company",
+   "url": "https://www.huawei.com"
+  },
+  "links": {
+   "official_site": "https://www.huawei.com/en/products/database/gaussdb",
+   "documentation": "https://support.huaweicloud.com/gaussdb/index.html",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:opengauss",
+   "tech:postgresql",
+   "tech:oceanbase",
+   "tech:oracle"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.huawei.com/en/products/database/gaussdb"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://support.huaweicloud.com/gaussdb/index.html"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.huawei.com/en/products/database/gaussdb"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.huaweicloud.com/intl/en-us/product/gaussdb.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact GaussDB edition boundaries, license terms, and distributed-mode feature limits were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:gcloud",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcloud.md",
+  "kind": "developer_tool",
+  "name": "Google Cloud CLI (gcloud)",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/sdk/gcloud",
+   "documentation": "https://docs.cloud.google.com/sdk/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "595.0.0",
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:gcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/sdk/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/sdk/docs/install-sdk"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/sdk/docs/release-notes"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest gcloud release version was not pinned in this revision; the SDK releases frequently, so check gcloud --version and official release notes before pinning CI images.",
+   "Component availability (kubectl, App Engine extensions) varies by install method and was not verified per platform."
+  ]
+ },
+ {
+  "id": "tech:gedit",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/gedit.md",
+  "kind": "developer_tool",
+  "name": "gedit",
+  "maintainer": {
+   "name": "GNOME contributors",
+   "type": "community",
+   "url": "https://gedit-text-editor.org/"
+  },
+  "links": {
+   "official_site": "https://gedit-text-editor.org/",
+   "documentation": null,
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-2.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "50",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:kate",
+   "tech:vscode"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://gedit-text-editor.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://gitlab.gnome.org/World/gedit/gedit"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.phoronix.com/news/Gedit-50-Released"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "gedit is no longer the GNOME default editor since GNOME 42; confirm your distribution still ships and maintains it before standardising on it."
+  ]
+ },
+ {
+  "id": "tech:gltf-transform-core",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/gltf-transform-core.md",
+  "kind": "library",
+  "name": "glTF Transform",
+  "maintainer": {
+   "name": "donmccurdy",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://gltf-transform.dev/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@gltf-transform/core"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.5.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2018-12-19"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2021-10-13",
+     "snapshot_path": "knowledge/versions/tech-gltf-transform-core/1.md",
+     "migration_url": "https://registry.npmjs.org/%40gltf-transform%2Fcore"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2022-01-29"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2023-02-16"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2024-05-07"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:nodejs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@gltf-transform%2fcore"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/@gltf-transform/core"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40gltf-transform%2Fcore"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40gltf-transform%2Fcore"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://gltf-transform.dev/"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40gltf-transform%2Fcore"
+   ]
+  ],
+  "spec_package": "@gltf-transform/core",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:gluon",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/mobile-frameworks/gluon.md",
+  "kind": "framework",
+  "name": "Gluon Mobile",
+  "maintainer": {
+   "name": "Gluon",
+   "type": "company",
+   "url": "https://gluonhq.com"
+  },
+  "links": {
+   "official_site": "https://gluonhq.com/products/mobile/",
+   "documentation": "https://docs.gluonhq.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "6.1.0",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:java",
+   "tech:flutter"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://gluonhq.com/products/mobile/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.gluonhq.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/gluonhq/mobile"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.gluonhq.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Gluon Mobile version was not verified in this revision; check official Gluon Mobile releases.",
+   "Exact Gluon Mobile licence terms per component and commercial pricing were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:go-fuzz",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_docs_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/fuzzing/go-fuzz.md",
+  "kind": "developer_tool",
+  "name": "go-fuzz",
+  "maintainer": {
+   "name": "Dmitry Vyukov",
+   "type": "individual",
+   "url": "https://github.com/dvyukov/go-fuzz"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/dvyukov/go-fuzz",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "dvyukov/go-fuzz"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:go",
+   "tech:libfuzzer"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/dvyukov/go-fuzz"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/dvyukov/go-fuzz"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/dvyukov/go-fuzz/releases/latest"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/dvyukov/go-fuzz"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "go-fuzz license was not evidenced in this entry (no SPDX claimed); verify the repository LICENSE before redistributing or vendoring it.",
+   "Original go-fuzz versus modern Go native fuzzing: Go 1.18+ has built-in `go test -fuzz`; whether the external tool is still maintained for new projects was not verified here.",
+   "Exact latest go-fuzz version was not pinned; check the repository before pinning."
+  ]
+ },
+ {
+  "id": "tech:go-modules",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/package-managers/go-modules.md",
+  "kind": "runtime_toolchain",
+  "name": "Go Modules",
+  "maintainer": {
+   "name": "Go Authors (Google)",
+   "type": "company",
+   "url": "https://go.dev/"
+  },
+  "links": {
+   "official_site": "https://go.dev/ref/mod",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.27.0",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:go",
+   "tech:cargo"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/golang/go/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://go.dev/ref/mod"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://go.dev/doc/devel/release"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact Go toolchain version your project builds with was not recorded; check go.dev for your release.",
+   "Which external Go module dependencies your project requires was not recorded."
+  ]
+ },
+ {
+  "id": "tech:greptile",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/git-code-review/greptile.md",
+  "kind": "cloud_service",
+  "name": "Greptile",
+  "maintainer": {
+   "name": "Greptile",
+   "type": "company",
+   "url": "https://greptile.com"
+  },
+  "links": {
+   "official_site": "https://greptile.com",
+   "documentation": "https://www.greptile.com/docs/introduction",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://greptile.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pr-agent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://greptile.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://greptile.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/greptile"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.greptile.com/docs/introduction"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://greptile.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Free/Pro seat and review limits are not pinned here; check the official pricing page.",
+   "Data retention, training use, and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:hack",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/languages/hack.md",
+  "kind": "language",
+  "name": "Hack",
+  "maintainer": {
+   "name": "Meta",
+   "type": "company",
+   "url": "https://hacklang.org/"
+  },
+  "links": {
+   "official_site": "https://hacklang.org/",
+   "documentation": "https://docs.hhvm.com/hack/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:php"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hacklang.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.hhvm.com/hack/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://hacklang.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: the exact licence terms for Hack and HHVM were not verified for this record.",
+   "The exact HHVM version paired with your Hack code was not recorded; check docs.hhvm.com for your release."
+  ]
+ },
+ {
+  "id": "tech:hazelcast",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/caching-kv/hazelcast.md",
+  "kind": "database_engine",
+  "name": "Hazelcast",
+  "maintainer": {
+   "name": "Hazelcast",
+   "type": "company",
+   "url": "https://www.hazelcast.com"
+  },
+  "links": {
+   "official_site": "https://www.hazelcast.com",
+   "documentation": "https://docs.hazelcast.com/",
+   "repository": "https://github.com/hazelcast/hazelcast",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "hazelcast/hazelcast"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.7.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2021-12-01"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2021-12-01"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2018-07-27"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2020-02-05"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2021-09-22"
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:redis",
+   "tech:memcached",
+   "tech:caffeine",
+   "tech:ehcache",
+   "tech:ignite",
+   "tech:geode"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/hazelcast/hazelcast"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.hazelcast.com/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/hazelcast/hazelcast/releases/tag/v5.7.0"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/hazelcast/hazelcast/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Hazelcast enterprise feature boundaries and pricing were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:howler",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/howler.md",
+  "kind": "library",
+  "name": "Howler.js",
+  "maintainer": {
+   "name": "goldfire",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://howlerjs.com",
+   "documentation": null,
+   "repository": "https://github.com/goldfire/howler",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "howler",
+   "github_repo": "goldfire/howler"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.2.4",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2014-05-29"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2016-07-19"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/howler"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/howler"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/howler"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/howler"
+   ]
+  ],
+  "spec_package": "howler",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:hue",
+  "tier": "thin",
+  "gaps": [
+   "pricing_unknown",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/hue.md",
+  "kind": "cloud_service",
+  "name": "Hue",
+  "maintainer": {
+   "name": "Hue",
+   "type": "company",
+   "url": "https://hue.run"
+  },
+  "links": {
+   "official_site": "https://hue.run",
+   "documentation": "https://docs.hue.run",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "unknown",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hue.run"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.hue.run"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/hue"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-runtime-startups"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://hue.run/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public pricing tiers were not found on fetched pages.",
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:hunyuan",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/open-weight-models/hunyuan.md",
+  "kind": "ai_model",
+  "name": "Tencent Hunyuan",
+  "maintainer": {
+   "name": "Tencent",
+   "type": "company",
+   "url": "https://www.tencent.com"
+  },
+  "links": {
+   "official_site": "https://hunyuan.tencent.com",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-Tencent-Hunyuan-Community-License-Agreement",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:qwen",
+   "tech:transformers"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://huggingface.co/tencent/Hy3"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://hunyuan.tencent.com"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://huggingface.co/tencent/HunyuanVideo/raw/main/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "context_window_tokens is recorded as 128000, a conservative floor: Hunyuan-Large instruct reports 128K while pretrained/Hy3 checkpoints report 256K; confirm per checkpoint.",
+   "Licence is Tencent per-checkpoint community/custom terms (some releases differ) and is not pinned to a single SPDX identifier here.",
+   "max_output_tokens is recorded as 4096, a conservative generation budget, not a reported architecture cap; verify per checkpoint.",
+   "Latest stable version is not asserted here; checkpoint family is unversioned, pin the exact checkpoint and revision."
+  ]
+ },
+ {
+  "id": "tech:iar",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/iar.md",
+  "kind": "developer_tool",
+  "name": "IAR Embedded Workbench",
+  "maintainer": {
+   "name": "IAR",
+   "type": "company",
+   "url": "https://www.iar.com/"
+  },
+  "links": {
+   "official_site": "https://www.iar.com/",
+   "documentation": "https://docs.iar.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:gcc",
+   "tech:zephyr"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.iar.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.iar.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.iar.com/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.iar.com/embedded-development-tools/iar-embedded-workbench"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: IAR Embedded Workbench is proprietary commercial software sold under IAR licence terms.",
+   "The exact latest EWARM/EWxx major you licence and the architectures covered were not recorded; check iar.com before pinning."
+  ]
+ },
+ {
+  "id": "tech:informix",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/informix.md",
+  "kind": "database_engine",
+  "name": "IBM Informix",
+  "maintainer": {
+   "name": "IBM",
+   "type": "company",
+   "url": "https://www.ibm.com"
+  },
+  "links": {
+   "official_site": "https://www.ibm.com/products/informix",
+   "documentation": "https://www.ibm.com/docs/en/informix-servers/15.0.0",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 6,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "15.0.2.0",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:mssql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.ibm.com/support/pages/ibm-informix-enterprise-edition150x"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.ibm.com/support/pages/continuing-support-ibm-informix-ends-30-april-2025"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.ibm.com/products/informix"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.ibm.com/support/pages/recommended-fixes-informix-server-products"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Informix release, supported-version matrix, and edition boundaries are not pinned here; check IBM lifecycle pages before adopting or upgrading.",
+   "Claims that Informix sits in maintenance mode under another owner (e.g. Workday) were not verified against IBM primary sources in this record; do not rely on them without current IBM evidence.",
+   "Current pricing, licence metrics, successor support offerings after Continuing Support, and managed-service availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:interactjs",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/interactjs.md",
+  "kind": "library",
+  "name": "InteractJS",
+  "maintainer": {
+   "name": "taye",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://interactjs.io",
+   "documentation": null,
+   "repository": "https://github.com/taye/interact",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "interactjs",
+   "github_repo": "taye/interact"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.10.29",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2016-11-30"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/interactjs"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/interactjs"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/interactjs"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/interactjs"
+   ]
+  ],
+  "spec_package": "interactjs",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:internlm2",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/open-weight-models/internlm2.md",
+  "kind": "ai_model",
+  "name": "InternLM2",
+  "maintainer": {
+   "name": "Shanghai AI Laboratory",
+   "type": "company",
+   "url": "https://github.com/InternLM"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://huggingface.co/internlm/internlm2-chat-7b",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:lmdeploy",
+   "tech:transformers",
+   "tech:vllm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://huggingface.co/internlm/internlm2-chat-7b"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/config.json"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Licence spdx unknown by design: HF card says license: other (code Apache-2.0; weights academic-open + free commercial on application). Do not reduce this to Apache-2.0 for the weights.",
+   "No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.",
+   "Card advertises 200K context (needle-in-haystack/long-context variants); the anchored 7B chat config is 32768, recorded here. Verify extension settings before claiming 200K."
+  ]
+ }
+]

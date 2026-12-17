@@ -1,0 +1,1721 @@
+[
+ {
+  "id": "tech:siliconflow",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/siliconflow.md",
+  "kind": "cloud_service",
+  "name": "SiliconFlow",
+  "maintainer": {
+   "name": "SiliconFlow",
+   "type": "company",
+   "url": "https://www.siliconflow.com"
+  },
+  "links": {
+   "official_site": "https://www.siliconflow.com",
+   "documentation": "https://docs.siliconflow.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:together-ai",
+   "tech:novita",
+   "tech:groq"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.siliconflow.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.siliconflow.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.siliconflow.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption.",
+   "Latest stable version is not asserted here; hosted APIs are unversioned, pin the SDK and model name at adoption time."
+  ]
+ },
+ {
+  "id": "tech:simulithic",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/simulithic.md",
+  "kind": "cloud_service",
+  "name": "Simulithic",
+  "maintainer": {
+   "name": "Simulithic",
+   "type": "company",
+   "url": "https://www.simulithic.com"
+  },
+  "links": {
+   "official_site": "https://www.simulithic.com",
+   "documentation": "https://www.simulithic.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.simulithic.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.simulithic.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.simulithic.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/simulithic"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://www.simulithic.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Dollar prices for Starter/Team/Enterprise were not published on fetched pages.",
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:singlestore",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/singlestore.md",
+  "kind": "database_engine",
+  "name": "SingleStore",
+  "maintainer": {
+   "name": "SingleStore",
+   "type": "company",
+   "url": "https://www.singlestore.com"
+  },
+  "links": {
+   "official_site": "https://www.singlestore.com/",
+   "documentation": "https://docs.singlestore.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mysql",
+   "tech:clickhouse",
+   "tech:postgresql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.singlestore.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.singlestore.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.singlestore.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.singlestore.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "SingleStore edition licensing, pricing, and self-managed support terms were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:snowflake",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/snowflake.md",
+  "kind": "cloud_service",
+  "name": "Snowflake",
+  "maintainer": {
+   "name": "Snowflake Inc.",
+   "type": "company",
+   "url": "https://www.snowflake.com"
+  },
+  "links": {
+   "official_site": "https://www.snowflake.com/",
+   "documentation": "https://docs.snowflake.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:clickhouse",
+   "tech:duckdb",
+   "tech:bigquery",
+   "tech:databricks",
+   "tech:motherduck",
+   "tech:redshift",
+   "tech:sap-hana",
+   "tech:teradata"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.snowflake.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.snowflake.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.snowflake.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Snowflake edition pricing, credit rates, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:sonarcloud",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/sonarcloud.md",
+  "kind": "cloud_service",
+  "name": "SonarCloud",
+  "maintainer": {
+   "name": "SonarSource",
+   "type": "company",
+   "url": "https://www.sonarsource.com"
+  },
+  "links": {
+   "official_site": "https://www.sonarsource.com/products/sonarcloud/",
+   "documentation": "https://docs.sonarsource.com/sonarcloud",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://sonarcloud.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:sonarqube",
+   "tech:semgrep",
+   "tech:codeql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.sonarsource.com/products/sonarcloud/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.sonarsource.com/sonarcloud"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://sonarcloud.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.sonarsource.com/products/sonarqube/cloud/whats-new/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, free-plan limits, and lined-code allowances were not pinned here; confirm with SonarSource.",
+   "Supported languages, rules, and branch/plan features vary by plan; verify before relying on gate coverage."
+  ]
+ },
+ {
+  "id": "tech:spacelift",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/iac-provisioning/spacelift.md",
+  "kind": "cloud_service",
+  "name": "Spacelift",
+  "maintainer": {
+   "name": "Spacelift",
+   "type": "company",
+   "url": "https://spacelift.io"
+  },
+  "links": {
+   "official_site": "https://spacelift.io/",
+   "documentation": "https://docs.spacelift.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://spacelift.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:opentofu",
+   "tech:pulumi"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://spacelift.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.spacelift.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://spacelift.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current plan limits and prices change over time; check official Spacelift pricing before budgeting. Supported IaC tools per tier should be confirmed on current docs."
+  ]
+ },
+ {
+  "id": "tech:spanner",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/spanner.md",
+  "kind": "database_engine",
+  "name": "Google Cloud Spanner",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/spanner",
+   "documentation": "https://cloud.google.com/spanner/docs",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cockroachdb",
+   "tech:postgresql",
+   "tech:mysql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/spanner"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/spanner/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/spanner"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/spanner/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Spanner pricing editions, instance limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:sparkles",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/sparkles.md",
+  "kind": "cloud_service",
+  "name": "Sparkles",
+  "maintainer": {
+   "name": "Sparkles",
+   "type": "company",
+   "url": "https://sparkles.dev"
+  },
+  "links": {
+   "official_site": "https://sparkles.dev",
+   "documentation": "https://docs.sparkles.dev/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://sparkles.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://sparkles.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sparkles.dev/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/sparkles"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact credit consumption per model/agent runtime beyond the $0.10-per-credit definition was not pinned here; check official pricing before budgeting team usage.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:sqs",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/sqs.md",
+  "kind": "cloud_service",
+  "name": "Amazon SQS",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/sqs/",
+   "documentation": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:rabbitmq",
+   "tech:kafka",
+   "tech:nats",
+   "tech:pubsub"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/sqs/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/sqs/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/sqs/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "SQS pricing tiers, quotas, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:stable-audio",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/stable-audio.md",
+  "kind": "cloud_service",
+  "name": "Stable Audio (Stability AI)",
+  "maintainer": {
+   "name": "Stability AI",
+   "type": "company",
+   "url": "https://stability.ai"
+  },
+  "links": {
+   "official_site": "https://stableaudio.com",
+   "documentation": "https://docs.stability.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://stableaudio.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 6,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:audiocraft",
+   "tech:bark",
+   "tech:suno"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.stability.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://stableaudio.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://stableaudio.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model names, durations, credit costs, and sync versus async API paths change; pin the exact model and endpoint from current Stability AI docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:stacktrace",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/stacktrace.md",
+  "kind": "cloud_service",
+  "name": "Stacktrace",
+  "maintainer": {
+   "name": "Stacktrace",
+   "type": "company",
+   "url": "https://stacktrace.ai"
+  },
+  "links": {
+   "official_site": "https://stacktrace.ai",
+   "documentation": "https://docs.stacktrace.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://stacktrace.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:acyclic-labs",
+   "tech:agnost",
+   "tech:autosana",
+   "tech:cekura",
+   "tech:confident-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://stacktrace.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://stacktrace.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/stacktrace"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Enterprise and Gateway dollar prices are custom and were not published on fetched pages.",
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:stardog",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/graph-databases/stardog.md",
+  "kind": "database_engine",
+  "name": "Stardog",
+  "maintainer": {
+   "name": "Stardog",
+   "type": "company",
+   "url": "https://www.stardog.com"
+  },
+  "links": {
+   "official_site": "https://www.stardog.com/",
+   "documentation": "https://docs.stardog.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:neo4j",
+   "tech:janusgraph",
+   "tech:arangodb",
+   "tech:oxigraph",
+   "tech:typedb"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.stardog.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.stardog.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.stardog.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.stardog.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Stardog edition pricing, deployment limits, and support terms were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:steadybit",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/quality-security/chaos-engineering/steadybit.md",
+  "kind": "cloud_service",
+  "name": "Steadybit",
+  "maintainer": {
+   "name": "Steadybit",
+   "type": "company",
+   "url": "https://www.steadybit.com"
+  },
+  "links": {
+   "official_site": "https://www.steadybit.com",
+   "documentation": "https://docs.steadybit.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.steadybit.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.8.10",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gremlin",
+   "tech:chaos-mesh",
+   "tech:litmuschaos"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.steadybit.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.steadybit.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://steadybit.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://changelog.steadybit.com/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://steadybit.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, agent counts, and plan-gated features were not pinned here; confirm with Steadybit.",
+   "Supported platforms/extensions and experiment types vary by plan/version; verify in the pinned docs before rollout."
+  ]
+ },
+ {
+  "id": "tech:stepfunctions",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/stepfunctions.md",
+  "kind": "cloud_service",
+  "name": "AWS Step Functions",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/step-functions/",
+   "documentation": "https://docs.aws.amazon.com/step-functions/latest/dg/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:temporal",
+   "tech:sqs",
+   "tech:airflow"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/step-functions/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/step-functions/latest/dg/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/step-functions/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/step-functions/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Step Functions pricing tiers, quotas, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:stitch",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/data-integration/stitch.md",
+  "kind": "cloud_service",
+  "name": "Stitch (Talend)",
+  "maintainer": {
+   "name": "Talend",
+   "type": "company",
+   "url": "https://www.talend.com"
+  },
+  "links": {
+   "official_site": "https://www.stitchdata.com",
+   "documentation": "https://www.stitchdata.com/docs",
+   "repository": null,
+   "pricing": "https://www.stitchdata.com/pricing/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:snowflake",
+   "tech:postgresql",
+   "tech:dbt"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.stitchdata.com/pricing/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.stitchdata.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.stitchdata.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Current Stitch pricing amounts, plan limits, and connector counts were not verified in this record.",
+   "Current ownership, roadmap, and new-customer direction for Stitch were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:stoplight",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/stoplight.md",
+  "kind": "developer_tool",
+  "name": "Stoplight Platform",
+  "maintainer": {
+   "name": "Stoplight (SmartBear)",
+   "type": "company",
+   "url": "https://stoplight.io"
+  },
+  "links": {
+   "official_site": "https://stoplight.io/api-design",
+   "documentation": "https://docs.stoplight.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://stoplight.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:spectral",
+   "resource:openapi-specification",
+   "tech:swagger"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://stoplight.io/api-design"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://stoplight.io/api-design"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://stoplight.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.stoplight.io/docs/whats-new/august-2025"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact plan tiers, prices, and feature limits were not verified in this revision; check official Stoplight pricing.",
+   "Data residency, retention, and compliance certifications were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:stytch",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/stytch.md",
+  "kind": "cloud_service",
+  "name": "Stytch",
+  "maintainer": {
+   "name": "Stytch",
+   "type": "company",
+   "url": "https://stytch.com"
+  },
+  "links": {
+   "official_site": "https://stytch.com",
+   "documentation": "https://stytch.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://stytch.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:auth0",
+   "tech:clerk",
+   "tech:okta",
+   "tech:magic"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://stytch.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://stytch.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://stytch.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not verified in this revision; check official Stytch docs/changelog.",
+   "Stytch pricing, per-MAU limits, and plan-gated features were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:sublime-text",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/sublime-text.md",
+  "kind": "developer_tool",
+  "name": "Sublime Text",
+  "maintainer": {
+   "name": "Sublime HQ",
+   "type": "company",
+   "url": "https://www.sublimetext.com"
+  },
+  "links": {
+   "official_site": "https://www.sublimetext.com/",
+   "documentation": "https://www.sublimetext.com/docs/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "Build 4215",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:vscode",
+   "tech:zed",
+   "tech:vim",
+   "tech:brackets",
+   "tech:kate",
+   "tech:notepad-plus-plus"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.sublimetext.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.sublimetext.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.sublimetext.com/download"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.sublimetext.com/buy"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.sublimetext.com/download"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.sublimehq.com/store/text"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11.",
+   "Current personal-licence price and tier terms were not verified as a pinned record on 2026-12-11; check sublimetext.com before purchasing."
+  ]
+ },
+ {
+  "id": "tech:suno",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/suno.md",
+  "kind": "cloud_service",
+  "name": "Suno",
+  "maintainer": {
+   "name": "Suno",
+   "type": "company",
+   "url": "https://suno.com"
+  },
+  "links": {
+   "official_site": "https://suno.com",
+   "documentation": "https://platform.suno.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://suno.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:audiocraft",
+   "tech:bark",
+   "tech:stable-audio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://platform.suno.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://suno.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://suno.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "API endpoints, model names, credit rates, and cover/remix rights change across plans; pin the exact generation endpoint and terms from current Suno Platform docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:swiftui",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/mobile-frameworks/swiftui.md",
+  "kind": "framework",
+  "name": "SwiftUI",
+  "maintainer": {
+   "name": "Apple",
+   "type": "company",
+   "url": "https://developer.apple.com"
+  },
+  "links": {
+   "official_site": "https://developer.apple.com/swiftui/",
+   "documentation": "https://developer.apple.com/documentation/swiftui",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:swift",
+   "tech:flutter",
+   "tech:uikit"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.apple.com/swiftui/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.apple.com/documentation/swiftui"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developer.apple.com/swiftui/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not verified in this revision; check official releases.",
+   "SwiftUI has no standalone version or open-source license; exact OS availability must be checked per API in Apple docs."
+  ]
+ },
+ {
+  "id": "tech:synthesia",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/synthesia.md",
+  "kind": "cloud_service",
+  "name": "Synthesia",
+  "maintainer": {
+   "name": "Synthesia",
+   "type": "company",
+   "url": "https://www.synthesia.io"
+  },
+  "links": {
+   "official_site": "https://www.synthesia.io",
+   "documentation": "https://docs.synthesia.io",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.synthesia.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:elevenlabs",
+   "tech:stable-diffusion",
+   "tech:heygen"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.synthesia.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.synthesia.io"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.synthesia.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Avatar/voice catalogue, minute pricing, and API fields change across plans; pin avatar, voice, and template IDs from current docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:tableplus",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/database-dev-tools/tableplus.md",
+  "kind": "developer_tool",
+  "name": "TablePlus",
+  "maintainer": {
+   "name": "TablePlus",
+   "type": "company",
+   "url": "https://tableplus.com"
+  },
+  "links": {
+   "official_site": "https://tableplus.com/",
+   "documentation": "https://docs.tableplus.com/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "27.5.0",
+   "tracked_majors": [
+    {
+     "major": "27",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:sqlite",
+   "tech:datagrip",
+   "tech:pgadmin"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://tableplus.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.tableplus.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://tableplus.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://tableplus.com/blog/2017/02/changelogs.html"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://tableplus.com/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://tableplus.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check tableplus.com before citing one.",
+   "Current licence pricing and free-mode limits were not verified as a pinned record on 2026-12-11."
+  ]
+ },
+ {
+  "id": "tech:teamcity",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/ci-cd/teamcity.md",
+  "kind": "developer_tool",
+  "name": "TeamCity",
+  "maintainer": {
+   "name": "JetBrains",
+   "type": "company",
+   "url": "https://www.jetbrains.com"
+  },
+  "links": {
+   "official_site": "https://www.jetbrains.com/teamcity/",
+   "documentation": "https://www.jetbrains.com/help/teamcity/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "calver",
+   "latest_stable": "2026.3",
+   "tracked_majors": [
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:jenkins",
+   "tech:docker",
+   "tech:gitlab-ci"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/teamcity/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/help/teamcity/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/teamcity/whatsnew/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/help/teamcity/licensing-policy.html"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/teamcity/buy/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current version numbers, agent licensing prices, and Cloud limits change over time; check official JetBrains pages before budgeting."
+  ]
+ },
+ {
+  "id": "tech:tencent",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/tencent.md",
+  "kind": "cloud_service",
+  "name": "Tencent Cloud",
+  "maintainer": {
+   "name": "Tencent Cloud",
+   "type": "company",
+   "url": "https://www.tencentcloud.com"
+  },
+  "links": {
+   "official_site": "https://www.tencentcloud.com/",
+   "documentation": "https://www.tencentcloud.com/document/product",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.tencentcloud.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:alibaba",
+   "tech:aws",
+   "tech:azure"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.tencentcloud.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.tencentcloud.com/document/product"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.tencentcloud.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.tencentcloud.com/document/product/436/40099?lang=en"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, product availability by region, and compliance certifications change over time; check official Tencent Cloud pricing/docs and region lists before budgeting or migrating."
+  ]
+ }
+]

@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "tech:firebase",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/firebase.md",
+  "kind": "cloud_service",
+  "name": "Firebase",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://firebase.google.com"
+  },
+  "links": {
+   "official_site": "https://firebase.google.com",
+   "documentation": "https://firebase.google.com/docs/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:supabase",
+   "tech:aws-amplify",
+   "tech:flutter",
+   "tech:kinde",
+   "tech:convex",
+   "tech:appwrite"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://firebase.google.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://firebase.google.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://firebase.google.com/terms"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Firebase is classified cloud_service rather than database_engine because it bundles multiple hosted services beyond a database engine.",
+   "Firebase plan limits and pricing were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:fireworks",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/fireworks.md",
+  "kind": "cloud_service",
+  "name": "Fireworks AI",
+  "maintainer": {
+   "name": "Fireworks AI",
+   "type": "company",
+   "url": "https://fireworks.ai"
+  },
+  "links": {
+   "official_site": "https://fireworks.ai",
+   "documentation": "https://docs.fireworks.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://fireworks.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:together-ai",
+   "tech:vllm",
+   "tech:deepinfra",
+   "tech:baseten",
+   "tech:coreweave",
+   "tech:novita"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.fireworks.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fireworks.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://fireworks.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted model slugs, rate limits, and per-token prices change and were not pinned here.",
+   "Each hosted model's licence applies separately from Fireworks' service terms.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:fivetran",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/data-integration/fivetran.md",
+  "kind": "cloud_service",
+  "name": "Fivetran",
+  "maintainer": {
+   "name": "Fivetran",
+   "type": "company",
+   "url": "https://fivetran.com"
+  },
+  "links": {
+   "official_site": "https://fivetran.com",
+   "documentation": "https://docs.fivetran.com",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:snowflake",
+   "tech:bigquery",
+   "tech:dbt"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://fivetran.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.fivetran.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.fivetran.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Fivetran pricing tiers, credit rules, and connector counts were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:fluid",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/fluid.md",
+  "kind": "cloud_service",
+  "name": "Fluid",
+  "maintainer": {
+   "name": "Clusy Inc",
+   "type": "company",
+   "url": "https://fluid.sh"
+  },
+  "links": {
+   "official_site": "https://fluid.sh",
+   "documentation": "https://fluid.sh/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://fluid.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://fluid.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fluid.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/fluid"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://fluid.sh"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://fluid.sh/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://fluid.sh/docs"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://fluid.sh/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:fly-machines",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/fly-machines.md",
+  "kind": "cloud_service",
+  "name": "Fly Machines",
+  "maintainer": {
+   "name": "Fly.io",
+   "type": "company",
+   "url": "https://fly.io"
+  },
+  "links": {
+   "official_site": "https://docs.fly.io/machines/api",
+   "documentation": "https://docs.fly.io/machines/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 11,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:e2b",
+   "tech:vercel-sandbox",
+   "tech:modal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.fly.io/machines/api"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.fly.io/machines/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://vercel.com/docs/vercel-sandbox"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://modal.com/docs/guide/sandbox"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Fly Machines pricing, regions, machine sizes, and snapshot/retention limits were not pinned here.",
+   "Service license/terms were not verified from a LICENSE file; recorded as Proprietary/unknown."
+  ]
+ },
+ {
+  "id": "tech:freestyle",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/freestyle.md",
+  "kind": "cloud_service",
+  "name": "Freestyle",
+  "maintainer": {
+   "name": "Freestyle",
+   "type": "company",
+   "url": "https://freestyle.sh"
+  },
+  "links": {
+   "official_site": "https://freestyle.sh",
+   "documentation": "https://freestyle.sh/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://freestyle.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:e2b",
+   "tech:namespace",
+   "tech:daytona",
+   "tech:runloop"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://freestyle.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://freestyle.sh/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://freestyle.sh/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not pinned during this verification; check the official package or repository releases.",
+   "Additional plan, pricing, and limit details were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:frontegg",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/frontegg.md",
+  "kind": "cloud_service",
+  "name": "Frontegg",
+  "maintainer": {
+   "name": "Frontegg",
+   "type": "company",
+   "url": "https://frontegg.com"
+  },
+  "links": {
+   "official_site": "https://frontegg.com",
+   "documentation": "https://frontegg.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://frontegg.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:clerk",
+   "tech:auth0",
+   "tech:okta"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://frontegg.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://frontegg.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://frontegg.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://frontegg.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Frontegg pricing, MAU limits, and plan-gated features were not verified in this revision; check frontegg.com/pricing."
+  ]
+ },
+ {
+  "id": "tech:galileo",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/galileo.md",
+  "kind": "cloud_service",
+  "name": "Galileo AI",
+  "maintainer": {
+   "name": "Galileo AI",
+   "type": "company",
+   "url": "https://www.galileo.ai"
+  },
+  "links": {
+   "official_site": "https://www.galileo.ai",
+   "documentation": "https://docs.galileo.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:langfuse",
+   "tech:braintrust",
+   "tech:langsmith"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.galileo.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.galileo.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.galileo.ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.splunk.com/en_us/products/pricing.html#agent-observability"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Evaluators, pricing, data-retention, and SDK APIs change over time; verify regions/compliance at adoption.",
+   "Latest stable version is not asserted here; hosted SaaS is unversioned, pin SDK/API version at adoption time."
+  ]
+ },
+ {
+  "id": "tech:gcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcp.md",
+  "kind": "cloud_service",
+  "name": "Google Cloud Platform",
+  "maintainer": {
+   "name": "Google Cloud",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com",
+   "documentation": "https://cloud.google.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cloud.google.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:aws",
+   "tech:kubernetes",
+   "tech:azure"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/storage/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, commitments, and regional availability differ per service and change over time; check official Google Cloud pricing before budgeting."
+  ]
+ },
+ {
+  "id": "tech:gcp-secret-manager",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/secrets-config/gcp-secret-manager.md",
+  "kind": "cloud_service",
+  "name": "Google Secret Manager",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://cloud.google.com/"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/secret-manager",
+   "documentation": "https://cloud.google.com/secret-manager/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gcp",
+   "tech:hashicorp-vault",
+   "tech:azure-keyvault"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/secret-manager"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/secret-manager/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/secret-manager"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/secret-manager/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing per version/access, replication/automatic-rotation feature availability, quotas, and region options are not pinned here; check official Google Cloud docs/pricing."
+  ]
+ },
+ {
+  "id": "tech:gcs",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcs.md",
+  "kind": "cloud_service",
+  "name": "Google Cloud Storage",
+  "maintainer": {
+   "name": "Google Cloud",
+   "type": "company",
+   "url": "https://cloud.google.com/storage"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/storage",
+   "documentation": "https://cloud.google.com/storage/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cloud.google.com/storage/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gcp",
+   "tech:cloudflare-r2",
+   "tech:amazon-s3"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/storage/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/storage"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/storage/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/storage/docs/release-notes"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable release is not pinned for this rolling Google Cloud service (null); client library versions are pinned in your code instead.",
+   "Exact storage, request and egress prices by class and region were not pinned; confirm them on the live pricing page before budgeting."
+  ]
+ },
+ {
+  "id": "tech:gitbook",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/gitbook.md",
+  "kind": "developer_tool",
+  "name": "GitBook",
+  "maintainer": {
+   "name": "GitBook",
+   "type": "company",
+   "url": "https://www.gitbook.com/"
+  },
+  "links": {
+   "official_site": "https://www.gitbook.com/",
+   "documentation": "https://docs.gitbook.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:docusaurus",
+   "tech:vitepress",
+   "tech:hugo",
+   "tech:mintlify",
+   "tech:readme"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.gitbook.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.gitbook.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.gitbook.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.gitbook.com/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://gitbook.com/docs/changelog"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here for the current hosted product."
+  ]
+ },
+ {
+  "id": "tech:gitcafe",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/git-code-review/gitcafe.md",
+  "kind": "cloud_service",
+  "name": "GitCafe",
+  "maintainer": {
+   "name": "GitCafe",
+   "type": "company",
+   "url": "https://git.cafe"
+  },
+  "links": {
+   "official_site": "https://git.cafe",
+   "documentation": "https://git.cafe/docs/index.md",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://git.cafe/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitnexus"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://git.cafe"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://git.cafe/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/gitcafe"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Self-hosting availability, CI/runner features, and the product licence were not pinned here; the git-dot-cafe GitHub org holds only mirror fixtures/forks."
+  ]
+ },
+ {
+  "id": "tech:github-copilot",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/github-copilot.md",
+  "kind": "developer_tool",
+  "name": "GitHub Copilot",
+  "maintainer": {
+   "name": "GitHub",
+   "type": "company",
+   "url": "https://github.com"
+  },
+  "links": {
+   "official_site": "https://github.com/features/copilot",
+   "documentation": "https://docs.github.com/en/copilot/get-started/plans",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://github.com/features/copilot/plans",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:vscode",
+   "mcp:github-mcp-server",
+   "plugin:continue",
+   "tech:trae"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.github.com/en/copilot/get-started/plans"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/features/copilot/plans"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/features/copilot/plans"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.blog/changelog/label/copilot/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Rolling hosted service: IDE extension and CLI builds version separately and are not recorded as one product version here.",
+   "Plan prices and credit allowances change; verify current terms in GitHub Docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:gke",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/containers-orchestration/gke.md",
+  "kind": "cloud_service",
+  "name": "Google Kubernetes Engine",
+  "maintainer": {
+   "name": "Google Cloud",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/kubernetes-engine",
+   "documentation": "https://cloud.google.com/kubernetes-engine/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cloud.google.com/kubernetes-engine/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:kubernetes",
+   "tech:gcp",
+   "tech:terraform",
+   "tech:helm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/kubernetes-engine/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/kubernetes-engine/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/kubernetes-engine/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, free-tier credits, SLA tiers, and regional/zone availability differ per cluster mode and change over time; check official GKE pricing before budgeting.",
+   "Feature parity between Standard and Autopilot modes and per-release Kubernetes minor-version support windows were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:glean",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/glean.md",
+  "kind": "cloud_service",
+  "name": "Glean",
+  "maintainer": {
+   "name": "Glean Technologies, Inc.",
+   "type": "company",
+   "url": "https://www.glean.com"
+  },
+  "links": {
+   "official_site": "https://www.glean.com",
+   "documentation": "https://docs.glean.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mem0",
+   "tech:confluence",
+   "tech:notion"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.glean.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.glean.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developers.glean.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.glean.com/terms"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.glean.com/glean-enterprise-flex-pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public pricing tiers and per-seat prices were not published on the official pages checked; pricing is demo/sales-led.",
+   "Exact SLA, data-retention, and region terms were not pinned here; check the trust portal and contract."
+  ]
+ },
+ {
+  "id": "tech:graphide",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/testing-frameworks/graphide.md",
+  "kind": "cloud_service",
+  "name": "Graphide",
+  "maintainer": {
+   "name": "Graphide",
+   "type": "company",
+   "url": "https://graphide.com"
+  },
+  "links": {
+   "official_site": "https://graphide.com",
+   "documentation": "https://graphide.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://graphide.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:acyclic-labs",
+   "tech:agnost",
+   "tech:autosana",
+   "tech:cekura",
+   "tech:confident-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://graphide.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://graphide.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/graphide"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Fixed Enterprise monthly prices are quote-based and were not pinned here.",
+   "Benchmark speedups on the pricing page are Graphide-measured (22 repositories/migrations, Nov 2026 notes); reproduce on your own suite before switching runners.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:gremlin",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/quality-security/chaos-engineering/gremlin.md",
+  "kind": "cloud_service",
+  "name": "Gremlin",
+  "maintainer": {
+   "name": "Gremlin",
+   "type": "company",
+   "url": "https://www.gremlin.com"
+  },
+  "links": {
+   "official_site": "https://www.gremlin.com",
+   "documentation": "https://www.gremlin.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.gremlin.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:chaos-mesh",
+   "tech:litmuschaos",
+   "tech:steadybit",
+   "tech:simian-army",
+   "tech:toxiproxy"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.gremlin.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.gremlin.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.gremlin.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.gremlin.com/release-notes/general"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, agent counts, and Private Edition deployment terms were not pinned here; confirm with Gremlin.",
+   "Supported cloud/Kubernetes versions and attack library per plan were not pinned here; verify before rollout."
+  ]
+ },
+ {
+  "id": "tech:hashnode",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/hashnode.md",
+  "kind": "cloud_service",
+  "name": "Hashnode",
+  "maintainer": {
+   "name": "Hashnode",
+   "type": "company",
+   "url": "https://hashnode.com"
+  },
+  "links": {
+   "official_site": "https://hashnode.com",
+   "documentation": "https://docs.hashnode.com/",
+   "repository": null,
+   "pricing": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ghost",
+   "tech:wordpress",
+   "tech:devto"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier4_community_unverified",
+    "https://docs.hashnode.com/"
+   ],
+   [
+    "ev-002",
+    "tier4_community_unverified",
+    "https://hashnode.com"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://hashnode.com"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://hashnode.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Current plan tiers, API plan gating, and pricing were not pinned for this record on 2026-12-11; check hashnode.com pricing and docs before citing limits.",
+   "Hashnode API endpoint and authentication details change over time; verify the current GraphQL endpoint and token requirements in the official docs."
+  ]
+ },
+ {
+  "id": "tech:heap",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/heap.md",
+  "kind": "cloud_service",
+  "name": "Heap",
+  "maintainer": {
+   "name": "Heap",
+   "type": "company",
+   "url": "https://heap.io"
+  },
+  "links": {
+   "official_site": "https://heap.io",
+   "documentation": "https://help.heap.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://heap.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mixpanel",
+   "tech:posthog",
+   "tech:amplitude"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://heap.io/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://help.heap.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://heap.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.heap.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing by sessions/plan, retention, and export allowances are not pinned here; check official Heap pricing/docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:hedra",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/hedra.md",
+  "kind": "cloud_service",
+  "name": "Hedra",
+  "maintainer": {
+   "name": "Hedra",
+   "type": "company",
+   "url": "https://www.hedra.com"
+  },
+  "links": {
+   "official_site": "https://www.hedra.com",
+   "documentation": "https://docs.hedra.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.hedra.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:heygen",
+   "tech:runway",
+   "tech:sora"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.hedra.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.hedra.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.hedra.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model names, character/audio input fields, and credit rates change across plans; pin model and request schema from current Hedra docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:heygen",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/heygen.md",
+  "kind": "cloud_service",
+  "name": "HeyGen",
+  "maintainer": {
+   "name": "HeyGen",
+   "type": "company",
+   "url": "https://www.heygen.com"
+  },
+  "links": {
+   "official_site": "https://www.heygen.com",
+   "documentation": "https://docs.heygen.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.heygen.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:elevenlabs",
+   "tech:stable-diffusion",
+   "tech:runway",
+   "tech:hedra",
+   "tech:synthesia"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.heygen.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.heygen.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.heygen.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Avatar/voice catalogue, credit-per-minute rates, and API fields change across plans; pin avatar, voice, and model IDs from current docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:honeycomb",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/honeycomb.md",
+  "kind": "cloud_service",
+  "name": "Honeycomb",
+  "maintainer": {
+   "name": "Honeycomb",
+   "type": "company",
+   "url": "https://www.honeycomb.io"
+  },
+  "links": {
+   "official_site": "https://www.honeycomb.io",
+   "documentation": "https://docs.honeycomb.io",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.honeycomb.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:opentelemetry",
+   "tech:jaeger",
+   "tech:datadog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.honeycomb.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.honeycomb.io"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.honeycomb.io/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.honeycomb.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current event pricing, free-tier allowances, retention, and regions are not pinned here; check official Honeycomb pricing/docs before budgeting or sending sensitive telemetry."
+  ]
+ },
+ {
+  "id": "tech:hoplite",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/hoplite.md",
+  "kind": "cloud_service",
+  "name": "Hoplite",
+  "maintainer": {
+   "name": "Hoplite",
+   "type": "company",
+   "url": "https://hoplite.sh"
+  },
+  "links": {
+   "official_site": "https://hoplite.sh",
+   "documentation": "https://hoplite.sh/docs",
+   "repository": null,
+   "changelog": "https://hoplite.sh/changelog",
+   "pricing": "https://hoplite.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hoplite.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://hoplite.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/hoplite"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Platform API auth scopes and sandbox networking controls were not pinned here; check official docs before connecting production repositories.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ }
+]

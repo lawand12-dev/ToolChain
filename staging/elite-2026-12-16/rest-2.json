@@ -1,0 +1,2481 @@
+[
+ {
+  "id": "tech:agnost",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/agnost.md",
+  "kind": "cloud_service",
+  "name": "Agnost AI",
+  "maintainer": {
+   "name": "Agnost Tech Inc.",
+   "type": "company",
+   "url": "https://agnost.ai"
+  },
+  "links": {
+   "official_site": "https://agnost.ai",
+   "documentation": "https://docs.agnost.ai",
+   "repository": "https://github.com/AgnostAI",
+   "changelog": null,
+   "pricing": "https://agnost.ai/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:langfuse",
+   "tech:helicone",
+   "tech:langsmith"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://agnost.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.agnost.ai"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/agnost-ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://agnost.ai/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SOC 2 scope and per-plan retention beyond Free 30d/Pro 90d were not pinned here; platform licence recorded unknown despite MIT SDK repos."
+  ]
+ },
+ {
+  "id": "tech:antinuous",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/antinuous.md",
+  "kind": "cloud_service",
+  "name": "Antinuous",
+  "maintainer": {
+   "name": "Antinuous",
+   "type": "company",
+   "url": "https://antinuous.com"
+  },
+  "links": {
+   "official_site": "https://antinuous.com",
+   "documentation": "https://antinuous.com/platform",
+   "repository": "https://github.com/api-evangelist/antinuous",
+   "changelog": null,
+   "pricing": "https://antinuous.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-swarm",
+   "tech:crewai",
+   "tech:mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://antinuous.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://antinuous.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/antinuous"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://antinuous.com/platform"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://antinuous.com/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://docs.crewai.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact MCP/A2A authentication methods, API rate limits, and docs portal were not pinned here; check official docs before integrating.",
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  ]
+ },
+ {
+  "id": "tech:anyhow",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/compilers-toolchains/anyhow.md",
+  "kind": "library",
+  "name": "anyhow",
+  "maintainer": {
+   "name": "anyhow Contributors",
+   "type": "community",
+   "url": "https://github.com/dtolnay/anyhow"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/dtolnay/anyhow/blob/master/README.md",
+   "repository": "https://github.com/dtolnay/anyhow",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "dtolnay/anyhow",
+   "crates_crate": "anyhow"
+  },
+  "license_spdx": "MIT OR Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.0.105",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2019-10-07"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:rust",
+   "tech:tokio",
+   "tech:cargo"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/dtolnay/anyhow/blob/master/LICENSE-MIT"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/dtolnay/anyhow"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://crates.io/crates/anyhow"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/dtolnay/anyhow/releases/tag/1.0.105"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/dtolnay/anyhow/master/README.md"
+   ]
+  ],
+  "spec_package": "anyhow",
+  "spec_ecosystem": "crates.io",
+  "unknowns": [
+   "The exact latest stable anyhow 1.x minor was not recorded; pin the anyhow crate version in Cargo.lock before production.",
+   "Whether a given codebase should expose typed library errors instead of anyhow types was not recorded; that choice depends on the crate boundary."
+  ]
+ },
+ {
+  "id": "tech:appium",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/browser-e2e-testing/appium.md",
+  "kind": "library",
+  "name": "Appium",
+  "maintainer": {
+   "name": "Appium Project",
+   "type": "community",
+   "url": "https://appium.io"
+  },
+  "links": {
+   "official_site": "https://appium.io",
+   "documentation": "https://appium.io/docs/en/latest/",
+   "repository": "https://github.com/appium/appium",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/appium/appium/security/advisories",
+   "advisories": "https://github.com/appium/appium/security/advisories"
+  },
+  "external_ids": {
+   "context7_id": "/appium/appium",
+   "github_repo": "appium/appium"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.1.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2013-01-22"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2014-05-03",
+     "snapshot_path": "knowledge/versions/tech-appium/1.md",
+     "migration_url": "https://registry.npmjs.org/appium"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2023-07-05"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2025-08-18"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2026-11-15"
+    }
+   ]
+  },
+  "rel_count": 13,
+  "rel_targets": [
+   "tech:detox",
+   "tech:selenium",
+   "tech:ajv",
+   "tech:ajv-formats",
+   "tech:axios",
+   "tech:lilconfig",
+   "tech:lru-cache",
+   "tech:normalize-package-data",
+   "tech:semver",
+   "tech:winston",
+   "tech:ws",
+   "tech:yaml",
+   "tech:maestro"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/appium/appium"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://appium.io/docs/en/latest/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/appium"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://github.com/appium/appium/releases"
+   ]
+  ],
+  "spec_package": "appium",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact latest stable Appium version was not pinned in this entry; check GitHub releases before pinning.",
+   "Driver versions (UiAutomator2/XCUITest) and device OS versions constrain compatibility; verify per project."
+  ]
+ },
+ {
+  "id": "tech:assistant-ui",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/ui-styling/assistant-ui.md",
+  "kind": "library",
+  "name": "assistant-ui",
+  "maintainer": {
+   "name": "AgentbaseAI Inc. (assistant-ui)",
+   "type": "company",
+   "url": "https://www.assistant-ui.com"
+  },
+  "links": {
+   "official_site": "https://www.assistant-ui.com",
+   "documentation": "https://www.assistant-ui.com/docs",
+   "repository": "https://github.com/assistant-ui/assistant-ui",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "assistant-ui/assistant-ui",
+   "npm_package": "@assistant-ui/react"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.15.40",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2024-05-07"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:react",
+   "tech:zod",
+   "tech:zustand"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/assistant-ui/assistant-ui/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/assistant-ui/assistant-ui/releases/tag/%40assistant-ui%2Freact%400.15.40"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/assistant-ui"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/assistant-ui/assistant-ui/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.assistant-ui.com/docs"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
+   ]
+  ],
+  "spec_package": "@assistant-ui/react",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Hosted assistant-cloud offerings and pricing were not pinned here; this record covers the open-source library."
+  ]
+ },
+ {
+  "id": "tech:async-std",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/async-std.md",
+  "kind": "runtime_toolchain",
+  "name": "async-std",
+  "maintainer": {
+   "name": "async-std Contributors",
+   "type": "community",
+   "url": "https://github.com/async-std/async-std"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://docs.rs/async-std/latest/async_std/",
+   "repository": "https://github.com/async-std/async-std",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "async-std/async-std"
+  },
+  "license_spdx": "MIT OR Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.13.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2019-09-12"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2019-11-11"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:rust",
+   "tech:tide",
+   "tech:smol"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/async-std/async-std/blob/main/LICENSE-MIT"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.rs/async-std/latest/async_std/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://crates.io/crates/async-std"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/async-std/async-std/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/async-std/async-std/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Upstream maintenance state beyond reported 2025 discontinuation was not verified against the GitHub archive flag; this record uses maintenance state.",
+   "The exact latest stable async-std minor was not recorded; existing deployments should pin the current crate versions and plan migration."
+  ]
+ },
+ {
+  "id": "tech:aws-sdk-s3-request-presigner",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-sdk-s3-request-presigner.md",
+  "kind": "library",
+  "name": "@aws-sdk/s3-request-presigner",
+  "maintainer": {
+   "name": "amzn-oss",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/s3-request-presigner",
+   "repository": "https://github.com/aws/aws-sdk-js-v3",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@aws-sdk/s3-request-presigner",
+   "github_repo": "aws/aws-sdk-js-v3"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.1189.0",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": "2020-12-15"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:aws-sdk-client-s3",
+   "tech:amazon-s3",
+   "tech:tslib"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3/releases"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@aws-sdk/s3-request-presigner"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/packages/s3-request-presigner/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/packages/s3-request-presigner/package.json"
+   ]
+  ],
+  "spec_package": "@aws-sdk/s3-request-presigner",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:axum",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/axum.md",
+  "kind": "framework",
+  "name": "Axum",
+  "maintainer": {
+   "name": "Tokio Contributors",
+   "type": "community",
+   "url": "https://docs.rs/axum"
+  },
+  "links": {
+   "official_site": "https://docs.rs/axum",
+   "documentation": "https://docs.rs/axum/latest/axum/",
+   "repository": "https://github.com/tokio-rs/axum",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "crates_crate": "axum",
+   "purl": "pkg:cargo/axum",
+   "github_repo": "tokio-rs/axum",
+   "context7_id": "/tokio-rs/axum"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.8.9",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2021-07-22"
+    }
+   ]
+  },
+  "rel_count": 9,
+  "rel_targets": [
+   "tech:tokio",
+   "tech:hyper",
+   "tech:rust",
+   "tech:actix-web",
+   "tech:poem",
+   "tech:rocket",
+   "tech:salvo",
+   "tech:tide",
+   "tech:warp-rs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/tokio-rs/axum/blob/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.rs/axum/latest/axum/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://crates.io/crates/axum"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.rs/axum/latest/axum/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/tokio-rs/axum/releases"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://docs.rs/axum/latest/axum/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable exact patch version was not pinned in this record: Exact latest stable axum crate version at review time."
+  ]
+ },
+ {
+  "id": "tech:bandit-server",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/bandit-server.md",
+  "kind": "library",
+  "name": "Bandit (Elixir web server)",
+  "maintainer": {
+   "name": "Bandit Contributors",
+   "type": "community",
+   "url": "https://github.com/mtrudel/bandit"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://hexdocs.pm/bandit/",
+   "repository": "https://github.com/mtrudel/bandit",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "mtrudel/bandit"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.16.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2020-11-05"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2023-10-19"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:elixir",
+   "tech:plug",
+   "tech:phoenix"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/mtrudel/bandit/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/mtrudel/bandit"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://hex.pm/packages/bandit"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/mtrudel/bandit/releases/tag/1.16.0"
+   ]
+  ],
+  "spec_package": "bandit",
+  "spec_ecosystem": "Hex",
+  "unknowns": [
+   "This record (tech:bandit-server) is distinct from tech:bandit, the PyCQA Python security linter; no relationship between them is asserted.",
+   "Exact latest stable Bandit version was not verified in this revision; check Hex/GitHub releases.",
+   "Exact recommended Plug/Phoenix and Thousand Island pairing for the adopted Bandit release was not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:bufbuild-protoc-gen-es",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/bufbuild-protoc-gen-es.md",
+  "kind": "library",
+  "name": "@bufbuild/protoc-gen-es",
+  "maintainer": {
+   "name": "bufbuild",
+   "type": "company",
+   "url": "https://github.com/bufbuild"
+  },
+  "links": {
+   "official_site": "https://protobufes.com/",
+   "documentation": "https://protobufes.com/getting-started/",
+   "repository": "https://github.com/bufbuild/protobuf-es",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@bufbuild/protoc-gen-es",
+   "github_repo": "bufbuild/protobuf-es"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.17.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2022-05-04"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2022-12-20"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2024-07-30"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:bufbuild-protobuf",
+   "tech:buf",
+   "tech:protobuf"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/bufbuild/protobuf-es/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/bufbuild/protobuf-es"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/bufbuild/protobuf-es"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/bufbuild/protobuf-es"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://protobufes.com/getting-started/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/bufbuild/protobuf-es/releases/tag/v2.17.0"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://protobufes.com/"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://protobuf.dev/"
+   ]
+  ],
+  "spec_package": "@bufbuild/protoc-gen-es",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:cactus-compute",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/inference-engines/cactus-compute.md",
+  "kind": "library",
+  "name": "Cactus Compute",
+  "maintainer": {
+   "name": "Cactus Compute",
+   "type": "company",
+   "url": "https://cactuscompute.com"
+  },
+  "links": {
+   "official_site": "https://cactuscompute.com",
+   "documentation": "https://docs.cactuscompute.com/latest/",
+   "repository": "https://github.com/cactus-compute/cactus",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "cactus-compute/cactus",
+   "pypi_package": "cactus-compute"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.3.1",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2026-07-09"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2026-11-05"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2026-11-05"
+    }
+   ]
+  },
+  "rel_count": 12,
+  "rel_targets": [
+   "tech:ollama",
+   "tech:huggingface-hub",
+   "tech:pillow",
+   "tech:pydantic",
+   "tech:numpy",
+   "tech:jax",
+   "tech:safetensors",
+   "tech:whisper",
+   "tech:moonshine",
+   "tech:pytest",
+   "tech:mlx",
+   "tech:transformers"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cactus-compute/cactus/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/cactus"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/releases/tag/v4.3.1"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.cactuscompute.com/latest/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ],
+   [
+    "ev-016",
+    "tier1_official_primary",
+    "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+   ]
+  ],
+  "spec_package": "cactus-compute",
+  "spec_ecosystem": "pypi",
+  "unknowns": [
+   "Exact latest stable PyPI version was not pinned here; check PyPI/releases before budgeting an upgrade."
+  ]
+ },
+ {
+  "id": "tech:caution",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/appsec-scanning/caution.md",
+  "kind": "cloud_service",
+  "name": "Caution",
+  "maintainer": {
+   "name": "Caution",
+   "type": "company",
+   "url": "https://caution.co"
+  },
+  "links": {
+   "official_site": "https://caution.co",
+   "documentation": "https://docs.caution.co",
+   "repository": "https://git.caution.co/public/platform",
+   "changelog": null,
+   "pricing": "https://caution.co/pricing.html",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe",
+   "tech:gitnexus"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://caution.co"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://caution.co/pricing.html"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/caution"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://caution.co"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://caution.co/pricing.html"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://caution.co"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://caution.co/pricing.html"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://caution.co"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://caution.co/pricing.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Licence of the published platform code and non-AWS hardware timelines were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:chalice",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/iac-provisioning/chalice.md",
+  "kind": "developer_tool",
+  "name": "Chalice",
+  "maintainer": {
+   "name": "AWS",
+   "type": "company",
+   "url": "https://aws.amazon.com/"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://docs.aws.amazon.com/chalice/latest/topics/index.html",
+   "repository": "https://github.com/aws/chalice",
+   "changelog": "https://github.com/aws/chalice/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "aws/chalice"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.34.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:aws",
+   "tech:aws-cdk",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/aws/chalice/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/chalice/latest/topics/index.html"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/chalice/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable Chalice release and supported Python/Lambda runtime matrix are not pinned here; check aws/chalice releases/docs and pin runtime versions per app."
+  ]
+ },
+ {
+  "id": "tech:changesets",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/ci-cd/changesets.md",
+  "kind": "library",
+  "name": "Changesets",
+  "maintainer": {
+   "name": "Changesets contributors",
+   "type": "community",
+   "url": "https://github.com/changesets/changesets"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/changesets/changesets/tree/main/packages/cli",
+   "repository": "https://github.com/changesets/changesets",
+   "changelog": "https://github.com/changesets/changesets/releases",
+   "pricing": null,
+   "security_advisories": "https://github.com/changesets/changesets/security/advisories",
+   "advisories": "https://github.com/changesets/changesets/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "changesets/changesets"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.2.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2026-02-18"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2019-05-06",
+     "snapshot_path": "knowledge/versions/tech-changesets/1.md",
+     "migration_url": "https://registry.npmjs.org/%40changesets%2Fcli"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2019-09-13"
+    },
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": "2026-08-11"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:github-actions",
+   "tech:cac",
+   "tech:import-meta-resolve",
+   "tech:semver"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/changesets/changesets"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/changesets/changesets/tree/main/packages/cli"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@changesets/cli"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/changesets/changesets/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/changesets/changesets/releases"
+   ]
+  ],
+  "spec_package": "@changesets/cli",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning."
+  ]
+ },
+ {
+  "id": "tech:cloudflare-workers-types",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-workers-types.md",
+  "kind": "library",
+  "name": "Cloudflare Workers Types",
+  "maintainer": {
+   "name": "cloudflare",
+   "type": "company",
+   "url": "https://github.com/cloudflare"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://blog.cloudflare.com/workerd-open-source-workers-runtime/",
+   "repository": "https://github.com/cloudflare/workerd",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@cloudflare/workers-types",
+   "github_repo": "cloudflare/workerd"
+  },
+  "license_spdx": "MIT OR Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.20261210.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2026-02-05"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cloudflare-workers",
+   "tech:typescript",
+   "tech:workers-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/workerd/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/workerd/tree/main/types"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/workerd"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/workerd/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/workers/"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40cloudflare%2Fworkers-types"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://www.typescriptlang.org/"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/workers-ai/"
+   ]
+  ],
+  "spec_package": "@cloudflare/workers-types",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:coda",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/product-collaboration/docs-knowledge-workspaces/coda.md",
+  "kind": "cloud_service",
+  "name": "Coda",
+  "maintainer": {
+   "name": "Coda",
+   "type": "company",
+   "url": "https://coda.io"
+  },
+  "links": {
+   "official_site": "https://coda.io",
+   "documentation": "https://coda.io/developers/apis/v1",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://coda.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "rolling",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:notion",
+   "tech:obsidian",
+   "tech:affine"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://coda.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://coda.io/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://coda.io/developers/apis/v1"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://coda.io/trust"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Default AI model training opt-out posture across non-Enterprise plans was not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:codag",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/codag.md",
+  "kind": "developer_tool",
+  "name": "Codag",
+  "maintainer": {
+   "name": "Codag Inc.",
+   "type": "company",
+   "url": "https://codag.ai"
+  },
+  "links": {
+   "official_site": "https://codag.ai",
+   "documentation": "https://codag.ai/docs.html",
+   "repository": "https://github.com/codag-megalith/codag-sdk",
+   "changelog": null,
+   "pricing": "https://codag.ai/pricing.html",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://codag.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://codag.ai/pricing.html"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/codag"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://codag.ai"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://codag.ai/docs.html"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://codag.ai/pricing.html"
+   ],
+   [
+    "ev-007",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/codag"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://codag.ai/pricing.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact install package name/channels and the open-source components linked from codag.ai/open-source.html were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:commitlint",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/commitlint.md",
+  "kind": "library",
+  "name": "commitlint",
+  "maintainer": {
+   "name": "commitlint contributors",
+   "type": "community",
+   "url": "https://commitlint.js.org"
+  },
+  "links": {
+   "official_site": "https://commitlint.js.org",
+   "documentation": "https://commitlint.js.org/reference/rules.html",
+   "repository": "https://github.com/commitlintjs/commitlint",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/commitlintjs/commitlint/security/advisories",
+   "advisories": "https://github.com/commitlintjs/commitlint/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "commitlintjs/commitlint"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "21.3.0",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2017-07-10"
+    },
+    {
+     "major": "4",
+     "status": "eol",
+     "released_at": "2017-10-04",
+     "snapshot_path": "knowledge/versions/tech-commitlint/4.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "5",
+     "status": "eol",
+     "released_at": "2017-11-18",
+     "snapshot_path": "knowledge/versions/tech-commitlint/5.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "6",
+     "status": "eol",
+     "released_at": "2018-01-09",
+     "snapshot_path": "knowledge/versions/tech-commitlint/6.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "7",
+     "status": "eol",
+     "released_at": "2018-06-02",
+     "snapshot_path": "knowledge/versions/tech-commitlint/7.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "8",
+     "status": "eol",
+     "released_at": "2019-05-24",
+     "snapshot_path": "knowledge/versions/tech-commitlint/8.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "9",
+     "status": "eol",
+     "released_at": "2020-05-21",
+     "snapshot_path": "knowledge/versions/tech-commitlint/9.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "10",
+     "status": "eol",
+     "released_at": "2020-08-16",
+     "snapshot_path": "knowledge/versions/tech-commitlint/10.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "11",
+     "status": "eol",
+     "released_at": "2020-09-05",
+     "snapshot_path": "knowledge/versions/tech-commitlint/11.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "12",
+     "status": "eol",
+     "released_at": "2021-01-18",
+     "snapshot_path": "knowledge/versions/tech-commitlint/12.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "13",
+     "status": "eol",
+     "released_at": "2021-05-24",
+     "snapshot_path": "knowledge/versions/tech-commitlint/13.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "14",
+     "status": "eol",
+     "released_at": "2021-10-26",
+     "snapshot_path": "knowledge/versions/tech-commitlint/14.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "15",
+     "status": "eol",
+     "released_at": "2021-11-17",
+     "snapshot_path": "knowledge/versions/tech-commitlint/15.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "16",
+     "status": "eol",
+     "released_at": "2021-12-26",
+     "snapshot_path": "knowledge/versions/tech-commitlint/16.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "17",
+     "status": "eol",
+     "released_at": "2022-05-16",
+     "snapshot_path": "knowledge/versions/tech-commitlint/17.md",
+     "migration_url": "https://registry.npmjs.org/%40commitlint%2Fcli"
+    },
+    {
+     "major": "18",
+     "status": "unknown",
+     "released_at": "2023-10-20"
+    },
+    {
+     "major": "19",
+     "status": "unknown",
+     "released_at": "2024-02-27"
+    },
+    {
+     "major": "20",
+     "status": "unknown",
+     "released_at": "2025-09-25"
+    },
+    {
+     "major": "21",
+     "status": "current",
+     "released_at": "2026-05-08"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:eslint",
+   "tech:git",
+   "tech:yargs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/commitlintjs/commitlint"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://commitlint.js.org/reference/rules.html"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@commitlint/cli"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/conventional-changelog/commitlint/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/conventional-changelog/commitlint/master/@commitlint/cli/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/conventional-changelog/commitlint/releases"
+   ]
+  ],
+  "spec_package": "@commitlint/cli",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact latest stable commitlint version was not pinned in this entry; check npm/GitHub releases before pinning.",
+   "Hook runners (husky, lefthook, simple-git-hooks) are separate tools; verify the pinned integration per repo."
+  ]
+ },
+ {
+  "id": "tech:couchbase",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/couchbase.md",
+  "kind": "database_engine",
+  "name": "Couchbase",
+  "maintainer": {
+   "name": "Couchbase, Inc.",
+   "type": "company",
+   "url": "https://www.couchbase.com"
+  },
+  "links": {
+   "official_site": "https://www.couchbase.com/products/server",
+   "documentation": "https://docs.couchbase.com/",
+   "repository": "https://github.com/couchbase/couchbase",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "couchbase/couchbase"
+  },
+  "license_spdx": "BUSL-1.1",
+  "pricing_model": "freemium",
+  "pricing_tiers": 7,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "8.0.4",
+   "tracked_majors": [
+    {
+     "major": "8",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:mongodb",
+   "tech:redis",
+   "tech:cassandra",
+   "tech:cloudant",
+   "tech:couchdb",
+   "tech:ravendb"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/couchbase/couchbase"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.couchbase.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/couchbase/docker/tree/master/enterprise/couchbase-server/8.0.4"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.couchbase.com/pricing/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://hub.docker.com/_/couchbase"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Couchbase community versus enterprise license terms were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:cranelift",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/compilers-toolchains/cranelift.md",
+  "kind": "library",
+  "name": "Cranelift",
+  "maintainer": {
+   "name": "Bytecode Alliance",
+   "type": "foundation",
+   "url": "https://bytecodealliance.org"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/index.md",
+   "repository": "https://github.com/bytecodealliance/wasmtime",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "crates_crate": "cranelift-codegen"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.138.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2018-07-13"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:wasmtime",
+   "tech:llvm",
+   "tech:rust"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/index.md"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://crates.io/crates/cranelift-codegen"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/codegen/Cargo.toml"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/README.md"
+   ]
+  ],
+  "spec_package": "cranelift-codegen",
+  "spec_ecosystem": "crates.io",
+  "unknowns": [
+   "The exact latest stable cranelift-codegen minor was not recorded; pin cranelift crates together with the host runtime version.",
+   "Cranelift shares the bytecodealliance/wasmtime repository with Wasmtime; repository link is null here to keep catalog repository URLs unique."
+  ]
+ },
+ {
+  "id": "tech:degit",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/degit.md",
+  "kind": "developer_tool",
+  "name": "degit",
+  "maintainer": {
+   "name": "Rich-Harris",
+   "type": "unknown",
+   "url": "https://github.com/Rich-Harris"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/Rich-Harris/degit/blob/HEAD/README.md",
+   "repository": "https://github.com/Rich-Harris/degit",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "degit",
+   "github_repo": "Rich-Harris/degit"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.10.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2026-09-04"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2026-09-04"
+    },
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": "2026-09-04"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:git",
+   "tech:npm",
+   "tech:nodejs",
+   "tech:giget"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/Rich-Harris/degit/HEAD/LICENSE.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/Rich-Harris/degit/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/Rich-Harris/degit"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/Rich-Harris/degit/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/Rich-Harris/degit"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/Rich-Harris/degit/HEAD/README.md"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/Rich-Harris/degit"
+   ],
+   [
+    "ev-009",
+    "tier2_registry_advisory",
+    "https://docs.npmjs.com/about-npm/"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://nodejs.org/en/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:deps-dev",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/supply-chain-security/deps-dev.md",
+  "kind": "cloud_service",
+  "name": "Deps.dev",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://deps.dev"
+  },
+  "links": {
+   "official_site": "https://deps.dev",
+   "documentation": "https://docs.deps.dev/api/",
+   "repository": "https://github.com/google/deps.dev",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:dep-scan",
+   "tech:snyk-cli",
+   "tech:osv-scanner"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://deps.dev"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://docs.deps.dev/api/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://deps.dev/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact API authentication, rate limits, and terms for the pinned API version were not pinned here; check deps.dev API docs.",
+   "Index freshness by ecosystem/version varies; verify a package/version is indexed before relying on absence of advisories."
+  ]
+ },
+ {
+  "id": "tech:dspy",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/dspy.md",
+  "kind": "library",
+  "name": "DSPy",
+  "maintainer": {
+   "name": "Stanford NLP Future Data Systems",
+   "type": "community",
+   "url": "https://dspy.ai"
+  },
+  "links": {
+   "official_site": "https://dspy.ai",
+   "documentation": "https://dspy.ai/learn",
+   "repository": "https://github.com/stanfordnlp/dspy",
+   "changelog": "https://github.com/stanfordnlp/dspy/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "stanfordnlp/dspy",
+   "pypi_package": "dspy",
+   "purl": "pkg:pypi/dspy",
+   "context7_id": "/stanfordnlp/dspy"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.5.0",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 27,
+  "rel_targets": [
+   "tech:llama-index",
+   "tech:langgraph",
+   "tech:transformers",
+   "tech:regex",
+   "tech:orjson",
+   "tech:tqdm",
+   "tech:requests",
+   "tech:pydantic",
+   "tech:pyyaml",
+   "tech:jsonschema",
+   "tech:anyio",
+   "tech:cachetools",
+   "tech:cloudpickle",
+   "tech:openai-api",
+   "tech:anthropic-api",
+   "tech:mcp",
+   "tech:numpy",
+   "tech:tenacity",
+   "tech:pytest",
+   "tech:pytest-mock",
+   "tech:pytest-asyncio",
+   "tech:pytest-xdist",
+   "tech:ruff",
+   "tech:virtualenv",
+   "tech:pillow",
+   "tech:build",
+   "tech:datasets"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/dspy/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://dspy.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/stanfordnlp/dspy"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/stanfordnlp/dspy/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-016",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-017",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-018",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-019",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-020",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-021",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-022",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-023",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-024",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-025",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-026",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-027",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ],
+   [
+    "ev-028",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml"
+   ]
+  ],
+  "spec_package": "dspy",
+  "spec_ecosystem": "pypi",
+  "unknowns": [
+   "Optimizer quality is metric-sensitive; hold out a dev set that matches production traffic before trusting gains."
+  ]
+ },
+ {
+  "id": "tech:e2e",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/e2e.md",
+  "kind": "developer_tool",
+  "name": "e2e",
+  "maintainer": {
+   "name": "e2e",
+   "type": "company",
+   "url": "https://e2e.com"
+  },
+  "links": {
+   "official_site": "https://e2e.com",
+   "documentation": "https://e2e.com/docs",
+   "repository": "https://github.com/e2e-inc/e2e",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:playwright",
+   "tech:cypress",
+   "tech:selenium"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://e2e.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://e2e.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/e2e"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable npm version was not pinned here; hosted browser/device backend pricing is set by those providers."
+  ]
+ }
+]

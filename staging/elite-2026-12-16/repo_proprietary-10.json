@@ -1,0 +1,1747 @@
+[
+ {
+  "id": "tech:thunder-client",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/api-dev-clients/thunder-client.md",
+  "kind": "developer_tool",
+  "name": "Thunder Client",
+  "maintainer": {
+   "name": "Thunder Client",
+   "type": "company",
+   "url": "https://www.thunderclient.com/"
+  },
+  "links": {
+   "official_site": "https://www.thunderclient.com/",
+   "documentation": "https://docs.thunderclient.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.2.7",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postman",
+   "tech:vscode",
+   "tech:insomnia"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.thunderclient.com/"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.thunderclient.com/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.thunderclient.com/terms"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.thunderclient.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check thunderclient.com before citing one.",
+   "No public source repository or single SPDX identifier is recorded here; plan boundaries were not pinned for this record."
+  ]
+ },
+ {
+  "id": "tech:tigergraph",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/graph-databases/tigergraph.md",
+  "kind": "database_engine",
+  "name": "TigerGraph",
+  "maintainer": {
+   "name": "TigerGraph",
+   "type": "company",
+   "url": "https://www.tigergraph.com"
+  },
+  "links": {
+   "official_site": "https://www.tigergraph.com",
+   "documentation": "https://docs.tigergraph.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.2.7",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:neo4j",
+   "tech:arangodb",
+   "tech:janusgraph"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.tigergraph.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.tigergraph.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.tigergraph.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.tigergraph.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "TigerGraph subscription pricing and feature tiers were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:traceforce",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/appsec-scanning/traceforce.md",
+  "kind": "cloud_service",
+  "name": "Traceforce",
+  "maintainer": {
+   "name": "Traceforce",
+   "type": "company",
+   "url": "https://www.traceforce.ai"
+  },
+  "links": {
+   "official_site": "https://www.traceforce.ai",
+   "documentation": "https://traceforce.readme.io/docs/overview",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.traceforce.ai/pricing",
+   "security_advisories": "https://www.traceforce.ai/security-advisories",
+   "advisories": "https://www.traceforce.ai/security-advisories"
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.traceforce.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.traceforce.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/traceforce"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Per-device Pro price was not displayed on the fetched pricing page; obtain it from Traceforce before budgeting (no price invented here).",
+   "Exact on-device agent permissions per OS were not pinned here; check official docs/security pages before fleet deployment.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:trae",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/trae.md",
+  "kind": "developer_tool",
+  "name": "Trae",
+  "maintainer": {
+   "name": "ByteDance",
+   "type": "company",
+   "url": "https://www.byteplus.com/product/trae"
+  },
+  "links": {
+   "official_site": "https://www.trae.ai",
+   "documentation": "https://www.trae.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.trae.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "3.4.21",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cursor",
+   "tech:windsurf",
+   "tech:github-copilot"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.trae.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.trae.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.trae.ai/download"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Maintainer/ownership (ByteDance) is not stated on the fetched trae.ai pages; the pricing page links BytePlus for enterprise, recorded here as the maintainer URL.",
+   "Official docs pages (docs.trae.ai) returned no fetchable content during verification, so setup/workflow details beyond pricing/download pages are not pinned.",
+   "Exact version numbering was not pinned; recorded as rolling."
+  ]
+ },
+ {
+  "id": "tech:travisci",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/ci-cd/travisci.md",
+  "kind": "developer_tool",
+  "name": "Travis CI",
+  "maintainer": {
+   "name": "Travis CI",
+   "type": "company",
+   "url": "https://www.travis-ci.com"
+  },
+  "links": {
+   "official_site": "https://www.travis-ci.com",
+   "documentation": "https://docs.travis-ci.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:docker",
+   "tech:github-actions",
+   "tech:jenkins"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.travis-ci.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.travis-ci.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.travis-ci.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.travis-ci.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Current plan prices/free allowances, queue capacity, and feature roadmap pace are not pinned here; check official Travis CI docs/status before keeping or migrating pipelines."
+  ]
+ },
+ {
+  "id": "tech:turbopuffer",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/vector-databases/turbopuffer.md",
+  "kind": "cloud_service",
+  "name": "Turbopuffer",
+  "maintainer": {
+   "name": "Turbopuffer",
+   "type": "company",
+   "url": "https://turbopuffer.com"
+  },
+  "links": {
+   "official_site": "https://turbopuffer.com/",
+   "documentation": "https://turbopuffer.com/docs/vector",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:qdrant",
+   "tech:pinecone",
+   "tech:weaviate",
+   "tech:s3-vectors"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://turbopuffer.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://turbopuffer.com/docs/vector"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://turbopuffer.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://turbopuffer.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Turbopuffer pricing tiers, quotas, regions, and retention terms were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:twilio",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/twilio.md",
+  "kind": "cloud_service",
+  "name": "Twilio",
+  "maintainer": {
+   "name": "Twilio",
+   "type": "company",
+   "url": "https://www.twilio.com"
+  },
+  "links": {
+   "official_site": "https://www.twilio.com",
+   "documentation": "https://www.twilio.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 10,
+  "rel_targets": [
+   "tech:agora",
+   "tech:livekit",
+   "tech:vonage",
+   "tech:vapi",
+   "tech:bandwidth",
+   "tech:bird",
+   "tech:plivo",
+   "tech:signalwire",
+   "tech:sinch",
+   "tech:zoom"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.twilio.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.twilio.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.twilio.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.twilio.com/en-us/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Twilio pricing per channel/country, trial limits, and compliance certifications were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:upstash",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/caching-kv/upstash.md",
+  "kind": "database_engine",
+  "name": "Upstash",
+  "maintainer": {
+   "name": "Upstash",
+   "type": "company",
+   "url": "https://upstash.com"
+  },
+  "links": {
+   "official_site": "https://upstash.com",
+   "documentation": "https://upstash.com/docs/redis/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 10,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:redis",
+   "tech:valkey",
+   "tech:dragonfly"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://upstash.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://upstash.com/docs/redis/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://upstash.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://upstash.com"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Upstash pricing tiers, regional availability, and command limits were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:v0",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/v0.md",
+  "kind": "cloud_service",
+  "name": "Vercel v0",
+  "maintainer": {
+   "name": "Vercel",
+   "type": "company",
+   "url": "https://vercel.com"
+  },
+  "links": {
+   "official_site": "https://v0.dev",
+   "documentation": "https://v0.dev/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://v0.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:lovable",
+   "tech:vercel",
+   "tech:cursor"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://v0.dev/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://v0.dev/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://v0.dev"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Sign-in/auth methods beyond Vercel-account billing were not pinned from fetched pages.",
+   "Credit expiry/purchase mechanics beyond the pricing-page summaries were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:vectara",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/rag-retrieval/vectara.md",
+  "kind": "cloud_service",
+  "name": "Vectara",
+  "maintainer": {
+   "name": "Vectara",
+   "type": "company",
+   "url": "https://www.vectara.com"
+  },
+  "links": {
+   "official_site": "https://www.vectara.com",
+   "documentation": "https://docs.vectara.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.vectara.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ragflow",
+   "tech:haystack",
+   "tech:context-dev"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.vectara.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.vectara.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.vectara.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact API versions/endpoints, plan tiers, and per-usage prices change and were not pinned here.",
+   "Data retention, residency, and sub-processor terms must be confirmed in Vectara's enterprise terms for your deployment.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:veo",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/veo.md",
+  "kind": "cloud_service",
+  "name": "Google Veo",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://about.google"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com",
+   "documentation": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:runway",
+   "tech:vertex-ai",
+   "tech:sora"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-an-image"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://deepmind.google/models/veo/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/model-garden/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model IDs, capabilities, regions, quotas, and pricing change across Veo releases; pin the exact model from current Google Cloud docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.",
+   "Gemini API versus Vertex AI access paths differ in auth and billing; confirm the exact surface and credentials from current docs."
+  ]
+ },
+ {
+  "id": "tech:vertex-ai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/vertex-ai.md",
+  "kind": "cloud_service",
+  "name": "Google Vertex AI",
+  "maintainer": {
+   "name": "Google Cloud",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/vertex-ai",
+   "documentation": "https://cloud.google.com/vertex-ai/generative-ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "tech:gemini-api",
+   "tech:openai-api",
+   "tech:vercel-ai-sdk",
+   "tech:aws-sdk-client-bedrock-runtime",
+   "tech:azure-openai",
+   "tech:watsonx",
+   "tech:azure-ai-search"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/model-garden"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.cloud.google.com/gemini/platform/models/model-garden/use-models"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Per-model availability, context limits, and token prices vary across the Model Garden catalog and by Region; verify at adoption.",
+   "Partner-model licensing inside Model Garden follows each model's own terms, not Google's."
+  ]
+ },
+ {
+  "id": "tech:visual-studio",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/visual-studio.md",
+  "kind": "developer_tool",
+  "name": "Visual Studio",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://visualstudio.microsoft.com/"
+  },
+  "links": {
+   "official_site": "https://visualstudio.microsoft.com/",
+   "documentation": "https://learn.microsoft.com/en-us/visualstudio/ide/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "18.13.0",
+   "tracked_majors": [
+    {
+     "major": "18",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:vscode",
+   "tech:xcode",
+   "tech:neovim"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/visualstudio/ide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No single SPDX identifier applies to proprietary Visual Studio editions; check current Community, Professional, and Enterprise terms before redistributing or standardising."
+  ]
+ },
+ {
+  "id": "tech:vorflux",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/vorflux.md",
+  "kind": "cloud_service",
+  "name": "Vorflux",
+  "maintainer": {
+   "name": "Vorflux",
+   "type": "company",
+   "url": "https://vorflux.com"
+  },
+  "links": {
+   "official_site": "https://vorflux.com",
+   "documentation": "https://vorflux.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://vorflux.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://vorflux.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://vorflux.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/vorflux"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here.",
+   "Token prices per model change; the pricing page rate table is the source to re-check."
+  ]
+ },
+ {
+  "id": "tech:vultr",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/vultr.md",
+  "kind": "cloud_service",
+  "name": "Vultr",
+  "maintainer": {
+   "name": "Vultr Holdings",
+   "type": "company",
+   "url": "https://www.vultr.com"
+  },
+  "links": {
+   "official_site": "https://www.vultr.com/",
+   "documentation": "https://docs.vultr.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.vultr.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:docker",
+   "tech:kubernetes",
+   "tech:digitalocean"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.vultr.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.vultr.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.vultr.com/products/compute"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, instance plans, GPU/bare-metal availability, and region list change over time; check official Vultr docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:watsonx",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/watsonx.md",
+  "kind": "cloud_service",
+  "name": "IBM watsonx.ai",
+  "maintainer": {
+   "name": "IBM",
+   "type": "company",
+   "url": "https://www.ibm.com"
+  },
+  "links": {
+   "official_site": "https://www.ibm.com/watsonx",
+   "documentation": "https://www.ibm.com/docs/en/watsonx-as-a-service",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.ibm.com/products/watsonx-ai",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:amazon-bedrock",
+   "tech:vertex-ai",
+   "tech:huggingface"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.ibm.com/docs/en/watsonx-as-a-service"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.ibm.com/watsonx"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.ibm.com/products/watsonx-ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.ibm.com/products/watsonx-ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Deployed model catalogue, quotas, and pricing vary by watsonx instance and region; verify at adoption.",
+   "On-premises watsonx deployment variants are out of scope for this hosted-service record.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:webflow",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/cms-content-platforms/webflow.md",
+  "kind": "cloud_service",
+  "name": "Webflow",
+  "maintainer": {
+   "name": "Webflow",
+   "type": "company",
+   "url": "https://webflow.com"
+  },
+  "links": {
+   "official_site": "https://webflow.com",
+   "documentation": "https://help.webflow.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 17,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:wordpress",
+   "tech:contentful",
+   "tech:ghost"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://webflow.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://help.webflow.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://webflow.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://webflow.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; API versions were not pinned in this revision.",
+   "Webflow pricing, CMS item limits, bandwidth, and code-export behaviour were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:webview2",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/desktop-frameworks/webview2.md",
+  "kind": "framework",
+  "name": "WebView2",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://developer.microsoft.com/en-us/microsoft-edge/webview2"
+  },
+  "links": {
+   "official_site": "https://developer.microsoft.com/en-us/microsoft-edge/webview2",
+   "documentation": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "158.0.4370.33",
+   "tracked_majors": [
+    {
+     "major": "158",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:electron",
+   "tech:tauri",
+   "tech:cef"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.microsoft.com/en-us/microsoft-edge/webview2"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/microsoft-edge/webview2/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/runtime/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://developer.microsoft.com/en-us/microsoft-edge/webview2"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact WebView2 SDK and Evergreen runtime versions were not pinned here; check Microsoft Learn release notes.",
+   "Exact proprietary WebView2 licence terms per distribution channel were not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:windsurf",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/windsurf.md",
+  "kind": "developer_tool",
+  "name": "Windsurf",
+  "maintainer": {
+   "name": "Cognition",
+   "type": "company",
+   "url": "https://cognition.com"
+  },
+  "links": {
+   "official_site": "https://windsurf.com",
+   "documentation": "https://docs.devin.ai/desktop",
+   "repository": null,
+   "changelog": "https://windsurf.com/changelog",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "3.12.17",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:cursor",
+   "tech:amp",
+   "tech:cody",
+   "tech:jules",
+   "tech:lovable",
+   "tech:trae"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://windsurf.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.devin.ai/desktop"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://devin.ai/blog/windsurf-is-now-devin-desktop"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The 2025 Cognition acquisition date/terms were not confirmed on fetched official pages; only the Jun 2026 rebrand by Cognition is recorded here.",
+   "Exact current version number was not pinned; docs describe rolling desktop releases and a prerelease Devin Desktop Next channel."
+  ]
+ },
+ {
+  "id": "tech:workers-ai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/workers-ai.md",
+  "kind": "cloud_service",
+  "name": "Cloudflare Workers AI",
+  "maintainer": {
+   "name": "Cloudflare",
+   "type": "company",
+   "url": "https://www.cloudflare.com"
+  },
+  "links": {
+   "official_site": "https://developers.cloudflare.com/workers-ai/",
+   "documentation": "https://developers.cloudflare.com/workers-ai/models/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://developers.cloudflare.com/workers-ai/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cloudflare-workers",
+   "tech:replicate",
+   "tech:huggingface"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/workers-ai/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/workers-ai/pricing/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/workers-ai/models/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.cloudflare.com/plans/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The model catalogue, per-model limits, and neuron pricing change over time; verify current models and rates at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:workos",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/workos.md",
+  "kind": "cloud_service",
+  "name": "WorkOS",
+  "maintainer": {
+   "name": "WorkOS",
+   "type": "company",
+   "url": "https://workos.com"
+  },
+  "links": {
+   "official_site": "https://workos.com",
+   "documentation": "https://workos.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://workos.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 8,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:okta",
+   "tech:auth0",
+   "tech:clerk"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://workos.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://workos.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://workos.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://workos.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "WorkOS pricing, MAU/action limits, and plan-gated features were not verified in this revision; check workos.com/pricing."
+  ]
+ },
+ {
+  "id": "tech:xai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/xai.md",
+  "kind": "cloud_service",
+  "name": "xAI API",
+  "maintainer": {
+   "name": "xAI",
+   "type": "company",
+   "url": "https://x.ai"
+  },
+  "links": {
+   "official_site": "https://x.ai",
+   "documentation": "https://docs.x.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://x.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 7,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:openrouter",
+   "tech:anthropic-api"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.x.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://x.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://x.ai/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://grok.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption.",
+   "Latest stable version is not asserted here; hosted APIs are unversioned, pin the SDK and model name at adoption time."
+  ]
+ },
+ {
+  "id": "tech:zilliz",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/vector-databases/zilliz.md",
+  "kind": "cloud_service",
+  "name": "Zilliz Cloud",
+  "maintainer": {
+   "name": "Zilliz",
+   "type": "company",
+   "url": "https://www.zilliz.com"
+  },
+  "links": {
+   "official_site": "https://www.zilliz.com/cloud",
+   "documentation": "https://docs.zilliz.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:milvus",
+   "tech:qdrant",
+   "tech:pinecone"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.zilliz.com/cloud"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.zilliz.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.zilliz.com/terms-and-conditions"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://zilliz.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Zilliz Cloud pricing, region availability, and index limits were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:zoom",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/zoom.md",
+  "kind": "cloud_service",
+  "name": "Zoom API",
+  "maintainer": {
+   "name": "Zoom",
+   "type": "company",
+   "url": "https://zoom.us"
+  },
+  "links": {
+   "official_site": "https://zoom.us",
+   "documentation": "https://developers.zoom.us/docs/api/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:livekit",
+   "tech:agora",
+   "tech:twilio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://zoom.us"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.zoom.us/docs/api/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://zoom.us/terms"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://zoom.us/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Zoom pricing per plan, meeting limits, and compliance certifications were not verified here."
+  ]
+ }
+]

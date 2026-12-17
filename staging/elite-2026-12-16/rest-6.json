@@ -1,0 +1,1609 @@
+[
+ {
+  "id": "tech:tolmo",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/appsec-scanning/tolmo.md",
+  "kind": "cloud_service",
+  "name": "Tolmo",
+  "maintainer": {
+   "name": "Tolmo",
+   "type": "company",
+   "url": "https://tolmo.com"
+  },
+  "links": {
+   "official_site": "https://tolmo.com",
+   "documentation": "https://docs.tolmo.com",
+   "repository": "https://github.com/tolmohq/tolmo",
+   "changelog": "https://docs.tolmo.com/changelog",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.58.9",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://tolmo.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.tolmo.com"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/tolmo"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://tolmo.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.tolmo.com"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/tolmohq/tolmo"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://docs.tolmo.com/request-access"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://tolmo.com"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/tolmohq/tolmo/releases/tag/v0.58.9"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://docs.tolmo.com"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://docs.tolmo.com/request-access"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public pricing and invite criteria were not pinned here; the GitHub CLI repo (tolmohq/tolmo) showed no licence file when checked."
+  ]
+ },
+ {
+  "id": "tech:tracer",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/tracer.md",
+  "kind": "cloud_service",
+  "name": "Tracer",
+  "maintainer": {
+   "name": "Tracer",
+   "type": "company",
+   "url": "https://tracerml.ai"
+  },
+  "links": {
+   "official_site": "https://tracerml.ai",
+   "documentation": "https://app.tracerml.ai/docs",
+   "repository": "https://github.com/adrida/tracer",
+   "changelog": null,
+   "pricing": "https://tracerml.ai/research/pricing-capability",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "adrida/tracer"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.3.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:posthog",
+   "tech:supabase",
+   "tech:unsloth",
+   "tech:archil",
+   "tech:assistant-ui"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://tracerml.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://tracerml.ai/research/pricing-capability"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/tracer"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/adrida/tracer/main/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://tracerml.ai"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/adrida/tracer/HEAD/LICENSE"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/adrida/tracer"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://app.tracerml.ai/docs"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://tracerml.ai"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://app.tracerml.ai/docs"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/adrida/tracer/releases/tag/v0.3.0"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/adrida/tracer"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded.",
+   "License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository.",
+   "Exact API surface/auth for Echo and hosted PIIX endpoints was not pinned here; check official research/model pages."
+  ]
+ },
+ {
+  "id": "tech:traceroot",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/traceroot.md",
+  "kind": "cloud_service",
+  "name": "traceroot",
+  "maintainer": {
+   "name": "TraceRoot AI",
+   "type": "company",
+   "url": "https://traceroot.ai"
+  },
+  "links": {
+   "official_site": "https://traceroot.ai",
+   "documentation": "https://traceroot.ai/docs/getting-started/introduction",
+   "repository": "https://github.com/traceroot-ai/traceroot",
+   "changelog": "https://github.com/traceroot-ai/traceroot/releases",
+   "pricing": "https://traceroot.ai/pricing",
+   "security_advisories": "https://traceroot.ai/security",
+   "advisories": "https://traceroot.ai/security"
+  },
+  "external_ids": {
+   "github_repo": "traceroot-ai/traceroot"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.3.16",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2025-08-08"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2026-09-16"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:relvy",
+   "tech:opentelemetry",
+   "tech:docker"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://traceroot.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://traceroot.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/traceroot"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/traceroot-ai/traceroot/main/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/traceroot-ai/traceroot/releases"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://traceroot.ai"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://traceroot.ai"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Which detectors, alerts, and RCA features sit under ee/ Enterprise licensing, and current self-host upgrade paths, were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:trigger-dev-sdk",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/trigger-dev-sdk.md",
+  "kind": "library",
+  "name": "@trigger.dev/sdk",
+  "maintainer": {
+   "name": "mattaitken",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/triggerdotdev/trigger.dev#readme",
+   "repository": "https://github.com/triggerdotdev/trigger",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@trigger.dev/sdk",
+   "github_repo": "triggerdotdev/trigger"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.9.7",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2023-01-13"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2023-08-02"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2024-09-16"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2025-08-18"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:opentelemetry-api",
+   "tech:typescript",
+   "tech:inngest"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/triggerdotdev/trigger.dev/blob/main/packages/trigger-sdk/package.json"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://trigger.dev/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.9.7"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/triggerdotdev/trigger.dev"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/triggerdotdev/trigger.dev/blob/main/packages/trigger-sdk/package.json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@trigger.dev/sdk"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://www.typescriptlang.org/"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://www.inngest.com/"
+   ]
+  ],
+  "spec_package": "@trigger.dev/sdk",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:types-express",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/types-express.md",
+  "kind": "library",
+  "name": "@types/express",
+  "maintainer": {
+   "name": "DefinitelyTyped",
+   "type": "company",
+   "url": "https://github.com/DefinitelyTyped"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md",
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@types/express",
+   "github_repo": "DefinitelyTyped/DefinitelyTyped"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.0.6",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2019-09-04"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:express",
+   "tech:typescript",
+   "tech:types-node"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/HEAD/types/express/package.json"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/HEAD/README.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/HEAD/types/express/package.json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40types%2Fexpress"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@types/express"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/microsoft/TypeScript"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/HEAD/types/node/package.json"
+   ]
+  ],
+  "spec_package": "@types/express",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:types-node",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/types-node.md",
+  "kind": "library",
+  "name": "Node.js types",
+  "maintainer": {
+   "name": "DefinitelyTyped",
+   "type": "company",
+   "url": "https://github.com/DefinitelyTyped"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md",
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@types/node",
+   "github_repo": "DefinitelyTyped/DefinitelyTyped"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "26.6.12",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2019-09-04"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:nodejs",
+   "tech:typescript",
+   "tech:ts-node"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/node/package.json"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/node/index.d.ts"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40types%2Fnode"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@types/node"
+   ]
+  ],
+  "spec_package": "@types/node",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:types-react",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/types-react.md",
+  "kind": "library",
+  "name": "React types",
+  "maintainer": {
+   "name": "DefinitelyTyped",
+   "type": "company",
+   "url": "https://github.com/DefinitelyTyped"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md",
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@types/react",
+   "github_repo": "DefinitelyTyped/DefinitelyTyped"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "19.3.3",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2019-09-04"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:react",
+   "tech:typescript",
+   "tech:types-react-dom"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react/package.json"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react/index.d.ts"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40types%2Freact"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@types/react"
+   ]
+  ],
+  "spec_package": "@types/react",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:types-react-dom",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/types-react-dom.md",
+  "kind": "library",
+  "name": "@types/react-dom",
+  "maintainer": {
+   "name": "DefinitelyTyped",
+   "type": "company",
+   "url": "https://github.com/DefinitelyTyped"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md",
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@types/react-dom",
+   "github_repo": "DefinitelyTyped/DefinitelyTyped"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "19.3.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2019-09-04"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:react",
+   "tech:typescript",
+   "tech:types-react"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react-dom/package.json"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react-dom/index.d.ts"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40types%2Freact-dom"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@types/react-dom"
+   ]
+  ],
+  "spec_package": "@types/react-dom",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:unsloth",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/fine-tuning-training/unsloth.md",
+  "kind": "library",
+  "name": "Unsloth",
+  "maintainer": {
+   "name": "Unsloth AI",
+   "type": "company",
+   "url": "https://unsloth.ai"
+  },
+  "links": {
+   "official_site": "https://unsloth.ai",
+   "documentation": "https://docs.unsloth.ai",
+   "repository": "https://github.com/unslothai/unsloth",
+   "changelog": "https://github.com/unslothai/unsloth/releases",
+   "pricing": "https://unsloth.ai/pricing",
+   "security_advisories": "https://github.com/unslothai/unsloth/security",
+   "advisories": "https://github.com/unslothai/unsloth/security"
+  },
+  "external_ids": {
+   "github_repo": "unslothai/unsloth",
+   "purl": "pkg:pypi/unsloth",
+   "pypi_package": "unsloth",
+   "context7_id": "/unslothai/unsloth"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "calver",
+   "latest_stable": "2026.11.13",
+   "tracked_majors": [
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": "2026-01-04"
+    }
+   ]
+  },
+  "rel_count": 29,
+  "rel_targets": [
+   "tech:axolotl",
+   "tech:qwen",
+   "tech:python",
+   "tech:wheel",
+   "tech:packaging",
+   "tech:pytorch",
+   "tech:numpy",
+   "tech:tqdm",
+   "tech:psutil",
+   "tech:protobuf",
+   "tech:datasets",
+   "tech:accelerate",
+   "tech:peft",
+   "tech:huggingface-hub",
+   "tech:diffusers",
+   "tech:trl",
+   "tech:typer",
+   "tech:rich",
+   "tech:pydantic",
+   "tech:pyyaml",
+   "tech:nest-asyncio",
+   "tech:structlog",
+   "tech:click",
+   "tech:fastapi",
+   "tech:uvicorn",
+   "tech:matplotlib",
+   "tech:pandas",
+   "tech:llamafactory",
+   "tech:peft"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.unsloth.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/unslothai/unsloth/releases"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/unslothai/unsloth"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/unslothai/unsloth/security"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/unslothai/unsloth/releases"
+   ],
+   [
+    "ev-007",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/unsloth-ai"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-016",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-017",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-018",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-019",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-020",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-021",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-022",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-023",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-024",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-025",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-026",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-027",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-028",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-029",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-030",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-031",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-032",
+    "tier1_official_primary",
+    "https://unsloth.ai/docs"
+   ]
+  ],
+  "spec_package": "unsloth",
+  "spec_ecosystem": "pypi",
+  "unknowns": [
+   "Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings."
+  ]
+ },
+ {
+  "id": "tech:vespin",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/vespin.md",
+  "kind": "developer_tool",
+  "name": "Vespin",
+  "maintainer": {
+   "name": "Stage Inc.",
+   "type": "company",
+   "url": "https://vespin.dev"
+  },
+  "links": {
+   "official_site": "https://vespin.dev",
+   "documentation": "https://vespin.dev/docs",
+   "repository": "https://github.com/ReviewStage/vespin",
+   "changelog": "https://vespin.dev/changelog",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.62.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://vespin.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://vespin.dev/docs"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/vespin"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://vespin.dev"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://vespin.dev/docs"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/ReviewStage/vespin/HEAD/LICENSE"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/ReviewStage/vespin"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://vespin.dev/docs"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/ReviewStage/vespin/releases/tag/v0.62.0"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/ReviewStage/vespin"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted/workspace plan pricing beyond bring-your-own model plans was not pinned here."
+  ]
+ },
+ {
+  "id": "tech:vuepress",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/vuepress.md",
+  "kind": "developer_tool",
+  "name": "VuePress",
+  "maintainer": {
+   "name": "VuePress contributors",
+   "type": "community",
+   "url": "https://vuepress.vuejs.org"
+  },
+  "links": {
+   "official_site": "https://vuepress.vuejs.org/",
+   "documentation": "https://vuepress.vuejs.org/guide/",
+   "repository": "https://github.com/vuepress/core",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "vuepress/core"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.9.10",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:vitepress",
+   "tech:docusaurus",
+   "tech:mkdocs-material",
+   "tech:docsify"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/vuepress/core"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://vuepress.vuejs.org/guide/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/vuepress"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number and v1-versus-v2 line were not pinned as one record on 2026-12-11; check vuepress.vuejs.org for your major.",
+   "Theme and plugin licences vary; confirm terms for any theme package you adopt."
+  ]
+ },
+ {
+  "id": "tech:whisper",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/speech-audio-ai/whisper.md",
+  "kind": "library",
+  "name": "OpenAI Whisper",
+  "maintainer": {
+   "name": "OpenAI",
+   "type": "company",
+   "url": "https://openai.com"
+  },
+  "links": {
+   "official_site": "https://openai.com/research/whisper",
+   "documentation": "https://github.com/openai/whisper/blob/HEAD/README.md",
+   "repository": "https://github.com/openai/whisper",
+   "changelog": "https://github.com/openai/whisper/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "openai/whisper",
+   "pypi_package": "openai-whisper",
+   "purl": "pkg:pypi/openai-whisper",
+   "context7_id": "/openai/whisper"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "20250625",
+   "tracked_majors": [
+    {
+     "major": "20250625",
+     "status": "current",
+     "released_at": "2025-06-26"
+    }
+   ]
+  },
+  "rel_count": 17,
+  "rel_targets": [
+   "tech:deepgram",
+   "tech:faster-whisper",
+   "tech:more-itertools",
+   "tech:numba",
+   "tech:numpy",
+   "tech:tiktoken",
+   "tech:pytorch",
+   "tech:tqdm",
+   "tech:pytest",
+   "tech:scipy",
+   "tech:assemblyai",
+   "tech:audiocraft",
+   "tech:kokoro",
+   "tech:moonshine",
+   "tech:picovoice",
+   "tech:sherpa-onnx",
+   "tech:whisper-cpp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper#readme"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/openai-whisper/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/releases/tag/v20250625"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://github.com/openai/whisper/blob/HEAD/pyproject.toml"
+   ]
+  ],
+  "spec_package": "openai-whisper",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:zap-go",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/zap-go.md",
+  "kind": "library",
+  "name": "Zap (Uber Go logger)",
+  "maintainer": {
+   "name": "Uber",
+   "type": "company",
+   "url": "https://github.com/uber-go/zap"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://pkg.go.dev/go.uber.org/zap",
+   "repository": "https://github.com/uber-go/zap",
+   "changelog": "https://github.com/uber-go/zap/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "uber-go/zap"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.28.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2026-04-28"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:go",
+   "tech:logrus",
+   "tech:logstash"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/uber-go/zap/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pkg.go.dev/go.uber.org/zap"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/uber-go/zap/releases/tag/v1.28.0"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/uber-go/zap/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/sirupsen/logrus"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.elastic.co/logstash"
+   ]
+  ],
+  "spec_package": "go.uber.org/zap",
+  "spec_ecosystem": "Go",
+  "unknowns": [
+   "Exact latest stable Zap version was not pinned in this revision; check the uber-go/zap releases and pin the module version in go.mod.",
+   "Encoder/core composition needed for a given deployment (JSON vs console, file vs network sinks) was not verified per environment."
+  ]
+ },
+ {
+  "id": "tech:zod",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/zod.md",
+  "kind": "library",
+  "name": "Zod",
+  "maintainer": {
+   "name": "Colin McDonnell (ZodOpenSource)",
+   "type": "community",
+   "url": "https://github.com/colinhacks/zod"
+  },
+  "links": {
+   "official_site": "https://zod.dev",
+   "documentation": "https://zod.dev/v4",
+   "repository": "https://github.com/colinhacks/zod",
+   "changelog": "https://github.com/colinhacks/zod/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "colinhacks/zod",
+   "npm_package": "zod",
+   "purl": "pkg:npm/zod",
+   "context7_id": "/colinhacks/zod"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.6.7",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": "https://zod.dev"
+    }
+   ]
+  },
+  "rel_count": 11,
+  "rel_targets": [
+   "tech:typescript",
+   "tech:hono",
+   "tech:vercel-ai-sdk",
+   "tech:ajv",
+   "tech:arktype",
+   "tech:joi",
+   "tech:superstruct",
+   "tech:yup",
+   "tech:validator",
+   "tech:ajv-formats",
+   "tech:valibot"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/zod"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://zod.dev"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/colinhacks/zod"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/colinhacks/zod/releases"
+   ]
+  ],
+  "spec_package": "zod",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "v3-to-v4 breaking renames (string checks to top-level helpers) need codemod review in large codebases."
+  ]
+ },
+ {
+  "id": "tech:zustand",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/state-data-fetching/zustand.md",
+  "kind": "library",
+  "name": "Zustand",
+  "maintainer": {
+   "name": "Poimandres (pmndrs)",
+   "type": "community",
+   "url": "https://zustand.docs.pmnd.rs"
+  },
+  "links": {
+   "official_site": "https://zustand.docs.pmnd.rs",
+   "documentation": "https://zustand.docs.pmnd.rs/getting-started/introduction",
+   "repository": "https://github.com/pmndrs/zustand",
+   "changelog": "https://github.com/pmndrs/zustand/releases",
+   "security_advisories": "https://github.com/pmndrs/zustand/security/advisories",
+   "advisories": "https://github.com/pmndrs/zustand/security/advisories"
+  },
+  "external_ids": {
+   "npm_package": "zustand",
+   "purl": "pkg:npm/zustand",
+   "github_repo": "pmndrs/zustand",
+   "context7_id": "/pmndrs/zustand"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.1.0",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2024-10-16",
+     "eol_at": null,
+     "docs_url": "https://zustand.docs.pmnd.rs",
+     "snapshot_path": null,
+     "migration_url": "https://zustand.docs.pmnd.rs/migrations/migrating-to-v5"
+    }
+   ]
+  },
+  "rel_count": 10,
+  "rel_targets": [
+   "tech:react",
+   "tech:tanstack-query",
+   "tech:typescript",
+   "tech:jotai",
+   "tech:legend-state",
+   "tech:nanostores",
+   "tech:overmind",
+   "tech:recoil",
+   "tech:redux",
+   "tech:valtio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/pmndrs/zustand/releases"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://zustand.docs.pmnd.rs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/pmndrs/zustand"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/pmndrs/zustand/security/advisories"
+   ]
+  ],
+  "spec_package": "zustand",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Server-side rendering per-request store isolation requires explicit React Context factories in SSR frameworks like Next.js."
+  ]
+ }
+]

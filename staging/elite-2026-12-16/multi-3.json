@@ -1,0 +1,1818 @@
+[
+ {
+  "id": "tech:compressorjs",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/compressorjs.md",
+  "kind": "library",
+  "name": "Compressorjs",
+  "maintainer": {
+   "name": "chenfengyuan",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://fengyuanchen.github.io/compressorjs",
+   "documentation": null,
+   "repository": "https://github.com/fengyuanchen/compressorjs",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "compressorjs",
+   "github_repo": "fengyuanchen/compressorjs"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.4.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2018-10-15"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/compressorjs"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/compressorjs"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/compressorjs"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/compressorjs"
+   ]
+  ],
+  "spec_package": "compressorjs",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:confluence",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/confluence.md",
+  "kind": "developer_tool",
+  "name": "Confluence",
+  "maintainer": {
+   "name": "Atlassian",
+   "type": "company",
+   "url": "https://www.atlassian.com/software/confluence"
+  },
+  "links": {
+   "official_site": "https://www.atlassian.com/software/confluence",
+   "documentation": null,
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:bookstack",
+   "tech:wikijs",
+   "tech:notion"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/confluence"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://support.atlassian.com/confluence/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.atlassian.com/software/confluence"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/confluence/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No SPDX identifier applies to this proprietary platform; no public repository is linked here. This tech:confluence record is distinct from the mcp:atlassian-mcp agent record."
+  ]
+ },
+ {
+  "id": "tech:convex",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/fullstack-frameworks/convex.md",
+  "kind": "framework",
+  "name": "Convex",
+  "maintainer": {
+   "name": "Convex",
+   "type": "company",
+   "url": "https://www.convex.dev"
+  },
+  "links": {
+   "official_site": "https://www.convex.dev",
+   "documentation": "https://docs.convex.dev",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.convex.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.51.2",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:supabase",
+   "tech:firebase"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.convex.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.convex.dev"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.convex.dev/pricing"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/convex"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact client/library latest patch version was not verified in this revision; check official Convex releases.",
+   "Convex pricing per plan, usage limits, regions, and compliance certifications were not verified here."
+  ]
+ },
+ {
+  "id": "tech:corretto",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/corretto.md",
+  "kind": "runtime_toolchain",
+  "name": "Amazon Corretto",
+  "maintainer": {
+   "name": "Amazon",
+   "type": "company",
+   "url": "https://aws.amazon.com/corretto/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/corretto/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "25.0.5.1.2",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:java",
+   "tech:graalvm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/corretto/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/corretto/corretto-21"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/corretto/corretto-25/releases/tag/25.0.5.1.2"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://aws.amazon.com/corretto/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: Corretto mixes OpenJDK GPLv2-with-Classpath-Exception code with its own build licences.",
+   "The exact latest Corretto LTS Java version and minor were not recorded; check aws.amazon.com/corretto before pinning."
+  ]
+ },
+ {
+  "id": "tech:coval",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/coval.md",
+  "kind": "cloud_service",
+  "name": "Coval",
+  "maintainer": {
+   "name": "Coval",
+   "type": "company",
+   "url": "https://coval.dev"
+  },
+  "links": {
+   "official_site": "https://coval.dev",
+   "documentation": "https://docs.coval.ai/welcome",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://coval.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:langsmith"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://coval.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://coval.dev/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/coval"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.coval.ai/welcome"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://coval.dev/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Overage rates and current plan limits should be re-checked on the official pricing page before budgeting.",
+   "Independent verification of compliance certifications is out of scope for this entry."
+  ]
+ },
+ {
+  "id": "tech:cpp",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/languages/cpp.md",
+  "kind": "language",
+  "name": "C++",
+  "maintainer": {
+   "name": "ISO/IEC JTC 1/SC 22 Working Group 21",
+   "type": "foundation",
+   "url": "https://www.open-std.org/jtc1/sc22/wg21/"
+  },
+  "links": {
+   "official_site": "https://www.open-std.org/jtc1/sc22/wg21/",
+   "documentation": "https://isocpp.org/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:rust",
+   "tech:ada",
+   "tech:carbon-lang",
+   "tech:pascal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.open-std.org/jtc1/sc22/wg21/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://isocpp.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.open-std.org/jtc1/sc22/wg21/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Compiler conformance to the newest standard edition varies by toolchain; no single latest_stable version is recorded for a standardized language."
+  ]
+ },
+ {
+  "id": "tech:cubic",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/git-code-review/cubic.md",
+  "kind": "cloud_service",
+  "name": "Cubic",
+  "maintainer": {
+   "name": "Cubic",
+   "type": "company",
+   "url": "https://cubic.dev"
+  },
+  "links": {
+   "official_site": "https://cubic.dev",
+   "documentation": "https://docs.cubic.dev/ai-review/introduction",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://cubic.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pr-agent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cubic.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cubic.dev/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/cubic"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.cubic.dev/ai-review/introduction"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://cubic.dev/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact feature differences between Team, Pro, and higher plans should be checked on the official pricing page.",
+   "Data retention, training use, and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:currency-js",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/currency-js.md",
+  "kind": "library",
+  "name": "Currency.js",
+  "maintainer": {
+   "name": "scurker",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/scurker/currency",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "currency.js",
+   "github_repo": "scurker/currency"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.0.4",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2014-03-23"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2017-08-04"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2020-07-12"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/currency.js"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/currency.js"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/currency.js"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/currency.js"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/currency.js"
+   ]
+  ],
+  "spec_package": "currency.js",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:current",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/current.md",
+  "kind": "developer_tool",
+  "name": "Current",
+  "maintainer": {
+   "name": "Undefined Software",
+   "type": "company",
+   "url": "https://undefinedinc.io"
+  },
+  "links": {
+   "official_site": "https://joincurrent.io",
+   "documentation": null,
+   "repository": null,
+   "changelog": "https://joincurrent.io/changelog",
+   "pricing": "https://joincurrent.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://joincurrent.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://joincurrent.io/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/current"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://joincurrent.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Desktop app licence terms, Linux/Windows download details, and per-model list prices past Cloud credit were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:daily-co-daily-js",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/daily-co-daily-js.md",
+  "kind": "library",
+  "name": "Daily.js",
+  "maintainer": {
+   "name": "ruthless_daily",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://github.com/daily-co/daily-js/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@daily-co/daily-js"
+  },
+  "license_spdx": "BSD-2-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.95.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2019-05-17"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:sentry-browser"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@daily-co%2fdaily-js"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/@daily-co/daily-js"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40daily-co%2Fdaily-js"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40daily-co%2Fdaily-js"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40daily-co%2Fdaily-js"
+   ]
+  ],
+  "spec_package": "@daily-co/daily-js",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:datagrip",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/database-dev-tools/datagrip.md",
+  "kind": "developer_tool",
+  "name": "DataGrip",
+  "maintainer": {
+   "name": "JetBrains",
+   "type": "company",
+   "url": "https://www.jetbrains.com"
+  },
+  "links": {
+   "official_site": "https://www.jetbrains.com/datagrip/",
+   "documentation": "https://www.jetbrains.com/help/datagrip/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2026.3",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:mysql",
+   "tech:tableplus"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/datagrip/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/help/datagrip/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/datagrip/buy/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.jetbrains.com/datagrip/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.jetbrains.com/datagrip/buy/?section=personal&billing=monthly"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://blog.jetbrains.com/datagrip/2026/11/05/datagrip-2026-3-agentic-development-with-jetbrains-air-cross-database-queries-duckdb-support-and-major-ux-improvements/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check jetbrains.com/datagrip before citing one.",
+   "Current subscription pricing and free/trial boundaries were not verified as a pinned record on 2026-12-11."
+  ]
+ },
+ {
+  "id": "tech:datomic",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/datomic.md",
+  "kind": "database_engine",
+  "name": "Datomic",
+  "maintainer": {
+   "name": "Cognitect",
+   "type": "company",
+   "url": "https://www.datomic.com"
+  },
+  "links": {
+   "official_site": "https://www.datomic.com/",
+   "documentation": "https://docs.datomic.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:xtdb",
+   "tech:postgresql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.datomic.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.datomic.com/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://building.nu.com/datomic-is-available-free-of-licensing-fees/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://blog.datomic.com/2012/07/editions-and-pricing.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Datomic subscription pricing, supported storage backends per edition, and peer language coverage were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:debounce",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/debounce.md",
+  "kind": "library",
+  "name": "debounce",
+  "maintainer": {
+   "name": "sindresorhus",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/sindresorhus/debounce",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "debounce",
+   "github_repo": "sindresorhus/debounce"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.0.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2013-08-21"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2014-06-21",
+     "snapshot_path": "knowledge/versions/tech-debounce/1.md",
+     "migration_url": "https://registry.npmjs.org/debounce"
+    },
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": "2023-11-15"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2025-11-02"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2026-11-14"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/debounce"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/debounce"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/debounce"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/debounce"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/debounce"
+   ]
+  ],
+  "spec_package": "debounce",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:dedalus-labs",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/dedalus-labs.md",
+  "kind": "cloud_service",
+  "name": "Dedalus Labs",
+  "maintainer": {
+   "name": "Dedalus Labs",
+   "type": "company",
+   "url": "https://www.dedaluslabs.ai"
+  },
+  "links": {
+   "official_site": "https://www.dedaluslabs.ai",
+   "documentation": "https://docs.dedaluslabs.ai/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.dedaluslabs.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:e2b"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.dedaluslabs.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.dedaluslabs.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/dedalus-labs"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.dedaluslabs.ai/"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.dedaluslabs.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Current per-second CPU/memory rates, plan tiers, machine limits, regions, and SDK package details were not pinned here; verify on dedaluslabs.ai/pricing."
+  ]
+ },
+ {
+  "id": "tech:deep-equal",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/deep-equal.md",
+  "kind": "library",
+  "name": "deep-equal",
+  "maintainer": {
+   "name": "ljharb",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/inspect-js/node-deep-equal",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "deep-equal",
+   "github_repo": "inspect-js/node-deep-equal"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.2.3",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2012-02-11"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2015-02-07"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2019-12-09"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:fast-deep-equal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/deep-equal"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/deep-equal"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/deep-equal"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/deep-equal"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/deep-equal"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/inspect-js/node-deep-equal"
+   ]
+  ],
+  "spec_package": "deep-equal",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:devto",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/devto.md",
+  "kind": "cloud_service",
+  "name": "DEV Community (dev.to)",
+  "maintainer": {
+   "name": "Forem (DEV Community)",
+   "type": "company",
+   "url": "https://dev.to"
+  },
+  "links": {
+   "official_site": "https://dev.to",
+   "documentation": "https://developers.forem.com/api",
+   "repository": null,
+   "pricing": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ghost",
+   "tech:wordpress",
+   "tech:hashnode"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier4_community_unverified",
+    "https://dev.to"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.forem.com/api"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://dev.to/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Current API rate limits, article capabilities, and any commercial terms were not pinned for this record on 2026-12-11; check dev.to and the Forem API docs before relying on them.",
+   "DEV is an unversioned hosted service; no stable release number applies to this record."
+  ]
+ },
+ {
+  "id": "tech:docopt",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/docopt.md",
+  "kind": "library",
+  "name": "docopt",
+  "maintainer": {
+   "name": "Vladimir Keleshev",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "docopt"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.6.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2012-04-10"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/docopt/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/docopt"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/docopt/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/docopt/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/docopt/docopt/HEAD/README.rst"
+   ]
+  ],
+  "spec_package": "docopt",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:dtrace",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/dtrace.md",
+  "kind": "developer_tool",
+  "name": "DTrace",
+  "maintainer": {
+   "name": "DTrace community",
+   "type": "community",
+   "url": "https://dtrace.org"
+  },
+  "links": {
+   "official_site": "https://dtrace.org/",
+   "documentation": "https://docs.oracle.com/cd/E23823_01/html/819-5480/index.html",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:bpftrace",
+   "tech:perf"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://dtrace.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.oracle.com/cd/E23823_01/html/819-5480/index.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://dtrace.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; DTrace versions with each operating system.",
+   "Licence terms differ by operating-system distribution (historically CDDL on Solaris); no single SPDX identifier is recorded here."
+  ]
+ },
+ {
+  "id": "tech:editorconfig",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/editorconfig.md",
+  "kind": "developer_tool",
+  "name": "EditorConfig",
+  "maintainer": {
+   "name": "EditorConfig contributors",
+   "type": "community",
+   "url": "https://editorconfig.org"
+  },
+  "links": {
+   "official_site": "https://editorconfig.org",
+   "documentation": "https://spec.editorconfig.org/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "BSD-2-Clause",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.17.2",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:prettier",
+   "tech:biome"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://spec.editorconfig.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://editorconfig.org/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://spec.editorconfig.org/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/editorconfig/specification/master/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Licences of individual EditorConfig core libraries/plugins vary and were not pinned here; check the implementation you ship.",
+   "Property support varies by editor/plugin; verify each property in each editor your team uses."
+  ]
+ },
+ {
+  "id": "tech:electric",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/electric.md",
+  "kind": "developer_tool",
+  "name": "ElectricSQL",
+  "maintainer": {
+   "name": "ElectricSQL",
+   "type": "company",
+   "url": "https://electric-sql.com"
+  },
+  "links": {
+   "official_site": "https://electric-sql.com",
+   "documentation": "https://electric-sql.com/docs",
+   "repository": "https://github.com/electric-sql/electric",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "electric-sql/electric"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:sqlite"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/electric-sql/electric"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://electric-sql.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://electric.ax/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Electric version was not verified in this revision; check the official Electric releases.",
+   "Hosted Electric cloud pricing, limits, and Postgres version support details were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:elf-state",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/state-data-fetching/elf-state.md",
+  "kind": "library",
+  "name": "Elf",
+  "maintainer": {
+   "name": "NGNEAT contributors",
+   "type": "community",
+   "url": "https://github.com/ngneat/elf"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/ngneat/elf",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@ngneat/elf",
+   "purl": "pkg:npm/%40ngneat/elf",
+   "github_repo": "ngneat/elf"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.5.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2021-11-27"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2022-05-12"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:angular",
+   "tech:ngrx",
+   "tech:rxjs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ngneat/elf"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/ngneat/elf"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@ngneat%2felf"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40ngneat%2Felf"
+   ]
+  ],
+  "spec_package": "@ngneat/elf",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact latest stable Elf version was not verified in this revision; check official Elf releases.",
+   "Exact latest stable @ngneat/elf version was not verified in this revision; check npm and the ngneat/elf releases."
+  ]
+ },
+ {
+  "id": "tech:ellipsis",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/git-code-review/ellipsis.md",
+  "kind": "cloud_service",
+  "name": "Ellipsis",
+  "maintainer": {
+   "name": "Ellipsis",
+   "type": "company",
+   "url": "https://ellipsis.dev"
+  },
+  "links": {
+   "official_site": "https://ellipsis.dev",
+   "documentation": "https://www.ellipsis.dev/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://ellipsis.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pr-agent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://ellipsis.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://ellipsis.dev/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/ellipsis"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.ellipsis.dev/docs"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://ellipsis.dev/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.ellipsis.dev/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact usage rates and included allowances are not pinned here; check the official pricing page.",
+   "Data retention, training use, and compliance certifications are not verified in this entry."
+  ]
+ },
+ {
+  "id": "tech:equinix-metal",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/equinix-metal.md",
+  "kind": "cloud_service",
+  "name": "Equinix Metal",
+  "maintainer": {
+   "name": "Equinix",
+   "type": "company",
+   "url": "https://www.equinix.com"
+  },
+  "links": {
+   "official_site": "https://metal.equinix.com/",
+   "documentation": "https://docs.equinix.com/metal/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://metal.equinix.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:docker",
+   "tech:latitude"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://metal.equinix.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.equinix.com/metal/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.equinix.com/about/legal/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact device plans, metro availability, and current prices change over time; check official Equinix Metal pricing and docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:execnet",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/execnet.md",
+  "kind": "library",
+  "name": "execnet",
+  "maintainer": {
+   "name": "holger krekel and others",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://execnet.readthedocs.io/en/latest/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "execnet"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.1.2",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2009-11-24"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2023-07-07"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:pytest",
+   "tech:tox"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/execnet"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/execnet/json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://execnet.readthedocs.io/en/latest/"
+   ]
+  ],
+  "spec_package": "execnet",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ }
+]

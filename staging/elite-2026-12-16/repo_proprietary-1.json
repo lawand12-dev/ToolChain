@@ -1,0 +1,649 @@
+[
+ {
+  "id": "mcp:asana-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/asana-mcp.md",
+  "kind": "mcp_server",
+  "name": "Asana MCP Server",
+  "maintainer": {
+   "name": "Asana",
+   "type": "company",
+   "url": "https://asana.com"
+  },
+  "links": {
+   "official_site": "https://developers.asana.com/docs/mcp-server",
+   "documentation": "https://developers.asana.com/docs/using-asanas-mcp-server",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:linear-mcp",
+   "tech:cursor",
+   "mcp:airtable-mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developers.asana.com/docs/mcp-server"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.asana.com/docs/using-asanas-mcp-server"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://asana.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact V2 tool reference per client and plan was not pinned during this verification.",
+   "Workspace admin app-block behaviour and any MCP-specific pricing were not pinned here."
+  ]
+ },
+ {
+  "id": "mcp:canva-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/canva-mcp.md",
+  "kind": "mcp_server",
+  "name": "Canva MCP Server",
+  "maintainer": {
+   "name": "Canva",
+   "type": "company",
+   "url": "https://www.canva.com"
+  },
+  "links": {
+   "official_site": "https://www.canva.com/ai-connector/",
+   "documentation": "https://www.canva.com/developers/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:figma-mcp",
+   "tech:cursor",
+   "mcp:miro-mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.canva.com/ai-connector/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.canva.com/developers/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.canva.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.canva.com/ai-connector/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not pinned during this verification; check the official package or repository releases.",
+   "The full tool list and per-assistant capability differences were not pinned beyond official documentation references."
+  ]
+ },
+ {
+  "id": "mcp:datadog-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/datadog-mcp.md",
+  "kind": "mcp_server",
+  "name": "Datadog MCP Server",
+  "maintainer": {
+   "name": "Datadog",
+   "type": "company",
+   "url": "https://www.datadoghq.com"
+  },
+  "links": {
+   "official_site": "https://www.datadoghq.com/product/ai/mcp-server/",
+   "documentation": "https://docs.datadoghq.com/mcp_server/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 15,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:mcp-grafana",
+   "tech:datadog",
+   "tech:cursor"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.datadoghq.com/product/ai/mcp-server/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.datadoghq.com/mcp_server/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.datadoghq.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-site remote endpoint URLs and per-client setup steps were not pinned here; follow the official setup page for your Datadog site.",
+   "The full toolset list and which tools mutate state were not pinned beyond official docs references."
+  ]
+ },
+ {
+  "id": "mcp:google-workspace-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/google-workspace-mcp.md",
+  "kind": "mcp_server",
+  "name": "Google Workspace MCP Servers",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://workspace.google.com"
+  },
+  "links": {
+   "official_site": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+   "documentation": "https://developers.google.com/workspace/guides/mcp-server-tools",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:notion",
+   "tech:cursor",
+   "resource:mcp-specification"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developers.google.com/workspace/guides/configure-mcp-servers"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.google.com/workspace/guides/mcp-server-tools"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://workspace.google.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://developers.google.com/workspace/guides/configure-mcp-servers"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-service endpoint URLs, tool lists, and required OAuth scopes change per service; use Google's current configure/tool-reference guides.",
+   "google/mcp GitHub repository lists official Google MCP servers but is not itself the hosted Workspace endpoint; repository link recorded as null for this hosted record."
+  ]
+ },
+ {
+  "id": "mcp:linear-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/linear-mcp.md",
+  "kind": "mcp_server",
+  "name": "Linear MCP Server",
+  "maintainer": {
+   "name": "Linear",
+   "type": "company",
+   "url": "https://linear.app"
+  },
+  "links": {
+   "official_site": "https://linear.app",
+   "documentation": "https://linear.app/docs/mcp",
+   "repository": null,
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "mcp:github-mcp-server",
+   "tech:cursor",
+   "mcp:asana-mcp",
+   "mcp:notion"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://linear.app/docs/mcp"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://linear.app/docs/mcp"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://linear.app/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://linear.app/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No OSS repository, licence grant, or versioned release stream publishes the MCP server itself (linear/linear covers SDKs, not this server).",
+   "Workspace plan requirements and rate limits are dynamic and set by Linear."
+  ]
+ },
+ {
+  "id": "mcp:slack-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/slack-mcp.md",
+  "kind": "mcp_server",
+  "name": "Slack MCP Server",
+  "maintainer": {
+   "name": "Slack",
+   "type": "company",
+   "url": "https://slack.com"
+  },
+  "links": {
+   "official_site": "https://docs.slack.dev/ai/slack-mcp-server/",
+   "documentation": "https://docs.slack.dev/ai/slack-mcp-server/developing",
+   "repository": null,
+   "changelog": "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:slack-bolt",
+   "mcp:github-mcp-server"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.slack.dev/ai/slack-mcp-server/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://slack.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.slack.dev/ai/slack-mcp-server/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No official open-source Slack MCP server repository was confirmed (slackapi/mcp-server-slack does not resolve); this record describes Slack's hosted official endpoint only.",
+   "Exact Slack MCP pricing/rate-limit tiers and per-tool scopes were not pinned here; check current Slack docs before rollout."
+  ]
+ },
+ {
+  "id": "mcp:snowflake-mcp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/snowflake-mcp.md",
+  "kind": "mcp_server",
+  "name": "Snowflake MCP Server",
+  "maintainer": {
+   "name": "Snowflake",
+   "type": "company",
+   "url": "https://www.snowflake.com"
+  },
+  "links": {
+   "official_site": "https://www.snowflake.com/en/product/ai/",
+   "documentation": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:snowflake",
+   "mcp:oracle-mcp",
+   "resource:mcp-specification",
+   "mcp:salesforce-mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.snowflake.com/en/pricing-options/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version was not pinned during this verification; check the official package or repository releases.",
+   "Per-account endpoint URLs and the full tool list depend on account configuration and were not pinned here."
+  ]
+ },
+ {
+  "id": "mcp:stripe",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/stripe.md",
+  "kind": "mcp_server",
+  "name": "Stripe MCP Server",
+  "maintainer": {
+   "name": "Stripe",
+   "type": "company",
+   "url": "https://stripe.com"
+  },
+  "links": {
+   "official_site": "https://stripe.com",
+   "documentation": "https://docs.stripe.com/mcp",
+   "repository": null,
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "mcp:paypal-mcp",
+   "mcp:vercel-mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.stripe.com/mcp"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.stripe.com/mcp"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://stripe.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No public source repository or server license was verified (stripe/mcp is not a public repo); the service is hosted and closed.",
+   "No separate MCP pricing was published in the checked Stripe docs; do not assume a price."
+  ]
+ },
+ {
+  "id": "tech:agentmail",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/agentmail.md",
+  "kind": "cloud_service",
+  "name": "AgentMail",
+  "maintainer": {
+   "name": "AgentMail",
+   "type": "company",
+   "url": "https://agentmail.to"
+  },
+  "links": {
+   "official_site": "https://agentmail.to",
+   "documentation": "https://docs.agentmail.to",
+   "repository": "https://github.com/agentmail-to/agentmail-python",
+   "changelog": null,
+   "pricing": "https://agentmail.to/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:resend",
+   "tech:sendgrid",
+   "tech:mailgun"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://agentmail.to"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://agentmail.to/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/agentmail"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.agentmail.to"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/agentmail-to/agentmail-python"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Python/TypeScript SDK package names, hosted service license, and regions beyond Enterprise EU/BYO cloud were not pinned here."
+  ]
+ }
+]

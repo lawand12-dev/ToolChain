@@ -1,0 +1,2275 @@
+[
+ {
+  "id": "tech:polars",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/lakehouse-formats/polars.md",
+  "kind": "library",
+  "name": "Polars",
+  "maintainer": {
+   "name": "Polars contributors",
+   "type": "community",
+   "url": "https://pola.rs"
+  },
+  "links": {
+   "official_site": "https://pola.rs/",
+   "documentation": "https://docs.pola.rs/",
+   "repository": "https://github.com/pola-rs/polars",
+   "advisories": null
+  },
+  "external_ids": {
+   "context7_id": "/pola-rs/polars",
+   "github_repo": "pola-rs/polars"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.2.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2021-03-15"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2024-07-01"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2026-10-06"
+    }
+   ]
+  },
+  "rel_count": 15,
+  "rel_targets": [
+   "tech:duckdb",
+   "tech:sqlite",
+   "tech:numpy",
+   "tech:pandas",
+   "tech:arrow",
+   "tech:pydantic",
+   "tech:openpyxl",
+   "tech:xlsxwriter",
+   "tech:sqlalchemy",
+   "tech:fsspec",
+   "tech:deltalake",
+   "tech:pyiceberg",
+   "tech:gevent",
+   "tech:cloudpickle",
+   "tech:matplotlib"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.pola.rs/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/polars/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/polars/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/releases"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-016",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-017",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ],
+   [
+    "ev-018",
+    "tier1_official_primary",
+    "https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml"
+   ]
+  ],
+  "spec_package": "polars",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Polars API differences between Python and Rust bindings were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:posthog",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/posthog.md",
+  "kind": "cloud_service",
+  "name": "PostHog",
+  "maintainer": {
+   "name": "PostHog, Inc.",
+   "type": "company",
+   "url": "https://posthog.com"
+  },
+  "links": {
+   "official_site": "https://posthog.com",
+   "documentation": "https://posthog.com/docs",
+   "repository": "https://github.com/PostHog/posthog",
+   "changelog": "https://posthog.com/changelog",
+   "pricing": "https://posthog.com/pricing",
+   "security_advisories": "https://posthog.com/docs/security",
+   "advisories": "https://posthog.com/docs/security"
+  },
+  "external_ids": {
+   "github_repo": "PostHog/posthog",
+   "npm_package": "posthog-js",
+   "purl": "pkg:npm/posthog-js",
+   "context7_id": "/posthog/posthog"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.461.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2020-02-20"
+    }
+   ]
+  },
+  "rel_count": 12,
+  "rel_targets": [
+   "tech:clickhouse",
+   "tech:sentry",
+   "tech:nextjs",
+   "tech:dompurify",
+   "tech:preact",
+   "tech:web-vitals",
+   "tech:amplitude-analytics-browser",
+   "tech:amplitude-analytics-node",
+   "tech:mixpanel-browser",
+   "tech:growthbook",
+   "tech:heap",
+   "tech:mixpanel"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://posthog.com/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://posthog.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://posthog.com/changelog"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://posthog.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://posthog.com/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.461.0"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/PostHog/posthog-js/releases"
+   ],
+   [
+    "ev-008",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/posthog"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://posthog.com/docs/libraries/js"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://posthog.com/changelog"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/PostHog/posthog-js/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates."
+  ]
+ },
+ {
+  "id": "tech:pulumi-docker",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-docker.md",
+  "kind": "library",
+  "name": "@pulumi/docker",
+  "maintainer": {
+   "name": "pulumi",
+   "type": "company",
+   "url": "https://github.com/pulumi"
+  },
+  "links": {
+   "official_site": "https://pulumi.io",
+   "documentation": "https://www.pulumi.com/docs/intro/cloud-providers/docker",
+   "repository": "https://github.com/pulumi/pulumi-docker",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@pulumi/docker",
+   "github_repo": "pulumi/pulumi-docker"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.3.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2020-03-16"
+    },
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2020-06-17",
+     "snapshot_path": "knowledge/versions/tech-pulumi-docker/2.md",
+     "migration_url": "https://registry.npmjs.org/%40pulumi%2Fdocker"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2021-04-19",
+     "snapshot_path": "knowledge/versions/tech-pulumi-docker/3.md",
+     "migration_url": "https://registry.npmjs.org/%40pulumi%2Fdocker"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2023-03-08"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2026-04-21"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:docker",
+   "tech:pulumi",
+   "tech:semver"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/pulumi/pulumi-docker/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker/releases/tag/v5.3.0"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker/blob/HEAD/sdk/nodejs/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker/releases"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40pulumi%2Fdocker"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-docker/releases"
+   ]
+  ],
+  "spec_package": "@pulumi/docker",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:pulumi-kubernetes",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-kubernetes.md",
+  "kind": "library",
+  "name": "@pulumi/kubernetes",
+  "maintainer": {
+   "name": "pulumi",
+   "type": "company",
+   "url": "https://github.com/pulumi"
+  },
+  "links": {
+   "official_site": "https://pulumi.com",
+   "documentation": "https://www.pulumi.com/docs/reference/clouds/kubernetes/",
+   "repository": "https://github.com/pulumi/pulumi-kubernetes",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@pulumi/kubernetes",
+   "github_repo": "pulumi/pulumi-kubernetes"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.35.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2019-01-14"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2019-09-04",
+     "snapshot_path": "knowledge/versions/tech-pulumi-kubernetes/1.md",
+     "migration_url": "https://registry.npmjs.org/%40pulumi%2Fkubernetes"
+    },
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2020-04-16",
+     "snapshot_path": "knowledge/versions/tech-pulumi-kubernetes/2.md",
+     "migration_url": "https://registry.npmjs.org/%40pulumi%2Fkubernetes"
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2021-04-19"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2023-07-19"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:kubernetes",
+   "tech:pulumi",
+   "tech:glob"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes/blob/v4.35.2/sdk/nodejs/package.json"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes/releases/tag/v4.35.2"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes/blob/v4.35.2/sdk/nodejs/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes/releases"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40pulumi%2Fkubernetes"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/pulumi/pulumi-kubernetes/releases"
+   ]
+  ],
+  "spec_package": "@pulumi/kubernetes",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:pydantic",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/pydantic.md",
+  "kind": "library",
+  "name": "Pydantic",
+  "maintainer": {
+   "name": "Pydantic Team (Samuel Colvin et al.)",
+   "type": "community",
+   "url": "https://pydantic.dev"
+  },
+  "links": {
+   "official_site": "https://pydantic.dev",
+   "documentation": "https://docs.pydantic.dev/latest/",
+   "repository": "https://github.com/pydantic/pydantic",
+   "changelog": "https://github.com/pydantic/pydantic/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "pydantic/pydantic",
+   "pypi_package": "pydantic",
+   "purl": "pkg:pypi/pydantic",
+   "context7_id": "/pydantic/pydantic"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.14.4",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": "https://docs.pydantic.dev/latest/migration/"
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:pydantic-ai",
+   "tech:fastapi",
+   "tech:sqlalchemy",
+   "tech:email-validator",
+   "tech:attrs",
+   "tech:marshmallow",
+   "tech:schema",
+   "tech:validators"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/pydantic/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.pydantic.dev/latest/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/pydantic/pydantic/releases"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/pydantic/pydantic"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/pydantic/pydantic/blob/v2.14.4/pyproject.toml"
+   ]
+  ],
+  "spec_package": "pydantic",
+  "spec_ecosystem": "pypi",
+  "unknowns": [
+   "Python 3.15 support was initial in 2.14.0b1; verify wheel availability for newer CPython versions."
+  ]
+ },
+ {
+  "id": "tech:resend",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/resend.md",
+  "kind": "cloud_service",
+  "name": "Resend",
+  "maintainer": {
+   "name": "Resend (Plus Five Five, Inc.)",
+   "type": "company",
+   "url": "https://resend.com"
+  },
+  "links": {
+   "official_site": "https://resend.com",
+   "documentation": "https://resend.com/docs",
+   "repository": "https://github.com/resend/resend-node",
+   "changelog": "https://resend.com/changelog",
+   "pricing": "https://resend.com/pricing",
+   "security_advisories": "https://resend.com/security",
+   "advisories": "https://resend.com/security"
+  },
+  "external_ids": {
+   "github_repo": "resend/resend-node",
+   "npm_package": "resend",
+   "purl": "pkg:npm/resend",
+   "context7_id": "/resend/resend-node"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "6.41.0",
+   "tracked_majors": [
+    {
+     "major": "6",
+     "status": "current",
+     "released_at": "2025-08-07"
+    }
+   ]
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "tech:nextjs",
+   "tech:nodejs",
+   "tech:cloudflare-workers",
+   "tech:agentmail",
+   "tech:mailgun",
+   "tech:postmark",
+   "tech:sendgrid"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://resend.com/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://resend.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://resend.com/changelog"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://resend.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://resend.com/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/resend/resend-node/releases/tag/v6.0.0"
+   ],
+   [
+    "ev-008",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/resend"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact free-tier daily rate caps and dedicated IP minimum volume thresholds are subject to pricing updates."
+  ]
+ },
+ {
+  "id": "tech:ripgrep",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/ripgrep.md",
+  "kind": "developer_tool",
+  "name": "ripgrep",
+  "maintainer": {
+   "name": "Andrew Gallant (BurntSushi)",
+   "type": "individual",
+   "url": "https://github.com/BurntSushi"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+   "repository": "https://github.com/BurntSushi/ripgrep",
+   "changelog": "https://github.com/BurntSushi/ripgrep/releases",
+   "security_advisories": "https://github.com/BurntSushi/ripgrep/security/advisories",
+   "advisories": "https://github.com/BurntSushi/ripgrep/security/advisories"
+  },
+  "external_ids": {
+   "crates_crate": "ripgrep",
+   "purl": "pkg:cargo/ripgrep",
+   "github_repo": "BurntSushi/ripgrep",
+   "pypi_package": "ripgrep",
+   "context7_id": "/burntsushi/ripgrep"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "16.0.0",
+   "tracked_majors": [
+    {
+     "major": "16",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:rust",
+   "tech:zed",
+   "tech:ghostty"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/BurntSushi/ripgrep/releases"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/BurntSushi/ripgrep"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/BurntSushi/ripgrep/security/advisories"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Whether prebuilt OS distro packages include optional PCRE2 compilation support varies by Linux distribution."
+  ]
+ },
+ {
+  "id": "tech:rollup-pluginutils",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/rollup-pluginutils.md",
+  "kind": "library",
+  "name": "@rollup/pluginutils",
+  "maintainer": {
+   "name": "shellscape",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/rollup/plugins/tree/master/packages/pluginutils#readme",
+   "repository": "https://github.com/rollup/plugins",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@rollup/pluginutils",
+   "github_repo": "rollup/plugins"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.6.1",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2019-11-25"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2020-08-13"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2022-10-10"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:rollup",
+   "tech:picomatch",
+   "tech:vite",
+   "tech:typescript"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/rollup/plugins/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/rollup/plugins/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@rollup/pluginutils"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/rollup/plugins/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/rollup/plugins"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/rollup/plugins"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/rollup/plugins/HEAD/packages/pluginutils/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/rollup/plugins/releases"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/vitejs/vite"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/microsoft/TypeScript"
+   ]
+  ],
+  "spec_package": "@rollup/pluginutils",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:rspack",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/build-systems/rspack.md",
+  "kind": "runtime_toolchain",
+  "name": "Rspack",
+  "maintainer": {
+   "name": "Rspack Core Team",
+   "type": "community",
+   "url": "https://rspack.rs"
+  },
+  "links": {
+   "official_site": "https://rspack.rs",
+   "documentation": "https://github.com/web-infra-dev/rspack/blob/HEAD/README.md",
+   "repository": "https://github.com/web-infra-dev/rspack",
+   "changelog": "https://github.com/web-infra-dev/rspack/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "web-infra-dev/rspack",
+   "npm_package": "@rspack/core"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.3.7",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2023-03-10"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2024-08-28"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2026-04-22"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:webpack",
+   "tech:rollup",
+   "tech:esbuild"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/web-infra-dev/rspack/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://rspack.rs/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40rspack%2Fcore/latest"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/web-infra-dev/rspack/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable Rspack minor release was not recorded; check rspack.rs or GitHub releases before pinning."
+  ]
+ },
+ {
+  "id": "tech:rubocop",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/rubocop.md",
+  "kind": "developer_tool",
+  "name": "RuboCop",
+  "maintainer": {
+   "name": "RuboCop Contributors",
+   "type": "community",
+   "url": "https://rubocop.org"
+  },
+  "links": {
+   "official_site": "https://rubocop.org",
+   "documentation": "https://docs.rubocop.org/rubocop/latest/index.html",
+   "repository": "https://github.com/rubocop/rubocop",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/rubocop/rubocop/security/advisories",
+   "advisories": "https://github.com/rubocop/rubocop/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "rubocop/rubocop"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.93.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2014-03-13"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2020-10-21"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ruby",
+   "tech:eslint",
+   "tech:rubygems"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/rubocop/rubocop"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.rubocop.org/rubocop/latest/index.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/rubocop/rubocop/releases/tag/v1.93.0"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/rubocop/rubocop/releases"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://rubygems.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable RuboCop version was not pinned in this entry; check RubyGems/GitHub releases before pinning.",
+   "Extension gems (rubocop-rails/-rspec) version independently; pin them with core."
+  ]
+ },
+ {
+  "id": "tech:ruby",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/languages/ruby.md",
+  "kind": "language",
+  "name": "Ruby",
+  "maintainer": {
+   "name": "Ruby core team and community",
+   "type": "community",
+   "url": "https://www.ruby-lang.org/en/about/"
+  },
+  "links": {
+   "official_site": "https://www.ruby-lang.org",
+   "documentation": "https://docs.ruby-lang.org/en/",
+   "repository": "https://github.com/ruby/ruby",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "ruby/ruby"
+  },
+  "license_spdx": "BSD-2-Clause OR Ruby",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "4.0.10",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2025-12-25"
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:python",
+   "tech:rubygems",
+   "tech:ruby-on-rails",
+   "tech:awk",
+   "tech:crystal",
+   "tech:perl",
+   "tech:raku",
+   "tech:smalltalk"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ruby/ruby/blob/master/COPYING"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.ruby-lang.org/en/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.ruby-lang.org/en/downloads/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/ruby/ruby/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/ruby/ruby"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://guides.rubygems.org/"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://guides.rubyonrails.org/getting_started.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Ruby is distributed under the Ruby License with a GPL option rather than a single SPDX identifier, so license.spdx is left null.",
+   "The exact latest stable Ruby minor release was not recorded; check ruby-lang.org downloads before pinning."
+  ]
+ },
+ {
+  "id": "tech:rubygems",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/package-managers/rubygems.md",
+  "kind": "runtime_toolchain",
+  "name": "RubyGems",
+  "maintainer": {
+   "name": "RubyGems Team",
+   "type": "community",
+   "url": "https://www.ruby-lang.org"
+  },
+  "links": {
+   "official_site": "https://rubygems.org",
+   "documentation": "https://guides.rubygems.org/",
+   "repository": "https://github.com/rubygems/rubygems",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "rubygems/rubygems"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.1.2",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": "2020-12-10"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2025-12-03"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ruby",
+   "tech:ruby-on-rails",
+   "tech:pip"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/rubygems/rubygems/blob/master/LICENSE.txt"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://guides.rubygems.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/ruby/rubygems/releases/tag/v4.1.2"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/ruby/rubygems/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://guides.rubyonrails.org/getting_started.html"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://pip.pypa.io/en/stable/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable RubyGems release bundled per Ruby version was not recorded; check rubygems.org or `gem update --system` before pinning."
+  ]
+ },
+ {
+  "id": "tech:ruff",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/ruff.md",
+  "kind": "developer_tool",
+  "name": "Ruff",
+  "maintainer": {
+   "name": "Astral",
+   "type": "company",
+   "url": "https://astral.sh"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://docs.astral.sh/ruff/",
+   "repository": "https://github.com/astral-sh/ruff",
+   "changelog": "https://github.com/astral-sh/ruff/releases",
+   "security_advisories": "https://github.com/astral-sh/ruff/security/advisories",
+   "advisories": "https://github.com/astral-sh/ruff/security/advisories"
+  },
+  "external_ids": {
+   "crates_crate": "ruff",
+   "purl": "pkg:pypi/ruff",
+   "github_repo": "astral-sh/ruff",
+   "pypi_package": "ruff",
+   "context7_id": "/astral-sh/ruff"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.17.7",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2022-08-27"
+    }
+   ]
+  },
+  "rel_count": 9,
+  "rel_targets": [
+   "tech:python",
+   "tech:uv",
+   "tech:fastapi",
+   "tech:bandit",
+   "tech:black",
+   "tech:flake8",
+   "tech:isort",
+   "tech:mccabe",
+   "tech:pylint"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/astral-sh/ruff/releases"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.astral.sh/ruff/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/astral-sh/ruff"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/astral-sh/ruff/security/advisories"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/astral-sh/ruff/releases/tag/0.17.7"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/astral-sh/ruff/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact timeline for a 1.0.0 stabilization release and future custom rule plugin support remains unconfirmed."
+  ]
+ },
+ {
+  "id": "tech:rush",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/monorepo-task-runners/rush.md",
+  "kind": "runtime_toolchain",
+  "name": "Rush",
+  "maintainer": {
+   "name": "Microsoft Rush Stack Team",
+   "type": "company",
+   "url": "https://www.microsoft.com"
+  },
+  "links": {
+   "official_site": "https://rushjs.io",
+   "documentation": "https://rushjs.io/pages/commands/",
+   "repository": "https://github.com/microsoft/rushstack",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "microsoft/rushstack"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.182.1",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:pnpm",
+   "tech:turborepo",
+   "tech:nx",
+   "tech:typescript"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/microsoft/rushstack/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://rushjs.io/pages/commands/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40microsoft%2Frush/latest"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable Rush release minor was not recorded; check rushjs.io releases before pinning a global Rush version."
+  ]
+ },
+ {
+  "id": "tech:screenpipe",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/screenpipe.md",
+  "kind": "developer_tool",
+  "name": "screenpipe",
+  "maintainer": {
+   "name": "screenpipe",
+   "type": "company",
+   "url": "https://screenpipe.com"
+  },
+  "links": {
+   "official_site": "https://screenpipe.com",
+   "documentation": "https://docs.screenpi.pe",
+   "repository": "https://github.com/screenpipe/screenpipe",
+   "changelog": "https://screenpipe.com/changelog",
+   "pricing": "https://screenpipe.com/onboarding",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "screenpipe/screenpipe"
+  },
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://screenpipe.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://screenpipe.com/onboarding"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/screenpipe"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/screenpipe/screenpipe/main/LICENSE.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://screenpipe.com"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://screenpipe.com/onboarding"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/screenpipe/screenpipe/main/LICENSE.md"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/screenpipe/screenpipe"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://screenpipe.com"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Whether the homepage SOC 2 Type 2 / HIPAA / GDPR / CCPA trust links map to audited reports was not inspected for this record.",
+   "Exact CPU/battery/storage footprint and per-OS permission requirements were not pinned here; see docs before fleet rollout.",
+   "Custom commercial license has no SPDX identifier used here; recorded as null/unknown per record policy despite LICENSE.md being fetched."
+  ]
+ },
+ {
+  "id": "tech:sinatra",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/sinatra.md",
+  "kind": "framework",
+  "name": "Sinatra",
+  "maintainer": {
+   "name": "Sinatra Contributors",
+   "type": "community",
+   "url": "https://sinatrarb.com"
+  },
+  "links": {
+   "official_site": "https://sinatrarb.com",
+   "documentation": "https://sinatrarb.com/documentation",
+   "repository": "https://github.com/sinatra/sinatra",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "context7_id": "/sinatra/sinatra",
+   "github_repo": "sinatra/sinatra"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.2.2",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2026-11-17"
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:ruby",
+   "tech:ruby-on-rails",
+   "tech:flask",
+   "tech:grape",
+   "tech:hanami"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/sinatra/sinatra"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sinatrarb.com/documentation"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://rubygems.org/gems/sinatra"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Sinatra version was not verified in this revision; check the official Sinatra releases.",
+   "Exact recommended Rack server pairing for the adopted Sinatra release was not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:singer",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/data-integration/singer.md",
+  "kind": "developer_tool",
+  "name": "Singer",
+  "maintainer": {
+   "name": "Singer community",
+   "type": "community",
+   "url": "https://www.singer.io"
+  },
+  "links": {
+   "official_site": "https://www.singer.io",
+   "documentation": "https://github.com/singer-io/singer-python/blob/HEAD/README.md",
+   "repository": "https://github.com/singer-io/singer-python",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "singer-io/singer-python"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "6.9.0",
+   "tracked_majors": [
+    {
+     "major": "6",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:python",
+   "tech:postgresql",
+   "tech:dbt"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.singer.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/singer-io/singer-python"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/singer-io/singer-python/blob/master/LICENSE"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/singer-python/json"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "License terms distinguishing the specification text from SDK implementations were not verified in this record.",
+   "Current tap and target catalog coverage and maintenance status were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:sparkjava",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/sparkjava.md",
+  "kind": "framework",
+  "name": "Spark Java",
+  "maintainer": {
+   "name": "Spark Java Contributors",
+   "type": "community",
+   "url": "https://sparkjava.com"
+  },
+  "links": {
+   "official_site": "https://sparkjava.com",
+   "documentation": "https://sparkjava.com/documentation",
+   "repository": "https://github.com/perwendel/spark",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "perwendel/spark"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.9.4",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:java",
+   "tech:spring-boot",
+   "tech:micronaut"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/perwendel/spark"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://sparkjava.com/documentation"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://central.sonatype.com/artifact/com.sparkjava/spark-core"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Spark Java version and maintenance release cadence were not verified in this revision; check the official Spark releases.",
+   "Exact embedded-server (Jetty) version for the adopted Spark release was not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:spdx-correct",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/package-managers/spdx-correct.md",
+  "kind": "library",
+  "name": "spdx-correct",
+  "maintainer": {
+   "name": "jslicense",
+   "type": "company",
+   "url": "https://github.com/jslicense"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md",
+   "repository": "https://github.com/jslicense/spdx-correct.js",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "spdx-correct",
+   "github_repo": "jslicense/spdx-correct.js"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.0.0",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:spdx-expression-parse",
+   "tech:spdx-license-ids",
+   "resource:spdx-specification",
+   "tech:spdx-expression-parse"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jslicense/spdx-correct.js/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js/blob/master/package.json"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js/blob/master/package.json"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/spdx-correct"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-correct.js/blob/HEAD/README.md"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://spdx.dev/"
+   ]
+  ],
+  "spec_package": "spdx-correct",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:spdx-expression-parse",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/package-managers/spdx-expression-parse.md",
+  "kind": "library",
+  "name": "spdx-expression-parse",
+  "maintainer": {
+   "name": "jslicense",
+   "type": "company",
+   "url": "https://github.com/jslicense"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/jslicense/spdx-expression-parse.js/blob/HEAD/README.md",
+   "repository": "https://github.com/jslicense/spdx-expression-parse.js",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "spdx-expression-parse",
+   "github_repo": "jslicense/spdx-expression-parse.js"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.0.0",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:spdx-license-ids",
+   "resource:spdx-specification",
+   "tech:spdx-correct"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jslicense/spdx-expression-parse.js/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-expression-parse.js/blob/HEAD/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-expression-parse.js/blob/master/package.json"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-expression-parse.js"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-expression-parse.js"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/spdx-expression-parse"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/jslicense/spdx-expression-parse.js/blob/HEAD/README.md"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://spdx.dev/"
+   ]
+  ],
+  "spec_package": "spdx-expression-parse",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:supabase",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/supabase.md",
+  "kind": "cloud_service",
+  "name": "Supabase",
+  "maintainer": {
+   "name": "Supabase Inc.",
+   "type": "company",
+   "url": "https://supabase.com"
+  },
+  "links": {
+   "official_site": "https://supabase.com",
+   "documentation": "https://supabase.com/docs",
+   "repository": "https://github.com/supabase/supabase",
+   "changelog": "https://github.com/supabase/supabase/releases",
+   "pricing": "https://supabase.com/pricing",
+   "security_advisories": "https://github.com/supabase/supabase/security/advisories",
+   "advisories": "https://github.com/supabase/supabase/security/advisories"
+  },
+  "external_ids": {
+   "context7_id": "/supabase/supabase",
+   "npm_package": "@supabase/supabase-js",
+   "purl": "pkg:npm/%40supabase/supabase-js",
+   "github_repo": "supabase/supabase"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.x",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2022-10-11"
+    }
+   ]
+  },
+  "rel_count": 12,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:drizzle-orm",
+   "tech:nextjs",
+   "tech:convex",
+   "tech:pusher",
+   "tech:firebase",
+   "tech:neon",
+   "tech:appwrite",
+   "tech:cloudflare-r2",
+   "tech:cloudflare-workers",
+   "tech:nhost",
+   "tech:pocketbase"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://supabase.com/docs/guides/database"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://supabase.com/docs/guides/auth"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/supabase/supabase/blob/master/LICENSE"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://supabase.com/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://supabase.com/pricing"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/supabase/supabase-js/releases/tag/v2.0.0"
+   ],
+   [
+    "ev-008",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/supabase"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current compute add-on pricing tiers should be re-checked directly on supabase.com/pricing before budgeting."
+  ]
+ },
+ {
+  "id": "tech:swe-agent",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/swe-agent.md",
+  "kind": "developer_tool",
+  "name": "SWE-agent",
+  "maintainer": {
+   "name": "SWE-agent Contributors (Princeton NLP et al.)",
+   "type": "community",
+   "url": "https://github.com/SWE-agent"
+  },
+  "links": {
+   "official_site": "https://swe-agent.com/latest/",
+   "documentation": "https://github.com/SWE-agent/SWE-agent/blob/main/README.md",
+   "repository": "https://github.com/SWE-agent/SWE-agent",
+   "changelog": "https://github.com/SWE-agent/SWE-agent/releases",
+   "security_advisories": "https://github.com/SWE-agent/SWE-agent/security/advisories",
+   "advisories": "https://github.com/SWE-agent/SWE-agent/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "SWE-agent/SWE-agent",
+   "purl": "pkg:pypi/sweagent",
+   "context7_id": "/swe-agent/swe-agent"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.1.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "resource:swe-bench",
+   "tech:docker",
+   "tech:python",
+   "resource:osworld"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/SWE-agent/SWE-agent/releases/tag/v1.1.0"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/SWE-agent/SWE-agent"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/SWE-agent/SWE-agent/releases"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/SWE-agent/SWE-agent/security/advisories"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Config keys and model-provider string formats change between SWE-agent minors; pin v1.1.0 config examples from its release docs when scripting batches."
+  ]
+ },
+ {
+  "id": "tech:testify",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/testing-frameworks/testify.md",
+  "kind": "library",
+  "name": "testify (Go)",
+  "maintainer": {
+   "name": "testify Contributors",
+   "type": "community"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://pkg.go.dev/github.com/stretchr/testify",
+   "repository": "https://github.com/stretchr/testify",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/stretchr/testify/security/advisories",
+   "advisories": "https://github.com/stretchr/testify/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "stretchr/testify"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.12.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2026-08-17"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:go",
+   "tech:go-testing",
+   "tech:golangci-lint"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/stretchr/testify"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pkg.go.dev/github.com/stretchr/testify"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/stretchr/testify/releases/tag/v1.12.1"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/stretchr/testify/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://golangci-lint.run/docs/linters/"
+   ]
+  ],
+  "spec_package": "github.com/stretchr/testify",
+  "spec_ecosystem": "go",
+  "unknowns": [
+   "Whether a package should use assert, require, mock, or suite needs per-company or per-repository conventions."
+  ]
+ },
+ {
+  "id": "tech:tokio",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/runtimes/tokio.md",
+  "kind": "runtime_toolchain",
+  "name": "Tokio",
+  "maintainer": {
+   "name": "Tokio Contributors",
+   "type": "community",
+   "url": "https://tokio.rs"
+  },
+  "links": {
+   "official_site": "https://tokio.rs",
+   "documentation": "https://tokio.rs/tokio/tutorial",
+   "repository": "https://github.com/tokio-rs/tokio",
+   "changelog": "https://github.com/tokio-rs/tokio/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "tokio-rs/tokio"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.54.2",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:rust",
+   "tech:axum",
+   "tech:cargo",
+   "tech:glommio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/tokio-rs/tokio/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://tokio.rs/tokio/tutorial"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://crates.io/crates/tokio"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://tokio.rs/tokio/tutorial/hello-tokio"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable Tokio 1.x minor was not recorded; pin the tokio crate version and features in Cargo.lock before production."
+  ]
+ }
+]

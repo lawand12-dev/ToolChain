@@ -1,0 +1,1853 @@
+[
+ {
+  "id": "tech:orca-security",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/cloud-security-platforms/orca-security.md",
+  "kind": "cloud_service",
+  "name": "Orca Security",
+  "maintainer": {
+   "name": "Orca Security",
+   "type": "company",
+   "url": "https://orca.security"
+  },
+  "links": {
+   "official_site": "https://orca.security/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:prowler",
+   "tech:aws",
+   "tech:wiz"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://orca.security/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://orca.security/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://orca.security/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://support.withorca.com/product-updates/pRAfPtx3P1VqD8tWGkDQuF/product-updates/b7PBXgxzBMcnqNhcosVx7L"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, included workload/account counts, and plan-gated features were not pinned here; confirm with Orca Security.",
+   "Supported cloud/Kubernetes scope, connector permissions, and API/auth details per plan were not pinned here; verify before rollout."
+  ]
+ },
+ {
+  "id": "tech:pachyderm",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/mlops-deployment/pachyderm.md",
+  "kind": "developer_tool",
+  "name": "Pachyderm",
+  "maintainer": {
+   "name": "Pachyderm",
+   "type": "company",
+   "url": "https://www.pachyderm.com"
+  },
+  "links": {
+   "official_site": "https://www.pachyderm.com",
+   "documentation": "https://docs.pachyderm.com",
+   "repository": "https://github.com/pachyderm/pachyderm",
+   "changelog": "https://github.com/pachyderm/pachyderm/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "pachyderm/pachyderm"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.12.2",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2022-04-14"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:dvc",
+   "tech:kubeflow"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/pachyderm/pachyderm"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.pachyderm.com"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://github.com/pachyderm/pachyderm/releases/tag/v2.12.2"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/pachyderm/pachyderm/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Licence and open-core versus enterprise feature split were not pinned in this record; verify current terms before production use.",
+   "Pachyderm deploys, pipeline specs, and storage integrations evolve across releases; pin pachctl and platform versions together.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:paddle",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/commerce-platforms/paddle.md",
+  "kind": "cloud_service",
+  "name": "Paddle",
+  "maintainer": {
+   "name": "Paddle",
+   "type": "company",
+   "url": "https://www.paddle.com"
+  },
+  "links": {
+   "official_site": "https://www.paddle.com",
+   "documentation": "https://developer.paddle.com",
+   "repository": null,
+   "changelog": "https://developer.paddle.com/changelog",
+   "pricing": "https://www.paddle.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:polar",
+   "tech:chargebee"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.paddle.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.paddle.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developer.paddle.com"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.paddle.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No clean $/month plan tiers exist to pin: pricing is a per-transaction percentage (custom volume rates are demo-gated), so no tiers are recorded here."
+  ]
+ },
+ {
+  "id": "tech:paddle-paddle-js",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/commerce-platforms/paddle-paddle-js.md",
+  "kind": "library",
+  "name": "@paddle/paddle-js",
+  "maintainer": {
+   "name": "paddle.com",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://developer.paddle.com/paddlejs/overview",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@paddle/paddle-js"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.6.6",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2023-08-18"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2024-02-20"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:braintree-web"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/@paddle%2fpaddle-js"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/@paddle%2Fpaddle-js"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developer.paddle.com/paddlejs/overview"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40paddle%2Fpaddle-js"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/%40paddle%2Fpaddle-js"
+   ]
+  ],
+  "spec_package": "@paddle/paddle-js",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:pagerduty",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/incident-management/pagerduty.md",
+  "kind": "cloud_service",
+  "name": "PagerDuty",
+  "maintainer": {
+   "name": "PagerDuty",
+   "type": "company",
+   "url": "https://www.pagerduty.com"
+  },
+  "links": {
+   "official_site": "https://www.pagerduty.com",
+   "documentation": "https://docs.pagerduty.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.pagerduty.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:incident-io"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.pagerduty.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.pagerduty.com/pricing/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.pagerduty.com/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.pagerduty.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Full plan limits, add-on prices (for example AIOps), and seat inclusions in annual platform bundles were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:pascal",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/languages/pascal.md",
+  "kind": "language",
+  "name": "Pascal",
+  "maintainer": {
+   "name": "Free Pascal team",
+   "type": "community",
+   "url": "https://www.freepascal.org/"
+  },
+  "links": {
+   "official_site": "https://www.freepascal.org/",
+   "documentation": "https://freepascal.org/docs.var/",
+   "repository": "https://gitlab.com/freepascal.org/fpc/source",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:c",
+   "tech:cpp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.freepascal.org/license.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.freepascal.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://gitlab.com/freepascal.org/fpc/source"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: Free Pascal mixes GPL and library licences; historic compilers differ.",
+   "The exact latest stable Free Pascal release was not recorded; check freepascal.org before pinning."
+  ]
+ },
+ {
+  "id": "tech:patronus",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/patronus.md",
+  "kind": "cloud_service",
+  "name": "Patronus AI",
+  "maintainer": {
+   "name": "Patronus AI",
+   "type": "company",
+   "url": "https://www.patronus.ai"
+  },
+  "links": {
+   "official_site": "https://www.patronus.ai",
+   "documentation": "https://docs.patronus.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:guardrails",
+   "tech:deepeval"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.patronus.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.patronus.ai"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.patronus.ai/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Graders, pricing, retention, and API details change over time; verify compliance/regions at adoption.",
+   "Latest stable version is not asserted here; hosted SaaS is unversioned, pin SDK/API version at adoption time."
+  ]
+ },
+ {
+  "id": "tech:pg8000",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/pg8000.md",
+  "kind": "library",
+  "name": "pg8000",
+  "maintainer": {
+   "name": "The Contributors",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://codeberg.org/tlocke/pg8000",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "pg8000"
+  },
+  "license_spdx": "BSD License",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.31.8",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2008-09-04"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:python-dateutil",
+   "tech:scramp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pg8000/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/pg8000"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pg8000/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pg8000/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pg8000/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pg8000/json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://codeberg.org/tlocke/pg8000"
+   ]
+  ],
+  "spec_package": "pg8000",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:picovoice",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/speech-audio-ai/picovoice.md",
+  "kind": "cloud_service",
+  "name": "Picovoice",
+  "maintainer": {
+   "name": "Picovoice",
+   "type": "company",
+   "url": "https://picovoice.ai"
+  },
+  "links": {
+   "official_site": "https://picovoice.ai",
+   "documentation": "https://picovoice.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://picovoice.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:whisper",
+   "tech:deepgram"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://picovoice.ai/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://picovoice.ai"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://picovoice.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SDK engines, languages, platforms, AccessKey limits, and pricing tiers change; pin SDK, model files, and plan limits from current Picovoice docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:pika",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/pika.md",
+  "kind": "cloud_service",
+  "name": "Pika",
+  "maintainer": {
+   "name": "Pika",
+   "type": "company",
+   "url": "https://pika.art"
+  },
+  "links": {
+   "official_site": "https://pika.art",
+   "documentation": "https://dev.pika.art/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:runway",
+   "tech:sora"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://dev.pika.art/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://pika.art/docs/api"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pika.art"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://pika.art/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model endpoints, fields, rate limits, and pricing change frequently; pin the exact endpoint and model from current dev.pika.art docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:plivo",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/plivo.md",
+  "kind": "cloud_service",
+  "name": "Plivo",
+  "maintainer": {
+   "name": "Plivo",
+   "type": "company",
+   "url": "https://www.plivo.com"
+  },
+  "links": {
+   "official_site": "https://www.plivo.com",
+   "documentation": "https://www.plivo.com/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:twilio",
+   "tech:bandwidth"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.plivo.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.plivo.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.plivo.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.plivo.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Plivo pricing per product, number availability by country, and compliance certifications were not verified here."
+  ]
+ },
+ {
+  "id": "tech:polardb",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/polardb.md",
+  "kind": "database_engine",
+  "name": "PolarDB",
+  "maintainer": {
+   "name": "Alibaba Cloud",
+   "type": "company",
+   "url": "https://www.alibabacloud.com"
+  },
+  "links": {
+   "official_site": "https://www.alibabacloud.com/product/polardb",
+   "documentation": "https://www.alibabacloud.com/help/en/polardb/",
+   "repository": "https://github.com/polardb/polardb-postgresql",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mysql",
+   "tech:aurora",
+   "tech:postgresql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/product/polardb"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/help/en/polardb/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.alibabacloud.com/product/polardb"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/en/pricing?_p_lc=1"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "PolarDB engine edition differences, regional availability, and pricing tiers were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:poolside",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/poolside.md",
+  "kind": "cloud_service",
+  "name": "Poolside",
+  "maintainer": {
+   "name": "Poolside",
+   "type": "company",
+   "url": "https://poolside.ai"
+  },
+  "links": {
+   "official_site": "https://poolside.ai",
+   "documentation": "https://docs.poolside.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:anthropic-api"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://poolside.ai/models"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.poolside.ai/api/overview"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://poolside.ai/blog/introducing-laguna-s-2-1"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://poolside.ai/legal"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Poolside-hosted per-token pricing beyond the limited-time free offer was not pinned on the pages checked.",
+   "Exact license per Laguna model varies and was not pinned for every model; check each model card.",
+   "SLA, rate limits, and data-retention terms for hosted inference were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:postman",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/api-dev-clients/postman.md",
+  "kind": "developer_tool",
+  "name": "Postman",
+  "maintainer": {
+   "name": "Postman, Inc.",
+   "type": "company",
+   "url": "https://www.postman.com"
+  },
+  "links": {
+   "official_site": "https://www.postman.com",
+   "documentation": "https://learning.postman.com/docs/introduction/overview/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "12.41.0",
+   "tracked_majors": []
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:bruno",
+   "tech:insomnia",
+   "tech:restfox",
+   "tech:soapui",
+   "tech:thunder-client",
+   "tech:yaak"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.postman.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learning.postman.com/docs/introduction/overview/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.postman.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.postman.com/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.postman.com/pricing/"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://www.postman.com/release-notes/postman-app/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11.",
+   "Current free versus paid plan boundaries were not verified for this record; check postman.com/pricing before standardising."
+  ]
+ },
+ {
+  "id": "tech:prisma-cloud",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/cloud-security-platforms/prisma-cloud.md",
+  "kind": "cloud_service",
+  "name": "Prisma Cloud (Palo Alto Networks)",
+  "maintainer": {
+   "name": "Palo Alto Networks",
+   "type": "company",
+   "url": "https://www.paloaltonetworks.com"
+  },
+  "links": {
+   "official_site": "https://www.paloaltonetworks.com/prisma/cloud",
+   "documentation": "https://docs.paloaltonetworks.com/prisma/prisma-cloud",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:prowler",
+   "tech:checkov",
+   "tech:wiz"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.paloaltonetworks.com/prisma/cloud"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.paloaltonetworks.com/prisma/cloud"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.paloaltonetworks.com/prisma/cloud"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.prismacloud.io/release-notes"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, included account/workload counts, and plan-gated features were not pinned here; confirm with Palo Alto Networks.",
+   "Supported cloud/Kubernetes scope, connector permissions, and API/auth details per plan were not pinned here; verify before rollout."
+  ]
+ },
+ {
+  "id": "tech:probe",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/probe.md",
+  "kind": "cloud_service",
+  "name": "Probe",
+  "maintainer": {
+   "name": "Probe",
+   "type": "company",
+   "url": "https://www.useprobe.ai"
+  },
+  "links": {
+   "official_site": "https://www.useprobe.ai",
+   "documentation": "https://www.useprobe.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.useprobe.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:weights-and-biases"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.useprobe.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.useprobe.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/probe"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.useprobe.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "SDK package names/languages and exact auth methods were not pinned here beyond the docs/MCP framing; check official docs before integrating.",
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  ]
+ },
+ {
+  "id": "tech:promptless",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/promptless.md",
+  "kind": "cloud_service",
+  "name": "Promptless",
+  "maintainer": {
+   "name": "Promptless",
+   "type": "company",
+   "url": "https://promptless.ai"
+  },
+  "links": {
+   "official_site": "https://promptless.ai",
+   "documentation": "https://promptless.ai/docs/for-docs/start-here/welcome.md",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://promptless.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:mintlify"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://promptless.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://promptless.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/promptless"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://promptless.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact page-normalization audits, agent-instruction plan prices (listed as contact us), and data-retention/security certifications were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:protobuf",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/protobuf.md",
+  "kind": "library",
+  "name": "protobuf",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://github.com/protocolbuffers"
+  },
+  "links": {
+   "official_site": "https://developers.google.com/protocol-buffers/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "protobuf"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "7.37.0",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2008-12-05"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2016-07-29",
+     "snapshot_path": "knowledge/versions/tech-protobuf/3.md",
+     "migration_url": "https://pypi.org/pypi/protobuf/json"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2022-05-26"
+    },
+    {
+     "major": "5",
+     "status": "unknown",
+     "released_at": "2024-03-13"
+    },
+    {
+     "major": "6",
+     "status": "unknown",
+     "released_at": "2025-03-05"
+    },
+    {
+     "major": "7",
+     "status": "current",
+     "released_at": "2026-02-27"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:grpc",
+   "tech:avro",
+   "tech:flatbuffers",
+   "tech:msgpack"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/protobuf/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pythonresources.com/top-packages/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/protobuf/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/protobuf/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://developers.google.com/protocol-buffers/"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://protobuf.dev/programming-guides/proto3/"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/protobuf/json"
+   ]
+  ],
+  "spec_package": "protobuf",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:py4j",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/py4j.md",
+  "kind": "library",
+  "name": "py4j",
+  "maintainer": {
+   "name": "Barthelemy Dagenais",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://www.py4j.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "py4j"
+  },
+  "license_spdx": "BSD License",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.10.9.9",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2009-12-23"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:java"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/py4j/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/py4j"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/py4j/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/py4j/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.py4j.org/index.html"
+   ]
+  ],
+  "spec_package": "py4j",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:pycodestyle",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/pycodestyle.md",
+  "kind": "developer_tool",
+  "name": "pycodestyle",
+  "maintainer": {
+   "name": "Ian Lee",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://pycodestyle.pycqa.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "pycodestyle"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.15.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2016-06-01"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pycodestyle/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/pycodestyle"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://pycodestyle.pycqa.org/en/latest/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pycodestyle/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pycodestyle/json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/PyCQA/pycodestyle"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pep8.readthedocs.io/en/latest/"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://pycodestyle.pycqa.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.",
+   "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+  ]
+ },
+ {
+  "id": "tech:pyglet",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/pyglet.md",
+  "kind": "library",
+  "name": "pyglet",
+  "maintainer": {
+   "name": "pyglet",
+   "type": "community",
+   "url": "https://github.com/pyglet"
+  },
+  "links": {
+   "official_site": "https://pyglet.org",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "pyglet"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.1.19",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2010-01-07"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2022-11-01"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:pillow",
+   "tech:pygame-ce",
+   "tech:pygame",
+   "tech:pyopengl"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pyglet/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/pyglet"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://pyglet.org/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pyglet/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/pyglet/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pyglet.org"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://pyglet.org/"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://github.com/pyglet/pyglet/wiki/Programming-Guide"
+   ]
+  ],
+  "spec_package": "pyglet",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.",
+   "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+  ]
+ },
+ {
+  "id": "tech:quantlib",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/quantlib.md",
+  "kind": "library",
+  "name": "QuantLib",
+  "maintainer": {
+   "name": "QuantLib Team",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://www.quantlib.org",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "QuantLib"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.44",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2019-08-30"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:cpp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/QuantLib/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/quantlib"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.quantlib.org/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/QuantLib/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/QuantLib/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/QuantLib/json"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://www.quantlib.org/"
+   ]
+  ],
+  "spec_package": "QuantLib",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.",
+   "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+  ]
+ },
+ {
+  "id": "tech:raml",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/raml.md",
+  "kind": "engineering_resource",
+  "name": "RAML",
+  "maintainer": {
+   "name": "MuleSoft",
+   "type": "company",
+   "url": "https://raml.org"
+  },
+  "links": {
+   "official_site": "https://raml.org",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "resource:openapi-specification"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raml.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raml.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raml.org/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact RAML specification licence terms were not pinned in this revision.",
+   "Exact current RAML workgroup stewardship was not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:readability-lxml",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/readability-lxml.md",
+  "kind": "library",
+  "name": "readability-lxml",
+  "maintainer": {
+   "name": "Yuri Baburov",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "readability-lxml"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.9",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2011-06-30"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:chardet",
+   "tech:lxml"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/readability-lxml/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/readability-lxml"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/readability-lxml/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/readability-lxml/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/readability-lxml/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/readability-lxml/json"
+   ]
+  ],
+  "spec_package": "readability-lxml",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ }
+]

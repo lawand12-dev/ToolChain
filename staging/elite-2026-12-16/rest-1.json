@@ -1,0 +1,2278 @@
+[
+ {
+  "id": "mcp:brave-search",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/brave-search.md",
+  "kind": "mcp_server",
+  "name": "Brave Search MCP Server",
+  "maintainer": {
+   "name": "Brave",
+   "type": "company",
+   "url": "https://brave.com"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/brave/brave-search-mcp-server/blob/main/README.md",
+   "repository": "https://github.com/brave/brave-search-mcp-server",
+   "changelog": "https://github.com/brave/brave-search-mcp-server/releases",
+   "security_advisories": "https://github.com/brave/brave-search-mcp-server/security/advisories",
+   "advisories": "https://github.com/brave/brave-search-mcp-server/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "brave/brave-search-mcp-server",
+   "npm_package": "@brave/brave-search-mcp-server"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2.2.0",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:vscode",
+   "mcp:everything"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/brave/brave-search-mcp-server/blob/main/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/brave/brave-search-mcp-server"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/brave/brave-search-mcp-server/releases/tag/v2.2.0"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@brave/brave-search-mcp-server"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Specific Brave plan quotas and Answers-plan availability were not recorded; check your Brave subscription."
+  ]
+ },
+ {
+  "id": "mcp:chrome-devtools-mcp",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/chrome-devtools-mcp.md",
+  "kind": "mcp_server",
+  "name": "Chrome DevTools MCP",
+  "maintainer": {
+   "name": "Google Chrome DevTools team",
+   "type": "company",
+   "url": "https://developer.chrome.com"
+  },
+  "links": {
+   "official_site": "https://developer.chrome.com/docs/devtools/agents",
+   "documentation": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md",
+   "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "changelog": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases",
+   "security_advisories": "https://github.com/ChromeDevTools/chrome-devtools-mcp/security/advisories",
+   "advisories": "https://github.com/ChromeDevTools/chrome-devtools-mcp/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "ChromeDevTools/chrome-devtools-mcp",
+   "npm_package": "chrome-devtools-mcp",
+   "purl": "pkg:npm/chrome-devtools-mcp",
+   "context7_id": "/ChromeDevTools/chrome-devtools-mcp"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.16.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:chrome-devtools",
+   "tech:puppeteer",
+   "mcp:microsoft-playwright"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.16.0"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.chrome.com/docs/devtools/agents"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/chrome-devtools-mcp"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Other Chromium browsers may work but only Chrome and Chrome for Testing are officially supported."
+  ]
+ },
+ {
+  "id": "mcp:clickhouse-mcp",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/clickhouse-mcp.md",
+  "kind": "mcp_server",
+  "name": "ClickHouse MCP Server",
+  "maintainer": {
+   "name": "ClickHouse",
+   "type": "company",
+   "url": "https://clickhouse.com"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/ClickHouse/mcp-clickhouse/blob/main/README.md",
+   "repository": "https://github.com/ClickHouse/mcp-clickhouse",
+   "changelog": "https://github.com/ClickHouse/mcp-clickhouse/releases",
+   "security_advisories": "https://github.com/ClickHouse/mcp-clickhouse/security/advisories",
+   "advisories": "https://github.com/ClickHouse/mcp-clickhouse/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "ClickHouse/mcp-clickhouse",
+   "pypi_package": "mcp-clickhouse"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.10.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2025-02-12"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:clickhouse",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ClickHouse/mcp-clickhouse/blob/main/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/ClickHouse/mcp-clickhouse"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/mcp-clickhouse/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/ClickHouse/mcp-clickhouse/blob/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact host/credential environment variable names beyond CLICKHOUSE_ALLOW_WRITE_ACCESS were not recorded; see the README configuration section."
+  ]
+ },
+ {
+  "id": "mcp:cloudflare",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/cloudflare.md",
+  "kind": "mcp_server",
+  "name": "Cloudflare MCP Servers",
+  "maintainer": {
+   "name": "Cloudflare",
+   "type": "company",
+   "url": "https://www.cloudflare.com"
+  },
+  "links": {
+   "official_site": "https://developers.cloudflare.com/agents/model-context-protocol/",
+   "documentation": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+   "repository": "https://github.com/cloudflare/mcp-server-cloudflare",
+   "changelog": "https://github.com/cloudflare/mcp-server-cloudflare/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "cloudflare/mcp-server-cloudflare",
+   "npm_package": "@cloudflare/mcp-server-cloudflare",
+   "purl": "pkg:npm/%40cloudflare/mcp-server-cloudflare"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.2.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:cloudflare-workers",
+   "mcp:upstash-context7",
+   "tech:chalk",
+   "tech:dotenv",
+   "tech:undici",
+   "tech:which",
+   "tech:zod"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/mcp-server-cloudflare"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/cloudflare/mcp-server-cloudflare/blob/main/README.md"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@cloudflare/mcp-server-cloudflare"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://www.cloudflare.com/plans/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes."
+  ]
+ },
+ {
+  "id": "mcp:everything",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/everything.md",
+  "kind": "mcp_server",
+  "name": "Everything MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/everything/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+   "changelog": "https://www.npmjs.com/package/@modelcontextprotocol/server-everything",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "npm_package": "@modelcontextprotocol/server-everything",
+   "mcp_registry_name": "io.github.modelcontextprotocol/server-everything"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2.4.1",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:cursor",
+   "mcp:memory"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/everything/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/package.json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-everything"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "mcp:fetch",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/fetch.md",
+  "kind": "mcp_server",
+  "name": "Fetch MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "pypi_package": "mcp-server-fetch"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2026.12.11",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2024-11-22"
+    },
+    {
+     "major": "2025",
+     "status": "unknown",
+     "released_at": "2025-01-14"
+    },
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": "2026-06-04"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:python",
+   "tech:uv"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/mcp-server-fetch/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "mcp:filesystem",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/filesystem.md",
+  "kind": "mcp_server",
+  "name": "Filesystem MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+   "changelog": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "npm_package": "@modelcontextprotocol/server-filesystem",
+   "purl": "pkg:npm/%40modelcontextprotocol/server-filesystem",
+   "mcp_registry_name": "io.github.modelcontextprotocol/server-filesystem"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.4.3",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:nodejs",
+   "mcp:oraios-serena",
+   "tech:minimatch",
+   "tech:zod"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/package.json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/package.json"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "License transition means some older contributions remain MIT; per-file headers may differ from the Apache-2.0 headline."
+  ]
+ },
+ {
+  "id": "mcp:git",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/git.md",
+  "kind": "mcp_server",
+  "name": "Git MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "pypi_package": "mcp-server-git"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2026.12.11",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2024-11-21"
+    },
+    {
+     "major": "2025",
+     "status": "unknown",
+     "released_at": "2025-01-14"
+    },
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": "2026-01-14"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:git",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/mcp-server-git/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "mcp:kubernetes-mcp-server",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/kubernetes-mcp-server.md",
+  "kind": "mcp_server",
+  "name": "Kubernetes MCP Server",
+  "maintainer": {
+   "name": "containers",
+   "type": "community",
+   "url": "https://github.com/containers"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/containers/kubernetes-mcp-server/blob/main/README.md",
+   "repository": "https://github.com/containers/kubernetes-mcp-server",
+   "changelog": "https://github.com/containers/kubernetes-mcp-server/releases",
+   "security_advisories": "https://github.com/containers/kubernetes-mcp-server/security/advisories",
+   "advisories": "https://github.com/containers/kubernetes-mcp-server/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "containers/kubernetes-mcp-server",
+   "npm_package": "kubernetes-mcp-server"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.2.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:kubernetes",
+   "tech:openshift"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/containers/kubernetes-mcp-server/blob/main/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/containers/kubernetes-mcp-server"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/containers/kubernetes-mcp-server/releases/tag/v0.2.0"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/kubernetes-mcp-server"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Transport variants beyond stdio and exact disable-write flags were not recorded; see README configuration."
+  ]
+ },
+ {
+  "id": "mcp:mcp-redis",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/mcp-redis.md",
+  "kind": "mcp_server",
+  "name": "Redis MCP Server",
+  "maintainer": {
+   "name": "Redis",
+   "type": "company",
+   "url": "https://redis.io"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/redis/mcp-redis/blob/main/README.md",
+   "repository": "https://github.com/redis/mcp-redis",
+   "changelog": "https://github.com/redis/mcp-redis/releases",
+   "security_advisories": "https://github.com/redis/mcp-redis/security/advisories",
+   "advisories": "https://github.com/redis/mcp-redis/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "redis/mcp-redis",
+   "pypi_package": "redis-mcp-server"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.5.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2025-08-20"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:redis",
+   "tech:python",
+   "tech:uv"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/redis/mcp-redis/blob/main/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/redis/mcp-redis"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/redis-mcp-server/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/redis/mcp-redis/blob/main/README.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/redis/mcp-redis/blob/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact read-only flag spelling across transports was not recorded; see the README configuration section."
+  ]
+ },
+ {
+  "id": "mcp:memory",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/memory.md",
+  "kind": "mcp_server",
+  "name": "Memory MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/memory/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+   "changelog": "https://www.npmjs.com/package/@modelcontextprotocol/server-memory",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "npm_package": "@modelcontextprotocol/server-memory",
+   "mcp_registry_name": "io.github.modelcontextprotocol/server-memory"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2.2.3",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:vscode",
+   "mcp:everything",
+   "tech:mem0",
+   "tech:zep"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/memory/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/package.json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-memory"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "mcp:notion",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/notion.md",
+  "kind": "mcp_server",
+  "name": "Notion MCP Server",
+  "maintainer": {
+   "name": "Notion",
+   "type": "company",
+   "url": "https://www.notion.com"
+  },
+  "links": {
+   "official_site": "https://developers.notion.com/guides/mcp/overview",
+   "documentation": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+   "repository": "https://github.com/makenotion/notion-mcp-server",
+   "changelog": "https://github.com/makenotion/notion-mcp-server/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "makenotion/notion-mcp-server",
+   "npm_package": "@notionhq/notion-mcp-server",
+   "purl": "pkg:npm/%40notionhq/notion-mcp-server"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.6.2",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": "https://github.com/makenotion/notion-mcp-server/blob/main/README.md"
+    }
+   ]
+  },
+  "rel_count": 12,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "mcp:linear-mcp",
+   "mcp:github-mcp-server",
+   "tech:modelcontextprotocol-sdk",
+   "tech:axios",
+   "tech:express",
+   "tech:node-fetch",
+   "tech:which",
+   "tech:yargs",
+   "tech:zod",
+   "mcp:airtable-mcp",
+   "mcp:google-workspace-mcp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@notionhq/notion-mcp-server"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developers.notion.com/guides/mcp/get-started-with-mcp"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/README.md"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/README.md"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@notionhq/notion-mcp-server"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://www.notion.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Local repository may be sunset by Notion; pin 2.6.2 if you depend on self-hosted stdio mode."
+  ]
+ },
+ {
+  "id": "mcp:oraios-serena",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/oraios-serena.md",
+  "kind": "mcp_server",
+  "name": "Serena MCP",
+  "maintainer": {
+   "name": "Oraios",
+   "type": "company",
+   "url": "https://github.com/oraios"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://oraios.github.io/serena",
+   "repository": "https://github.com/oraios/serena",
+   "changelog": "https://github.com/oraios/serena/releases",
+   "security_advisories": "https://github.com/oraios/serena/security/advisories",
+   "advisories": "https://github.com/oraios/serena/security/advisories"
+  },
+  "external_ids": {
+   "context7_id": "/oraios/serena",
+   "github_repo": "oraios/serena",
+   "pypi_package": "serena-agent"
+  },
+  "license_spdx": "GPL-3.0-or-later",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.1.0",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 29,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:uv",
+   "tech:python",
+   "tech:anthropic-api",
+   "tech:beautifulsoup4",
+   "tech:click",
+   "tech:cryptography",
+   "tech:docstring-parser",
+   "tech:filelock",
+   "tech:flask",
+   "tech:jinja2",
+   "tech:joblib",
+   "tech:mcp",
+   "tech:pathspec",
+   "tech:psutil",
+   "tech:pydantic",
+   "tech:python-dotenv",
+   "tech:python-multipart",
+   "tech:pyyaml",
+   "tech:regex",
+   "tech:requests",
+   "tech:ruamel-yaml",
+   "tech:tiktoken",
+   "tech:tqdm",
+   "tech:urllib3",
+   "tech:werkzeug",
+   "tech:agno",
+   "tech:sqlalchemy",
+   "mcp:filesystem"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/releases"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena#readme"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://oraios.github.io/serena/01-about/025_features.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://oraios.github.io/serena/02-usage/030_clients.html"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/serena-agent/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://oraios.github.io/serena"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-012",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-013",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-014",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-015",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-016",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-017",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-018",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-019",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-020",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-021",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-022",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-023",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-024",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-025",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-026",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-027",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-028",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-029",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-030",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ],
+   [
+    "ev-031",
+    "tier1_official_primary",
+    "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact LSP feature parity varies by language server backend (for example Pyright vs rust-analyzer vs gopls) and should be tested per repository."
+  ]
+ },
+ {
+  "id": "mcp:postgres-mcp",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/postgres-mcp.md",
+  "kind": "mcp_server",
+  "name": "PostgreSQL MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers-archived/blob/main/src/postgres/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers-archived",
+   "npm_package": "@modelcontextprotocol/server-postgres"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.6.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postgresql",
+   "resource:mcp-specification",
+   "mcp:mongodb-mcp-server"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers-archived/blob/main/src/postgres/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers-archived"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-postgres"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Archived/unmaintained: treat as reference code. Exact published npm/Docker package freshness was not pinned during verification."
+  ]
+ },
+ {
+  "id": "mcp:sentry-mcp",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/sentry-mcp.md",
+  "kind": "mcp_server",
+  "name": "Sentry MCP Server",
+  "maintainer": {
+   "name": "Sentry (Functional Software, Inc.)",
+   "type": "company",
+   "url": "https://sentry.io"
+  },
+  "links": {
+   "official_site": "https://mcp.sentry.dev",
+   "documentation": "https://cli.sentry.dev/commands/mcp/",
+   "repository": "https://github.com/getsentry/sentry-mcp",
+   "changelog": "https://github.com/getsentry/sentry-mcp/releases",
+   "security_advisories": "https://github.com/getsentry/sentry-mcp/security/advisories",
+   "advisories": "https://github.com/getsentry/sentry-mcp/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "getsentry/sentry-mcp",
+   "npm_package": "@sentry/mcp-server",
+   "purl": "pkg:npm/%40sentry%2Fmcp-server",
+   "context7_id": "/getsentry/sentry-mcp"
+  },
+  "license_spdx": "FSL-1.1-ALv2",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.8.0",
+   "tracked_majors": [
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:sentry",
+   "resource:mcp-specification",
+   "tech:nodejs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/getsentry/sentry-mcp/blob/main/LICENSE.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mcp.sentry.dev"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/getsentry/sentry-mcp/blob/main/README.md"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/getsentry/sentry-mcp/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://sentry.io/pricing/"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@sentry/mcp-server"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The monorepo version streams (cli@, wizard@, spotlight@) advance independently; the hosted remote version is not separately published."
+  ]
+ },
+ {
+  "id": "mcp:sequential-thinking",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/sequential-thinking.md",
+  "kind": "mcp_server",
+  "name": "Sequential Thinking MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/sequentialthinking/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+   "changelog": "https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "npm_package": "@modelcontextprotocol/server-sequential-thinking",
+   "mcp_registry_name": "io.github.modelcontextprotocol/server-sequential-thinking"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2.2.1",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:cursor",
+   "mcp:everything"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/sequentialthinking/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/sequentialthinking/package.json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "mcp:time",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/time.md",
+  "kind": "mcp_server",
+  "name": "Time MCP Server",
+  "maintainer": {
+   "name": "Model Context Protocol (LF Projects)",
+   "type": "foundation",
+   "url": "https://modelcontextprotocol.io"
+  },
+  "links": {
+   "official_site": "https://modelcontextprotocol.io",
+   "documentation": "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md",
+   "repository": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+   "changelog": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "modelcontextprotocol/servers",
+   "pypi_package": "mcp-server-time"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "2026.12.5",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2024-11-29"
+    },
+    {
+     "major": "2025",
+     "status": "unknown",
+     "released_at": "2025-07-01"
+    },
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": "2026-01-27"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:mcp-specification",
+   "tech:python",
+   "tech:uv"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/mcp-server-time/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Monorepo license transition means older contributions may remain MIT; per-file headers can differ."
+  ]
+ },
+ {
+  "id": "plugin:oh-my-claudecode",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-plugins/oh-my-claudecode.md",
+  "kind": "plugin_extension",
+  "name": "Oh My Claudecode",
+  "maintainer": {
+   "name": "Yeachan Heo",
+   "type": "individual",
+   "url": "https://github.com/Yeachan-Heo"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md",
+   "repository": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+   "changelog": "https://github.com/Yeachan-Heo/oh-my-claudecode/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "Yeachan-Heo/oh-my-claudecode",
+   "npm_package": "oh-my-claude-sisyphus",
+   "purl": "pkg:npm/oh-my-claude-sisyphus"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.8.10",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": null
+    }
+   ]
+  },
+  "rel_count": 10,
+  "rel_targets": [
+   "plugin:claude-code-plugins",
+   "tech:claude-code",
+   "tech:cursor",
+   "tech:modelcontextprotocol-sdk",
+   "tech:ajv",
+   "tech:better-sqlite3",
+   "tech:chalk",
+   "tech:commander",
+   "tech:tsx",
+   "tech:zod"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/.claude-plugin/plugin.json"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/README.md"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/oh-my-claude-sisyphus"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/releases/tag/v5.8.10"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Worker CLI availability and pricing change per vendor; verify codex/gemini/cursor-agent installs before enabling teams."
+  ]
+ },
+ {
+  "id": "resource:freecodecamp",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/freecodecamp.md",
+  "kind": "engineering_resource",
+  "name": "freeCodeCamp",
+  "maintainer": {
+   "name": "freeCodeCamp community",
+   "type": "foundation",
+   "url": "https://www.freecodecamp.org"
+  },
+  "links": {
+   "official_site": "https://www.freecodecamp.org/",
+   "documentation": "https://www.freecodecamp.org/learn/",
+   "repository": "https://github.com/freeCodeCamp/freeCodeCamp",
+   "changelog": "https://github.com/freeCodeCamp/freeCodeCamp/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "freeCodeCamp/freeCodeCamp"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "tech:react",
+   "tech:python",
+   "tech:nodejs",
+   "resource:codewars",
+   "resource:roadmapsh",
+   "resource:teach-yourself-cs",
+   "resource:the-odin-project"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/freeCodeCamp/freeCodeCamp"
+   ],
+   [
+    "ev-002",
+    "tier4_community_unverified",
+    "https://www.freecodecamp.org/learn/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/freeCodeCamp/freeCodeCamp/blob/main/LICENSE.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact curriculum/certification catalogue changes over time and was not pinned for this record on 2026-12-11; check the learn page for current tracks."
+  ]
+ },
+ {
+  "id": "resource:realworld",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/reference-implementations/realworld.md",
+  "kind": "engineering_resource",
+  "name": "RealWorld",
+  "maintainer": {
+   "name": "Thinkster / RealWorld contributors",
+   "type": "community",
+   "url": "https://realworld.io"
+  },
+  "links": {
+   "official_site": "https://realworld.io",
+   "documentation": "https://realworld.gitbook.io/realworld",
+   "repository": "https://github.com/gothinkster/realworld",
+   "changelog": null,
+   "security_advisories": "https://github.com/gothinkster/realworld/security/advisories",
+   "advisories": "https://github.com/gothinkster/realworld/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "gothinkster/realworld"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "resource:create-t3-app",
+   "tech:fastapi",
+   "tech:react"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/gothinkster/realworld/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://realworld.gitbook.io/realworld"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/gothinkster/realworld"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/gothinkster/realworld/security/advisories"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Maintenance state varies widely per linked implementation; verify tests and dependency freshness in the specific repo before adopting one."
+  ]
+ },
+ {
+  "id": "resource:sv-create",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/engineering-resources/starter-templates/sv-create.md",
+  "kind": "engineering_resource",
+  "name": "sv create (SvelteKit starter)",
+  "maintainer": {
+   "name": "SvelteKit contributors",
+   "type": "community",
+   "url": "https://github.com/sveltejs"
+  },
+  "links": {
+   "official_site": "https://svelte.dev/",
+   "documentation": "https://svelte.dev/docs/kit/creating-a-project",
+   "repository": "https://github.com/sveltejs/cli",
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.10.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:sveltekit",
+   "tech:svelte",
+   "tech:vite"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://svelte.dev/docs/kit/creating-a-project"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/sveltejs/kit-template-default"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/sv"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/sveltejs/cli"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/sveltejs/cli/blob/main/LICENSE"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://vite.dev/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence expression for the sv CLI and generated templates was not pinned for this record on 2026-12-11; confirm in SvelteKit repository notices.",
+   "Latest stable release number was not pinned for this record; pin the sv/SvelteKit versions used to scaffold each project."
+  ]
+ },
+ {
+  "id": "tech:acyclic-labs",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/acyclic-labs.md",
+  "kind": "cloud_service",
+  "name": "Acyclic Labs",
+  "maintainer": {
+   "name": "Acyclic Labs",
+   "type": "company",
+   "url": "https://acyclic.dev"
+  },
+  "links": {
+   "official_site": "https://acyclic.dev",
+   "documentation": "https://acyclic.dev/swarmbench",
+   "repository": "https://github.com/acyclic-labs/sdk",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "acyclic-labs/sdk"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:agnost",
+   "tech:autosana",
+   "tech:cekura",
+   "tech:confident-ai",
+   "tech:coval"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://acyclic.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://acyclic.dev/swarmbench"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/acyclic"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/acyclic-labs/sdk/main/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://acyclic.dev"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://acyclic.dev/swarmbench"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/acyclic-labs/sdk/main/LICENSE"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://acyclic.dev/guides/models"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/acyclic-labs/sdk"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://acyclic.dev/guides/models"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SwarmBench repository/license for benchmark code was not pinned here; Apache 2.0 is verified for the linked SDK repo.",
+   "Partner/product pricing was not published on fetched pages."
+  ]
+ },
+ {
+  "id": "tech:agent-relay",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/agent-relay.md",
+  "kind": "cloud_service",
+  "name": "Agent Relay",
+  "maintainer": {
+   "name": "Agent Relay",
+   "type": "company",
+   "url": "https://agentrelay.com"
+  },
+  "links": {
+   "official_site": "https://agentrelay.com",
+   "documentation": "https://agentrelay.com/docs",
+   "repository": "https://github.com/agentworkforce/relay",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "agentworkforce/relay"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "18.22.0",
+   "tracked_majors": [
+    {
+     "major": "18",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous",
+   "tech:codag"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://agentrelay.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://agentrelay.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/agent-relay"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/agentworkforce/relay/main/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://agentrelay.com"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://agentrelay.com/docs"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/agentworkforce/relay/main/LICENSE"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/agentworkforce/relay"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/agentworkforce/relay/releases/tag/v18.22.0"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://agentrelay.com/docs/getting-started"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted service license terms beyond the open-source core were not pinned here.",
+   "Paid desktop upgrade prices were not published on fetched pages."
+  ]
+ },
+ {
+  "id": "tech:agentweb",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-browsers/agentweb.md",
+  "kind": "cloud_service",
+  "name": "AgentWeb",
+  "maintainer": {
+   "name": "AgentWeb (Agent Web Labs, Inc.)",
+   "type": "company",
+   "url": "https://www.agentweb.us"
+  },
+  "links": {
+   "official_site": "https://www.agentweb.us",
+   "documentation": "https://docs.agentweb.us/quickstart",
+   "repository": "https://github.com/AgentWeb-Labs/agentweb-mcp",
+   "changelog": null,
+   "pricing": "https://agentweb.us/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:antinuous",
+   "tech:codag"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.agentweb.us"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://agentweb.us/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/agentweb"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.agentweb.us"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.agentweb.us/quickstart"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://agentweb.us/pricing"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://agentweb.us/pricing"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://www.agentweb.us/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Dollar price per credit/action is custom and unpublished on fetched pages.",
+   "Proprietary service license terms were not pinned here."
+  ]
+ }
+]

@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-12-16",
+  "source": "npm/PyPI/crates.io registry repository fields (generated catalog selection)",
+  "generated_by": "scripts/draft-repo-links-registries.ts",
+  "summary": {
+    "observed_at": "2026-12-16",
+    "limit": 500,
+    "selected": 25,
+    "succeeded": 0,
+    "failed": 1,
+    "drafted": 0,
+    "skipped_no_repository": 24,
+    "skipped_dupes": 0,
+    "by_ecosystem": {
+      "npm": 0,
+      "pypi": 0,
+      "crates": 0
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-16",
+      "limit": 500,
+      "selected": 25,
+      "succeeded": 0,
+      "failed": 1,
+      "drafted": 0,
+      "skipped_no_repository": 24,
+      "skipped_dupes": 0,
+      "by_ecosystem": {
+        "npm": 0,
+        "pypi": 0,
+        "crates": 0
+      }
+    }
+  ],
+  "drafts": [],
+  "errors": [
+    {
+      "record_id": "tech:typescript-compiler",
+      "source_url": "https://registry.npmjs.org/typescript",
+      "reason": "This operation was aborted"
+    }
+  ]
+}

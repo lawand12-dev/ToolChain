@@ -1,0 +1,1717 @@
+[
+ {
+  "id": "tech:huggingface",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/huggingface.md",
+  "kind": "cloud_service",
+  "name": "Hugging Face Inference",
+  "maintainer": {
+   "name": "Hugging Face",
+   "type": "company",
+   "url": "https://huggingface.co"
+  },
+  "links": {
+   "official_site": "https://huggingface.co/inference-providers",
+   "documentation": "https://huggingface.co/docs/inference-providers/index",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:transformers",
+   "tech:replicate",
+   "tech:pytorch",
+   "tech:workers-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://huggingface.co/docs/inference-providers/index"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://huggingface.co/inference-providers"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://huggingface.co/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://huggingface.co/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Routed provider, model availability, rate limits, and pricing change over time; verify the current model and provider at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:hyperprobe",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/hyperprobe.md",
+  "kind": "cloud_service",
+  "name": "HyperProbe",
+  "maintainer": {
+   "name": "HyperProbe",
+   "type": "company",
+   "url": "https://www.hyperprobe.co"
+  },
+  "links": {
+   "official_site": "https://www.hyperprobe.co",
+   "documentation": "https://docs.hyperprobe.co/quickstart",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://hyperprobe.co/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hyperprobe.co/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://hyperprobe.co/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/hyperprobe"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SDK wire protocol and capture-store retention mechanics were not pinned here; check official docs before installing in production services.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:ibm-cloud",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/ibm-cloud.md",
+  "kind": "cloud_service",
+  "name": "IBM Cloud",
+  "maintainer": {
+   "name": "IBM",
+   "type": "company",
+   "url": "https://www.ibm.com/cloud"
+  },
+  "links": {
+   "official_site": "https://www.ibm.com/cloud",
+   "documentation": "https://cloud.ibm.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:aws",
+   "tech:kubernetes"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.ibm.com/cloud"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.ibm.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.ibm.com/cloud"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.ibm.com/products/cloud/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current service catalogue, region availability, quotas, and prices change over time; check official IBM Cloud docs/pricing and service-specific limits before committing."
+  ]
+ },
+ {
+  "id": "tech:ida-pro",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/ida-pro.md",
+  "kind": "developer_tool",
+  "name": "IDA Pro",
+  "maintainer": {
+   "name": "Hex-Rays",
+   "type": "company",
+   "url": "https://hex-rays.com/ida-pro"
+  },
+  "links": {
+   "official_site": "https://hex-rays.com/ida-pro",
+   "documentation": "https://docs.hex-rays.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 10,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "9.5",
+   "tracked_majors": [
+    {
+     "major": "9",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gdb",
+   "tech:ghidra",
+   "tech:radare2"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hex-rays.com/ida-pro"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.hex-rays.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://hex-rays.com/terms"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://hex-rays.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No SPDX identifier applies to this proprietary product; no public repository is linked here."
+  ]
+ },
+ {
+  "id": "tech:incident-io",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/incident-management/incident-io.md",
+  "kind": "cloud_service",
+  "name": "incident.io",
+  "maintainer": {
+   "name": "incident.io",
+   "type": "company",
+   "url": "https://incident.io"
+  },
+  "links": {
+   "official_site": "https://incident.io",
+   "documentation": "https://docs.incident.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://incident.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:pagerduty",
+   "tech:datadog",
+   "tech:grafana"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://incident.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://incident.io/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.incident.io/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://incident.io/legal/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Enterprise custom pricing and exact Slack-vs-Teams feature parity were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:instana",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/instana.md",
+  "kind": "cloud_service",
+  "name": "Instana",
+  "maintainer": {
+   "name": "IBM Instana",
+   "type": "company",
+   "url": "https://www.instana.com"
+  },
+  "links": {
+   "official_site": "https://www.instana.com",
+   "documentation": "https://docs.instana.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:datadog",
+   "tech:opentelemetry",
+   "tech:kubernetes"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.instana.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.instana.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.ibm.com/products/instana/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current Instana pricing units, retention limits, and supported sensor/component matrix are not pinned here; check official Instana docs/pricing before fleet-wide rollout."
+  ]
+ },
+ {
+  "id": "tech:interfaze",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/interfaze.md",
+  "kind": "cloud_service",
+  "name": "Interfaze",
+  "maintainer": {
+   "name": "Interfaze",
+   "type": "company",
+   "url": "https://interfaze.ai"
+  },
+  "links": {
+   "official_site": "https://interfaze.ai",
+   "documentation": "https://interfaze.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://interfaze.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:posthog",
+   "tech:supabase",
+   "tech:unsloth",
+   "tech:archil",
+   "tech:assistant-ui"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://interfaze.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://interfaze.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/interfaze"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting."
+  ]
+ },
+ {
+  "id": "tech:isoquant",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/inference-engines/isoquant.md",
+  "kind": "cloud_service",
+  "name": "Isoquant",
+  "maintainer": {
+   "name": "Isoquant",
+   "type": "company",
+   "url": "https://isoquant.ai"
+  },
+  "links": {
+   "official_site": "https://isoquant.ai",
+   "documentation": "https://isoquant.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://isoquant.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://isoquant.ai/docs"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/isoquant"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://isoquant.ai/terms"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://isoquant.ai/companies"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Per-token or dedicated-endpoint dollar prices were not published on fetched pages.",
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:jules",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/jules.md",
+  "kind": "cloud_service",
+  "name": "Jules (Google)",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://jules.google.com"
+  },
+  "links": {
+   "official_site": "https://jules.google.com",
+   "documentation": "https://jules.google/docs/",
+   "repository": null,
+   "changelog": "https://jules.google/docs/changelog/",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:devin",
+   "tech:windsurf",
+   "tech:cody"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://jules.google/docs/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://jules.google/docs/usage-limits/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://jules.google/docs/changelog/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Google AI Pro/Ultra subscription prices were not fetched (one.google.com/ai returned a sign-in wall); tier prices left null.",
+   "Whether the Dec 31, 2026 wind-down proceeds as announced was not re-confirmed beyond the official changelog entry."
+  ]
+ },
+ {
+  "id": "tech:kamatera",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/kamatera.md",
+  "kind": "cloud_service",
+  "name": "Kamatera",
+  "maintainer": {
+   "name": "Kamatera",
+   "type": "company",
+   "url": "https://www.kamatera.com"
+  },
+  "links": {
+   "official_site": "https://www.kamatera.com",
+   "documentation": "https://docs.kamatera.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.kamatera.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:hetzner",
+   "tech:linode"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.kamatera.com/pricing/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.kamatera.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.kamatera.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact server types, region availability, and current prices change over time; check official Kamatera pricing and docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:keil",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/keil.md",
+  "kind": "developer_tool",
+  "name": "Keil MDK",
+  "maintainer": {
+   "name": "Arm (Keil)",
+   "type": "company",
+   "url": "https://www.keil.arm.com/"
+  },
+  "links": {
+   "official_site": "https://www.keil.arm.com/",
+   "documentation": "https://www.keil.com/support/man/docs/uv4/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "6",
+   "tracked_majors": [
+    {
+     "major": "6",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gcc",
+   "tech:freertos",
+   "tech:zephyr"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.keil.arm.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.keil.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.keil.arm.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.keil.arm.com/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://store.arm.com/mdk-6/essentials/?billingInterval=monthly"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: Keil MDK is proprietary Arm software distributed under Community/Essential/Professional edition licences.",
+   "The exact latest MDK major/minor you licence was not recorded; check keil.arm.com before pinning a release."
+  ]
+ },
+ {
+  "id": "tech:kernel",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-browsers/kernel.md",
+  "kind": "cloud_service",
+  "name": "KERNEL",
+  "maintainer": {
+   "name": "Kernel",
+   "type": "company",
+   "url": "https://www.kernel.sh"
+  },
+  "links": {
+   "official_site": "https://www.kernel.sh",
+   "documentation": "https://www.kernel.sh/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.kernel.sh/pricing",
+   "security_advisories": "https://www.kernel.sh/security",
+   "advisories": "https://www.kernel.sh/security"
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:browserbase",
+   "tech:playwright",
+   "tech:puppeteer"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.kernel.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.kernel.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/kernel"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.kernel.sh/docs/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Regions beyond the Start-up plan regional browsers, full SDK package names for Python/Go, and the hosted service license were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:kinde",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/kinde.md",
+  "kind": "cloud_service",
+  "name": "Kinde",
+  "maintainer": {
+   "name": "Kinde",
+   "type": "company",
+   "url": "https://kinde.com"
+  },
+  "links": {
+   "official_site": "https://kinde.com",
+   "documentation": "https://kinde.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://kinde.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:clerk",
+   "tech:auth0",
+   "tech:firebase"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://kinde.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://kinde.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://kinde.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://kinde.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Kinde pricing, MAU limits, and plan-gated features were not verified in this revision; check kinde.com/pricing."
+  ]
+ },
+ {
+  "id": "tech:kinesis",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/stream-processing/kinesis.md",
+  "kind": "cloud_service",
+  "name": "Amazon Kinesis",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/kinesis/",
+   "documentation": "https://docs.aws.amazon.com/kinesis/latest/dev/introduction.html",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:kafka",
+   "tech:flink",
+   "tech:confluent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/kinesis/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/kinesis/latest/dev/introduction.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/kinesis/data-streams/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Kinesis regional availability, pricing tiers, and shard quotas were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:lambda-labs",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/lambda-labs.md",
+  "kind": "cloud_service",
+  "name": "Lambda Labs",
+  "maintainer": {
+   "name": "Lambda Labs",
+   "type": "company",
+   "url": "https://lambda.ai"
+  },
+  "links": {
+   "official_site": "https://lambda.ai",
+   "documentation": "https://docs.lambda.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://lambda.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:baseten",
+   "tech:replicate",
+   "tech:coreweave"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.lambda.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://lambda.ai/cloud"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://lambda.ai/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://lambda.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "GPU types, regions, quotas, and per-hour rates vary by instance class and change over time; verify at adoption.",
+   "Latest stable version is not asserted here; hosted cloud is unversioned, pin instance type and image at adoption time."
+  ]
+ },
+ {
+  "id": "tech:latitude",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/latitude.md",
+  "kind": "cloud_service",
+  "name": "Latitude.sh",
+  "maintainer": {
+   "name": "Latitude.sh",
+   "type": "company",
+   "url": "https://www.latitude.sh"
+  },
+  "links": {
+   "official_site": "https://www.latitude.sh",
+   "documentation": "https://docs.latitude.sh/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.latitude.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:equinix-metal",
+   "tech:hetzner"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.latitude.sh/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.latitude.sh/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.latitude.sh/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact server/GPU plans, location availability, and current prices change over time; check official Latitude.sh pricing and docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:lightsprint",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/lightsprint.md",
+  "kind": "cloud_service",
+  "name": "LightSprint",
+  "maintainer": {
+   "name": "LightSprint",
+   "type": "company",
+   "url": "https://lightsprint.ai"
+  },
+  "links": {
+   "official_site": "https://lightsprint.ai",
+   "documentation": "https://app.lightsprint.ai/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://lightsprint.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:paradev",
+   "tech:devin",
+   "tech:replit"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://lightsprint.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://lightsprint.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/lightsprint"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://lightsprint.ai/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public REST API/SDK surface and exact auth methods were not pinned here; check official docs before integrating.",
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  ]
+ },
+ {
+  "id": "tech:linode",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/linode.md",
+  "kind": "cloud_service",
+  "name": "Linode (Akamai Cloud)",
+  "maintainer": {
+   "name": "Akamai Technologies",
+   "type": "company",
+   "url": "https://www.akamai.com"
+  },
+  "links": {
+   "official_site": "https://www.linode.com/",
+   "documentation": "https://www.linode.com/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.linode.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:docker",
+   "tech:kubernetes",
+   "tech:digitalocean",
+   "tech:exoscale",
+   "tech:kamatera"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.linode.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.linode.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.linode.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, VM plans, and location list change over time; check official Linode pricing and docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:lm-studio",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/inference-engines/lm-studio.md",
+  "kind": "developer_tool",
+  "name": "LM Studio",
+  "maintainer": {
+   "name": "LM Studio",
+   "type": "company",
+   "url": "https://lmstudio.ai"
+  },
+  "links": {
+   "official_site": "https://lmstudio.ai",
+   "documentation": "https://lmstudio.ai/docs",
+   "repository": null,
+   "changelog": "https://lmstudio.ai/changelog",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:ollama",
+   "tech:llama-cpp",
+   "tech:huggingface",
+   "tech:jan",
+   "tech:koboldcpp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://lmstudio.ai/download"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://lmstudio.ai/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://lmstudio.ai"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Pricing/licence terms for commercial or team use were not verified from the official site in this entry.",
+   "No exact latest-stable version is asserted; the desktop app auto-updates outside package managers."
+  ]
+ },
+ {
+  "id": "tech:lovable",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/lovable.md",
+  "kind": "cloud_service",
+  "name": "Lovable",
+  "maintainer": {
+   "name": "Lovable",
+   "type": "company",
+   "url": "https://lovable.dev"
+  },
+  "links": {
+   "official_site": "https://lovable.dev",
+   "documentation": "https://docs.lovable.dev/introduction/subscription-plans.md",
+   "repository": null,
+   "changelog": "https://docs.lovable.dev/changelog",
+   "pricing": "https://lovable.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:v0",
+   "tech:cursor",
+   "tech:windsurf"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://lovable.dev/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.lovable.dev/introduction/subscription-plans.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.lovable.dev/introduction/credits-and-usage.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact tier prices beyond the documented monthly-billing tables (annual billing, top-up unit prices, seat rules) were not fully pinned here; see official pricing/docs.",
+   "Sign-in/auth methods were not pinned from fetched pages."
+  ]
+ },
+ {
+  "id": "tech:magic",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/magic.md",
+  "kind": "cloud_service",
+  "name": "Magic",
+  "maintainer": {
+   "name": "Magic",
+   "type": "company",
+   "url": "https://magic.link"
+  },
+  "links": {
+   "official_site": "https://magic.link",
+   "documentation": "https://docs.magic.link",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:stytch",
+   "tech:clerk",
+   "tech:auth0"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://magic.link"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.magic.link"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://magic.link"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://magic.link/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Magic pricing, MAU limits, and wallet/passkey feature availability by plan were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:manufact",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/mcp-servers/manufact.md",
+  "kind": "cloud_service",
+  "name": "Manufact",
+  "maintainer": {
+   "name": "Manufact",
+   "type": "company",
+   "url": "https://manufact.com"
+  },
+  "links": {
+   "official_site": "https://manufact.com",
+   "documentation": "https://docs.mcp-use.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://manufact.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:fastmcp",
+   "tech:mcp",
+   "tech:cursor"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://manufact.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://manufact.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/manufact"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://manufact.com/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted platform license, full region list, and graduated usage rates by volume/date were not pinned here; check manufact.com/pricing.md before budgeting."
+  ]
+ },
+ {
+  "id": "tech:matlab",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/languages/matlab.md",
+  "kind": "language",
+  "name": "MATLAB",
+  "maintainer": {
+   "name": "MathWorks",
+   "type": "company",
+   "url": "https://www.mathworks.com/"
+  },
+  "links": {
+   "official_site": "https://www.mathworks.com/products/matlab.html",
+   "documentation": "https://www.mathworks.com/help/matlab/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.mathworks.com/pricing-licensing.html",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:julia",
+   "tech:python",
+   "tech:octave",
+   "tech:j"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.mathworks.com/pricing-licensing.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.mathworks.com/help/matlab/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.mathworks.com/products/matlab.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.mathworks.com/pricing-licensing.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: MATLAB is proprietary MathWorks software, and exact licence terms/prices by seat type were not recorded.",
+   "The exact latest MATLAB release (R20xx) and toolbox set you need were not recorded; check MathWorks before pinning."
+  ]
+ },
+ {
+  "id": "tech:memory-store",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/memory-store.md",
+  "kind": "cloud_service",
+  "name": "Memory Store",
+  "maintainer": {
+   "name": "Memory Store",
+   "type": "company",
+   "url": "https://mem.store"
+  },
+  "links": {
+   "official_site": "https://mem.store",
+   "documentation": "https://mem.store/guide",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mem0",
+   "tech:supermemory",
+   "tech:letta"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://mem.store"
+   ],
+   [
+    "ev-002",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/memory-store"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://mem.store"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://mem.store/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Data retention, export/deletion behaviour, and auth details beyond MCP client sign-in were not pinned here."
+  ]
+ }
+]

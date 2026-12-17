@@ -1,0 +1,1760 @@
+[
+ {
+  "id": "tech:akamai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/akamai.md",
+  "kind": "cloud_service",
+  "name": "Akamai Cloud",
+  "maintainer": {
+   "name": "Akamai Technologies",
+   "type": "company",
+   "url": "https://www.akamai.com"
+  },
+  "links": {
+   "official_site": "https://www.akamai.com/",
+   "documentation": "https://techdocs.akamai.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:linode",
+   "tech:digitalocean",
+   "tech:vercel"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.akamai.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://techdocs.akamai.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://techdocs.akamai.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.akamai.com/cloud/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current Akamai Cloud plans, edge-product pricing, and billing boundaries between Linode and Akamai contracts are not pinned here; check official Akamai/Linode pricing before budgeting."
+  ]
+ },
+ {
+  "id": "tech:algolia",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/search-engines/algolia.md",
+  "kind": "database_engine",
+  "name": "Algolia",
+  "maintainer": {
+   "name": "Algolia",
+   "type": "company",
+   "url": "https://www.algolia.com"
+  },
+  "links": {
+   "official_site": "https://www.algolia.com",
+   "documentation": "https://www.algolia.com/doc/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:meilisearch",
+   "tech:typesense",
+   "tech:elasticsearch",
+   "tech:lunr",
+   "tech:pagefind"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.algolia.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.algolia.com/doc/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.algolia.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.algolia.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Algolia pricing tiers, usage limits, and regional options were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:alibaba",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/alibaba.md",
+  "kind": "cloud_service",
+  "name": "Alibaba Cloud",
+  "maintainer": {
+   "name": "Alibaba Cloud",
+   "type": "company",
+   "url": "https://www.alibabacloud.com"
+  },
+  "links": {
+   "official_site": "https://www.alibabacloud.com/",
+   "documentation": "https://www.alibabacloud.com/help/en",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:kubernetes",
+   "tech:aws",
+   "tech:tencent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/help/en"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.alibabacloud.com/en/pricing?_p_lc=1"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, region list, and product availability change over time; check official Alibaba Cloud docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:alloydb",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/alloydb.md",
+  "kind": "database_engine",
+  "name": "Google AlloyDB",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/alloydb",
+   "documentation": "https://cloud.google.com/alloydb/docs",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:aurora",
+   "tech:cloud-sql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/alloydb"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/alloydb/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/alloydb"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/alloydb/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "AlloyDB pricing, instance limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:amazon-bedrock",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/amazon-bedrock.md",
+  "kind": "cloud_service",
+  "name": "Amazon Bedrock",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/bedrock/",
+   "documentation": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/bedrock/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:anthropic-api",
+   "tech:langchain",
+   "tech:azure-openai",
+   "tech:watsonx"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/bedrock/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/bedrock/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/bedrock/pricing/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Which foundation models are available varies by AWS Region and account enablement; verify per Region at adoption.",
+   "Guardrails, provisioned-throughput pricing, and per-model rates were not pinned in this entry."
+  ]
+ },
+ {
+  "id": "tech:amazon-ec2",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-ec2.md",
+  "kind": "cloud_service",
+  "name": "Amazon EC2",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com/ec2/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/ec2/",
+   "documentation": "https://docs.aws.amazon.com/ec2/latest/userguide/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/ec2/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:docker",
+   "tech:aws"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/ec2/latest/userguide/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://aws.amazon.com/ec2/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/ec2/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-release-notes.rss"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable release is not pinned for this rolling AWS service (null); instance generations and AMIs change without a service version.",
+   "Exact per-instance hourly prices by type, Region and billing option were not pinned; confirm them on the live pricing page."
+  ]
+ },
+ {
+  "id": "tech:amazon-eks",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/containers-orchestration/amazon-eks.md",
+  "kind": "cloud_service",
+  "name": "Amazon EKS",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com/eks/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/eks/",
+   "documentation": "https://docs.aws.amazon.com/eks/latest/userguide/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/eks/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "1.37",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:kubernetes",
+   "tech:docker",
+   "tech:amazon-ec2"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/eks/latest/userguide/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://aws.amazon.com/eks/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/eks/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable release is not pinned for this rolling AWS service (null); supported Kubernetes minor versions rotate on AWS's schedule.",
+   "Exact control-plane, node and load-balancer prices by Region were not pinned; confirm them on the live pricing page before budgeting."
+  ]
+ },
+ {
+  "id": "tech:amazon-s3",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-s3.md",
+  "kind": "cloud_service",
+  "name": "Amazon S3",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com/s3/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/s3/",
+   "documentation": "https://docs.aws.amazon.com/s3/index.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/s3/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:cloudflare-r2",
+   "tech:aws",
+   "tech:aws-lambda",
+   "tech:gcs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/s3/index.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://aws.amazon.com/s3/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/s3/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable release is not pinned for this rolling AWS service (null); SDK and API versions are pinned in client code instead.",
+   "Exact storage, request and egress prices by class and region were not pinned; confirm them on the live pricing page before budgeting."
+  ]
+ },
+ {
+  "id": "tech:amp",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ai-coding-agents/amp.md",
+  "kind": "developer_tool",
+  "name": "Amp",
+  "maintainer": {
+   "name": "Amp",
+   "type": "company",
+   "url": "https://ampcode.com"
+  },
+  "links": {
+   "official_site": "https://ampcode.com",
+   "documentation": "https://ampcode.com/docs",
+   "repository": null,
+   "changelog": "https://ampcode.com/chronicle",
+   "pricing": "https://ampcode.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:devin",
+   "tech:cursor",
+   "tech:cody",
+   "tech:windsurf"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://ampcode.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://ampcode.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://ampcode.com/about"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.gradually.ai/en/changelogs/ampcode/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Gigawatt tier monthly price was not stated in fetched pricing text (FAQ states Gigawatt includes $200/month credits); no Gigawatt price is recorded here.",
+   "Historical Sourcegraph ownership/rebrand details were not confirmed on fetched official pages; About presents Amp as an independent lab, recorded here without a Sourcegraph-ownership claim."
+  ]
+ },
+ {
+  "id": "tech:amplitude",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/amplitude.md",
+  "kind": "cloud_service",
+  "name": "Amplitude",
+  "maintainer": {
+   "name": "Amplitude, Inc.",
+   "type": "company",
+   "url": "https://amplitude.com"
+  },
+  "links": {
+   "official_site": "https://amplitude.com",
+   "documentation": "https://amplitude.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://amplitude.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:mixpanel",
+   "tech:heap",
+   "tech:snowflake",
+   "tech:amplitude-analytics-node"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://amplitude.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://amplitude.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://amplitude.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing by events/users, retention, and plan-gated features are not pinned here; check official Amplitude pricing/docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:android-studio",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/android-studio.md",
+  "kind": "developer_tool",
+  "name": "Android Studio",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://developer.android.com"
+  },
+  "links": {
+   "official_site": "https://developer.android.com/studio",
+   "documentation": "https://developer.android.com/studio/intro",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2026.2.3",
+   "tracked_majors": [
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:vscode",
+   "tech:kotlin",
+   "tech:gradle"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.android.com/studio"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.android.com/studio/intro"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developer.android.com/studio#downloads"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://developer.android.com/studio"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://developer.android.com/studio/releases"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://developer.android.com/studio/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Component licences inside the bundled SDK vary by component and were not collapsed into one SPDX identifier."
+  ]
+ },
+ {
+  "id": "tech:anyscale",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/mlops-deployment/anyscale.md",
+  "kind": "cloud_service",
+  "name": "Anyscale",
+  "maintainer": {
+   "name": "Anyscale",
+   "type": "company",
+   "url": "https://www.anyscale.com"
+  },
+  "links": {
+   "official_site": "https://www.anyscale.com",
+   "documentation": "https://docs.anyscale.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ray",
+   "tech:kubeflow",
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.anyscale.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.anyscale.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.anyscale.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.anyscale.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Compute catalogues, regions, pricing, and Ray versions change over time; verify cloud/VPC options at adoption.",
+   "Latest stable version is not asserted here; hosted platform is unversioned, pin Ray/CLI/compute config at adoption time."
+  ]
+ },
+ {
+  "id": "tech:archil",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/archil.md",
+  "kind": "cloud_service",
+  "name": "Archil",
+  "maintainer": {
+   "name": "Archil",
+   "type": "company",
+   "url": "https://archil.com"
+  },
+  "links": {
+   "official_site": "https://archil.com",
+   "documentation": "https://docs.archil.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://archil.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cloudflare-r2",
+   "tech:aws",
+   "tech:docker"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://archil.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://archil.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/archil"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://archil.com/legal/terms"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:arize",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/arize.md",
+  "kind": "cloud_service",
+  "name": "Arize Platform",
+  "maintainer": {
+   "name": "Arize AI",
+   "type": "company",
+   "url": "https://arize.com"
+  },
+  "links": {
+   "official_site": "https://arize.com",
+   "documentation": "https://arize.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://arize.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:arize-phoenix",
+   "tech:langfuse",
+   "tech:opentelemetry"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://arize.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arize.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://arize.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Distinct from tech:arize-phoenix: Phoenix is Arize's open-source self-hosted platform (Elastic-2.0); this record is the managed Arize AX commercial platform, not the Phoenix OSS server.",
+   "Pricing tiers, ingestion limits, retention, regions, and compliance terms change over time; verify them on the official pricing/docs pages at adoption.",
+   "Latest stable version is not asserted here; hosted SaaS is unversioned, pin SDK/API and instrumentation versions at adoption time."
+  ]
+ },
+ {
+  "id": "tech:aurora",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/aurora.md",
+  "kind": "database_engine",
+  "name": "Amazon Aurora",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/aurora/",
+   "documentation": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:mysql",
+   "tech:rds",
+   "tech:alloydb",
+   "tech:cloud-sql",
+   "tech:polardb",
+   "tech:rds"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/aurora/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/aurora/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/rds/aurora/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Aurora pricing tiers, instance limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:aws",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws.md",
+  "kind": "cloud_service",
+  "name": "Amazon Web Services",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com",
+   "documentation": "https://docs.aws.amazon.com/cli/latest/userguide/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 9,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:gcp",
+   "tech:kubernetes",
+   "tech:archil",
+   "tech:alibaba",
+   "tech:azure",
+   "tech:ibm-cloud",
+   "tech:ovh",
+   "tech:tencent"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/cli/latest/userguide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/lambda/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, commitments, and regional availability differ per service and change over time; check official AWS pricing before budgeting."
+  ]
+ },
+ {
+  "id": "tech:aws-kms",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/secrets-config/aws-kms.md",
+  "kind": "cloud_service",
+  "name": "AWS KMS",
+  "maintainer": {
+   "name": "AWS",
+   "type": "company",
+   "url": "https://aws.amazon.com/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/kms/",
+   "documentation": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/kms/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:aws",
+   "tech:secrets-manager",
+   "tech:amazon-s3",
+   "tech:azure-keyvault"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/kms/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/kms/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current key pricing/request tiers, FIPS/module and region availability, import/export (external key store) options, and quota limits are not pinned here; check official AWS KMS docs/pricing."
+  ]
+ },
+ {
+  "id": "tech:aws-lambda",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-lambda.md",
+  "kind": "cloud_service",
+  "name": "AWS Lambda",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com/lambda/"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/lambda/",
+   "documentation": "https://docs.aws.amazon.com/lambda/latest/dg/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/lambda/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:cloudflare-workers",
+   "tech:aws",
+   "tech:sqs",
+   "tech:azure-functions",
+   "tech:netlify-functions"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/lambda/latest/dg/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://aws.amazon.com/lambda/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/lambda/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Latest stable release is not pinned for this rolling AWS service (null); runtimes are pinned per function instead.",
+   "Exact per-request and per-GB-second prices by Region and architecture were not pinned; confirm them on the live pricing page."
+  ]
+ },
+ {
+  "id": "tech:azure-ai-search",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/vector-databases/azure-ai-search.md",
+  "kind": "cloud_service",
+  "name": "Azure AI Search",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://azure.microsoft.com"
+  },
+  "links": {
+   "official_site": "https://azure.microsoft.com/en-us/products/ai-search",
+   "documentation": "https://learn.microsoft.com/en-us/azure/search/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 7,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:elasticsearch",
+   "tech:opensearch",
+   "tech:vertex-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/ai-search"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/azure/search/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/search/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/search/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Azure AI Search SKU pricing, vector limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:azure-cache",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/caching-kv/azure-cache.md",
+  "kind": "cloud_service",
+  "name": "Azure Cache for Redis",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://azure.microsoft.com"
+  },
+  "links": {
+   "official_site": "https://azure.microsoft.com/en-us/products/cache/",
+   "documentation": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:redis",
+   "tech:memcached",
+   "tech:valkey"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/cache/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/cache/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/cache/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Azure Cache tier pricing, Redis version offerings, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:azure-keyvault",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/secrets-config/azure-keyvault.md",
+  "kind": "cloud_service",
+  "name": "Azure Key Vault",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://azure.microsoft.com/"
+  },
+  "links": {
+   "official_site": "https://azure.microsoft.com/en-us/products/key-vault",
+   "documentation": "https://learn.microsoft.com/en-us/azure/key-vault/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:azure",
+   "tech:hashicorp-vault",
+   "tech:aws-kms",
+   "tech:gcp-secret-manager"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/azure/key-vault/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/key-vault"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/key-vault"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/key-vault/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current vault tiers (standard/premium HSM), operation pricing, region availability, and feature limits are not pinned here; check official Microsoft Learn/pricing docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:azure-openai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/azure-openai.md",
+  "kind": "cloud_service",
+  "name": "Azure OpenAI",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://azure.microsoft.com"
+  },
+  "links": {
+   "official_site": "https://azure.microsoft.com/en-us/products/ai-services/openai-service",
+   "documentation": "https://learn.microsoft.com/en-us/azure/ai-services/openai/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:amazon-bedrock",
+   "tech:vertex-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/azure/ai-services/openai/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/products/ai-services/openai-service/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/azure-openai/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://azure.microsoft.com/en-us/pricing/details/azure-openai/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Available models, deployment quotas, and per-token rates vary by Azure region and subscription; verify at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:bamboo",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/ci-cd/bamboo.md",
+  "kind": "developer_tool",
+  "name": "Bamboo",
+  "maintainer": {
+   "name": "Atlassian",
+   "type": "company",
+   "url": "https://www.atlassian.com"
+  },
+  "links": {
+   "official_site": "https://www.atlassian.com/software/bamboo",
+   "documentation": "https://confluence.atlassian.com/bamboo/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "13.0",
+   "tracked_majors": [
+    {
+     "major": "13",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:jenkins",
+   "tech:github-actions",
+   "tech:circleci"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/bamboo"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://confluence.atlassian.com/bamboo/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://confluence.atlassian.com/bamboo/bamboo-release-notes-289276813.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/bamboo"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/bamboo/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Current Bamboo release numbers, Server versus Data Center lifecycle dates, and licence prices are not pinned here; check Atlassian lifecycle pages."
+  ]
+ },
+ {
+  "id": "tech:bandwidth",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/bandwidth.md",
+  "kind": "cloud_service",
+  "name": "Bandwidth",
+  "maintainer": {
+   "name": "Bandwidth",
+   "type": "company",
+   "url": "https://www.bandwidth.com"
+  },
+  "links": {
+   "official_site": "https://www.bandwidth.com",
+   "documentation": "https://dev.bandwidth.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:twilio",
+   "tech:vonage",
+   "tech:plivo"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.bandwidth.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://dev.bandwidth.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.bandwidth.com/legal/terms-of-use-bandwidthcom-web-sites/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.bandwidth.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Bandwidth pricing, number coverage, and compliance certifications were not verified here."
+  ]
+ }
+]

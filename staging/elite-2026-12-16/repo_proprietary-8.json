@@ -1,0 +1,1742 @@
+[
+ {
+  "id": "tech:perforce",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/git-code-review/perforce.md",
+  "kind": "developer_tool",
+  "name": "Perforce Helix Core",
+  "maintainer": {
+   "name": "Perforce Software",
+   "type": "company",
+   "url": "https://www.perforce.com"
+  },
+  "links": {
+   "official_site": "https://www.perforce.com/products/helix-core",
+   "documentation": "https://help.perforce.com/helix-core/",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2026.2",
+   "tracked_majors": [
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:git",
+   "tech:sapling",
+   "tech:mercurial",
+   "tech:svn"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.perforce.com/products/helix-core"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://help.perforce.com/helix-core/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.perforce.com/products/p4"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/CmdRef/about.whatsnew.html"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.perforce.com/products/helix-core"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.perforce.com/products/p4/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11.",
+   "Current server pricing and free-tier boundaries were not verified as a pinned record on 2026-12-11; check perforce.com before budgeting."
+  ]
+ },
+ {
+  "id": "tech:perplexity",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/perplexity.md",
+  "kind": "cloud_service",
+  "name": "Perplexity API",
+  "maintainer": {
+   "name": "Perplexity AI",
+   "type": "company",
+   "url": "https://www.perplexity.ai"
+  },
+  "links": {
+   "official_site": "https://www.perplexity.ai",
+   "documentation": "https://docs.perplexity.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:together-ai",
+   "tech:groq"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.perplexity.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.perplexity.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.perplexity.ai/docs/getting-started/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.perplexity.ai/docs/getting-started/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact Sonar model slugs, per-token prices, and retention terms change and were not pinned here.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:pinecone",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/vector-databases/pinecone.md",
+  "kind": "database_engine",
+  "name": "Pinecone",
+  "maintainer": {
+   "name": "Pinecone Systems",
+   "type": "company",
+   "url": "https://www.pinecone.io"
+  },
+  "links": {
+   "official_site": "https://www.pinecone.io",
+   "documentation": "https://docs.pinecone.io",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:qdrant",
+   "tech:pgvector",
+   "tech:weaviate",
+   "tech:s3-vectors",
+   "tech:turbopuffer",
+   "tech:zilliz"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.pinecone.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.pinecone.io"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.pinecone.io"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.pinecone.io/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Pinecone pricing tiers, region availability, and index limits were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:planetscale",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/planetscale.md",
+  "kind": "cloud_service",
+  "name": "PlanetScale",
+  "maintainer": {
+   "name": "PlanetScale, Inc.",
+   "type": "company",
+   "url": "https://planetscale.com"
+  },
+  "links": {
+   "official_site": "https://planetscale.com/",
+   "documentation": "https://planetscale.com/docs/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:vitess",
+   "tech:mysql",
+   "tech:neon"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://planetscale.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://planetscale.com/docs/planetscale-plans"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://planetscale.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://planetscale.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "PlanetScale plan pricing, cluster rates, and regional availability were not verified in this record.",
+   "The free Hobby plan was deprecated on 2024-04-08; PlanetScale Managed single-tenant deployment terms were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:privy",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/privy.md",
+  "kind": "cloud_service",
+  "name": "Privy",
+  "maintainer": {
+   "name": "Privy",
+   "type": "company",
+   "url": "https://privy.io"
+  },
+  "links": {
+   "official_site": "https://privy.io",
+   "documentation": "https://docs.privy.io",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:dynamic",
+   "tech:clerk",
+   "tech:auth0"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://privy.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.privy.io"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://privy.io"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.privy.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Privy pricing, MAU limits, and plan-gated wallet features were not verified in this revision; check privy.io pricing."
+  ]
+ },
+ {
+  "id": "tech:pubnub",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/pubnub.md",
+  "kind": "cloud_service",
+  "name": "PubNub",
+  "maintainer": {
+   "name": "PubNub",
+   "type": "company",
+   "url": "https://www.pubnub.com"
+  },
+  "links": {
+   "official_site": "https://www.pubnub.com",
+   "documentation": "https://www.pubnub.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:pusher",
+   "tech:ably",
+   "tech:signalwire"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.pubnub.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.pubnub.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.pubnub.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.pubnub.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "PubNub pricing, message limits, and region coverage were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:pubsub",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/pubsub.md",
+  "kind": "cloud_service",
+  "name": "Google Cloud Pub/Sub",
+  "maintainer": {
+   "name": "Google",
+   "type": "company",
+   "url": "https://cloud.google.com"
+  },
+  "links": {
+   "official_site": "https://cloud.google.com/pubsub",
+   "documentation": "https://cloud.google.com/pubsub/docs",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:kafka",
+   "tech:rabbitmq",
+   "tech:sqs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://cloud.google.com/pubsub"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://cloud.google.com/pubsub/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://cloud.google.com/pubsub"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.google.com/pubsub/pricing?hl=es-419"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Pub/Sub pricing tiers, quotas, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:railway",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/railway.md",
+  "kind": "cloud_service",
+  "name": "Railway",
+  "maintainer": {
+   "name": "Railway",
+   "type": "company",
+   "url": "https://railway.com"
+  },
+  "links": {
+   "official_site": "https://railway.com",
+   "documentation": "https://docs.railway.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://railway.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:docker",
+   "tech:postgresql",
+   "tech:vercel"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://railway.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.railway.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://railway.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://railway.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, usage allowances, and available regions change over time; check official Railway pricing docs before budgeting.",
+   "Latest Railway CLI release number is not pinned in this partially verified entry."
+  ]
+ },
+ {
+  "id": "tech:rds",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/rds.md",
+  "kind": "cloud_service",
+  "name": "Amazon RDS",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/rds/",
+   "documentation": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:aurora",
+   "tech:cloud-sql",
+   "tech:postgresql"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/rds/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/rds/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/rds/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact RDS pricing tiers, instance limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:readme",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/readme.md",
+  "kind": "developer_tool",
+  "name": "ReadMe (docs platform)",
+  "maintainer": {
+   "name": "ReadMe",
+   "type": "company",
+   "url": "https://readme.com/"
+  },
+  "links": {
+   "official_site": "https://readme.com/",
+   "documentation": "https://docs.readme.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:docusaurus",
+   "tech:vitepress",
+   "tech:gitbook",
+   "tech:mintlify"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://readme.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.readme.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://readme.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.readme.com/main/changelog"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here."
+  ]
+ },
+ {
+  "id": "tech:redshift",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/redshift.md",
+  "kind": "cloud_service",
+  "name": "Amazon Redshift",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/redshift/",
+   "documentation": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:clickhouse",
+   "tech:snowflake",
+   "tech:teradata"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/redshift/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/redshift/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/redshift/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Redshift pricing tiers, region availability, and feature limits were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:relevance-ai",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/relevance-ai.md",
+  "kind": "cloud_service",
+  "name": "Relevance AI",
+  "maintainer": {
+   "name": "Relevance AI",
+   "type": "company",
+   "url": "https://relevanceai.com"
+  },
+  "links": {
+   "official_site": "https://relevanceai.com",
+   "documentation": "https://relevanceai.com/docs/get-started/introduction",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:composio",
+   "tech:vapi",
+   "tech:langgraph"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://relevanceai.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://relevanceai.com/docs/get-started/introduction"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://relevanceai.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact pricing, plan limits, regions, and API auth methods were not pinned here.",
+   "Exact latest stable version was not pinned during this verification; the hosted platform is unversioned in the checked docs."
+  ]
+ },
+ {
+  "id": "tech:replicate",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/replicate.md",
+  "kind": "cloud_service",
+  "name": "Replicate",
+  "maintainer": {
+   "name": "Replicate",
+   "type": "company",
+   "url": "https://replicate.com"
+  },
+  "links": {
+   "official_site": "https://replicate.com",
+   "documentation": "https://replicate.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://replicate.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:openrouter",
+   "tech:together-ai",
+   "tech:baseten",
+   "tech:huggingface",
+   "tech:lambda-labs",
+   "tech:workers-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://replicate.com/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://replicate.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://replicate.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model versions, hardware types, and prices change frequently and were not pinned here.",
+   "Each hosted model's licence applies separately from Replicate's platform terms.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:routerplus",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/routerplus.md",
+  "kind": "cloud_service",
+  "name": "RouterPlus",
+  "maintainer": {
+   "name": "RouterPlus",
+   "type": "company",
+   "url": "https://routerplus.com"
+  },
+  "links": {
+   "official_site": "https://routerplus.com",
+   "documentation": "https://app.routerplus.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://app.routerplus.com/docs/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:posthog",
+   "tech:supabase",
+   "tech:unsloth",
+   "tech:archil",
+   "tech:assistant-ui"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://app.routerplus.com/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://app.routerplus.com/docs/pricing"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/routerplus"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model.",
+   "Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:rpgmaker",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/rpgmaker.md",
+  "kind": "developer_tool",
+  "name": "RPG Maker",
+  "maintainer": {
+   "name": "Gotcha Games",
+   "type": "company",
+   "url": "https://www.rpgmakerweb.com"
+  },
+  "links": {
+   "official_site": "https://www.rpgmakerweb.com",
+   "documentation": "https://www.rpgmakerweb.com/support",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.9.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:godot",
+   "tech:unity",
+   "tech:unreal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.rpgmakerweb.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.rpgmakerweb.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.rpgmakerweb.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.rpgmakerweb.com/products/rpg-maker-mz"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.rpgmakerweb.com/products"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current RPG Maker version features were not pinned; this record covers the series generally.",
+   "Exact commercial edition and runtime distribution terms were not pinned in this revision."
+  ]
+ },
+ {
+  "id": "tech:runpod",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/runpod.md",
+  "kind": "cloud_service",
+  "name": "RunPod",
+  "maintainer": {
+   "name": "RunPod",
+   "type": "company",
+   "url": "https://www.runpod.io"
+  },
+  "links": {
+   "official_site": "https://www.runpod.io",
+   "documentation": "https://docs.runpod.io",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.runpod.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:baseten",
+   "tech:together-ai",
+   "tech:modal",
+   "tech:lepton",
+   "tech:thunder-compute"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.runpod.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.runpod.io"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.runpod.io/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "GPU types, host quality, regions, and prices vary by pod tier and availability; verify at adoption.",
+   "Latest stable version is not asserted here; hosted cloud is unversioned, pin pod/image shape at adoption time."
+  ]
+ },
+ {
+  "id": "tech:runway",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/runway.md",
+  "kind": "cloud_service",
+  "name": "Runway",
+  "maintainer": {
+   "name": "Runway",
+   "type": "company",
+   "url": "https://runwayml.com"
+  },
+  "links": {
+   "official_site": "https://runwayml.com",
+   "documentation": "https://docs.runwayml.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://runwayml.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:stable-diffusion",
+   "tech:flux",
+   "tech:pika",
+   "tech:hedra",
+   "tech:heygen",
+   "tech:minimax",
+   "tech:sora",
+   "tech:veo"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.runwayml.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://runwayml.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://runwayml.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://runway.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model versions, credit rates, and API fields change frequently; pin the exact model and version header/path from current Runway docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:rystic",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/rystic.md",
+  "kind": "cloud_service",
+  "name": "Rystic",
+  "maintainer": {
+   "name": "Rystic",
+   "type": "company",
+   "url": "https://www.rystic.ai"
+  },
+  "links": {
+   "official_site": "https://www.rystic.ai",
+   "documentation": "https://www.rystic.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.rystic.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.rystic.ai/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.rystic.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/rystic"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact CLI commands/API surface were not pinned here; check official docs/simulator catalog before designing evals around specific simulators.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:s3-vectors",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/vector-databases/s3-vectors.md",
+  "kind": "cloud_service",
+  "name": "Amazon S3 Vectors",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/s3/features/vectors/",
+   "documentation": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-buckets.html",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:turbopuffer",
+   "tech:pinecone",
+   "tech:qdrant"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/s3/features/vectors/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-buckets.html"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/s3/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "S3 Vectors regional availability, pricing tiers, and quotas were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:sambanova",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/sambanova.md",
+  "kind": "cloud_service",
+  "name": "SambaNova Systems",
+  "maintainer": {
+   "name": "SambaNova Systems",
+   "type": "company",
+   "url": "https://sambanova.ai"
+  },
+  "links": {
+   "official_site": "https://sambanova.ai",
+   "documentation": "https://docs.sambanova.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:groq",
+   "tech:together-ai",
+   "tech:cerebras"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://sambanova.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.sambanova.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://sambanova.ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://cloud.sambanova.ai/plans/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted models, accelerator capacity, rate limits, and prices change over time; verify the pinned catalogue at adoption.",
+   "Latest stable version is not asserted here; hosted cloud is unversioned, pin the exact model endpoint at adoption time."
+  ]
+ },
+ {
+  "id": "tech:secrets-manager",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/secrets-config/secrets-manager.md",
+  "kind": "cloud_service",
+  "name": "AWS Secrets Manager",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/secrets-manager/",
+   "documentation": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://aws.amazon.com/secrets-manager/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:doppler",
+   "tech:hashicorp-vault",
+   "tech:aws"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/secrets-manager/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/secrets-manager/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current per-secret and per-request prices, rotation-supported engines, and region limits change over time; check official AWS docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:seq",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/seq.md",
+  "kind": "developer_tool",
+  "name": "Seq",
+  "maintainer": {
+   "name": "Datalust",
+   "type": "company",
+   "url": "https://datalust.com"
+  },
+  "links": {
+   "official_site": "https://datalust.com/seq",
+   "documentation": "https://docs.datalust.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2026.2",
+   "tracked_majors": [
+    {
+     "major": "2026",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:graylog",
+   "tech:loki",
+   "tech:opentelemetry"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://datalust.com/seq"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.datalust.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://datalust.com/download"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://datalust.com/pricing"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://datalust.com/seq"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://datalust.co/Pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact licence/SPDX, pricing/free-tier limits, latest stable release, and metastore/storage requirements per version are not pinned here; check official Datalust docs/pricing."
+  ]
+ },
+ {
+  "id": "tech:shopify",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/commerce-platforms/shopify.md",
+  "kind": "cloud_service",
+  "name": "Shopify",
+  "maintainer": {
+   "name": "Shopify",
+   "type": "company",
+   "url": "https://www.shopify.com"
+  },
+  "links": {
+   "official_site": "https://www.shopify.com",
+   "documentation": "https://shopify.dev/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.shopify.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:stripe-node",
+   "tech:graphql",
+   "tech:medusa",
+   "tech:woocommerce"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.shopify.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://shopify.dev/docs"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.shopify.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current plan prices, transaction fees, and app charges were not verified in this revision; check shopify.com/pricing.",
+   "Exact API version deprecation schedule in force was not pinned in this revision; check Shopify developer changelog."
+  ]
+ },
+ {
+  "id": "tech:signalwire",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/signalwire.md",
+  "kind": "cloud_service",
+  "name": "SignalWire",
+  "maintainer": {
+   "name": "SignalWire",
+   "type": "company",
+   "url": "https://signalwire.com"
+  },
+  "links": {
+   "official_site": "https://signalwire.com",
+   "documentation": "https://developer.signalwire.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:twilio",
+   "tech:webrtc",
+   "tech:pubnub"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://signalwire.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.signalwire.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://signalwire.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://signalwire.com/docs/platform/changelog"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://signalwire.com/pricing/rates"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SignalWire pricing per product was not pinned in this revision.",
+   "Exact API authentication scopes per SignalWire product were not pinned here."
+  ]
+ }
+]

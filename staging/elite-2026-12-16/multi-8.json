@@ -1,0 +1,1823 @@
+[
+ {
+  "id": "tech:statsig",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/feature-flags/statsig.md",
+  "kind": "cloud_service",
+  "name": "Statsig",
+  "maintainer": {
+   "name": "Statsig",
+   "type": "company",
+   "url": "https://statsig.com"
+  },
+  "links": {
+   "official_site": "https://statsig.com",
+   "documentation": "https://docs.statsig.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://statsig.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:launchdarkly",
+   "tech:launchdarkly-node-server-sdk"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://statsig.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://statsig.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.statsig.com/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://statsig.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Enterprise custom pricing and event definitions needed for budgeting were not pinned here; check official Statsig pricing."
+  ]
+ },
+ {
+  "id": "tech:superglue",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/data-integration/superglue.md",
+  "kind": "cloud_service",
+  "name": "superglue",
+  "maintainer": {
+   "name": "index commerce GmbH (superglue)",
+   "type": "company",
+   "url": "https://superglue.ai"
+  },
+  "links": {
+   "official_site": "https://superglue.ai",
+   "documentation": "https://superglue.ai/docs/getting-started/introduction/",
+   "repository": "https://github.com/superglue-ai/superglue",
+   "changelog": null,
+   "pricing": "https://superglue.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "superglue-ai/superglue"
+  },
+  "license_spdx": "FSL-1.1-ALv2",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:airbyte"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://superglue.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/superglue-ai/superglue/main/LICENSE"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://superglue.ai/pricing"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/superglue"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/superglue-ai/superglue/HEAD/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "License: repo LICENSE text is FSL-1.1 (Functional Source License 1.1, Apache-2.0 future license) but its SPDX identifier is unverified, so spdx is recorded null/unknown.",
+   "No public pricing tiers exist on the fetched pricing page; project prices are negotiated."
+  ]
+ },
+ {
+  "id": "tech:superlog",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/superlog.md",
+  "kind": "cloud_service",
+  "name": "Superlog",
+  "maintainer": {
+   "name": "Superlog",
+   "type": "company",
+   "url": "https://superlog.sh"
+  },
+  "links": {
+   "official_site": "https://superlog.sh",
+   "documentation": "https://superlog.sh/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://superlog.sh/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:relvy"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://superlog.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://superlog.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/superlog"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://superlog.sh/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact ingest/API auth methods and fingerprinting SLAs were not pinned here; check official docs before wiring production telemetry.",
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
+  ]
+ },
+ {
+  "id": "tech:teradata",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/teradata.md",
+  "kind": "database_engine",
+  "name": "Teradata",
+  "maintainer": {
+   "name": "Teradata",
+   "type": "company",
+   "url": "https://www.teradata.com"
+  },
+  "links": {
+   "official_site": "https://www.teradata.com/",
+   "documentation": "https://docs.teradata.com/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "17.20",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:snowflake",
+   "tech:redshift"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.teradata.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.teradata.com/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.teradata.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.teradata.com/pricing/teradata-cloud-service-tables"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Teradata Vantage edition boundaries, licensing terms, and supported release versions were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:terminal-link",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/terminal-link.md",
+  "kind": "library",
+  "name": "terminal-link",
+  "maintainer": {
+   "name": "sindresorhus",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/sindresorhus/terminal-link",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "terminal-link",
+   "github_repo": "sindresorhus/terminal-link"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.0.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2018-04-04"
+    },
+    {
+     "major": "2",
+     "status": "eol",
+     "released_at": "2019-09-01",
+     "snapshot_path": "knowledge/versions/tech-terminal-link/2.md",
+     "migration_url": "https://registry.npmjs.org/terminal-link"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2021-04-18",
+     "snapshot_path": "knowledge/versions/tech-terminal-link/3.md",
+     "migration_url": "https://registry.npmjs.org/terminal-link"
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": "2025-03-25"
+    },
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": "2025-09-08"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/terminal-link"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/terminal-link"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/terminal-link"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/terminal-link"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/terminal-link"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/sindresorhus/terminal-link"
+   ]
+  ],
+  "spec_package": "terminal-link",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:text-table",
+  "tier": "thin",
+  "gaps": [
+   "no_relationships",
+   "missing_docs_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/text-table.md",
+  "kind": "library",
+  "name": "text-table",
+  "maintainer": {
+   "name": "nopersonsmodules",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/substack/text-table",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "text-table",
+   "github_repo": "substack/text-table"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.2.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2013-05-11"
+    }
+   ]
+  },
+  "rel_count": 0,
+  "rel_targets": [],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/text-table"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/text-table"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/text-table"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/text-table"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/text-table"
+   ]
+  ],
+  "spec_package": "text-table",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:thunder-compute",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/thunder-compute.md",
+  "kind": "cloud_service",
+  "name": "Thunder Compute",
+  "maintainer": {
+   "name": "Thunder Compute",
+   "type": "company",
+   "url": "https://www.thundercompute.com"
+  },
+  "links": {
+   "official_site": "https://www.thundercompute.com",
+   "documentation": "https://www.thundercompute.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.thundercompute.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:runpod"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.thundercompute.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.thundercompute.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/thunder-compute"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.thundercompute.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms, regions, and reserved/volume pricing were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:tilion",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-browsers/tilion.md",
+  "kind": "cloud_service",
+  "name": "Tilion",
+  "maintainer": {
+   "name": "Tilion",
+   "type": "company",
+   "url": "https://tilion.com"
+  },
+  "links": {
+   "official_site": "https://tilion.com",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://tilion.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://tilion.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://tilion.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/tilion"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://toolchain.run/collections#yc-agent-startups"
+   ],
+   [
+    "ev-008",
+    "tier2_registry_advisory",
+    "https://tilion.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact browser-control API/SDK surface (CDP, Playwright, proprietary) was not pinned here; check official docs before building fleets on it.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ },
+ {
+  "id": "tech:tinycolor2",
+  "tier": "strict",
+  "gaps": [
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/frontend-frameworks/tinycolor2.md",
+  "kind": "library",
+  "name": "TinyColor2",
+  "maintainer": {
+   "name": "bgrins",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://bgrins.github.io/TinyColor/",
+   "repository": "https://github.com/bgrins/TinyColor",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "tinycolor2",
+   "github_repo": "bgrins/TinyColor"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.6.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2012-09-12"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2014-07-06"
+    }
+   ]
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:chroma-js",
+   "tech:colord"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/tinycolor2"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://api.npmjs.org/downloads/point/last-week/tinycolor2"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/tinycolor2"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/tinycolor2"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/bgrins/TinyColor"
+   ]
+  ],
+  "spec_package": "tinycolor2",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:typedload",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/api-protocols/typedload.md",
+  "kind": "library",
+  "name": "typedload",
+  "maintainer": {
+   "name": "Salvo 'LtWorf' Tomaselli",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": "https://ltworf.codeberg.page/typedload/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "typedload"
+  },
+  "license_spdx": "GPL-3.0-only",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.41",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2018-04-07"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2018-04-20"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2020-03-31"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:python"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/typedload/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/typedload"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/typedload/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/typedload/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/typedload/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/ltworf/typedload/HEAD/README.md"
+   ]
+  ],
+  "spec_package": "typedload",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:ultralight",
+  "tier": "thin",
+  "gaps": [
+   "pricing_missing_tiers",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/desktop-frameworks/ultralight.md",
+  "kind": "framework",
+  "name": "Ultralight",
+  "maintainer": {
+   "name": "Ultralight",
+   "type": "company",
+   "url": "https://ultralightjs.com"
+  },
+  "links": {
+   "official_site": "https://ultralightjs.com",
+   "documentation": "https://ultralig.ht",
+   "repository": "https://github.com/ultralight-ux/Ultralight",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "ultralight-ux/Ultralight"
+  },
+  "license_spdx": "LicenseRef-Ultralight-Free-License-Agreement-V1",
+  "pricing_model": "freemium",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.3.0",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:electron",
+   "tech:tauri"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://ultralightjs.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://ultralightjs.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/ultralight-ux/Ultralight/tags"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/ultralight-ux/Ultralight"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://github.com/ultralight-ux/Ultralight"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://raw.githubusercontent.com/ultralight-ux/Ultralight/HEAD/license/LICENSE.txt"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable SDK version was not verified in this revision; check the official Ultralight downloads.",
+   "Current commercial pricing and license tiers were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:unity",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/unity.md",
+  "kind": "developer_tool",
+  "name": "Unity",
+  "maintainer": {
+   "name": "Unity",
+   "type": "company",
+   "url": "https://unity.com"
+  },
+  "links": {
+   "official_site": "https://unity.com",
+   "documentation": "https://docs.unity.com",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "6.3",
+   "tracked_majors": []
+  },
+  "rel_count": 15,
+  "rel_targets": [
+   "tech:godot",
+   "tech:armory3d",
+   "tech:cocos",
+   "tech:construct3",
+   "tech:cryengine",
+   "tech:gbstudio",
+   "tech:haxeflixel",
+   "tech:monogame",
+   "tech:openfl",
+   "tech:playcanvas",
+   "tech:renpy",
+   "tech:rpgmaker",
+   "tech:sfml",
+   "tech:stride",
+   "tech:libgdx"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://unity.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.unity.com"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://unity.com/releases/unity-6/support"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://unity.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://unity.com/products"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable editor version was not verified in this revision; check Unity Hub or the official Unity releases.",
+   "Exact current Personal, Pro, and Enterprise licence thresholds and prices were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:unreal",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/game-development/unreal.md",
+  "kind": "developer_tool",
+  "name": "Unreal Engine",
+  "maintainer": {
+   "name": "Epic Games",
+   "type": "company",
+   "url": "https://www.unrealengine.com"
+  },
+  "links": {
+   "official_site": "https://www.unrealengine.com",
+   "documentation": "https://dev.epicgames.com/documentation/en-us/unreal-engine",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.7",
+   "tracked_majors": []
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:godot",
+   "tech:cpp",
+   "tech:cryengine",
+   "tech:rpgmaker",
+   "tech:stride"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.unrealengine.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://www.unrealengine.com/license?lang=pt-BR"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable engine version was not verified in this revision; check the Epic Games Launcher or official Unreal releases.",
+   "Exact current royalty, subscription, and seat terms for your revenue band were not verified in this revision."
+  ]
+ },
+ {
+  "id": "tech:uptimerobot",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/incident-management/uptimerobot.md",
+  "kind": "cloud_service",
+  "name": "UptimeRobot",
+  "maintainer": {
+   "name": "UptimeRobot",
+   "type": "company",
+   "url": "https://uptimerobot.com"
+  },
+  "links": {
+   "official_site": "https://uptimerobot.com",
+   "documentation": "https://help.uptimerobot.com/en/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://uptimerobot.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:better-stack"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://uptimerobot.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://uptimerobot.com/pricing/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://help.uptimerobot.com/en/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://uptimerobot.com/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "USD pricing was not pinned because official paid-plan prices are shown in EUR; Enterprise pricing was not pinned."
+  ]
+ },
+ {
+  "id": "tech:verilog",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/verilog.md",
+  "kind": "language",
+  "name": "Verilog",
+  "maintainer": {
+   "name": "IEEE",
+   "type": "foundation",
+   "url": "https://standards.ieee.org"
+  },
+  "links": {
+   "official_site": "https://standards.ieee.org",
+   "documentation": "https://standards.ieee.org/standard/1364-2005.html",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "paid",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:cmake",
+   "tech:platformio",
+   "tech:vhdl",
+   "tech:spice",
+   "tech:systemc"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://standards.ieee.org/standard/1364-2005.html"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://standards.ieee.org/standard/1364-2005.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://standards.ieee.org/ieee/1364/3641/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Verilog has no single SPDX license because it is an IEEE standard; exact edition/scope (1364 vs SystemVerilog 1800) must be pinned per project.",
+   "Simulator and synthesis subset support varies by tool (Icarus, Verilator, Vivado, Quartus); verify constructs against your target tool."
+  ]
+ },
+ {
+  "id": "tech:vhdl",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/embedded-iot/vhdl.md",
+  "kind": "language",
+  "name": "VHDL",
+  "maintainer": {
+   "name": "IEEE / Accellera VHDL working group",
+   "type": "foundation",
+   "url": "https://www.accellera.org/"
+  },
+  "links": {
+   "official_site": "https://www.accellera.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "paid",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:verilog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.accellera.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.accellera.org/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://standards.ieee.org/ieee/1076/5179/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: VHDL tools and IP cores carry vendor-specific licences.",
+   "Which standard revision (VHDL-93, 2002, or 2008) your synthesis tool fully supports was not recorded."
+  ]
+ },
+ {
+  "id": "tech:visual-basic",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/languages/visual-basic.md",
+  "kind": "language",
+  "name": "Visual Basic",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+  },
+  "links": {
+   "official_site": "https://learn.microsoft.com/en-us/dotnet/visual-basic/",
+   "documentation": "https://learn.microsoft.com/en-us/dotnet/visual-basic/getting-started/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:dotnet-runtime",
+   "tech:fsharp"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No single SPDX identifier was recorded: classic VB was proprietary; VB.NET rides the open-source .NET platform.",
+   "The exact latest VB compiler version bundled with each .NET SDK was not recorded."
+  ]
+ },
+ {
+  "id": "tech:vonage",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/realtime-communication/vonage.md",
+  "kind": "cloud_service",
+  "name": "Vonage",
+  "maintainer": {
+   "name": "Vonage",
+   "type": "company",
+   "url": "https://www.vonage.com"
+  },
+  "links": {
+   "official_site": "https://www.vonage.com",
+   "documentation": "https://developer.vonage.com/en/documentation",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:twilio",
+   "tech:bandwidth",
+   "tech:bird"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.vonage.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.vonage.com/en/documentation"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.vonage.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.vonage.com/communications-apis/messages/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Vonage pricing per product, number availability, and compliance certifications were not verified here."
+  ]
+ },
+ {
+  "id": "tech:wakeshift",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/wakeshift.md",
+  "kind": "cloud_service",
+  "name": "Wakeshift",
+  "maintainer": {
+   "name": "Wakeshift",
+   "type": "company",
+   "url": "https://wakeshift.ai"
+  },
+  "links": {
+   "official_site": "https://wakeshift.ai",
+   "documentation": "https://wakeshift.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://wakeshift.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:claude-code"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://wakeshift.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://wakeshift.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/wakeshift"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://wakeshift.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact open-source license identifier for the self-hostable server was not pinned here (record policy); verify in the repo before redistribution.",
+   "Hosted service terms/SLA were not pinned here beyond plan limits; check official docs/pricing before production reliance."
+  ]
+ },
+ {
+  "id": "tech:wave",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/accessibility-testing/wave.md",
+  "kind": "developer_tool",
+  "name": "WAVE",
+  "maintainer": {
+   "name": "WebAIM",
+   "type": "unknown",
+   "url": "https://webaim.org"
+  },
+  "links": {
+   "official_site": "https://wave.webaim.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.3.4.0",
+   "tracked_majors": []
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:axe-core",
+   "tech:lighthouse",
+   "tech:pa11y",
+   "tech:tota11y"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://wave.webaim.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://wave.webaim.org/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://wave.webaim.org/terms"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://wave.webaim.org/aimscore"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current WAVE service limits/licence terms were not pinned here; confirm with WebAIM.",
+   "Whether pages are fetched by WebAIM servers or evaluated locally depends on online vs extension mode; check current docs."
+  ]
+ },
+ {
+  "id": "tech:windbg",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/windbg.md",
+  "kind": "developer_tool",
+  "name": "WinDbg",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://learn.microsoft.com/windows-hardware/drivers/debugger/"
+  },
+  "links": {
+   "official_site": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/",
+   "documentation": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.2612.1001",
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "rel_targets": [
+   "tech:gdb",
+   "tech:lldb"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://github.com/winproxr/WinDbg/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one.",
+   "No SPDX identifier applies to this proprietary debugger; no public repository is linked here."
+  ]
+ },
+ {
+  "id": "tech:wiz",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "pricing_missing_tiers",
+   "missing_docs_link",
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/cloud-security-platforms/wiz.md",
+  "kind": "cloud_service",
+  "name": "Wiz",
+  "maintainer": {
+   "name": "Wiz",
+   "type": "company",
+   "url": "https://www.wiz.io"
+  },
+  "links": {
+   "official_site": "https://www.wiz.io/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:prowler",
+   "tech:aws",
+   "tech:orca-security",
+   "tech:aqua-security",
+   "tech:prisma-cloud"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.wiz.io/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.wiz.io/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.wiz.io/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, included asset counts, and plan-gated features were not pinned here; confirm with Wiz.",
+   "Supported cloud/Kubernetes scope, connector permissions, and API/auth details per plan were not pinned here; verify before rollout."
+  ]
+ },
+ {
+  "id": "tech:xcode",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/xcode.md",
+  "kind": "developer_tool",
+  "name": "Xcode",
+  "maintainer": {
+   "name": "Apple",
+   "type": "company",
+   "url": "https://developer.apple.com"
+  },
+  "links": {
+   "official_site": "https://developer.apple.com/xcode/",
+   "documentation": "https://developer.apple.com/documentation/xcode",
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "27.2",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:vscode",
+   "tech:codeedit",
+   "tech:visual-studio"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.apple.com/xcode/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.apple.com/documentation/xcode"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://apps.apple.com/us/app/xcode/id497799835"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://developer.apple.com/xcode/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Xcode version number was not pinned for this record on 2026-12-11; version identifiers move with macOS SDK releases.",
+   "Apple Developer Program fees and App Store terms were not verified for this record."
+  ]
+ },
+ {
+  "id": "tech:xlrd",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "relationships_lt_3",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/xlrd.md",
+  "kind": "library",
+  "name": "xlrd",
+  "maintainer": {
+   "name": "Chris Withers",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "pypi_package": "xlrd"
+  },
+  "license_spdx": "BSD License",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.0.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2006-03-17"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2016-06-03",
+     "snapshot_path": "knowledge/versions/tech-xlrd/1.md",
+     "migration_url": "https://pypi.org/pypi/xlrd/json"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2020-12-11"
+    }
+   ]
+  },
+  "rel_count": 1,
+  "rel_targets": [
+   "tech:pandas"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/xlrd/json"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pypistats.org/packages/xlrd"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/xlrd/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/xlrd/json"
+   ],
+   [
+    "ev-005",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/xlrd/json"
+   ],
+   [
+    "ev-006",
+    "tier2_registry_advisory",
+    "https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html"
+   ]
+  ],
+  "spec_package": "xlrd",
+  "spec_ecosystem": "PyPI",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ }
+]

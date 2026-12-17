@@ -1,0 +1,935 @@
+[
+ {
+  "id": "resource:common-voice",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/common-voice.md",
+  "kind": "engineering_resource",
+  "name": "Common Voice (Mozilla)",
+  "maintainer": {
+   "name": "Mozilla",
+   "type": "foundation",
+   "url": "https://commonvoice.mozilla.org/"
+  },
+  "links": {
+   "official_site": "https://commonvoice.mozilla.org/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "CC0-1.0",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://commonvoice.mozilla.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://arxiv.org/abs/1912.06670"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "resource:eshoponweb",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/reference-implementations/eshoponweb.md",
+  "kind": "engineering_resource",
+  "name": "eShopOnWeb (.NET reference app)",
+  "maintainer": {
+   "name": "Microsoft .NET architecture team",
+   "type": "company",
+   "url": "https://github.com/dotnet-architecture"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://learn.microsoft.com/dotnet/architecture/e-shop-on-web/",
+   "repository": "https://github.com/dotnet-architecture/eShopOnWeb",
+   "changelog": "https://github.com/dotnet-architecture/eShopOnWeb/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "dotnet-architecture/eShopOnWeb"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/dotnet-architecture/eShopOnWeb"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/dotnet/architecture/e-shop-on-web/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "resource:exercism",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/exercism.md",
+  "kind": "engineering_resource",
+  "name": "Exercism",
+  "maintainer": {
+   "name": "Exercism",
+   "type": "foundation",
+   "url": "https://exercism.org/"
+  },
+  "links": {
+   "official_site": "https://exercism.org/",
+   "documentation": "https://exercism.org/docs",
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": null,
+  "pricing_model": "free",
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://exercism.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://exercism.org/docs/using/licenses"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "resource:spring-petclinic",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/reference-implementations/spring-petclinic.md",
+  "kind": "engineering_resource",
+  "name": "Spring PetClinic",
+  "maintainer": {
+   "name": "Spring team and contributors",
+   "type": "community",
+   "url": "https://github.com/spring-projects"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/spring-projects/spring-petclinic/blob/main/README.md",
+   "repository": "https://github.com/spring-projects/spring-petclinic",
+   "changelog": "https://github.com/spring-projects/spring-petclinic/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "spring-projects/spring-petclinic"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/spring-projects/spring-petclinic"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/spring-projects/spring-petclinic/blob/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "resource:teach-yourself-cs",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "missing_docs_link",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/engineering-resources/learning-references/teach-yourself-cs.md",
+  "kind": "engineering_resource",
+  "name": "Teach Yourself Computer Science",
+  "maintainer": {
+   "name": "Oz Nova and Teach Yourself Computer Science contributors",
+   "type": "community",
+   "url": "https://teachyourselfcs.com/"
+  },
+  "links": {
+   "official_site": "https://teachyourselfcs.com/",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "advisories": null
+  },
+  "external_ids": null,
+  "license_spdx": null,
+  "pricing_model": "free",
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://teachyourselfcs.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://teachyourselfcs.com/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "skill:samber-caveman",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "evidence_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-caveman.md",
+  "kind": "agent_skill",
+  "name": "Caveman",
+  "maintainer": {
+   "name": "Samuel Berthe (samber)",
+   "type": "individual",
+   "url": "https://github.com/samber"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/samber/cc-skills-caveman",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "samber/cc-skills-caveman"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.x",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/samber/cc-skills-caveman"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/samber/cc-skills-caveman/blob/main/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "skill:samber-ponytail",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "evidence_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
+  "kind": "agent_skill",
+  "name": "Ponytail",
+  "maintainer": {
+   "name": "Samuel Berthe (samber)",
+   "type": "individual",
+   "url": "https://github.com/samber"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": null,
+   "repository": "https://github.com/samber/cc-skills-ponytail",
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "samber/cc-skills-ponytail"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.x",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/samber/cc-skills-ponytail"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/samber/cc-skills-ponytail/blob/main/LICENSE"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:aphrodite",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/inference-engines/aphrodite.md",
+  "kind": "library",
+  "name": "Aphrodite Engine",
+  "maintainer": {
+   "name": "Predibase",
+   "type": "company",
+   "url": "https://predibase.com"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://pypi.org/project/aphrodite-engine/",
+   "repository": "https://github.com/Predibase/Aphrodite-Engine",
+   "changelog": "https://github.com/Predibase/Aphrodite-Engine/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "Predibase/Aphrodite-Engine",
+   "pypi_package": "aphrodite-engine",
+   "purl": "pkg:pypi/aphrodite-engine"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.25.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2023-09-28"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/Predibase/Aphrodite-Engine"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/Predibase/Aphrodite-Engine/releases"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/aphrodite-engine/json"
+   ],
+   [
+    "ev-004",
+    "tier2_registry_advisory",
+    "https://pypi.org/pypi/aphrodite-engine/json"
+   ]
+  ],
+  "spec_package": "aphrodite-engine",
+  "spec_ecosystem": "PyPI"
+ },
+ {
+  "id": "tech:composio",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/composio.md",
+  "kind": "framework",
+  "name": "Composio",
+  "maintainer": {
+   "name": "Composio",
+   "type": "company",
+   "url": "https://composio.dev"
+  },
+  "links": {
+   "official_site": "https://composio.dev",
+   "documentation": "https://docs.composio.dev",
+   "repository": "https://github.com/ComposioHQ/composio",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "context7_id": "/ComposioHQ/composio",
+   "github_repo": "ComposioHQ/composio"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/ComposioHQ/composio/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.composio.dev"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:electrode",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/application-engineering/fullstack-frameworks/electrode.md",
+  "kind": "framework",
+  "name": "Electrode",
+  "maintainer": {
+   "name": "Electrode contributors",
+   "type": "community",
+   "url": "https://www.electrode.io"
+  },
+  "links": {
+   "official_site": "https://www.electrode.io",
+   "documentation": "https://www.electrode.io/docs",
+   "repository": "https://github.com/electrode-io/electrode",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "electrode-io/electrode"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/electrode-io/electrode"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.electrode.io"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:ernie",
+  "tier": "core",
+  "gaps": [
+   "missing_docs_link",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/ai-ml/open-weight-models/ernie.md",
+  "kind": "ai_model",
+  "name": "ERNIE (Baidu)",
+  "maintainer": {
+   "name": "Baidu",
+   "type": "company",
+   "url": "https://www.baidu.com"
+  },
+  "links": {
+   "official_site": "https://huggingface.co/baidu",
+   "documentation": null,
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": null,
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "free",
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://huggingface.co/baidu/ERNIE-4.5-VL-28B-A3B-PT"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://huggingface.co/baidu"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:keystone",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/application-engineering/cms-content-platforms/keystone.md",
+  "kind": "framework",
+  "name": "KeystoneJS",
+  "maintainer": {
+   "name": "KeystoneJS Contributors",
+   "type": "community",
+   "url": "https://keystonejs.com"
+  },
+  "links": {
+   "official_site": "https://keystonejs.com",
+   "documentation": "https://keystonejs.com/docs",
+   "repository": "https://github.com/keystonejs/keystone",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "keystonejs/keystone"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/keystonejs/keystone"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://keystonejs.com/docs"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:laminas",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/laminas.md",
+  "kind": "framework",
+  "name": "Laminas",
+  "maintainer": {
+   "name": "Laminas Project",
+   "type": "foundation",
+   "url": "https://getlaminas.org"
+  },
+  "links": {
+   "official_site": "https://getlaminas.org",
+   "documentation": "https://docs.laminas.dev/",
+   "repository": "https://github.com/laminas/laminas",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "laminas/laminas"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/laminas/laminas"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.laminas.dev/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:lepton",
+  "tier": "thin",
+  "gaps": [
+   "missing_license_spdx",
+   "pricing_missing_tiers",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/lepton.md",
+  "kind": "cloud_service",
+  "name": "Lepton AI",
+  "maintainer": {
+   "name": "Lepton AI",
+   "type": "company",
+   "url": "https://www.lepton.ai"
+  },
+  "links": {
+   "official_site": "https://www.lepton.ai",
+   "documentation": "https://docs.lepton.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": null,
+  "license_spdx": null,
+  "pricing_model": "usage_based",
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.lepton.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.lepton.ai"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:lldb",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/developer-tools/debugging-profiling/lldb.md",
+  "kind": "developer_tool",
+  "name": "LLDB",
+  "maintainer": {
+   "name": "LLVM Project",
+   "type": "foundation",
+   "url": "https://llvm.org"
+  },
+  "links": {
+   "official_site": "https://lldb.llvm.org/",
+   "documentation": "https://lldb.llvm.org/use/tutorial.html",
+   "advisories": null
+  },
+  "external_ids": null,
+  "license_spdx": "Apache-2.0 WITH LLVM-exception",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://lldb.llvm.org/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://lldb.llvm.org/use/tutorial.html"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:openai-swarm",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openai-swarm.md",
+  "kind": "framework",
+  "name": "OpenAI Swarm",
+  "maintainer": {
+   "name": "OpenAI",
+   "type": "company",
+   "url": "https://openai.com"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/openai/swarm/blob/main/README.md",
+   "repository": "https://github.com/openai/swarm",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "openai/swarm"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 1,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/openai/swarm/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/openai/swarm/blob/main/README.md"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:pub",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/package-managers/pub.md",
+  "kind": "runtime_toolchain",
+  "name": "Pub (Dart)",
+  "maintainer": {
+   "name": "Dart Team (Google)",
+   "type": "company",
+   "url": "https://dart.dev"
+  },
+  "links": {
+   "official_site": "https://dart.dev/tools/pub",
+   "documentation": "https://dart.dev/tools/pub/cmd/pub-get",
+   "repository": "https://github.com/dart-lang/pub",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "dart-lang/pub"
+  },
+  "license_spdx": "BSD-3-Clause",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/dart-lang/pub/blob/master/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://dart.dev/tools/pub/cmd/pub-get"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ },
+ {
+  "id": "tech:turbopack",
+  "tier": "thin",
+  "gaps": [
+   "version_unpinned",
+   "missing_repo_link",
+   "evidence_lt_3",
+   "missing_tracked_majors",
+   "relationships_lt_3"
+  ],
+  "path": "knowledge/resources/foundations/build-systems/turbopack.md",
+  "kind": "runtime_toolchain",
+  "name": "Turbopack",
+  "maintainer": {
+   "name": "Vercel",
+   "type": "company",
+   "url": "https://vercel.com"
+  },
+  "links": {
+   "official_site": "https://turbopack.com",
+   "documentation": "https://nextjs.org/docs/app/api-reference/turbopack",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": null,
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": null,
+   "tracked_majors": []
+  },
+  "rel_count": 2,
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/vercel/next.js/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://nextjs.org/docs/app/api-reference/turbopack"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null
+ }
+]

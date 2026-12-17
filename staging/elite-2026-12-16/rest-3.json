@@ -1,0 +1,2115 @@
+[
+ {
+  "id": "tech:elixir",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/languages/elixir.md",
+  "kind": "language",
+  "name": "Elixir",
+  "maintainer": {
+   "name": "Elixir core team and community",
+   "type": "community",
+   "url": "https://elixir-lang.org"
+  },
+  "links": {
+   "official_site": "https://elixir-lang.org",
+   "documentation": "https://elixir-lang.org/getting-started/introduction.html",
+   "repository": "https://github.com/elixir-lang/elixir",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "elixir-lang/elixir"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.20.5",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2013-07-15"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2014-09-10"
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:phoenix",
+   "tech:erlang",
+   "tech:hex",
+   "tech:erlang",
+   "tech:haskell"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/elixir-lang/elixir/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://elixir-lang.org/getting-started/introduction.html"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://elixir-lang.org/install/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/elixir-lang/elixir/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://elixir-lang.org/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://elixir-lang.org/getting-started/introduction.html"
+   ],
+   [
+    "ev-007",
+    "tier2_registry_advisory",
+    "https://hex.pm/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable Elixir minor release was not recorded; check elixir-lang.org changelog before pinning a version."
+  ]
+ },
+ {
+  "id": "tech:executor",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/executor.md",
+  "kind": "cloud_service",
+  "name": "Executor",
+  "maintainer": {
+   "name": "Useful Software Co.",
+   "type": "company",
+   "url": "https://executor.sh"
+  },
+  "links": {
+   "official_site": "https://executor.sh",
+   "documentation": "https://executor.sh/docs",
+   "repository": "https://github.com/UsefulSoftwareCo/executor",
+   "changelog": null,
+   "pricing": "https://executor.sh/pricing",
+   "security_advisories": "https://github.com/UsefulSoftwareCo/executor/blob/v2/SECURITY.md",
+   "advisories": "https://github.com/UsefulSoftwareCo/executor/blob/v2/SECURITY.md"
+  },
+  "external_ids": {},
+  "license_spdx": "MIT",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "1.6.11",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:composio",
+   "tech:mcp",
+   "tech:make"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://executor.sh"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://executor.sh/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/UsefulSoftwareCo/executor"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/executor"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted-cloud data residency and SOC 2 status were not pinned here beyond 'on request' on the pricing page."
+  ]
+ },
+ {
+  "id": "tech:fastify",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/backend-frameworks/fastify.md",
+  "kind": "framework",
+  "name": "Fastify",
+  "maintainer": {
+   "name": "Fastify Team (OpenJS Foundation ecosystem)",
+   "type": "community",
+   "url": "https://fastify.dev"
+  },
+  "links": {
+   "official_site": "https://fastify.dev",
+   "documentation": "https://fastify.dev/docs/latest/",
+   "repository": "https://github.com/fastify/fastify",
+   "changelog": "https://github.com/fastify/fastify/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "fastify/fastify",
+   "npm_package": "fastify",
+   "purl": "pkg:npm/fastify",
+   "context7_id": "/fastify/fastify"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "5.12.8",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": "https://github.com/fastify/fastify/releases"
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:nodejs",
+   "tech:hono",
+   "tech:typescript",
+   "tech:pino",
+   "tech:rfdc",
+   "tech:semver",
+   "tech:multer",
+   "tech:tinyhttp-app"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/fastify"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://fastify.dev/docs/latest/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/fastify/fastify"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://fastify.dev"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "v6 alpha tags exist (Dec 2026); do not adopt v6 until it leaves alpha and publishes migration notes."
+  ]
+ },
+ {
+  "id": "tech:gbrain",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/gbrain.md",
+  "kind": "cloud_service",
+  "name": "GBrain",
+  "maintainer": {
+   "name": "GBrain",
+   "type": "company",
+   "url": "https://gbrain.io"
+  },
+  "links": {
+   "official_site": "https://gbrain.io",
+   "documentation": "https://gbrain.io/docs",
+   "repository": "https://github.com/garrytan/gbrain",
+   "changelog": null,
+   "pricing": "https://gbrain.io/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:mem0",
+   "tech:obsidian",
+   "tech:cursor"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://gbrain.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://gbrain.io/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/gbrain"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/garrytan/gbrain"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact REST API/CLI auth scopes, retention periods, and compliance certifications were not pinned here; check official docs/security pages before connecting production accounts.",
+   "Hosted service license identifier recorded as unknown per record policy, despite the pricing page describing underlying memory/skills as open source."
+  ]
+ },
+ {
+  "id": "tech:gitnexus",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/ides-editors/gitnexus.md",
+  "kind": "developer_tool",
+  "name": "GitNexus",
+  "maintainer": {
+   "name": "Akon Labs",
+   "type": "company",
+   "url": "https://www.akonlabs.com"
+  },
+  "links": {
+   "official_site": "https://www.akonlabs.com",
+   "documentation": "https://gitnexus.vercel.app",
+   "repository": "https://github.com/abhigyanpatwari/GitNexus",
+   "changelog": null,
+   "pricing": "https://www.akonlabs.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "LicenseRef-PolyForm-Noncommercial-1.0.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "1.6.12",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:graphify",
+   "tech:claude-code",
+   "tech:cursor"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.akonlabs.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.akonlabs.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/akon-labs"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/abhigyanpatwari/GitNexus"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/abhigyanpatwari/GitNexus/releases/tag/v1.6.12"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact language coverage moved between pages (13 vs 18+); check the GitHub README for the current list before relying on a specific language."
+  ]
+ },
+ {
+  "id": "tech:global-prefix",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/build-systems/global-prefix.md",
+  "kind": "library",
+  "name": "global-prefix",
+  "maintainer": {
+   "name": "phated",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/jonschlinkert/global-prefix/blob/HEAD/README.md",
+   "repository": "https://github.com/jonschlinkert/global-prefix",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "global-prefix",
+   "github_repo": "jonschlinkert/global-prefix"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "4.0.0",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2015-02-28"
+    },
+    {
+     "major": "1",
+     "status": "eol",
+     "released_at": "2017-06-28",
+     "snapshot_path": "knowledge/versions/tech-global-prefix/1.md",
+     "migration_url": "https://registry.npmjs.org/global-prefix"
+    },
+    {
+     "major": "3",
+     "status": "eol",
+     "released_at": "2018-12-15",
+     "snapshot_path": "knowledge/versions/tech-global-prefix/3.md",
+     "migration_url": "https://registry.npmjs.org/global-prefix"
+    },
+    {
+     "major": "4",
+     "status": "current",
+     "released_at": "2024-08-17"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:ini",
+   "tech:which",
+   "tech:npm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jonschlinkert/global-prefix/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/jonschlinkert/global-prefix/releases/tag/v4.0.0"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jonschlinkert/global-prefix/HEAD/package.json"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/jonschlinkert/global-prefix"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jonschlinkert/global-prefix/HEAD/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/jonschlinkert/global-prefix/HEAD/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/jonschlinkert/global-prefix/releases"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/jonschlinkert/global-prefix"
+   ],
+   [
+    "ev-009",
+    "tier2_registry_advisory",
+    "https://docs.npmjs.com/about-npm"
+   ]
+  ],
+  "spec_package": "global-prefix",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:gosec",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/static-analysis-typing/gosec.md",
+  "kind": "developer_tool",
+  "name": "gosec",
+  "maintainer": {
+   "name": "Gosec Contributors",
+   "type": "community"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec",
+   "repository": "https://github.com/securego/gosec",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/securego/gosec/security/advisories",
+   "advisories": "https://github.com/securego/gosec/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "securego/gosec"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.30.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2018-07-27"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2019-05-02"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:semgrep",
+   "tech:codeql",
+   "tech:go"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/securego/gosec"
+   ],
+   [
+    "ev-002",
+    "tier2_registry_advisory",
+    "https://pkg.go.dev/github.com/securego/gosec/v2/cmd/gosec"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/securego/gosec/releases/tag/v2.30.0"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/securego/gosec/releases"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning.",
+   "New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade."
+  ]
+ },
+ {
+  "id": "tech:graphify",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/graphify.md",
+  "kind": "developer_tool",
+  "name": "Graphify",
+  "maintainer": {
+   "name": "Graphify Labs",
+   "type": "company",
+   "url": "https://graphify.com"
+  },
+  "links": {
+   "official_site": "https://graphify.com",
+   "documentation": "https://docs.graphify.com",
+   "repository": "https://github.com/Graphify-Labs/graphify",
+   "changelog": null,
+   "pricing": "https://graphify.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.9.130",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:gitnexus",
+   "tech:graphiti",
+   "tech:cody"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://graphify.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://graphify.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/graphify-labs"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Formal-verification coverage by language/workflow and hosted retention details were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:hatchet",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/hatchet.md",
+  "kind": "cloud_service",
+  "name": "Hatchet",
+  "maintainer": {
+   "name": "Hatchet Technologies Inc.",
+   "type": "company",
+   "url": "https://hatchet.run"
+  },
+  "links": {
+   "official_site": "https://hatchet.run",
+   "documentation": "https://docs.hatchet.run/v1/quickstart",
+   "repository": "https://github.com/hatchet-dev/hatchet",
+   "changelog": "https://github.com/hatchet-dev/hatchet/releases",
+   "pricing": "https://hatchet.run/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "hatchet-dev/hatchet"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "freemium",
+  "pricing_tiers": 2,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.123.4",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": "2026-02-26"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:temporal",
+   "tech:postgresql",
+   "tech:celery"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://hatchet.run"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://hatchet.run/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/hatchet-run"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/hatchet-dev/hatchet/main/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/hatchet-dev/hatchet/releases"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://docs.hatchet.run/self-hosting/hatchet-lite"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://docs.hatchet.run/home"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact SDK package names/versions per language, migration semantics from Temporal/Celery, and Custom-plan region/SLA terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:herdr",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/terminal-shells/herdr.md",
+  "kind": "developer_tool",
+  "name": "Herdr",
+  "maintainer": {
+   "name": "herdrdev",
+   "type": "community",
+   "url": "https://herdr.dev"
+  },
+  "links": {
+   "official_site": "https://herdr.dev",
+   "documentation": "https://herdr.dev/docs",
+   "repository": "https://github.com/herdrdev/herdr",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "herdrdev/herdr"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.9.5",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:greptile",
+   "tech:caution",
+   "tech:cubic",
+   "tech:ellipsis",
+   "tech:gitcafe"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://herdr.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://herdr.dev/guide"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/herdr"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/herdrdev/herdr/master/LICENSE"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://herdr.dev"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://herdr.dev/guide"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/herdrdev/herdr/HEAD/LICENSE"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/herdrdev/herdr"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://herdr.dev"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/herdrdev/herdr/releases/tag/v0.9.5"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release version was not pinned here (releases roll; see GitHub releases)."
+  ]
+ },
+ {
+  "id": "tech:jira",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/product-collaboration/issue-project-tracking/jira.md",
+  "kind": "cloud_service",
+  "name": "Jira",
+  "maintainer": {
+   "name": "Atlassian",
+   "type": "company",
+   "url": "https://www.atlassian.com"
+  },
+  "links": {
+   "official_site": "https://www.atlassian.com/software/jira",
+   "documentation": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/",
+   "repository": null,
+   "changelog": "https://confluence.atlassian.com/cloud/blog",
+   "pricing": "https://www.atlassian.com/software/jira/pricing",
+   "security_advisories": "https://www.atlassian.com/trust/security/advisories",
+   "advisories": "https://www.atlassian.com/trust/security/advisories"
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "rolling",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:atlassian-mcp",
+   "tech:linear",
+   "tech:confluence"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.atlassian.com/software/jira/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.atlassian.com/trust"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-seat pricing fluctuates by user-count volume brackets and Atlassian Guard add-ons; verify live quotes on atlassian.com/software/jira/pricing."
+  ]
+ },
+ {
+  "id": "tech:lage",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/foundations/monorepo-task-runners/lage.md",
+  "kind": "runtime_toolchain",
+  "name": "Lage",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://github.com/microsoft/lage"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/microsoft/lage/blob/HEAD/README.md",
+   "repository": "https://github.com/microsoft/lage",
+   "changelog": "https://github.com/microsoft/lage/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "microsoft/lage"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.17.1",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:turborepo",
+   "tech:lerna",
+   "tech:nx"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/microsoft/lage/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/microsoft/lage#readme"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/lage"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "The exact latest stable Lage minor was not recorded; check microsoft/lage releases before pinning the devDependency."
+  ]
+ },
+ {
+  "id": "tech:langchain",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/langchain.md",
+  "kind": "framework",
+  "name": "LangChain",
+  "maintainer": {
+   "name": "LangChain, Inc.",
+   "type": "company",
+   "url": "https://www.langchain.com"
+  },
+  "links": {
+   "official_site": "https://www.langchain.com",
+   "documentation": "https://docs.langchain.com",
+   "repository": "https://github.com/langchain-ai/langchain",
+   "changelog": "https://docs.langchain.com/oss/python/releases/changelog",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "langchain-ai/langchain",
+   "pypi_package": "langchain",
+   "purl": "pkg:pypi/langchain",
+   "context7_id": "/langchain-ai/langchain"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.6.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null,
+     "eol_at": null,
+     "snapshot_path": null,
+     "migration_url": "https://docs.langchain.com/oss/python/releases/changelog"
+    }
+   ]
+  },
+  "rel_count": 13,
+  "rel_targets": [
+   "tech:langgraph",
+   "tech:llama-index",
+   "tech:pydantic-ai",
+   "tech:langgraph",
+   "tech:pydantic",
+   "tech:fastmcp",
+   "tech:babyagi",
+   "tech:eino",
+   "tech:langchain4j",
+   "tech:openai-agents",
+   "tech:praisonai",
+   "tech:rig",
+   "tech:spring-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier2_registry_advisory",
+    "https://pypi.org/project/langchain/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.langchain.com/oss/python/releases/changelog"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchain"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.langchain.com"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Integration packages version independently; pin partner packages (e.g. langchain-openai) alongside langchain core."
+  ]
+ },
+ {
+  "id": "tech:langchain-openai",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/langchain-openai.md",
+  "kind": "library",
+  "name": "@langchain/openai",
+  "maintainer": {
+   "name": "lc-oss-admin",
+   "type": "unknown"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-openai/",
+   "repository": "https://github.com/langchain-ai/langchainjs",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "npm_package": "@langchain/openai",
+   "github_repo": "langchain-ai/langchainjs"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.8.8",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2023-11-23"
+    },
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2025-10-17"
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:langchain-core",
+   "tech:zod"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs/releases/tag/@langchain/openai@1.8.8"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/@langchain/openai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-openai/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/langchain-ai/langchainjs"
+   ]
+  ],
+  "spec_package": "@langchain/openai",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  ]
+ },
+ {
+  "id": "tech:limrun",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/limrun.md",
+  "kind": "cloud_service",
+  "name": "Limrun",
+  "maintainer": {
+   "name": "Limrun",
+   "type": "company",
+   "url": "https://limrun.com"
+  },
+  "links": {
+   "official_site": "https://limrun.com",
+   "documentation": "https://docs.limrun.com",
+   "repository": "https://github.com/api-evangelist/limrun",
+   "changelog": null,
+   "pricing": "https://limrun.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:revyl",
+   "tech:e2b",
+   "tech:modal"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://limrun.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://limrun.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/limrun"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://docs.limrun.com/"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://limrun.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated.",
+   "Exact CLI/API auth token scopes were not pinned here beyond the official auth guide; check docs.limrun.com before automating."
+  ]
+ },
+ {
+  "id": "tech:linear",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "missing_tracked_majors"
+  ],
+  "path": "knowledge/resources/product-collaboration/issue-project-tracking/linear.md",
+  "kind": "cloud_service",
+  "name": "Linear",
+  "maintainer": {
+   "name": "Linear",
+   "type": "company",
+   "url": "https://linear.app"
+  },
+  "links": {
+   "official_site": "https://linear.app",
+   "documentation": "https://linear.app/docs",
+   "repository": null,
+   "changelog": "https://linear.app/changelog",
+   "pricing": "https://linear.app/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "rolling",
+   "latest_stable": "rolling",
+   "tracked_majors": []
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "mcp:linear-mcp",
+   "tech:jira",
+   "tech:notion"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://linear.app/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://linear.app/pricing"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://linear.app/docs/mcp"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://linear.app/security"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Public numeric uptime SLA percentage on Enterprise contracts is not published on the public pricing page."
+  ]
+ },
+ {
+  "id": "tech:lingo-dev",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/lingo-dev.md",
+  "kind": "cloud_service",
+  "name": "Lingo.dev",
+  "maintainer": {
+   "name": "Lingo.dev (lingodotdev)",
+   "type": "company",
+   "url": "https://lingo.dev"
+  },
+  "links": {
+   "official_site": "https://lingo.dev",
+   "documentation": "https://lingo.dev/en/docs",
+   "repository": "https://github.com/lingodotdev/lingo.dev",
+   "changelog": null,
+   "pricing": "https://lingo.dev/en/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "lingodotdev/lingo.dev"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:react-i18next",
+   "tech:i18next",
+   "tech:github-actions"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/lingodotdev/lingo.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/lingodotdev/lingo.dev/blob/main/LICENSE.md"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://lingo.dev/en/pricing"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/lingo-dev"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted platform license terms beyond the Apache-2.0 tools were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:luminal",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/inference-engines/luminal.md",
+  "kind": "cloud_service",
+  "name": "Luminal",
+  "maintainer": {
+   "name": "Luminal AI",
+   "type": "company",
+   "url": "https://www.luminal.com"
+  },
+  "links": {
+   "official_site": "https://www.luminal.com",
+   "documentation": "https://www.luminal.com/docs",
+   "repository": "https://github.com/luminal-ai/luminal",
+   "changelog": null,
+   "pricing": "https://www.luminal.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "luminal-ai/luminal"
+  },
+  "license_spdx": "MIT OR Apache-2.0",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": "0.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:vllm",
+   "tech:tensorrt-llm",
+   "tech:text-generation-inference"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.luminal.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/luminal-ai/luminal"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.luminal.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/luminal"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/luminal-ai/luminal/releases/tag/0.2"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://www.luminal.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted service license terms beyond the open-source SDK were not pinned here; check luminal.com terms.",
+   "Full live model catalogue and contract-specific rates change; only the published page rates above were recorded."
+  ]
+ },
+ {
+  "id": "tech:markdownlint",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/quality-security/linting-formatting/markdownlint.md",
+  "kind": "developer_tool",
+  "name": "markdownlint-cli2",
+  "maintainer": {
+   "name": "David Anson",
+   "type": "individual"
+  },
+  "links": {
+   "official_site": null,
+   "documentation": "https://github.com/DavidAnson/markdownlint-cli2/blob/HEAD/README.md",
+   "repository": "https://github.com/DavidAnson/markdownlint-cli2",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": "https://github.com/DavidAnson/markdownlint-cli2/security/advisories",
+   "advisories": "https://github.com/DavidAnson/markdownlint-cli2/security/advisories"
+  },
+  "external_ids": {
+   "github_repo": "DavidAnson/markdownlint-cli2"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "0.24.2",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:prettier",
+   "tech:eslint",
+   "tech:nodejs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/DavidAnson/markdownlint-cli2"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://github.com/DavidAnson/markdownlint-cli2"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.npmjs.com/package/markdownlint-cli2"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable markdownlint-cli2 version was not pinned in this entry; check npm/GitHub releases before pinning.",
+   "Exact rule defaults change between markdownlint releases; pin the tool and review new-rule failures on upgrade."
+  ]
+ },
+ {
+  "id": "tech:masstransit",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/messaging-pipelines/masstransit.md",
+  "kind": "library",
+  "name": "MassTransit",
+  "maintainer": {
+   "name": "MassTransit contributors",
+   "type": "community",
+   "url": "https://masstransit-project.com"
+  },
+  "links": {
+   "official_site": "https://masstransit-project.com/",
+   "documentation": "https://masstransit-project.com/documentation/",
+   "repository": "https://github.com/MassTransit/MassTransit",
+   "advisories": null
+  },
+  "external_ids": {
+   "context7_id": "/MassTransit/MassTransit",
+   "github_repo": "MassTransit/MassTransit"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "9.3.0",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "3",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "4",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "5",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "6",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "7",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "8",
+     "status": "unknown",
+     "released_at": null
+    },
+    {
+     "major": "9",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:rabbitmq",
+   "tech:wolverine",
+   "tech:kafka",
+   "tech:mediatr"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/MassTransit/MassTransit"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://masstransit-project.com/documentation/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://www.nuget.org/packages/MassTransit"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/MassTransit/MassTransit/releases"
+   ]
+  ],
+  "spec_package": "MassTransit",
+  "spec_ecosystem": "NuGet",
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "MassTransit transport feature parity and version upgrade guidance were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:mastra",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/mastra.md",
+  "kind": "framework",
+  "name": "Mastra",
+  "maintainer": {
+   "name": "Mastra (Kepler Software, Inc.)",
+   "type": "company",
+   "url": "https://mastra.ai"
+  },
+  "links": {
+   "official_site": "https://mastra.ai",
+   "documentation": "https://mastra.ai/docs",
+   "repository": "https://github.com/mastra-ai/mastra",
+   "changelog": "https://github.com/mastra-ai/mastra/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "mastra-ai/mastra",
+   "npm_package": "mastra"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.43.0",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": "2026-01-20"
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:langgraph",
+   "tech:crewai",
+   "tech:openai-agents-sdk",
+   "tech:letta"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/mastra-ai/mastra/blob/main/LICENSE.md"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mastra.ai/docs/getting-started/installation"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/mastra-ai/mastra/releases/tag/mastra%401.43.0"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/mastra-ai/mastra/tags"
+   ],
+   [
+    "ev-005",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/mastra"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable Mastra version was not pinned during this verification; check npm or GitHub releases before budgeting an upgrade.",
+   "Hosted Mastra platform pricing and ee/ enterprise terms are separate from the Apache-2.0 core and were not verified here."
+  ]
+ },
+ {
+  "id": "tech:mem0",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-memory-context/mem0.md",
+  "kind": "library",
+  "name": "Mem0",
+  "maintainer": {
+   "name": "Mem0",
+   "type": "company",
+   "url": "https://mem0.ai"
+  },
+  "links": {
+   "official_site": "https://mem0.ai",
+   "documentation": "https://docs.mem0.ai",
+   "repository": "https://github.com/mem0ai/mem0",
+   "changelog": "https://github.com/mem0ai/mem0/releases",
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "mem0ai/mem0",
+   "pypi_package": "mem0ai"
+  },
+  "license_spdx": "Apache-2.0",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.2.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "unknown",
+     "released_at": "2024-05-18"
+    },
+    {
+     "major": "1",
+     "status": "unknown",
+     "released_at": "2025-10-16"
+    },
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": "2026-04-16"
+    }
+   ]
+  },
+  "rel_count": 9,
+  "rel_targets": [
+   "tech:letta",
+   "mcp:memory",
+   "tech:zep",
+   "tech:gbrain",
+   "tech:glean",
+   "tech:graphiti",
+   "tech:honcho",
+   "tech:memory-store",
+   "tech:supermemory"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/mem0ai/mem0/blob/main/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.mem0.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/mem0ai/mem0/releases/tag/v2.2.1"
+   ],
+   [
+    "ev-004",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/mem0"
+   ]
+  ],
+  "spec_package": "mem0ai",
+  "spec_ecosystem": "pypi",
+  "unknowns": [
+   "Hosted Mem0 pricing, limits, and provider defaults were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:mermaid",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/mermaid.md",
+  "kind": "library",
+  "name": "Mermaid",
+  "maintainer": {
+   "name": "Mermaid contributors (Knutsen team origin)",
+   "type": "community",
+   "url": "https://mermaid.js.org"
+  },
+  "links": {
+   "official_site": "https://mermaid.js.org",
+   "documentation": "https://mermaid.js.org/intro/",
+   "repository": "https://github.com/mermaid-js/mermaid",
+   "changelog": "https://github.com/mermaid-js/mermaid/releases",
+   "advisories": null
+  },
+  "external_ids": {
+   "context7_id": "/mermaid-js/mermaid",
+   "github_repo": "mermaid-js/mermaid"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "12.4.1",
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "eol",
+     "released_at": "2014-12-02"
+    },
+    {
+     "major": "6",
+     "status": "eol",
+     "released_at": "2016-05-29",
+     "snapshot_path": "knowledge/versions/tech-mermaid/6.md",
+     "migration_url": "https://registry.npmjs.org/mermaid"
+    },
+    {
+     "major": "7",
+     "status": "eol",
+     "released_at": "2017-01-29",
+     "snapshot_path": "knowledge/versions/tech-mermaid/7.md",
+     "migration_url": "https://registry.npmjs.org/mermaid"
+    },
+    {
+     "major": "8",
+     "status": "eol",
+     "released_at": "2018-12-18",
+     "snapshot_path": "knowledge/versions/tech-mermaid/8.md",
+     "migration_url": "https://registry.npmjs.org/mermaid"
+    },
+    {
+     "major": "9",
+     "status": "eol",
+     "released_at": "2022-04-07",
+     "snapshot_path": "knowledge/versions/tech-mermaid/9.md",
+     "migration_url": "https://registry.npmjs.org/mermaid"
+    },
+    {
+     "major": "10",
+     "status": "unknown",
+     "released_at": "2023-02-21"
+    },
+    {
+     "major": "11",
+     "status": "unknown",
+     "released_at": "2024-08-23"
+    },
+    {
+     "major": "12",
+     "status": "current",
+     "released_at": "2026-09-10"
+    },
+    {
+     "major": "13",
+     "status": "unknown",
+     "released_at": "2026-11-04"
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:docusaurus",
+   "tech:mkdocs-material",
+   "tech:cytoscape",
+   "tech:d3",
+   "tech:dayjs",
+   "tech:dompurify",
+   "tech:katex",
+   "tech:marked"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mermaid.js.org/intro/"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/mermaid/latest"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/releases"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-007",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-008",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-009",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-010",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+   ],
+   [
+    "ev-011",
+    "tier1_official_primary",
+    "https://github.com/mermaid-js/mermaid/releases"
+   ]
+  ],
+  "spec_package": "mermaid",
+  "spec_ecosystem": "npm",
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
+  ]
+ },
+ {
+  "id": "tech:meteor",
+  "tier": "strict",
+  "gaps": [
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/application-engineering/fullstack-frameworks/meteor.md",
+  "kind": "framework",
+  "name": "Meteor",
+  "maintainer": {
+   "name": "Meteor Software",
+   "type": "company",
+   "url": "https://www.meteor.com"
+  },
+  "links": {
+   "official_site": "https://www.meteor.com",
+   "documentation": "https://docs.meteor.com/",
+   "repository": "https://github.com/meteor/meteor",
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {
+   "github_repo": "meteor/meteor"
+  },
+  "license_spdx": "MIT",
+  "pricing_model": "open_source_free",
+  "pricing_tiers": 0,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "3.6.3",
+   "tracked_majors": [
+    {
+     "major": "3",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:nextjs",
+   "tech:react",
+   "tech:nuxt"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://github.com/meteor/meteor/blob/HEAD/LICENSE"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.meteor.com/about/what-is-meteor.html"
+   ],
+   [
+    "ev-003",
+    "tier2_registry_advisory",
+    "https://registry.npmjs.org/meteor/latest"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable patch version was not verified in this revision; check the official Meteor releases.",
+   "Current Galaxy hosting pricing was not verified in this revision."
+  ]
+ }
+]

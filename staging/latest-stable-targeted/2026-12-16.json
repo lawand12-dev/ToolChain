@@ -1,0 +1,109 @@
+{
+  "observed_at": "2026-12-16",
+  "source": "npm registry (registry.npmjs.org), PyPI JSON API (pypi.org), crates.io API (crates.io/api/v1/crates)",
+  "generated_by": "scripts/draft-latest-stable.ts",
+  "summary": {
+    "observed_at": "2026-12-16",
+    "limit": 500,
+    "unpinned_total": 26,
+    "census_by_ecosystem": {
+      "(none)": 26
+    },
+    "census_by_kind": {
+      "tech": 21,
+      "resource": 5
+    },
+    "sourced_total": 0,
+    "no_source_count": 26,
+    "no_source_ids": [
+      "resource:clickbench",
+      "resource:eshoponweb",
+      "resource:spiffe-specification",
+      "resource:spring-petclinic",
+      "resource:swe-smith",
+      "tech:aqua-security",
+      "tech:artichoke",
+      "tech:augment-code",
+      "tech:composio",
+      "tech:confluence",
+      "tech:datomic",
+      "tech:electric",
+      "tech:electrode",
+      "tech:fusionjs",
+      "tech:gaussdb",
+      "tech:go-fuzz",
+      "tech:iar",
+      "tech:javascriptcore",
+      "tech:keystone",
+      "tech:laminas",
+      "tech:lldb",
+      "tech:openai-swarm",
+      "tech:polardb",
+      "tech:pub",
+      "tech:turbopack",
+      "tech:wiz"
+    ],
+    "selected": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "drafted": {
+      "versions_latest_stable": 0
+    },
+    "drafted_by_ecosystem": {},
+    "skipped_no_stable_ids": []
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-16",
+      "limit": 500,
+      "unpinned_total": 26,
+      "census_by_ecosystem": {
+        "(none)": 26
+      },
+      "census_by_kind": {
+        "tech": 21,
+        "resource": 5
+      },
+      "sourced_total": 0,
+      "no_source_count": 26,
+      "no_source_ids": [
+        "resource:clickbench",
+        "resource:eshoponweb",
+        "resource:spiffe-specification",
+        "resource:spring-petclinic",
+        "resource:swe-smith",
+        "tech:aqua-security",
+        "tech:artichoke",
+        "tech:augment-code",
+        "tech:composio",
+        "tech:confluence",
+        "tech:datomic",
+        "tech:electric",
+        "tech:electrode",
+        "tech:fusionjs",
+        "tech:gaussdb",
+        "tech:go-fuzz",
+        "tech:iar",
+        "tech:javascriptcore",
+        "tech:keystone",
+        "tech:laminas",
+        "tech:lldb",
+        "tech:openai-swarm",
+        "tech:polardb",
+        "tech:pub",
+        "tech:turbopack",
+        "tech:wiz"
+      ],
+      "selected": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "drafted": {
+        "versions_latest_stable": 0
+      },
+      "drafted_by_ecosystem": {},
+      "skipped_no_stable_ids": []
+    }
+  ],
+  "drafts": [],
+  "errors": []
+}

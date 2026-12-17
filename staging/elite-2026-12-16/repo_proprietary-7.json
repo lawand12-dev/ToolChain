@@ -1,0 +1,1746 @@
+[
+ {
+  "id": "tech:minimax",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/multimodal-generation/minimax.md",
+  "kind": "cloud_service",
+  "name": "MiniMax (Hailuo)",
+  "maintainer": {
+   "name": "MiniMax",
+   "type": "company",
+   "url": "https://www.minimax.io"
+  },
+  "links": {
+   "official_site": "https://www.minimax.io",
+   "documentation": "https://platform.minimax.io/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 6,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:runway",
+   "tech:openai-api",
+   "tech:elevenlabs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.minimax.io"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://platform.minimax.io/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.minimax.io"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://platform.minimax.io/docs/pricing/overview"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Model names (including Hailuo video), endpoints, regions, and credit rates change frequently; pin them from current MiniMax platform docs at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:mintlify",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/mintlify.md",
+  "kind": "cloud_service",
+  "name": "Mintlify",
+  "maintainer": {
+   "name": "Mintlify",
+   "type": "company",
+   "url": "https://www.mintlify.com"
+  },
+  "links": {
+   "official_site": "https://www.mintlify.com",
+   "documentation": "https://www.mintlify.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.mintlify.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:gitbook",
+   "tech:docusaurus",
+   "tech:readme",
+   "tech:promptless"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.mintlify.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://www.mintlify.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/mintlify"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.mintlify.com/docs"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:mirrors",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/agent-ecosystem/agent-frameworks/mirrors.md",
+  "kind": "cloud_service",
+  "name": "Mirrors",
+  "maintainer": {
+   "name": "Mirrors",
+   "type": "company",
+   "url": "https://mirrors.dev"
+  },
+  "links": {
+   "official_site": "https://mirrors.dev",
+   "documentation": "https://mirrors.dev/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://mirrors.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:agent-relay",
+   "tech:agentmail",
+   "tech:agentweb",
+   "tech:antinuous"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://mirrors.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mirrors.dev/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/mirrors"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://mirrors.dev/docs"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Proprietary service license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:mistral-api",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/mistral-api.md",
+  "kind": "cloud_service",
+  "name": "Mistral AI API",
+  "maintainer": {
+   "name": "Mistral AI",
+   "type": "company",
+   "url": "https://mistral.ai"
+  },
+  "links": {
+   "official_site": "https://mistral.ai",
+   "documentation": "https://docs.mistral.ai",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://mistral.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:mistral",
+   "tech:together-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://docs.mistral.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://mistral.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://mistral.ai/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://mistral.ai/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:mixpanel",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/mixpanel.md",
+  "kind": "cloud_service",
+  "name": "Mixpanel",
+  "maintainer": {
+   "name": "Mixpanel, Inc.",
+   "type": "company",
+   "url": "https://mixpanel.com"
+  },
+  "links": {
+   "official_site": "https://mixpanel.com",
+   "documentation": "https://docs.mixpanel.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://mixpanel.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:amplitude",
+   "tech:heap",
+   "tech:posthog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://mixpanel.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.mixpanel.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/mixpanel/mixpanel-js"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing by events/users, retention, and plan-gated features are not pinned here; check official Mixpanel pricing/docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:moonshot",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/moonshot.md",
+  "kind": "cloud_service",
+  "name": "Moonshot AI (Kimi API)",
+  "maintainer": {
+   "name": "Moonshot AI",
+   "type": "company",
+   "url": "https://www.moonshot.ai"
+  },
+  "links": {
+   "official_site": "https://platform.moonshot.ai",
+   "documentation": "https://platform.moonshot.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:kimi",
+   "tech:deepseek"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://platform.moonshot.ai/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://platform.moonshot.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://platform.moonshot.ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://platform.moonshot.ai/api-keys"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Hosted Kimi model identifiers, context limits, and per-token rates were not pinned; verify on the platform at adoption.",
+   "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+  ]
+ },
+ {
+  "id": "tech:motherduck",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/motherduck.md",
+  "kind": "cloud_service",
+  "name": "MotherDuck",
+  "maintainer": {
+   "name": "MotherDuck, Inc.",
+   "type": "company",
+   "url": "https://motherduck.com"
+  },
+  "links": {
+   "official_site": "https://motherduck.com/",
+   "documentation": "https://motherduck.com/docs/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:duckdb",
+   "tech:snowflake",
+   "tech:bigquery"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://motherduck.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://motherduck.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://motherduck.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://motherduck.com/product/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "MotherDuck plan pricing, credit or compute rates, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:mssql",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/mssql.md",
+  "kind": "database_engine",
+  "name": "Microsoft SQL Server",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://www.microsoft.com"
+  },
+  "links": {
+   "official_site": "https://www.microsoft.com/en-us/sql-server",
+   "documentation": "https://learn.microsoft.com/en-us/sql/sql-server/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 11,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2025",
+   "tracked_majors": [
+    {
+     "major": "2025",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:mysql",
+   "tech:oracle",
+   "tech:informix"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.microsoft.com/en-us/sql-server"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/sql/sql-server/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.microsoft.com/en-us/sql-server"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact SQL Server edition boundaries, core licensing terms, and supported release versions were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:msvc",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/foundations/compilers-toolchains/msvc.md",
+  "kind": "runtime_toolchain",
+  "name": "MSVC (Microsoft C++ compiler)",
+  "maintainer": {
+   "name": "Microsoft",
+   "type": "company",
+   "url": "https://learn.microsoft.com/en-us/cpp/"
+  },
+  "links": {
+   "official_site": "https://visualstudio.microsoft.com/",
+   "documentation": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "14.51",
+   "tracked_majors": [
+    {
+     "major": "14",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:cpp",
+   "tech:clang",
+   "tech:gcc"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://learn.microsoft.com/en-us/cpp/overview/compiler-versions"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/"
+   ],
+   [
+    "ev-006",
+    "tier1_official_primary",
+    "https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "No SPDX identifier was recorded: MSVC is proprietary Microsoft software distributed with Visual Studio editions.",
+   "The exact latest MSVC toolset minor was not recorded; check Visual Studio release notes before pinning."
+  ]
+ },
+ {
+  "id": "tech:neptune",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/graph-databases/neptune.md",
+  "kind": "database_engine",
+  "name": "Amazon Neptune",
+  "maintainer": {
+   "name": "Amazon Web Services",
+   "type": "company",
+   "url": "https://aws.amazon.com"
+  },
+  "links": {
+   "official_site": "https://aws.amazon.com/neptune/",
+   "documentation": "https://docs.aws.amazon.com/neptune/latest/userguide/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:neo4j",
+   "tech:arangodb",
+   "tech:dgraph"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://aws.amazon.com/neptune/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.aws.amazon.com/neptune/latest/userguide/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://aws.amazon.com/neptune/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://aws.amazon.com/neptune/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Neptune pricing tiers, instance limits, and regional availability were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:newrelic",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/newrelic.md",
+  "kind": "cloud_service",
+  "name": "New Relic",
+  "maintainer": {
+   "name": "New Relic",
+   "type": "company",
+   "url": "https://newrelic.com"
+  },
+  "links": {
+   "official_site": "https://newrelic.com",
+   "documentation": "https://docs.newrelic.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://newrelic.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:opentelemetry",
+   "tech:sentry",
+   "tech:datadog",
+   "tech:glitchtip"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://newrelic.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.newrelic.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://newrelic.com/pricing"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://newrelic.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current ingestion allowances and per-user prices change over time; check official New Relic pricing before budgeting."
+  ]
+ },
+ {
+  "id": "tech:nodus-compute",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/mlops-deployment/nodus-compute.md",
+  "kind": "cloud_service",
+  "name": "Nodus Compute",
+  "maintainer": {
+   "name": "Nodus Compute",
+   "type": "company",
+   "url": "https://www.nodus-compute.ai"
+  },
+  "links": {
+   "official_site": "https://www.nodus-compute.ai",
+   "documentation": "https://www.nodus-compute.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://nodus-compute.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:ardent",
+   "tech:boxes-dev",
+   "tech:cactus-compute",
+   "tech:dedalus-labs"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.nodus-compute.ai"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://nodus-compute.ai/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/nodus-compute"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current GPU hourly prices load dynamically and were not pinned here.",
+   "Proprietary platform license terms were not pinned here."
+  ]
+ },
+ {
+  "id": "tech:novita",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/novita.md",
+  "kind": "cloud_service",
+  "name": "Novita AI",
+  "maintainer": {
+   "name": "Novita",
+   "type": "company",
+   "url": "https://novita.ai"
+  },
+  "links": {
+   "official_site": "https://novita.ai",
+   "documentation": "https://novita.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 4,
+  "rel_targets": [
+   "tech:together-ai",
+   "tech:openrouter",
+   "tech:fireworks",
+   "tech:siliconflow"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://novita.ai/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://novita.ai"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://novita.ai"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://novita.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Available models, rate limits, and per-token rates vary by plan and change over time; verify at adoption.",
+   "Latest stable version is not asserted here; hosted APIs are unversioned, pin the SDK and model name at adoption time."
+  ]
+ },
+ {
+  "id": "tech:observe",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/observability-telemetry/observe.md",
+  "kind": "cloud_service",
+  "name": "Observe",
+  "maintainer": {
+   "name": "Observe, Inc.",
+   "type": "company",
+   "url": "https://observeinc.com"
+  },
+  "links": {
+   "official_site": "https://observeinc.com",
+   "documentation": "https://docs.observeinc.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://observeinc.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:opentelemetry",
+   "tech:chronosphere",
+   "tech:datadog"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://observeinc.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.observeinc.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/observeinc/observe-agent"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://observeinc.com/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current pricing, ingest allowances, retention, and regions are not pinned here; check official Observe pricing/docs before budgeting or migrating dashboards."
+  ]
+ },
+ {
+  "id": "tech:obsessiondb",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/data-systems/nosql-databases/obsessiondb.md",
+  "kind": "cloud_service",
+  "name": "ObsessionDB",
+  "maintainer": {
+   "name": "ObsessionDB",
+   "type": "company",
+   "url": "https://obsessiondb.com"
+  },
+  "links": {
+   "official_site": "https://obsessiondb.com",
+   "documentation": "https://obsessiondb.com/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://obsessiondb.com/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:posthog",
+   "tech:supabase",
+   "tech:unsloth",
+   "tech:archil",
+   "tech:assistant-ui"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://obsessiondb.com/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://obsessiondb.com/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/obsessiondb"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Final per-region prices vary (page states indicative pricing); confirm a sized quote for your cloud/region before committing.",
+   "BYOC annual fee amount was not displayed on the fetched pricing page.",
+   "Hosted service license identifier recorded as unknown per record policy; ObsessionDB states it is not affiliated with ClickHouse, Inc."
+  ]
+ },
+ {
+  "id": "tech:obsidian",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/developer-tools/docs-authoring/obsidian.md",
+  "kind": "developer_tool",
+  "name": "Obsidian",
+  "maintainer": {
+   "name": "Obsidian",
+   "type": "company",
+   "url": "https://obsidian.md/"
+  },
+  "links": {
+   "official_site": "https://obsidian.md/",
+   "documentation": "https://help.obsidian.md/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "1.15.1",
+   "tracked_majors": [
+    {
+     "major": "1",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 8,
+  "rel_targets": [
+   "tech:logseq",
+   "tech:trilium",
+   "tech:joplin",
+   "tech:notion",
+   "tech:affine",
+   "tech:gbrain",
+   "tech:tiddlywiki",
+   "tech:coda"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://obsidian.md/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://help.obsidian.md/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://github.com/obsidianmd/obsidian-releases/releases"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://obsidian.md/license"
+   ],
+   [
+    "ev-005",
+    "tier1_official_primary",
+    "https://obsidian.md/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable release number was not pinned for this record on 2026-12-11; check obsidian.md before citing one.",
+   "The app is proprietary with free personal use and paid commercial/Sync/Publish terms; no single SPDX identifier is recorded here."
+  ]
+ },
+ {
+  "id": "tech:oci",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/oci.md",
+  "kind": "cloud_service",
+  "name": "Oracle Cloud Infrastructure",
+  "maintainer": {
+   "name": "Oracle",
+   "type": "company",
+   "url": "https://www.oracle.com/cloud/"
+  },
+  "links": {
+   "official_site": "https://www.oracle.com/cloud/",
+   "documentation": "https://docs.oracle.com/en-us/iaas/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.oracle.com/cloud/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:kubernetes",
+   "tech:azure"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.oracle.com/cloud/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.oracle.com/en-us/iaas/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.oracle.com/cloud/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, region list, Always Free limits, and service availability change over time; check official Oracle docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:okta",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/application-engineering/auth-identity/okta.md",
+  "kind": "cloud_service",
+  "name": "Okta",
+  "maintainer": {
+   "name": "Okta",
+   "type": "company",
+   "url": "https://www.okta.com"
+  },
+  "links": {
+   "official_site": "https://www.okta.com",
+   "documentation": "https://developer.okta.com/docs/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.okta.com/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "paid",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 7,
+  "rel_targets": [
+   "tech:auth0",
+   "tech:keycloak",
+   "tech:clerk",
+   "tech:descope",
+   "tech:frontegg",
+   "tech:stytch",
+   "tech:workos"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.okta.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://developer.okta.com/docs/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.okta.com/pricing/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.okta.com/legal"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision.",
+   "Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing."
+  ]
+ },
+ {
+  "id": "tech:openrouter",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/ai-ml/model-providers/openrouter.md",
+  "kind": "cloud_service",
+  "name": "OpenRouter",
+  "maintainer": {
+   "name": "OpenRouter",
+   "type": "company",
+   "url": "https://openrouter.ai"
+  },
+  "links": {
+   "official_site": "https://openrouter.ai",
+   "documentation": "https://openrouter.ai/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://openrouter.ai/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:openai-api",
+   "tech:anthropic-api",
+   "tech:vercel-ai-sdk",
+   "tech:deepseek-api",
+   "tech:novita",
+   "tech:replicate"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://openrouter.ai/docs"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://openrouter.ai/docs/api_reference/models"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://openrouter.ai/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact per-model prices, context limits, and fallback behaviour change as providers deploy; check the Models API at adoption time.",
+   "Data-retention options depend on the upstream provider selected for each request."
+  ]
+ },
+ {
+  "id": "tech:openshift",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/containers-orchestration/openshift.md",
+  "kind": "cloud_service",
+  "name": "Red Hat OpenShift",
+  "maintainer": {
+   "name": "Red Hat",
+   "type": "company",
+   "url": "https://www.redhat.com"
+  },
+  "links": {
+   "official_site": "https://www.openshift.com",
+   "documentation": "https://docs.redhat.com/en/documentation/openshift_container_platform/",
+   "repository": null,
+   "changelog": null,
+   "pricing": null,
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 5,
+  "versions": {
+   "scheme": "major_minor",
+   "latest_stable": "5",
+   "tracked_majors": [
+    {
+     "major": "5",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:kubernetes",
+   "tech:terraform",
+   "tech:helm"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.openshift.com"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.redhat.com/en/documentation/openshift_container_platform/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.openshift.com"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current OpenShift release, managed-service variants (ROSA/ARO etc.), regions, and subscription prices are not pinned here; check official Red Hat docs before committing."
+  ]
+ },
+ {
+  "id": "tech:oracle",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/data-systems/relational-databases/oracle.md",
+  "kind": "database_engine",
+  "name": "Oracle Database",
+  "maintainer": {
+   "name": "Oracle",
+   "type": "company",
+   "url": "https://www.oracle.com"
+  },
+  "links": {
+   "official_site": "https://www.oracle.com/database/",
+   "documentation": "https://docs.oracle.com/en/database/",
+   "repository": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "enterprise",
+  "pricing_tiers": 4,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "26ai",
+   "tracked_majors": [
+    {
+     "major": "26",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 6,
+  "rel_targets": [
+   "tech:postgresql",
+   "tech:gaussdb",
+   "tech:mysql",
+   "tech:db2",
+   "tech:mssql",
+   "tech:sap-hana"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.oracle.com/database/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.oracle.com/en/database/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://www.oracle.com/database/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://www.oracle.com/database/base-database-service/pricing/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null.",
+   "Exact Oracle edition boundaries, processor and cloud licensing rules, and supported release versions were not verified in this record."
+  ]
+ },
+ {
+  "id": "tech:orbstack",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/containers-orchestration/orbstack.md",
+  "kind": "developer_tool",
+  "name": "OrbStack",
+  "maintainer": {
+   "name": "OrbStack",
+   "type": "company",
+   "url": "https://orbstack.dev"
+  },
+  "links": {
+   "official_site": "https://orbstack.dev",
+   "documentation": "https://docs.orbstack.dev/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://orbstack.dev/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "semver",
+   "latest_stable": "2.2.5",
+   "tracked_majors": [
+    {
+     "major": "2",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:docker",
+   "tech:kubernetes",
+   "tech:docker-compose"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://orbstack.dev"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.orbstack.dev/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://docs.orbstack.dev/release-notes"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://orbstack.dev/pricing"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current OrbStack release, per-platform availability, and commercial license/pricing terms are not pinned here; check official OrbStack docs/pricing before adopting fleet-wide."
+  ]
+ },
+ {
+  "id": "tech:ovh",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link"
+  ],
+  "path": "knowledge/resources/infrastructure-ops/cloud-hosting/ovh.md",
+  "kind": "cloud_service",
+  "name": "OVHcloud",
+  "maintainer": {
+   "name": "OVHcloud",
+   "type": "company",
+   "url": "https://www.ovhcloud.com"
+  },
+  "links": {
+   "official_site": "https://www.ovhcloud.com/",
+   "documentation": "https://docs.ovhcloud.com/",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://www.ovhcloud.com/en/pricing/",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "usage_based",
+  "pricing_tiers": 1,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 3,
+  "rel_targets": [
+   "tech:terraform",
+   "tech:kubernetes",
+   "tech:aws"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://www.ovhcloud.com/"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://docs.ovhcloud.com/"
+   ],
+   [
+    "ev-003",
+    "tier1_official_primary",
+    "https://us.ovhcloud.com/public-cloud/prices/"
+   ],
+   [
+    "ev-004",
+    "tier1_official_primary",
+    "https://us.ovhcloud.com/public-cloud/prices/"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact current prices, instance ranges, and region list change over time; check official OVHcloud pricing and docs before budgeting."
+  ]
+ },
+ {
+  "id": "tech:papaya",
+  "tier": "core",
+  "gaps": [
+   "missing_repo_link",
+   "evidence_not_all_tier1"
+  ],
+  "path": "knowledge/resources/ai-ml/ai-evaluation-observability/papaya.md",
+  "kind": "cloud_service",
+  "name": "Papaya",
+  "maintainer": {
+   "name": "Papaya",
+   "type": "company",
+   "url": "https://papaya.fyi"
+  },
+  "links": {
+   "official_site": "https://papaya.fyi",
+   "documentation": "https://papaya.fyi/docs",
+   "repository": null,
+   "changelog": null,
+   "pricing": "https://papaya.fyi/pricing",
+   "security_advisories": null,
+   "advisories": null
+  },
+  "external_ids": {},
+  "license_spdx": "Proprietary",
+  "pricing_model": "freemium",
+  "pricing_tiers": 3,
+  "versions": {
+   "scheme": "unversioned",
+   "latest_stable": null,
+   "tracked_majors": [
+    {
+     "major": "0",
+     "status": "current",
+     "released_at": null
+    }
+   ]
+  },
+  "rel_count": 5,
+  "rel_targets": [
+   "tech:acyclic-labs",
+   "tech:agnost",
+   "tech:autosana",
+   "tech:cekura",
+   "tech:confident-ai"
+  ],
+  "evidence": [
+   [
+    "ev-001",
+    "tier1_official_primary",
+    "https://papaya.fyi/pricing"
+   ],
+   [
+    "ev-002",
+    "tier1_official_primary",
+    "https://papaya.fyi/pricing"
+   ],
+   [
+    "ev-003",
+    "tier4_community_unverified",
+    "https://www.ycombinator.com/companies/papaya"
+   ]
+  ],
+  "spec_package": null,
+  "spec_ecosystem": null,
+  "unknowns": [
+   "Exact trace-ingestion SDK/API and retention periods were not pinned here; check official docs before sending production traces.",
+   "Hosted service license identifier recorded as unknown per record policy."
+  ]
+ }
+]
