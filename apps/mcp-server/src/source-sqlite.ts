@@ -3,6 +3,7 @@ import type { RedirectEntry } from "@toolchain-run/catalog-schema/types";
 import type { CatalogDb } from "@toolchain-run/catalog-store-sqlite";
 import {
   allRecords,
+  getRecordsByKind,
   getResource,
   latestCheckedAt,
   listCollections,
@@ -12,6 +13,7 @@ import {
   listSubcategoryCounts,
   listTaxonomy,
   recordCount,
+  resolveRecordsByKeys,
   resolveRedirectId,
   searchCatalogWithMeta,
 } from "@toolchain-run/catalog-store-sqlite";
@@ -69,6 +71,12 @@ export function sqliteSource(c: CatalogDb): CatalogSource {
     },
     getRecord(id) {
       return getResource(c, id) ?? undefined;
+    },
+    resolveByKeys(keys) {
+      return resolveRecordsByKeys(c, keys);
+    },
+    recordsByKind(kind) {
+      return getRecordsByKind(c, kind);
     },
     recordCount() {
       return recordCount(c);

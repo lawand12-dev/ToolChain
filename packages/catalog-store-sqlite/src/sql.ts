@@ -1,4 +1,5 @@
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
+import { deflateRawSync } from "node:zlib";
 
 import { inferManifestFile, inferRecordEcosystems, recordEdges } from "@toolchain-run/catalog-core";
 import type {
@@ -10,6 +11,7 @@ import type {
   RedirectEntry,
   TaxonomyCategory,
 } from "@toolchain-run/catalog-schema";
+import { extractHostDomain } from "@toolchain-run/catalog-schema/links";
 
 /** SQL schema for the generated SQLite snapshot. */
 export const SCHEMA_SQL = `
@@ -28,7 +30,9 @@ CREATE TABLE IF NOT EXISTS resources (
   official_site TEXT,
   documentation TEXT,
   body TEXT,
-  json TEXT NOT NULL
+  json TEXT NOT NULL,
+  json_z BLOB,
+  body_z BLOB
 );
 
 CREATE TABLE IF NOT EXISTS categories (
@@ -64,7 +68,8 @@ CREATE TABLE IF NOT EXISTS sections (
   resource_id TEXT NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   body TEXT NOT NULL,
-  file TEXT
+  file TEXT,
+  body_z BLOB
 );
 
 CREATE TABLE IF NOT EXISTS redirects (
@@ -137,6 +142,11 @@ CREATE TABLE IF NOT EXISTS resource_capabilities (
   manifest_file TEXT
 );
 
+CREATE TABLE IF NOT EXISTS resource_lookup_keys (
+  key TEXT NOT NULL,
+  resource_id TEXT NOT NULL REFERENCES resources(id) ON DELETE CASCADE
+);
+
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
 CREATE INDEX IF NOT EXISTS idx_categories_resource_category ON categories(resource_id, category);
 CREATE INDEX IF NOT EXISTS idx_sections_resource_name ON sections(resource_id, name);
@@ -152,6 +162,10 @@ CREATE INDEX IF NOT EXISTS idx_resource_capabilities_mcp ON resource_capabilitie
 CREATE INDEX IF NOT EXISTS idx_resource_capabilities_write ON resource_capabilities(supports_write);
 CREATE INDEX IF NOT EXISTS idx_resources_subcategory ON resources(subcategory);
 CREATE INDEX IF NOT EXISTS idx_resource_capabilities_self_host ON resource_capabilities(self_hostable);
+CREATE INDEX IF NOT EXISTS idx_resource_lookup_keys_key ON resource_lookup_keys(key);
+CREATE INDEX IF NOT EXISTS idx_resources_kind ON resources(kind);
+CREATE INDEX IF NOT EXISTS idx_resources_primary_category ON resources(primary_category);
+CREATE INDEX IF NOT EXISTS idx_resources_lifecycle ON resources(lifecycle_status);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories, extra, content='', tokenize="unicode61 separators '_'");
 `.trim();
@@ -244,6 +258,48 @@ function sqlString(v: string | null | undefined): string {
 function sqlStringOrNull(v: string | null | undefined): string {
   if (v === null || v === undefined || v === "") return "NULL";
   return sqlString(v);
+}
+
+/** Normalized lowercase lookup keys for O(log N) entity/package resolution in SQLite. */
+export function lookupKeysForRecord(r: CatalogRecord): string[] {
+  const keys = new Set<string>();
+  const add = (v: string | null | undefined) => {
+    if (!v) return;
+    const k = v.trim().toLowerCase();
+    if (k) keys.add(k);
+  };
+  add(r.id);
+  const colonIdx = r.id.indexOf(":");
+  if (colonIdx >= 0) add(r.id.slice(colonIdx + 1));
+  add(r.name);
+  for (const a of r.aliases ?? []) add(a);
+  const ext = r.external_ids;
+  if (ext) {
+    add(ext.npm_package);
+    add(ext.pypi_package);
+    add(ext.crates_crate);
+    add(ext.github_repo);
+    add(ext.purl);
+    if (ext.purl) {
+      const body = ext.purl.replace(/^pkg:[^/]+\//i, "").split("@")[0] ?? "";
+      try {
+        add(decodeURIComponent(body));
+      } catch {
+        add(body);
+      }
+    }
+    add(ext.mcp_registry_name);
+    add(ext.wikidata_qid);
+    if (ext.context7_id) {
+      add(ext.context7_id);
+      add(ext.context7_id.trim().replace(/^\//, ""));
+    }
+  }
+  const siteHost = extractHostDomain(r.links.official_site);
+  if (siteHost) add(siteHost);
+  const docsHost = extractHostDomain(r.links.documentation);
+  if (docsHost && docsHost !== "github.com") add(docsHost);
+  return [...keys];
 }
 
 function capabilityFlags(r: CatalogRecord): {
@@ -365,6 +421,12 @@ export function insertsForRecord(r: CatalogRecord): string[] {
     ].join(", ")});`,
   );
 
+  for (const k of lookupKeysForRecord(r)) {
+    out.push(
+      `INSERT INTO resource_lookup_keys (key, resource_id) VALUES (${sqlString(k)}, ${sqlString(r.id)});`,
+    );
+  }
+
   return out;
 }
 
@@ -464,6 +526,7 @@ export interface InsertStatements {
   brandAsset: PreparedStatement;
   resourceEcosystem: PreparedStatement;
   resourceCapability: PreparedStatement;
+  lookupKey: PreparedStatement;
   fts: PreparedStatement;
 }
 
@@ -471,7 +534,7 @@ export interface InsertStatements {
 export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements {
   return {
     resource: db.prepare(
-      "INSERT INTO resources (id, kind, name, summary, primary_category, subcategory, record_revision, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO resources (id, kind, name, summary, primary_category, subcategory, record_revision, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json, json_z, body_z) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ),
     category: db.prepare("INSERT INTO categories (resource_id, category) VALUES (?, ?)"),
     evidence: db.prepare(
@@ -480,7 +543,9 @@ export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements 
     compatibility: db.prepare(
       "INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, source_version_range, target_version_range, conditions, evidence_ids_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ),
-    section: db.prepare("INSERT INTO sections (resource_id, name, body, file) VALUES (?, ?, ?, ?)"),
+    section: db.prepare(
+      "INSERT INTO sections (resource_id, name, body, file, body_z) VALUES (?, ?, ?, ?, ?)",
+    ),
     versionSnapshot: db.prepare(
       "INSERT INTO version_snapshots (resource_id, applies_to_major, status, migration_url, last_verified_at, body, path, superseded_by_major) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     ),
@@ -505,14 +570,21 @@ export function prepareInsertStatements(db: DatabaseSyncType): InsertStatements 
     resourceCapability: db.prepare(
       "INSERT OR REPLACE INTO resource_capabilities (resource_id, has_official_mcp, mcp_server_id, supports_write, self_hostable, manifest_file) VALUES (?, ?, ?, ?, ?, ?)",
     ),
+    lookupKey: db.prepare("INSERT INTO resource_lookup_keys (key, resource_id) VALUES (?, ?)"),
     fts: db.prepare(
       "INSERT INTO resources_fts (rowid, name, summary, body, categories, extra) VALUES (?, ?, ?, ?, ?, ?)",
     ),
   };
 }
 
+function compressBlob(text: string): Uint8Array {
+  return deflateRawSync(Buffer.from(text, "utf8"), { level: 9 });
+}
+
 /** Insert one record and its categories/evidence/compatibility/sections/snapshots. */
 export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
+  const rawBody = r._body ?? "";
+  const rawJson = JSON.stringify(slimRecordForStorage(r));
   stmts.resource.run(
     paramString(r.id),
     paramString(r.kind),
@@ -527,8 +599,10 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
     paramStringOrNull(r.pricing?.model ?? null),
     paramStringOrNull(r.links.official_site ?? null),
     paramStringOrNull(r.links.documentation ?? null),
-    paramString(r._body ?? ""),
-    JSON.stringify(slimRecordForStorage(r)),
+    "",
+    "",
+    compressBlob(rawJson),
+    rawBody.length > 0 ? compressBlob(rawBody) : null,
   );
   for (const c of r.categories) stmts.category.run(paramString(r.id), paramString(c));
   for (const ev of r.evidence) {
@@ -557,13 +631,25 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
       JSON.stringify(comp.evidence_ids ?? []),
     );
   }
-  for (const s of r._sections ?? [])
-    stmts.section.run(
-      paramString(r.id),
-      paramString(s.name),
-      paramString(s.body),
-      paramStringOrNull(s.file ?? null),
-    );
+  for (const s of r._sections ?? []) {
+    if (s.body.length > 256) {
+      stmts.section.run(
+        paramString(r.id),
+        paramString(s.name),
+        "",
+        paramStringOrNull(s.file ?? null),
+        compressBlob(s.body),
+      );
+    } else {
+      stmts.section.run(
+        paramString(r.id),
+        paramString(s.name),
+        paramString(s.body),
+        paramStringOrNull(s.file ?? null),
+        null,
+      );
+    }
+  }
   for (const snap of r._version_snapshots ?? []) {
     stmts.versionSnapshot.run(
       paramString(r.id),
@@ -590,6 +676,9 @@ export function insertRecord(stmts: InsertStatements, r: CatalogRecord): void {
     caps.selfHostable,
     paramStringOrNull(caps.manifestFile),
   );
+  for (const k of lookupKeysForRecord(r)) {
+    stmts.lookupKey.run(k, paramString(r.id));
+  }
 }
 
 export function insertRedirect(stmts: InsertStatements, e: RedirectEntry): void {

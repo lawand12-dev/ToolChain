@@ -36,6 +36,10 @@ export type CatalogSource = {
   search(filters: SearchFilters): CatalogSearchResult;
   /** Optional O(1) lookup avoiding full-catalog materialization on SQLite backends. */
   getRecord?(id: string): CatalogRecord | undefined;
+  /** Optional O(K log N) lookup by normalized keys (names, aliases, npm/pypi/cargo/purl/domain). */
+  resolveByKeys?(keys: string[]): CatalogRecord[] | null;
+  /** Optional indexed lookup by resource kind (e.g. `mcp_server`). */
+  recordsByKind?(kind: string): CatalogRecord[];
   /** Optional O(1) total record count. */
   recordCount?(): number;
   /** Optional sorted canonical IDs without deserializing full records. */

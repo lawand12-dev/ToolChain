@@ -96,10 +96,31 @@ export type ChangeImpactReport = {
 
 const COPYLEFT_PREFIXES = ["GPL", "AGPL", "SSPL", "BSL", "EUPL"];
 
-function buildAdjacency(records: CatalogRecord[]): {
+type AdjacencyGraph = {
   outgoing: Map<string, GraphHop[]>;
   incoming: Map<string, GraphHop[]>;
-} {
+};
+
+const adjacencyCache = new WeakMap<
+  CatalogRecord[],
+  {
+    graph: AdjacencyGraph;
+    len: number;
+    first: CatalogRecord | undefined;
+    last: CatalogRecord | undefined;
+  }
+>();
+
+function buildAdjacency(records: CatalogRecord[]): AdjacencyGraph {
+  const cached = adjacencyCache.get(records);
+  if (
+    cached &&
+    cached.len === records.length &&
+    cached.first === records[0] &&
+    cached.last === records[records.length - 1]
+  ) {
+    return cached.graph;
+  }
   const outgoing = new Map<string, GraphHop[]>();
   const incoming = new Map<string, GraphHop[]>();
   for (const rec of records) {
@@ -116,12 +137,24 @@ function buildAdjacency(records: CatalogRecord[]): {
         conditions: edge.conditions ?? null,
         evidence_ids: edge.evidence_ids ?? [],
       };
-      outgoing.set(rec.id, [...(outgoing.get(rec.id) ?? []), outHop]);
+      const outList = outgoing.get(rec.id);
+      if (outList) outList.push(outHop);
+      else outgoing.set(rec.id, [outHop]);
+
       const inHop: GraphHop = { ...outHop, direction: "incoming" };
-      incoming.set(edge.target_id, [...(incoming.get(edge.target_id) ?? []), inHop]);
+      const inList = incoming.get(edge.target_id);
+      if (inList) inList.push(inHop);
+      else incoming.set(edge.target_id, [inHop]);
     }
   }
-  return { outgoing, incoming };
+  const graph: AdjacencyGraph = { outgoing, incoming };
+  adjacencyCache.set(records, {
+    graph,
+    len: records.length,
+    first: records[0],
+    last: records[records.length - 1],
+  });
+  return graph;
 }
 
 /** Traverse the typed compatibility graph from startId up to maxDepth hops. */
@@ -144,8 +177,9 @@ export function traverseCompatibilityGraph(
   const hops: GraphHop[] = [];
   const seenEdgeKeys = new Set<string>();
 
-  while (queue.length > 0) {
-    const current = queue.shift()!;
+  let head = 0;
+  while (head < queue.length) {
+    const current = queue[head++]!;
     if (current.depth >= maxDepth) continue;
     const nextDepth = current.depth + 1;
     const candidates: GraphHop[] = [
@@ -180,19 +214,37 @@ export function findDependencyPath(
   if (fromId === toId) return [];
   const { outgoing, incoming } = buildAdjacency(records);
   const visited = new Set<string>([fromId]);
-  const queue: { id: string; path: GraphHop[] }[] = [{ id: fromId, path: [] }];
+  const parent = new Map<string, { prev: string; edge: GraphHop }>();
+  const queue: { id: string; depth: number }[] = [{ id: fromId, depth: 0 }];
+  let head = 0;
 
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    if (current.path.length >= maxDepth) continue;
-    const edges = [...(outgoing.get(current.id) ?? []), ...(incoming.get(current.id) ?? [])];
-    for (const edge of edges) {
-      const nextId = edge.direction === "outgoing" ? edge.to_id : edge.from_id;
-      const nextPath = [...current.path, { ...edge, depth: current.path.length + 1 }];
-      if (nextId === toId) return nextPath;
-      if (!visited.has(nextId)) {
-        visited.add(nextId);
-        queue.push({ id: nextId, path: nextPath });
+  while (head < queue.length) {
+    const current = queue[head++]!;
+    if (current.depth >= maxDepth) continue;
+    const nextDepth = current.depth + 1;
+    const outEdges = outgoing.get(current.id) ?? [];
+    const inEdges = incoming.get(current.id) ?? [];
+    for (let group = 0; group < 2; group += 1) {
+      const edges = group === 0 ? outEdges : inEdges;
+      for (const edge of edges) {
+        const nextId = edge.direction === "outgoing" ? edge.to_id : edge.from_id;
+        if (nextId === toId) {
+          const path: GraphHop[] = [{ ...edge, depth: nextDepth }];
+          let cur = current.id;
+          while (cur !== fromId) {
+            const p = parent.get(cur);
+            if (!p) break;
+            path.push(p.edge);
+            cur = p.prev;
+          }
+          path.reverse();
+          return path;
+        }
+        if (!visited.has(nextId)) {
+          visited.add(nextId);
+          parent.set(nextId, { prev: current.id, edge: { ...edge, depth: nextDepth } });
+          queue.push({ id: nextId, depth: nextDepth });
+        }
       }
     }
   }

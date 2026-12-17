@@ -147,8 +147,15 @@ const MAX_WHOLE_WORD_PATTERNS = 1024;
 function containsWholeWord(haystack: string, term: string): boolean {
   if (!haystack.includes(term)) return false;
   let re = WHOLE_WORD_PATTERNS.get(term);
-  if (!re) {
-    if (WHOLE_WORD_PATTERNS.size >= MAX_WHOLE_WORD_PATTERNS) WHOLE_WORD_PATTERNS.clear();
+  if (re) {
+    // Refresh LRU position.
+    WHOLE_WORD_PATTERNS.delete(term);
+    WHOLE_WORD_PATTERNS.set(term, re);
+  } else {
+    if (WHOLE_WORD_PATTERNS.size >= MAX_WHOLE_WORD_PATTERNS) {
+      const oldest = WHOLE_WORD_PATTERNS.keys().next().value;
+      if (oldest !== undefined) WHOLE_WORD_PATTERNS.delete(oldest);
+    }
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`);
     WHOLE_WORD_PATTERNS.set(term, re);
@@ -386,7 +393,7 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
 
     scored.sort((a, b) => {
       if (b.relevance !== a.relevance) return b.relevance - a.relevance;
-      return a.record.id.localeCompare(b.record.id);
+      return a.record.id < b.record.id ? -1 : a.record.id > b.record.id ? 1 : 0;
     });
 
     return scored;

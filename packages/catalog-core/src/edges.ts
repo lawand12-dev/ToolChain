@@ -23,19 +23,34 @@ export function recordEdges(record: CatalogRecord): Compatibility[] {
   if (cached) return [...cached];
   const relationships = record.relationships ?? [];
   const compatibility = record.profile?.compatibility ?? [];
-  const result: Compatibility[] =
-    relationships.length === 0
-      ? [...compatibility]
-      : relationships.map((edge) => {
-          const legacy = compatibility.find(
-            (candidate) =>
-              candidate.target_id === edge.target_id && candidate.relation === edge.relation,
-          );
-          return {
-            ...edge,
-            version_constraint: edge.version_constraint ?? legacy?.version_constraint ?? null,
-          };
-        });
+  let result: Compatibility[];
+  if (relationships.length === 0) {
+    result = [...compatibility];
+  } else if (compatibility.length > 4) {
+    const compatByKey = new Map<string, Compatibility>();
+    for (const candidate of compatibility) {
+      const key = `${candidate.target_id}\0${candidate.relation}`;
+      if (!compatByKey.has(key)) compatByKey.set(key, candidate);
+    }
+    result = relationships.map((edge) => {
+      const legacy = compatByKey.get(`${edge.target_id}\0${edge.relation}`);
+      return {
+        ...edge,
+        version_constraint: edge.version_constraint ?? legacy?.version_constraint ?? null,
+      };
+    });
+  } else {
+    result = relationships.map((edge) => {
+      const legacy = compatibility.find(
+        (candidate) =>
+          candidate.target_id === edge.target_id && candidate.relation === edge.relation,
+      );
+      return {
+        ...edge,
+        version_constraint: edge.version_constraint ?? legacy?.version_constraint ?? null,
+      };
+    });
+  }
   edgesCache.set(record, result);
   return [...result];
 }
@@ -48,7 +63,18 @@ export function recordEdges(record: CatalogRecord): Compatibility[] {
  */
 export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogRecord[] {
   const byId = new Map(records.map((r) => [r.id, r]));
+  const existingKeysById = new Map<string, Set<string>>();
   const additions = new Map<string, Compatibility[]>();
+
+  const keysFor = (rec: CatalogRecord): Set<string> => {
+    let set = existingKeysById.get(rec.id);
+    if (!set) {
+      set = new Set<string>();
+      for (const e of recordEdges(rec)) set.add(`${e.target_id}\0${e.relation}`);
+      existingKeysById.set(rec.id, set);
+    }
+    return set;
+  };
 
   for (const source of records) {
     for (const edge of recordEdges(source)) {
@@ -56,12 +82,10 @@ export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogReco
       if (edge.target_id === source.id) continue;
       const target = byId.get(edge.target_id);
       if (!target) continue;
-      const existingOnTarget = recordEdges(target);
-      const pendingOnTarget = additions.get(target.id) ?? [];
-      const alreadyPresent =
-        existingOnTarget.some((e) => e.target_id === source.id && e.relation === edge.relation) ||
-        pendingOnTarget.some((e) => e.target_id === source.id && e.relation === edge.relation);
-      if (alreadyPresent) continue;
+      const targetKeys = keysFor(target);
+      const revKey = `${source.id}\0${edge.relation}`;
+      if (targetKeys.has(revKey)) continue;
+      targetKeys.add(revKey);
 
       const reversed: Compatibility = {
         target_id: source.id,
@@ -74,7 +98,9 @@ export function materializeSymmetricEdges(records: CatalogRecord[]): CatalogReco
         // Source-local evidence IDs live on `source.evidence[]`, not `target.evidence[]`.
         evidence_ids: [],
       };
-      additions.set(target.id, [...pendingOnTarget, reversed]);
+      const list = additions.get(target.id);
+      if (list) list.push(reversed);
+      else additions.set(target.id, [reversed]);
     }
   }
 

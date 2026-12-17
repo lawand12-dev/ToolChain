@@ -157,8 +157,9 @@ function candidateIndex(records: CatalogRecord[]): Map<string, number[]> {
   const cached = candidateIndexCache.get(records);
   if (
     cached &&
-    cached.snapshot.length === records.length &&
-    cached.snapshot.every((r, i) => r === records[i])
+    (Object.isFrozen(records) ||
+      (cached.snapshot.length === records.length &&
+        cached.snapshot.every((r, i) => r === records[i])))
   ) {
     return cached.index;
   }
@@ -170,13 +171,25 @@ function candidateIndex(records: CatalogRecord[]): Map<string, number[]> {
       else index.set(word, [i]);
     }
   });
-  candidateIndexCache.set(records, { index, snapshot: [...records] });
+  candidateIndexCache.set(records, {
+    index,
+    snapshot: Object.isFrozen(records) ? records : [...records],
+  });
   return index;
 }
 
 export function candidateRecords(records: CatalogRecord[], query?: string): CatalogRecord[] {
   const tokens = candidateTokens(query);
   if (tokens.length === 0) return records;
+  // For small pre-filtered FTS subsets, direct scan avoids building a single-use inverted index.
+  if (records.length <= 250 && !candidateIndexCache.has(records)) {
+    const hits: CatalogRecord[] = [];
+    for (const record of records) {
+      const words = preparedRecord(record).candidateWords;
+      if (tokens.some((t) => words.has(t))) hits.push(record);
+    }
+    return hits.length > 0 ? hits : records;
+  }
   const index = candidateIndex(records);
   const hitIndexes = new Set<number>();
   for (const token of tokens) {

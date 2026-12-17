@@ -46,7 +46,8 @@ const TMP_OUT = `${OUT}.tmp`;
 if (existsSync(TMP_OUT)) rmSync(TMP_OUT);
 
 const db = new DatabaseSync(TMP_OUT);
-// Regenerable snapshot: crash mid-build only costs a rebuild.
+// Regenerable snapshot: 16 KB pages prevent overflow pages on ~8.5 KB rows.
+db.exec("PRAGMA page_size = 16384;");
 db.exec("PRAGMA journal_mode = OFF;");
 db.exec("PRAGMA synchronous = OFF;");
 db.exec("PRAGMA cache_size = -64000;");
@@ -115,6 +116,8 @@ const rowidById = new Map(
     .map((r) => [r.id, r.rowid]),
 );
 for (const r of records) insertResourceFts(stmts, rowidById.get(r.id), r);
+// Merge FTS5 inverted index segments into one compact B-tree for faster BM25 lookups.
+db.exec("INSERT INTO resources_fts(resources_fts) VALUES('optimize');");
 
 const fkViolations = db.prepare("PRAGMA foreign_key_check").all();
 if (fkViolations.length > 0) {
@@ -127,6 +130,7 @@ if (fkViolations.length > 0) {
   process.exit(1);
 }
 db.exec("COMMIT");
+db.exec("PRAGMA optimize;");
 // Compact B-trees and reclaim any freelist pages after index creation.
 db.exec("VACUUM;");
 

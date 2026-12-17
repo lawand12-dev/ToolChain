@@ -114,12 +114,36 @@ function externalIdEntries(r: CatalogRecord): [string, string][] {
   return entries;
 }
 
+const redirectsIndexCache = new WeakMap<
+  RedirectsRegistry,
+  Map<string, RedirectsRegistry["redirects"][number]>
+>();
+
+function redirectsByFromId(
+  redirects: RedirectsRegistry | null,
+): Map<string, RedirectsRegistry["redirects"][number]> | null {
+  if (!redirects) return null;
+  let map = redirectsIndexCache.get(redirects);
+  if (!map) {
+    map = new Map();
+    for (const e of redirects.redirects) {
+      if (e.from_id) {
+        const k = norm(e.from_id);
+        if (!map.has(k)) map.set(k, e);
+      }
+    }
+    redirectsIndexCache.set(redirects, map);
+  }
+  return map;
+}
+
 function recordsIndex(records: CatalogRecord[]): RecordsIndex {
   const cached = recordsIndexCache.get(records);
   if (
     cached &&
-    cached.snapshot.length === records.length &&
-    cached.snapshot.every((r, i) => r === records[i])
+    (Object.isFrozen(records) ||
+      (cached.snapshot.length === records.length &&
+        cached.snapshot.every((r, i) => r === records[i])))
   ) {
     return cached.index;
   }
@@ -164,7 +188,10 @@ function recordsIndex(records: CatalogRecord[]): RecordsIndex {
   }
 
   const index: RecordsIndex = { byId, byExternalId, byDomain, byExactName, partialKeys };
-  recordsIndexCache.set(records, { index, snapshot: [...records] });
+  recordsIndexCache.set(records, {
+    index,
+    snapshot: Object.isFrozen(records) ? records : [...records],
+  });
   return index;
 }
 
@@ -194,7 +221,8 @@ export function resolveEntity(
     };
   }
 
-  let red = redirects?.redirects.find((e) => e.from_id && norm(e.from_id) === q);
+  const redMap = redirectsByFromId(redirects);
+  let red = redMap?.get(q);
   if (red) {
     const redirectedFrom = red.from_id ?? rawQuery;
     const visited = new Set<string>();
@@ -214,7 +242,7 @@ export function resolveEntity(
           record: target,
         };
       }
-      red = redirects?.redirects.find((e) => e.from_id && norm(e.from_id) === targetId);
+      red = redMap?.get(targetId);
     }
   }
 
@@ -330,11 +358,15 @@ export function detectIdentityCollisions(records: CatalogRecord[]): IdentityColl
   for (const r of records) {
     const labels = new Set([norm(r.name), ...(r.aliases ?? []).map(norm)]);
     for (const label of labels) {
-      byName.set(label, [...(byName.get(label) ?? []), r.id]);
+      const list = byName.get(label);
+      if (list) list.push(r.id);
+      else byName.set(label, [r.id]);
     }
     const host = extractHostDomain(r.links.official_site);
     if (host && host !== "github.com") {
-      byDomain.set(host, [...(byDomain.get(host) ?? []), r.id]);
+      const list = byDomain.get(host);
+      if (list) list.push(r.id);
+      else byDomain.set(host, [r.id]);
     }
   }
 

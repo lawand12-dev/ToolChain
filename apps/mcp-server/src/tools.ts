@@ -154,14 +154,42 @@ export function evidenceRefs(source: CatalogSource, ids: string[]) {
   return refs;
 }
 
+const FORBIDDEN_PATH_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+
 /** Read a dotted dimension path (`license.spdx`) from a record. */
 export function readPath(record: unknown, path: string): unknown {
   return path.split(".").reduce<unknown>((acc, key) => {
-    if (acc && typeof acc === "object" && Object.hasOwn(acc, key)) {
+    if (
+      !FORBIDDEN_PATH_SEGMENTS.has(key) &&
+      acc &&
+      typeof acc === "object" &&
+      Object.hasOwn(acc, key)
+    ) {
       return (acc as Record<string, unknown>)[key];
     }
     return null;
   }, record);
+}
+
+/** Load only the requested subset of records when backed by an indexed SQLite store. */
+function subsetForIds(source: CatalogSource, ids: string[]): CatalogRecord[] {
+  if (!source.getRecord) return source.records;
+  const out: CatalogRecord[] = [];
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const rec = source.getRecord(id);
+    if (rec) out.push(rec);
+  }
+  return out;
+}
+
+/** Load only candidate records matching normalized keys when backed by SQLite `resource_lookup_keys`. */
+function subsetForKeys(source: CatalogSource, keys: string[]): CatalogRecord[] {
+  if (!source.resolveByKeys) return source.records;
+  const hits = source.resolveByKeys(keys);
+  return hits === null ? source.records : hits;
 }
 
 /**
@@ -1268,7 +1296,13 @@ export function changesSinceTool(
       hint: "Pass known_revisions (id to record_revision from cached payloads) to get the changed IDs.",
     };
   }
-  const current = new Map(source.records.map((record) => [record.id, record.record_revision ?? 1]));
+  const revisionPairs = source.recordRevisions
+    ? source.recordRevisions()
+    : source.records.map((record) => ({
+        id: record.id,
+        record_revision: record.record_revision ?? 1,
+      }));
+  const current = new Map(revisionPairs.map((pair) => [pair.id, pair.record_revision]));
   const changed: string[] = [];
   for (const [id, revision] of Object.entries(opts.knownRevisions)) {
     const now = current.get(id);
@@ -1409,7 +1443,18 @@ export function checkDependenciesTool(
   proposals: DependencyProposal[],
   opts: { licensePolicy?: LicensePolicy; maxCvssBlock?: number } = {},
 ) {
-  const checks = evaluateDependencyProposals(source.records, proposals.slice(0, 20), opts);
+  const sliced = proposals.slice(0, 20);
+  const lookupKeys: string[] = [];
+  for (const p of sliced) {
+    if (p.id) lookupKeys.push(p.id);
+    if (p.name) {
+      const k = p.name.trim().toLowerCase();
+      lookupKeys.push(k);
+      if (k.startsWith("/")) lookupKeys.push(k.slice(1));
+    }
+  }
+  const pool = subsetForKeys(source, lookupKeys);
+  const checks = evaluateDependencyProposals(pool, sliced, opts);
   const receipt = buildPreflightReceipt(checks, {
     catalogVersion: catalogMeta(source).version,
     generatedAt: new Date().toISOString().slice(0, 10),
@@ -1419,12 +1464,23 @@ export function checkDependenciesTool(
 
 /** Deterministic catalog pin for one record, with manifest snippet and firewall verdict. */
 export function pinForTool(source: CatalogSource, opts: PinForOptions = {}) {
-  return pinFor(source.records, {
+  const canonicalId = opts.id ? source.resolveId(opts.id).canonicalId : opts.id;
+  const canonicalCompat = opts.compatibleWith
+    ? source.resolveId(opts.compatibleWith).canonicalId
+    : opts.compatibleWith;
+  const keys: string[] = [];
+  if (canonicalId) keys.push(canonicalId);
+  if (opts.name) {
+    const k = opts.name.trim().toLowerCase();
+    keys.push(k);
+    if (k.startsWith("/")) keys.push(k.slice(1));
+  }
+  if (canonicalCompat) keys.push(canonicalCompat);
+  const pool = keys.length > 0 ? subsetForKeys(source, keys) : source.records;
+  return pinFor(pool, {
     ...opts,
-    id: opts.id ? source.resolveId(opts.id).canonicalId : opts.id,
-    compatibleWith: opts.compatibleWith
-      ? source.resolveId(opts.compatibleWith).canonicalId
-      : opts.compatibleWith,
+    id: canonicalId,
+    compatibleWith: canonicalCompat,
   });
 }
 
@@ -1492,9 +1548,14 @@ export function vetMcpTool(
     peerServers?: ToolNameServer[];
   } = {},
 ) {
-  return vetMcpServer(source.records, {
+  const canonicalId = opts.id ? source.resolveId(opts.id).canonicalId : opts.id;
+  const keys: string[] = [];
+  if (canonicalId) keys.push(canonicalId);
+  if (opts.name) keys.push(opts.name.trim().toLowerCase());
+  const pool = keys.length > 0 ? subsetForKeys(source, keys) : source.records;
+  return vetMcpServer(pool, {
     ...opts,
-    id: opts.id ? source.resolveId(opts.id).canonicalId : opts.id,
+    id: canonicalId,
   });
 }
 
@@ -1754,14 +1815,14 @@ export function estimateStackCostTool(
   const stages = opts.seats
     ? [{ label: `Custom (${opts.seats} seats)`, seats: opts.seats }]
     : undefined;
-  return estimateStackCost(source.records, resolved, stages ? { stages } : {});
+  return estimateStackCost(subsetForIds(source, resolved), resolved, stages ? { stages } : {});
 }
 
 /** Cross-tool migration & exit planner using lock-in, importers, and graph edges. */
 export function planMigrationTool(source: CatalogSource, fromId: string, toId: string) {
   const from = source.resolveId(fromId).canonicalId;
   const to = source.resolveId(toId).canonicalId;
-  return planMigration(source.records, from, to);
+  return planMigration(subsetForIds(source, [from, to]), from, to);
 }
 
 /** Emit an evidence-cited Markdown Architecture Decision Record comparing candidates. */
@@ -1771,7 +1832,7 @@ export function generateAdrTool(
 ) {
   const chosen = source.resolveId(opts.chosenId).canonicalId;
   const rejectedIds = (opts.alternativeIds ?? []).map((id) => source.resolveId(id).canonicalId);
-  return generateDecisionAdr(source.records, {
+  return generateDecisionAdr(subsetForIds(source, [chosen, ...rejectedIds]), {
     chosenId: chosen,
     rejectedIds,
     rationale: opts.rationale,
@@ -1796,7 +1857,7 @@ export function getStackRecipeTool(source: CatalogSource, slug?: string) {
 /** Analyze stack health: EOL majors, CVEs, copyleft risks, MCP gaps, vendor concentration. */
 export function analyzeStackHealthTool(source: CatalogSource, ids: string[]) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
-  return analyzeStackHealth(source.records, resolved);
+  return analyzeStackHealth(subsetForIds(source, resolved), resolved);
 }
 
 /** One-call agent preflight: manifest audit + pins + conflicts + traps + Context7 handoff. */
@@ -1810,25 +1871,26 @@ export function preflightTool(source: CatalogSource, request: PreflightRequest) 
 
 /** Live/canary health & rug-pull hash summary across cataloged MCP servers. */
 export function mcpHealthSummaryTool(source: CatalogSource) {
-  const servers = source.records
-    .filter((r) => r.kind === "mcp_server" || r.id.startsWith("mcp:"))
-    .map((r) => {
-      const spec = (r.spec ?? {}) as Record<string, unknown>;
-      return {
-        id: r.id,
-        name: r.name,
-        health_status: (spec["health_status"] as string | undefined) ?? "unknown",
-        auth_required: (spec["auth_required"] as boolean | null | undefined) ?? null,
-        verification_method: (spec["verification_method"] as string | undefined) ?? "static_only",
-        last_health_check_at: (spec["last_health_check_at"] as string | undefined) ?? null,
-        approved_definition_hash: (spec["approved_definition_hash"] as string | undefined) ?? null,
-        remote_url:
-          (spec["remote_url"] as string | undefined) ??
-          r.links.official_site ??
-          r.links.repository ??
-          null,
-      };
-    });
+  const rawServers = source.recordsByKind
+    ? source.recordsByKind("mcp_server")
+    : source.records.filter((r) => r.kind === "mcp_server" || r.id.startsWith("mcp:"));
+  const servers = rawServers.map((r) => {
+    const spec = (r.spec ?? {}) as Record<string, unknown>;
+    return {
+      id: r.id,
+      name: r.name,
+      health_status: (spec["health_status"] as string | undefined) ?? "unknown",
+      auth_required: (spec["auth_required"] as boolean | null | undefined) ?? null,
+      verification_method: (spec["verification_method"] as string | undefined) ?? "static_only",
+      last_health_check_at: (spec["last_health_check_at"] as string | undefined) ?? null,
+      approved_definition_hash: (spec["approved_definition_hash"] as string | undefined) ?? null,
+      remote_url:
+        (spec["remote_url"] as string | undefined) ??
+        r.links.official_site ??
+        r.links.repository ??
+        null,
+    };
+  });
   const counts = { healthy: 0, degraded: 0, broken: 0, auth_gated_untested: 0, unknown: 0 };
   for (const s of servers) {
     if (s.health_status in counts) counts[s.health_status as keyof typeof counts] += 1;
