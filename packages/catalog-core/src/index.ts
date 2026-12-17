@@ -1,4 +1,17 @@
 export type {
+  AdoptionPack,
+  BuildAdoptionPackOptions,
+  PrincipalDecisionSignals,
+  ReversibilityAssessment,
+  ReversibilityDoor,
+} from "./adopt.js";
+export {
+  buildAdoptionPack,
+  classifyReversibility,
+  extractDecisionSignals,
+  formatAdoptionPackHuman,
+} from "./adopt.js";
+export type {
   AdvisoryFinding,
   AuditProjectManifestsOptions,
   CycloneDxComponent,
@@ -218,6 +231,18 @@ export {
   createMatchClassifier,
   rankResources,
 } from "./rank.js";
+export type {
+  ConsolidationOpportunity,
+  RepoContext,
+  RepoContextFileInput,
+  RepoFitAssessment,
+  RepoFitVerdict,
+} from "./repo-context.js";
+export {
+  detectRepoContext,
+  evaluateRepoFit,
+  findConsolidationOpportunities,
+} from "./repo-context.js";
 export type {
   BuildSbomInput,
   BuildSpdxInput,

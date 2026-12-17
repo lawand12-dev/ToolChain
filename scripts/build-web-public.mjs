@@ -59,6 +59,9 @@ if (existsSync("site-data/llms-full.txt")) {
 if (existsSync("scripts/install-hook.sh")) {
   cpSync("scripts/install-hook.sh", join(PUBLIC, "install.sh"));
 }
+if (existsSync("skills/toolchain/SKILL.md")) {
+  cpSync("skills/toolchain/SKILL.md", join(PUBLIC, "SKILL.md"));
+}
 
 // OpenSearch XML for browser address-bar catalog search
 writeFileSync(
@@ -248,6 +251,11 @@ if (existsSync("server.json")) {
       "toolchain://contract",
     ],
     skills: [
+      {
+        name: "toolchain",
+        url: "https://toolchain.run/SKILL.md",
+        install: "npx skills add lawand12-dev/ToolChain --skill toolchain",
+      },
       {
         name: "catalog-research",
         uri: "toolchain://skill/catalog-research",

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlite"
-record_revision: 3
+record_revision: 4
 kind: "database_engine"
 name: "SQLite"
 aliases: ["sqlite3"]
@@ -94,6 +94,24 @@ security:
   trust_notes: "Never pass untrusted SQL strings or arbitrary corrupted database files from untrusted sources without defense-in-depth limits."
 lock_in:
   level: "low"
+  self_hostable: true
+  self_host_complexity: "single_binary"
+  local_dev_parity: "full"
+ecosystem_health:
+  maintainer_bus_factor: "small_team"
+  governance_model: "company_oss"
+  release_cadence: "quarterly"
+capabilities:
+  - slug: "fts5-search"
+    name: "Built-in FTS5 full-text search"
+    docs_url: "https://www.sqlite.org/fts5.html"
+    summary: "Fast BM25-ranked full-text search compiled directly into a single portable file."
+    evidence_id: "ev-001"
+  - slug: "wal-concurrency"
+    name: "Single-file ACID storage with WAL mode"
+    docs_url: "https://www.sqlite.org/wal.html"
+    summary: "Concurrent readers alongside a writer with zero external server daemon."
+    evidence_id: "ev-001"
 evidence:
   - id: "ev-001"
     claim: "SQLite 3.54.1 released 2026-10-16; official docs confirm embedded ACID SQL and FTS5."

@@ -14,16 +14,22 @@ import type {
 import {
   analyzeChangeImpact,
   analyzeStackHealth,
+  auditMcpConfigs,
   auditProjectManifests,
+  buildAdoptionPack,
   buildOnboardingStarterKit,
   buildPreflightReceipt,
   checkVersionStatus,
   compareResources,
+  detectRepoContext,
   detectStackConflicts,
   estimateStackCost,
   evaluateDependencyProposals,
+  evaluateRepoFit,
+  findConsolidationOpportunities,
   findDependencyPath,
   fitModelsForTask,
+  formatAdoptionPackHuman,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
   formatHumanComparisonBrief,
@@ -59,6 +65,7 @@ import {
 } from "@toolchain-run/catalog-store-sqlite";
 import { Command } from "commander";
 import pkg from "../package.json";
+import { discoverMcpConfigFiles, formatAuditHuman } from "./audit-summary";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
 import {
@@ -75,6 +82,7 @@ import {
   loadEvalEntries,
   parsePerfectLimit,
 } from "./perfect";
+import { readRepoContextFiles } from "./repo-files";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
 import { DEFAULT_RELEASE_BASE, installHookBinary, updateSqliteArtifact } from "./update-db";
 import { allOk, verifyDirectory, verifySignature } from "./verify";
@@ -489,7 +497,8 @@ program
   .description("Compare 2 to 5 resources side by side without declaring a winner")
   .argument("<ids...>")
   .option("--format <fmt>", "Output format: json or human", "json")
-  .action((ids: string[], opts: { format?: string }) => {
+  .option("--repo <dir>", "Evaluate candidate fit against an existing repository directory")
+  .action((ids: string[], opts: { format?: string; repo?: string }) => {
     if (ids.length < 2 || ids.length > 5) {
       process.stderr.write(`compare expects 2 to 5 ids, got ${ids.length}\n`);
       process.exitCode = 1;
@@ -500,6 +509,14 @@ program
     const knownRecords = recordsForIds(c, resolved);
     const knownIds = new Set(knownRecords.map((r) => r.id));
     const missing = resolved.filter((id) => !knownIds.has(id));
+    let repoContext: ReturnType<typeof detectRepoContext> | undefined;
+    let repoFit: ReturnType<typeof evaluateRepoFit> | undefined;
+    if (opts.repo) {
+      const files = readRepoContextFiles(opts.repo);
+      const records = allRecords(c);
+      repoContext = detectRepoContext(records, files);
+      repoFit = evaluateRepoFit(records, [...knownIds], repoContext);
+    }
     c.db.close();
     if (knownRecords.length < 2) {
       process.stderr.write(
@@ -509,16 +526,83 @@ program
       return;
     }
     if (opts.format === "human") {
-      out(formatHumanComparisonBrief(knownRecords, [...knownIds]));
+      let text = formatHumanComparisonBrief(knownRecords, [...knownIds]);
+      if (repoContext && repoFit) {
+        const fitLines = [
+          "",
+          `Repo fit (${repoContext.languages.join(", ") || "unknown"} | runtimes: ${repoContext.runtime_targets.join(", ") || "unknown"}):`,
+          ...repoFit.map(
+            (f) =>
+              `  [${f.verdict.toUpperCase()}] ${f.name} (${f.id}) — runtime: ${f.runtime_status}${f.reasons.length > 0 ? ` | ${f.reasons.join(" ")}` : ""}`,
+          ),
+        ];
+        text = `${text}\n${fitLines.join("\n")}`;
+      }
+      out(text);
       return;
     }
     out(
       json({
         ...compareResources(knownRecords, [...knownIds]),
         ...(missing.length > 0 ? { missing_ids: missing } : {}),
+        ...(repoContext ? { repo_context: repoContext } : {}),
+        ...(repoFit ? { repo_fit: repoFit } : {}),
       }),
     );
   });
+
+program
+  .command("adopt")
+  .description(
+    "Build a verified adoption pack (exact pin, repo fit, AI traps, Context7 handoff, ADR)",
+  )
+  .argument("<id>", "Canonical resource ID or alias to adopt")
+  .option("--repo <dir>", "Check fit against an existing repository directory")
+  .option(
+    "--rejected <id>",
+    "Rejected alternative resource ID for the ADR (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("--rationale <text>", "Decision rationale to include in the ADR")
+  .option("--write-adr <path>", "Write the generated ADR Markdown to a file path")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action(
+    (
+      id: string,
+      opts: {
+        repo?: string;
+        rejected?: string[];
+        rationale?: string;
+        writeAdr?: string;
+        format: string;
+      },
+    ) => {
+      const c = db();
+      const { canonicalId } = resolveRedirectId(c, id);
+      const records = allRecords(c);
+      const repoContext = opts.repo
+        ? detectRepoContext(records, readRepoContextFiles(opts.repo))
+        : undefined;
+      const rejectedIds = (opts.rejected ?? []).map((r) => resolveRedirectId(c, r).canonicalId);
+      c.db.close();
+      const pack = buildAdoptionPack(records, canonicalId, {
+        ...(repoContext ? { repoContext } : {}),
+        ...(rejectedIds.length > 0 ? { rejectedIds } : {}),
+        ...(opts.rationale ? { rationale: opts.rationale } : {}),
+      });
+      if (!pack) {
+        process.stderr.write(`Resource not found: ${id}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      if (opts.writeAdr && pack.adr) {
+        mkdirSync(dirname(opts.writeAdr), { recursive: true });
+        writeFileSync(opts.writeAdr, pack.adr.markdown, "utf8");
+      }
+      out(opts.format === "json" ? json(pack) : formatAdoptionPackHuman(pack));
+    },
+  );
 
 program
   .command("compat")
@@ -595,7 +679,7 @@ program
     "Audit a project directory or manifest (package.json, pyproject.toml, Cargo.toml, go.mod)",
   )
   .argument("[target]", "Directory or manifest file to audit", ".")
-  .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
+  .option("--format <fmt>", "Output format: human | md | json | cyclonedx", "human")
   .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
   .option(
     "--policy <path>",
@@ -642,17 +726,40 @@ program
     }
     const repoPolicy: RepoPolicy | undefined = loadedPolicy;
     const c = db();
-    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs, {
+    const records = allRecords(c);
+    const report = auditProjectManifests(records, storeListPlaybooks(c), inputs, {
       ...(lockJson !== undefined ? { lockJson } : {}),
       ...(repoPolicy !== undefined ? { policy: repoPolicy } : {}),
     });
+    const mcpConfigs = st.isDirectory() ? discoverMcpConfigFiles(target) : [];
+    const mcpAudit =
+      mcpConfigs.length > 0
+        ? auditMcpConfigs(mcpConfigs, {
+            cwd: target,
+            vetServer: (name) => {
+              const lowered = name.toLowerCase();
+              const rec = records.find(
+                (record) =>
+                  record.kind === "mcp_server" &&
+                  (record.name.toLowerCase() === lowered ||
+                    record.id.toLowerCase().endsWith(`:${lowered}`) ||
+                    (record.aliases ?? []).some((alias) => alias.toLowerCase() === lowered)),
+              );
+              return rec ? { known: true, record_id: rec.id } : { known: false };
+            },
+          })
+        : null;
+    const installedIds = [...new Set(report.resolved_dependencies.map((d) => d.resource_id))];
+    const consolidations = findConsolidationOpportunities(records, installedIds, installedIds);
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));
     } else if (opts.format === "json") {
       out(json(report));
-    } else {
+    } else if (opts.format === "md") {
       out(formatAuditMarkdown(report));
+    } else {
+      out(formatAuditHuman(report, mcpAudit, consolidations));
     }
   });
 
@@ -1033,6 +1140,7 @@ program
     collectRepeatable,
     [],
   )
+  .option("--repo <dir>", "Auto-detect languages, runtime, and existing deps from a repository")
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
@@ -1046,6 +1154,7 @@ program
         req?: string[];
         constraint?: string[];
         existing?: string[];
+        repo?: string;
         skills: boolean;
         mcp: boolean;
         format: string;
@@ -1056,13 +1165,25 @@ program
       const records = allRecords(c);
       const collections = storeListCollections(c);
       c.db.close();
+      const repoCtx = opts.repo
+        ? detectRepoContext(records, readRepoContextFiles(opts.repo))
+        : undefined;
+      const mergedLangs = [...new Set([...(opts.lang ?? []), ...(repoCtx?.languages ?? [])])];
+      const mergedExisting = [
+        ...new Set([...(opts.existing ?? []), ...(repoCtx?.existing_ids ?? [])]),
+      ];
+      const inferredDeploy =
+        opts.deploy ??
+        (repoCtx?.runtime_targets.some((t) => t === "cloudflare-workers" || t === "vercel-edge")
+          ? "edge"
+          : undefined);
       const bp = prepareProjectBlueprint(records, collections, {
         description: description.join(" "),
-        languages: opts.lang,
-        deployment: opts.deploy,
+        languages: mergedLangs,
+        deployment: inferredDeploy,
         requirements: opts.req,
         constraints: opts.constraint,
-        existing_stack: opts.existing,
+        existing_stack: mergedExisting,
         include_skills: opts.skills,
         include_mcp: opts.mcp,
       });

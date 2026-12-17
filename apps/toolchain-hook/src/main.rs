@@ -1,18 +1,22 @@
 mod db;
 mod hook;
+mod mcp_pin;
 mod policy;
+mod shim;
 mod verdict;
 
 use clap::{Parser, Subcommand};
+use std::env;
+use std::fs;
 use std::io::Read;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process;
 
 use db::FirewallDb;
 use verdict::LicensePolicy;
 
 #[derive(Parser)]
-#[command(name = "toolchain-hook", about = "ToolChain dependency firewall hook")]
+#[command(name = "toolchain-hook", about = "ToolChain dependency firewall hook & OS shim")]
 struct Cli {
     #[arg(
         long,
@@ -35,9 +39,68 @@ enum Command {
         #[arg(long = "max-cvss", default_value_t = 9.0)]
         max_cvss: f64,
     },
+    /// Manage opt-in OS PATH package-manager shims (npm, pip, uv, cargo, go, ...).
+    Shim {
+        #[command(subcommand)]
+        action: ShimAction,
+    },
+    /// Record or verify SHA-256 fingerprints of MCP server tools/list schemas (OWASP MCP03).
+    McpPin {
+        #[command(subcommand)]
+        action: McpPinAction,
+    },
+}
+
+#[derive(Subcommand)]
+enum ShimAction {
+    /// Create opt-in symlinks in ~/.local/share/toolchain/shims (never touches /usr/bin).
+    Enable {
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+    /// Remove ToolChain shims from the shim directory.
+    Disable {
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+    /// Show installed shims and PATH status.
+    Status {
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+}
+
+#[derive(Subcommand)]
+enum McpPinAction {
+    /// Record a trusted SHA-256 fingerprint for an MCP server's tools/list JSON.
+    Record {
+        #[arg(long)]
+        server: String,
+        #[arg(long)]
+        file: PathBuf,
+        #[arg(long, default_value = ".toolchain/mcp-pins.json")]
+        pins: PathBuf,
+    },
+    /// Verify an MCP server's tools/list JSON against its pinned SHA-256 (exit 2 on drift).
+    Verify {
+        #[arg(long)]
+        server: String,
+        #[arg(long)]
+        file: PathBuf,
+        #[arg(long, default_value = ".toolchain/mcp-pins.json")]
+        pins: PathBuf,
+    },
 }
 
 fn main() {
+    // Multi-call OS shim dispatch: if invoked via symlink named `npm`, `pip`, `cargo`, etc.
+    let raw_args: Vec<String> = env::args().collect();
+    if let Some(argv0) = raw_args.first() {
+        if let Some(bin_name) = shim::invoked_as_shim(argv0) {
+            shim::run_shim_invocation(bin_name, &raw_args[1..]);
+        }
+    }
+
     let cli = Cli::parse();
     let db_path = cli.db.clone();
     match cli.command {
@@ -78,6 +141,129 @@ fn main() {
                 process::exit(2);
             }
         }
+        Some(Command::Shim { action }) => match action {
+            ShimAction::Enable { dir } => {
+                let shim_dir = dir.unwrap_or_else(shim::default_shim_dir);
+                let exe = match env::current_exe() {
+                    Ok(p) => p,
+                    Err(e) => {
+                        eprintln!("error: cannot locate current binary: {e}");
+                        process::exit(1);
+                    }
+                };
+                match shim::enable_shims(&shim_dir, &exe) {
+                    Ok(created) => {
+                        println!(
+                            "Enabled {} shims in {}: {}",
+                            created.len(),
+                            shim_dir.display(),
+                            created.join(", ")
+                        );
+                        println!("Add to your shell profile:");
+                        println!("  export PATH=\"{}:$PATH\"", shim_dir.display());
+                        println!("Bypass any single command with: TOOLCHAIN_BYPASS=1 <cmd>");
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        process::exit(1);
+                    }
+                }
+            }
+            ShimAction::Disable { dir } => {
+                let shim_dir = dir.unwrap_or_else(shim::default_shim_dir);
+                match shim::disable_shims(&shim_dir) {
+                    Ok(removed) => {
+                        println!(
+                            "Disabled {} shims in {}",
+                            removed.len(),
+                            shim_dir.display()
+                        );
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        process::exit(1);
+                    }
+                }
+            }
+            ShimAction::Status { dir } => {
+                let shim_dir = dir.unwrap_or_else(shim::default_shim_dir);
+                let active = shim::active_shims(&shim_dir);
+                let path_var = env::var("PATH").unwrap_or_default();
+                let in_path = env::split_paths(&path_var).any(|p| p == shim_dir);
+                println!("Shim dir: {}", shim_dir.display());
+                println!("In PATH:  {}", if in_path { "yes" } else { "no" });
+                println!("DB path:  {}", shim::default_db_path());
+                println!(
+                    "Active:   {}",
+                    if active.is_empty() {
+                        "(none)".to_string()
+                    } else {
+                        active.join(", ")
+                    }
+                );
+            }
+        },
+        Some(Command::McpPin { action }) => match action {
+            McpPinAction::Record { server, file, pins } => {
+                let raw = match fs::read_to_string(&file) {
+                    Ok(s) => s,
+                    Err(e) => {
+                        eprintln!("error: failed to read {}: {e}", file.display());
+                        process::exit(1);
+                    }
+                };
+                match mcp_pin::record_pin(&pins, &server, &raw) {
+                    Ok(entry) => {
+                        println!(
+                            "Pinned MCP server `{server}` ({} tools) -> sha256:{} in {}",
+                            entry.tool_count,
+                            entry.sha256,
+                            pins.display()
+                        );
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        process::exit(1);
+                    }
+                }
+            }
+            McpPinAction::Verify { server, file, pins } => {
+                let raw = match fs::read_to_string(&file) {
+                    Ok(s) => s,
+                    Err(e) => {
+                        eprintln!("error: failed to read {}: {e}", file.display());
+                        process::exit(1);
+                    }
+                };
+                match mcp_pin::verify_pin(&pins, &server, &raw) {
+                    Ok(mcp_pin::PinVerifyStatus::Match(entry)) => {
+                        println!(
+                            "PASS: MCP server `{server}` matches pin ({} tools, sha256:{})",
+                            entry.tool_count, entry.sha256
+                        );
+                    }
+                    Ok(mcp_pin::PinVerifyStatus::Unpinned(actual)) => {
+                        eprintln!(
+                            "UNKNOWN: MCP server `{server}` has no recorded pin in {} (current sha256:{})",
+                            pins.display(),
+                            actual.sha256
+                        );
+                        process::exit(3);
+                    }
+                    Ok(mcp_pin::PinVerifyStatus::Drift { expected, actual }) => {
+                        eprintln!(
+                            "BLOCK: OWASP MCP03 schema drift detected for `{server}`!\n  expected: sha256:{} ({} tools)\n  actual:   sha256:{} ({} tools)",
+                            expected.sha256, expected.tool_count, actual.sha256, actual.tool_count
+                        );
+                        process::exit(2);
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        process::exit(1);
+                    }
+                }
+            }
+        },
         None => {
             let mut input = String::new();
             if std::io::stdin().read_to_string(&mut input).is_err() {

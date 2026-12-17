@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nodejs"
-record_revision: 2
+record_revision: 3
 kind: "runtime_toolchain"
 name: "Node.js"
 aliases:
@@ -124,6 +124,32 @@ security:
     - "local_runtime_execution"
     - "network_socket"
   trust_notes: "Run on an active LTS line, apply monthly security releases promptly, and restrict filesystem/child-process capabilities using the Node.js Permission Model (--permission) where appropriate."
+ecosystem_health:
+  maintainer_bus_factor: "foundation_or_org"
+  governance_model: "foundation"
+  release_cadence: "monthly"
+capabilities:
+  - slug: "node-sqlite"
+    name: "Built-in node:sqlite module (unflagged in 22.13+)"
+    docs_url: "https://nodejs.org/docs/latest/api/sqlite.html"
+    launched_at: "2024-07"
+    can_replace:
+      - "tech:better-sqlite3"
+    summary: "Run synchronous SQLite queries natively in Node.js without compiling native C++ addons."
+    evidence_id: "ev-002"
+  - slug: "node-test"
+    name: "Built-in node:test runner"
+    docs_url: "https://nodejs.org/docs/latest/api/test.html"
+    can_replace:
+      - "tech:jest"
+    summary: "Zero-dependency unit test runner built into the Node.js runtime."
+    evidence_id: "ev-002"
+  - slug: "typescript-stripping"
+    name: "Native erasable TypeScript execution"
+    docs_url: "https://nodejs.org/docs/latest/api/typescript.html"
+    launched_at: "2024-07"
+    summary: "Execute erasable TypeScript syntax directly without a separate transpiler step."
+    evidence_id: "ev-002"
 evidence:
   - id: "ev-001"
     claim: "Node.js is released under the MIT License in the official nodejs/node repository."

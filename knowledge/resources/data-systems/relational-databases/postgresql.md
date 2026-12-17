@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:postgresql
-record_revision: 7
+record_revision: 8
 kind: database_engine
 name: PostgreSQL
 aliases:
@@ -136,6 +136,34 @@ security:
   trust_notes: Configure scram-sha-256 auth, TLS, least-privilege roles, and row-level security where multi-tenant.
 lock_in:
   level: low
+  self_hostable: true
+  self_host_complexity: docker_compose
+  local_dev_parity: full
+ecosystem_health:
+  maintainer_bus_factor: foundation_or_org
+  governance_model: community
+  release_cadence: quarterly
+capabilities:
+  - slug: pgvector-similarity
+    name: Vector similarity search via pgvector extension
+    docs_url: https://www.postgresql.org/docs/current/intro-whatis.html
+    can_replace:
+      - tech:pinecone
+      - tech:qdrant
+    summary: Keep embeddings inside primary Postgres transactions for small-to-medium RAG workloads without running a separate vector store.
+    evidence_id: ev-002
+  - slug: full-text-search
+    name: Built-in tsvector/GIN full-text search
+    docs_url: https://www.postgresql.org/docs/current/textsearch.html
+    summary: Native tokenized full-text search and ranking inside SQL queries.
+    evidence_id: ev-002
+  - slug: skip-locked-queues
+    name: Transactional job queues with FOR UPDATE SKIP LOCKED
+    docs_url: https://www.postgresql.org/docs/current/sql-select.html
+    can_replace:
+      - tech:bullmq
+    summary: Run durable background job queues directly on Postgres for moderate throughput without adding Redis.
+    evidence_id: ev-002
 evidence:
   - id: ev-001
     claim: PostgreSQL is released under the permissive PostgreSQL License.
