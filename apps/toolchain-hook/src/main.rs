@@ -1,9 +1,14 @@
+mod audit_cmd;
 mod db;
+mod delta;
 mod hook;
 mod mcp_pin;
+mod mcp_stdio;
 mod policy;
+mod proxy;
 mod shim;
 mod verdict;
+mod vet_skill_cmd;
 
 use clap::{Parser, Subcommand};
 use std::env;
@@ -27,6 +32,10 @@ struct Cli {
     db: String,
     #[arg(long, global = true, default_value_t = false)]
     json: bool,
+    #[arg(long, global = true, env = "TOOLCHAIN_DELTAS")]
+    deltas: Option<PathBuf>,
+    #[arg(long, global = true, env = "TOOLCHAIN_OVERLAY")]
+    overlay: Option<PathBuf>,
     #[command(subcommand)]
     command: Option<Command>,
 }
@@ -41,6 +50,55 @@ enum Command {
         #[arg(long = "max-cvss", default_value_t = 9.0)]
         max_cvss: f64,
     },
+    /// Return exact verified latest stable version and license (<3 ms, zero Node).
+    Pin {
+        name: String,
+    },
+    /// Search firewall.sqlite records offline (<3 ms, zero Node).
+    Search {
+        query: String,
+        #[arg(long)]
+        kind: Option<String>,
+        #[arg(long, default_value_t = 10)]
+        limit: usize,
+    },
+    /// Audit a manifest or lockfile natively in Rust (supports --format sarif).
+    Audit {
+        path: PathBuf,
+        #[arg(long = "license-policy", value_enum, default_value = "no-copyleft")]
+        license_policy: LicensePolicy,
+        #[arg(long = "max-cvss", default_value_t = 9.0)]
+        max_cvss: f64,
+        #[arg(long, default_value = "json")]
+        format: String,
+    },
+    /// Static zero-execution security audit of SKILL.md / AGENTS.md / .cursor/rules (<2 ms).
+    VetSkill {
+        paths: Vec<PathBuf>,
+    },
+    /// Transparent local MCP firewall proxy (tool-pinning, mid-session rug-pull block, secret redaction, hash-chained audit log).
+    Proxy {
+        #[arg(long, default_value = "default")]
+        server: String,
+        #[arg(long = "pin-file")]
+        pin_file: Option<PathBuf>,
+        #[arg(long = "audit-log")]
+        audit_log: Option<PathBuf>,
+        #[arg(long = "redact-secrets", default_value_t = true)]
+        redact_secrets: bool,
+        #[arg(long, default_value_t = true)]
+        strict: bool,
+        #[arg(long = "auto-pin", default_value_t = false)]
+        auto_pin: bool,
+        #[arg(required = true, trailing_var_arg = true, allow_hyphen_values = true)]
+        cmd: Vec<String>,
+    },
+    /// Verify integrity of a hash-chained proxy audit log.
+    ProxyVerifyLog {
+        path: PathBuf,
+    },
+    /// Run native pure-Rust MCP stdio server (<4 ms cold start, zero Node).
+    McpStdio,
     /// Manage opt-in OS PATH package-manager shims (npm, pip, uv, cargo, go, ...).
     Shim {
         #[command(subcommand)]
@@ -106,6 +164,13 @@ fn main() {
     let cli = Cli::parse();
     let db_path = cli.db.clone();
     let json_mode = cli.json;
+    let mut overlays = delta::RuntimeOverlays::load_default();
+    if let Some(ref dp) = cli.deltas {
+        overlays.merge_deltas_file(dp);
+    }
+    if let Some(ref op) = cli.overlay {
+        overlays.merge_overlay_file(op);
+    }
     match cli.command {
         Some(Command::Check {
             specs,
@@ -126,13 +191,14 @@ fn main() {
                     process::exit(2);
                 }
             };
-            let results: Vec<verdict::CheckResult> = specs
+            let mut results: Vec<verdict::CheckResult> = specs
                 .iter()
                 .map(|spec| {
                     let proposal = verdict::parse_spec(spec);
                     verdict::evaluate_db(&db, &proposal, &license_policy, max_cvss)
                 })
                 .collect();
+            overlays.apply(&mut results, max_cvss);
             let any_blocked = results
                 .iter()
                 .any(|r| r.verdict == verdict::FirewallVerdict::Block);
@@ -143,6 +209,153 @@ fn main() {
             if any_blocked {
                 process::exit(2);
             }
+        }
+        Some(Command::Pin { name }) => {
+            let db = match FirewallDb::open_indexed(&db_path) {
+                Ok(db) => db,
+                Err(e) => {
+                    eprintln!("error: failed to open firewall DB at {db_path}: {e}");
+                    process::exit(2);
+                }
+            };
+            let out = audit_cmd::run_pin(&db, &name);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&out).unwrap_or_else(|_| "{}".to_string())
+            );
+            if !out.found {
+                process::exit(4);
+            }
+        }
+        Some(Command::Search { query, kind, limit }) => {
+            let db = match FirewallDb::open_indexed(&db_path) {
+                Ok(db) => db,
+                Err(e) => {
+                    eprintln!("error: failed to open firewall DB at {db_path}: {e}");
+                    process::exit(2);
+                }
+            };
+            let items = audit_cmd::run_search(&db, &query, kind.as_deref(), limit);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "total": items.len(),
+                    "items": items
+                }))
+                .unwrap_or_else(|_| "{}".to_string())
+            );
+        }
+        Some(Command::Audit {
+            path,
+            license_policy,
+            max_cvss,
+            format,
+        }) => {
+            let db = match FirewallDb::open_indexed(&db_path) {
+                Ok(db) => db,
+                Err(e) => {
+                    eprintln!("error: failed to open firewall DB at {db_path}: {e}");
+                    process::exit(2);
+                }
+            };
+            match audit_cmd::run_audit_manifest(&db, &path, &license_policy, max_cvss, &overlays) {
+                Ok(report) => {
+                    if format.eq_ignore_ascii_case("sarif") {
+                        let sarif = audit_cmd::audit_to_sarif(&report);
+                        println!(
+                            "{}",
+                            serde_json::to_string_pretty(&sarif)
+                                .unwrap_or_else(|_| "{}".to_string())
+                        );
+                    } else {
+                        println!(
+                            "{}",
+                            serde_json::to_string_pretty(&report)
+                                .unwrap_or_else(|_| "{}".to_string())
+                        );
+                    }
+                    if report.block > 0 {
+                        process::exit(2);
+                    }
+                }
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    process::exit(1);
+                }
+            }
+        }
+        Some(Command::VetSkill { paths }) => {
+            let targets = if paths.is_empty() {
+                vec![PathBuf::from(".")]
+            } else {
+                paths
+            };
+            let report = vet_skill_cmd::vet_skill_paths(&targets);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&report).unwrap_or_else(|_| "{}".to_string())
+            );
+            if report.verdict == "block" {
+                process::exit(2);
+            }
+        }
+        Some(Command::Proxy {
+            server,
+            pin_file,
+            audit_log,
+            redact_secrets,
+            strict,
+            auto_pin,
+            cmd,
+        }) => {
+            let Some((program, rest)) = cmd.split_first() else {
+                eprintln!("error: proxy requires a target command after `--`");
+                process::exit(1);
+            };
+            let cfg = proxy::ProxyConfig {
+                server_name: server,
+                pin_file,
+                audit_log,
+                redact_secrets,
+                strict,
+                auto_pin,
+            };
+            let code = proxy::run_stdio_proxy(program, rest, cfg);
+            process::exit(code);
+        }
+        Some(Command::ProxyVerifyLog { path }) => match proxy::verify_audit_log(&path) {
+            Ok(count) => {
+                if json_mode {
+                    println!(
+                        "{}",
+                        serde_json::json!({ "ok": true, "entries": count, "path": path.display().to_string() })
+                    );
+                } else {
+                    println!("OK: verified {count} hash-chained audit log entries in {}", path.display());
+                }
+            }
+            Err(e) => {
+                if json_mode {
+                    println!(
+                        "{}",
+                        serde_json::json!({ "ok": false, "error": e, "path": path.display().to_string() })
+                    );
+                } else {
+                    eprintln!("TAMPERED: {e}");
+                }
+                process::exit(2);
+            }
+        },
+        Some(Command::McpStdio) => {
+            let db = match FirewallDb::open_indexed(&db_path) {
+                Ok(db) => db,
+                Err(e) => {
+                    eprintln!("error: failed to open firewall DB at {db_path}: {e}");
+                    process::exit(2);
+                }
+            };
+            let code = mcp_stdio::run_mcp_stdio(&db, &overlays);
+            process::exit(code);
         }
         Some(Command::Shim { action }) => match action {
             ShimAction::Enable { dir } => {

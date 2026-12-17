@@ -317,10 +317,8 @@ pub fn diff_pin_entries(expected: &McpPinEntry, actual: &McpPinEntry) -> Capabil
     }
 }
 
-pub fn fingerprint_tools_json(raw_json: &str) -> Result<McpPinEntry, String> {
-    let val: Value =
-        serde_json::from_str(raw_json).map_err(|e| format!("invalid tools JSON: {e}"))?;
-    let tools_val = val.get("tools").unwrap_or(&val);
+pub fn pin_entry_from_value(val: &Value) -> Result<McpPinEntry, String> {
+    let tools_val = val.get("tools").unwrap_or(val);
     let mut tools = Vec::new();
     if let Some(arr) = tools_val.as_array() {
         for item in arr {
@@ -333,6 +331,33 @@ pub fn fingerprint_tools_json(raw_json: &str) -> Result<McpPinEntry, String> {
         sha256: sha256_hex(canonical.as_bytes()),
         tool_count,
         tools,
+    })
+}
+
+pub fn fingerprint_tools_json(raw_json: &str) -> Result<McpPinEntry, String> {
+    let val: Value =
+        serde_json::from_str(raw_json).map_err(|e| format!("invalid tools JSON: {e}"))?;
+    pin_entry_from_value(&val)
+}
+
+pub fn save_pin_store(pins_path: &Path, store: &McpPinStore) -> Result<(), String> {
+    if let Some(parent) = pins_path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("failed to create {}: {e}", parent.display()))?;
+        }
+    }
+    let serialized = serde_json::to_string_pretty(store)
+        .map_err(|e| format!("failed to serialize pin store: {e}"))?;
+    let tmp_path = pins_path.with_extension(format!("json.tmp-{}", std::process::id()));
+    fs::write(&tmp_path, format!("{serialized}\n"))
+        .map_err(|e| format!("failed to write {}: {e}", tmp_path.display()))?;
+    fs::rename(&tmp_path, pins_path).map_err(|e| {
+        format!(
+            "failed to rename {} -> {}: {e}",
+            tmp_path.display(),
+            pins_path.display()
+        )
     })
 }
 

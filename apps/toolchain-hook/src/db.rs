@@ -257,6 +257,104 @@ impl FirewallDb {
     pub fn meta_get(&self, key: &str) -> Option<&str> {
         self.meta.get(key).map(|s| s.as_str())
     }
+
+    /// Fast indexed search directly over SQLite (`lookup_keys` + `records`), <3 ms.
+    #[allow(dead_code)]
+    pub fn search_records(&self, query: &str, kind: Option<&str>, limit: usize) -> Vec<Record> {
+        let q = query.trim().to_lowercase();
+        if q.is_empty() {
+            return Vec::new();
+        }
+        let max_n = limit.clamp(1, 50);
+        let Some(conn) = &self.conn else {
+            return self
+                .records
+                .iter()
+                .filter(|r| {
+                    kind.map(|k| r.kind.eq_ignore_ascii_case(k)).unwrap_or(true)
+                        && (r.name.to_lowercase().contains(&q)
+                            || r.id.to_lowercase().contains(&q)
+                            || r.aliases.iter().any(|a| a.to_lowercase().contains(&q)))
+                })
+                .take(max_n)
+                .cloned()
+                .collect();
+        };
+        let extra = if self.has_extra_cols {
+            ", r.crates_crate, r.alternatives_json"
+        } else {
+            ""
+        };
+        let prefix = format!("{q}%");
+        let contains = format!("%{q}%");
+        let kind_filter = kind.map(|s| s.trim().to_lowercase()).filter(|s| !s.is_empty());
+
+        let mut seen = HashSet::new();
+        let mut out = Vec::new();
+
+        // 1. Exact & prefix matches via indexed `lookup_keys`
+        if self.has_lookup_keys {
+            let sql = format!(
+                "SELECT DISTINCT r.id, r.name, r.kind, r.aliases_json, r.license_spdx, \
+                 r.lifecycle_status, r.software_status, r.max_cvss, r.pinned_version, \
+                 r.eol_majors_json, r.npm_package, r.pypi_package, r.advisories_json{extra} \
+                 FROM lookup_keys k JOIN records r ON r.id = k.record_id \
+                 WHERE k.key LIKE ?1 ORDER BY CASE WHEN k.key = ?2 THEN 0 ELSE 1 END, length(r.name) ASC \
+                 LIMIT ?3"
+            );
+            if let Ok(mut stmt) = conn.prepare_cached(&sql) {
+                if let Ok(rows) = stmt.query_map(params![prefix, q, (max_n * 3) as i64], |row| {
+                    read_record_row(row, self.has_extra_cols)
+                }) {
+                    for rec in rows.flatten() {
+                        if let Some(ref kf) = kind_filter {
+                            if !rec.kind.eq_ignore_ascii_case(kf) {
+                                continue;
+                            }
+                        }
+                        if seen.insert(rec.id.clone()) {
+                            out.push(rec);
+                            if out.len() >= max_n {
+                                return out;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Fallback substring scan on `records.name` / `aliases_json` / `id`
+        if out.len() < max_n {
+            let sql = format!(
+                "SELECT r.id, r.name, r.kind, r.aliases_json, r.license_spdx, \
+                 r.lifecycle_status, r.software_status, r.max_cvss, r.pinned_version, \
+                 r.eol_majors_json, r.npm_package, r.pypi_package, r.advisories_json{extra} \
+                 FROM records r \
+                 WHERE lower(r.name) LIKE ?1 OR lower(r.id) LIKE ?1 OR lower(r.aliases_json) LIKE ?1 \
+                 ORDER BY length(r.name) ASC LIMIT ?2"
+            );
+            if let Ok(mut stmt) = conn.prepare_cached(&sql) {
+                if let Ok(rows) = stmt.query_map(params![contains, (max_n * 3) as i64], |row| {
+                    read_record_row(row, self.has_extra_cols)
+                }) {
+                    for rec in rows.flatten() {
+                        if let Some(ref kf) = kind_filter {
+                            if !rec.kind.eq_ignore_ascii_case(kf) {
+                                continue;
+                            }
+                        }
+                        if seen.insert(rec.id.clone()) {
+                            out.push(rec);
+                            if out.len() >= max_n {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        out
+    }
 }
 
 fn parse_json_vec(raw: &Option<String>) -> Vec<String> {
