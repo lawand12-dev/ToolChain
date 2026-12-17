@@ -56,15 +56,16 @@ describe("tool profile registration", () => {
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
     expect(toolNamesForProfile("firewall")).toHaveLength(9);
-    expect(toolNamesForProfile("architect")).toHaveLength(12);
-    expect(toolNamesForProfile("full")).toHaveLength(32);
+    expect(toolNamesForProfile("architect")).toHaveLength(13);
+    expect(toolNamesForProfile("full")).toHaveLength(33);
   });
 
-  it("registers all 32 tools under TOOLCHAIN_PROFILE=full, including Phase 5 decision tools, vet_skill, and preflight", () => {
+  it("registers all 33 tools under TOOLCHAIN_PROFILE=full, including Phase 5 decision tools, vet_skill, propose_upgrade_patch, and preflight", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(32);
+    expect(tools).toHaveLength(33);
     expect(tools).toContain("vet_skill");
+    expect(tools).toContain("propose_upgrade_patch");
     expect(tools).toContain("preflight");
     expect(tools).toContain("pin_for");
     expect(tools).toContain("never_use_for");
@@ -83,7 +84,7 @@ describe("tool profile registration", () => {
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(32);
+    expect(tools).toHaveLength(33);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,

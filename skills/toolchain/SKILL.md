@@ -14,7 +14,7 @@ Context7 gives you up-to-date docs after you pick a tool. ToolChain gives you ve
 
 ## 1. Self-install (run once if ToolChain is not connected)
 
-Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp/firewall` for 9 guard tools, `/api/mcp/architect` for 12 architecture tools, or `/api/mcp/full` for all 32 tools):
+Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp/firewall` for 9 guard tools, `/api/mcp/architect` for 13 architecture tools, or `/api/mcp/full` for all 33 tools):
 
 - **Claude Code / Cursor / Windsurf (`.mcp.json` or `.cursor/mcp.json`):**
   ```json

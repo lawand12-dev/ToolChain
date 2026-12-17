@@ -26,6 +26,7 @@ import {
   COMPARE_DIMENSION_CATALOG,
   checkVersionStatus,
   compareResources,
+  computeProvenanceScore,
   conflictsFor,
   contextPack,
   detectRepoContext,
@@ -1553,10 +1554,12 @@ export function vetMcpTool(
   if (canonicalId) keys.push(canonicalId);
   if (opts.name) keys.push(opts.name.trim().toLowerCase());
   const pool = keys.length > 0 ? subsetForKeys(source, keys) : source.records;
-  return vetMcpServer(pool, {
+  const res = vetMcpServer(pool, {
     ...opts,
     id: canonicalId,
   });
+  const matched = res.record_id ? pool.find((r) => r.id === res.record_id) : undefined;
+  return matched ? { ...res, provenance: computeProvenanceScore(matched) } : res;
 }
 
 /**

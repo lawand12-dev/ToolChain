@@ -1,0 +1,25 @@
+name: Nightly Compatibility Matrix Verifier
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run executable compatibility resolver matrix
+        run: node scripts/verify-compat-matrix.mjs
+      - name: Upload compatibility proofs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compat-proofs
+          path: generated/compat-proofs.json

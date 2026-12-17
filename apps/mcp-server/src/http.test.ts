@@ -76,7 +76,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(32);
+    expect(body.tools).toBe(33);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -126,10 +126,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(32);
+    expect(JSON.parse(text).result.tools).toHaveLength(33);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // 32 tools in full profile (core = 8, firewall = 9, architect = 12).
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(34_500);
+    // 33 tools in full profile (core = 8, firewall = 9, architect = 13).
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(35_500);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -145,7 +145,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(32);
+    expect(tools).toHaveLength(33);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,

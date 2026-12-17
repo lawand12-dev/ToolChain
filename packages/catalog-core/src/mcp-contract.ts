@@ -37,6 +37,7 @@ export const MCP_TOOL_NAMES = [
   "get_ecosystem",
   "estimate_stack_cost",
   "plan_migration",
+  "propose_upgrade_patch",
   "generate_adr",
   "get_stack_recipe",
   "analyze_stack_health",

@@ -1,0 +1,57 @@
+name: "ToolChain Supply-Chain & AI Firewall"
+description: "Audit manifests, lockfiles, MCP configs, and SKILL.md / agent rules with SARIF 2.1.0 output and PR summary."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  directory:
+    description: "Repository directory to audit"
+    required: false
+    default: "."
+  license-policy:
+    description: "License policy: no-copyleft | permissive-only | any"
+    required: false
+    default: "no-copyleft"
+  vet-skills:
+    description: "Audit SKILL.md / AGENTS.md / .cursor/rules files for prompt injection, RCE, and secrets"
+    required: false
+    default: "true"
+  audit-mcp:
+    description: "Audit .mcp.json / .cursor/mcp.json configs for leaked secrets and unpinned npx/uvx"
+    required: false
+    default: "true"
+  sarif-file:
+    description: "Output path for combined SARIF 2.1.0 report"
+    required: false
+    default: "toolchain-results.sarif"
+  fail-on-block:
+    description: "Exit non-zero when critical/blocking findings are detected"
+    required: false
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: "Path to generated SARIF 2.1.0 report"
+    value: ${{ steps.run.outputs.sarif_file }}
+  verdict:
+    description: "Overall verdict: pass | warn | block"
+    value: ${{ steps.run.outputs.verdict }}
+  summary-markdown:
+    description: "Markdown summary suitable for PR comments or job summaries"
+    value: ${{ steps.run.outputs.summary_file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run ToolChain Firewall & Audit
+      id: run
+      shell: bash
+      env:
+        INPUT_DIRECTORY: ${{ inputs.directory }}
+        INPUT_LICENSE_POLICY: ${{ inputs.license-policy }}
+        INPUT_VET_SKILLS: ${{ inputs.vet-skills }}
+        INPUT_AUDIT_MCP: ${{ inputs.audit-mcp }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
+      run: node "${{ github.action_path }}/scripts/github-action.mjs"

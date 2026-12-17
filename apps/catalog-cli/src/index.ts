@@ -23,6 +23,7 @@ import {
   buildSarifLog,
   checkVersionStatus,
   compareResources,
+  computeProvenanceScore,
   detectRepoContext,
   detectStackConflicts,
   estimateStackCost,
@@ -41,14 +42,17 @@ import {
   isPerfectTier,
   listStackRecipes,
   PERFECT_TIERS,
+  parseDeltasNdjson,
   parseRepoPolicy,
   pinFor,
   planMigration,
   preflightTask,
   prepareProjectBlueprint,
+  proposeUpgradePatch,
   resolveEntity,
   traverseCompatibilityGraph,
   verifyCompletion,
+  verifySignedDeltas,
 } from "@toolchain-run/catalog-core";
 import type { RedirectsRegistry } from "@toolchain-run/catalog-schema";
 import type { CatalogDb } from "@toolchain-run/catalog-store-sqlite";
@@ -2202,6 +2206,121 @@ program
     out(`  repo policy:   ${report.repo_policy ? "active" : "none"}`);
     out(`  lockfile:      ${report.lockfile ? "toolchain.lock.json" : "none"}`);
     out(`  MCP configs:   ${mcpConfigs.length > 0 ? mcpConfigs.join(", ") : "none"}`);
+  });
+
+program
+  .command("fix")
+  .description("Generate or apply safe auto-fix diffs for EOL/CVE packages or .mcp.json secrets")
+  .argument("[file]", "Manifest or MCP config file", "package.json")
+  .option("--apply", "Write patched file back to disk (default: dry-run diff only)", false)
+  .option("--target <pkg...>", "Restrict upgrades to specific package name(s)")
+  .option("--format <fmt>", "Output format: diff | json", "diff")
+  .action((file: string, opts: { apply?: boolean; target?: string[]; format: string }) => {
+    if (!existsSync(file)) {
+      process.stderr.write(`error: file not found: ${file}\n`);
+      process.exit(1);
+    }
+    const raw = readFileSync(file, "utf8");
+    const catalog = openCatalog(resolveDbPath());
+    const records = allRecords(catalog);
+    catalog.db.close();
+    const proposal = proposeUpgradePatch(records, {
+      filename: file,
+      content: raw,
+      targets: opts.target,
+    });
+    if (opts.apply && proposal.changed) {
+      writeFileSync(file, proposal.updated_content, "utf8");
+    }
+    if (wantJson(opts.format)) {
+      out(json({ applied: Boolean(opts.apply && proposal.changed), ...proposal }));
+      return;
+    }
+    if (!proposal.changed) {
+      out(proposal.note);
+      return;
+    }
+    out(proposal.unified_diff);
+    if (opts.apply) out(`Applied ${proposal.changes.length} fix(es) to ${file}.`);
+  });
+
+program
+  .command("provenance")
+  .description("Show supply-chain provenance score, trust tier, and attestation signals for a tool")
+  .argument("<id>", "Catalog ID or package name")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action((query: string, opts: { format: string }) => {
+    const catalog = openCatalog(resolveDbPath());
+    const direct = storeGet(catalog, query);
+    const matches = direct ? [direct] : (resolveRecordsByKeys(catalog, [query]) ?? []);
+    catalog.db.close();
+    const rec = matches[0];
+    if (!rec) {
+      process.stderr.write(`error: record not found: ${query}\n`);
+      process.exit(4);
+    }
+    const report = computeProvenanceScore(rec);
+    const payload = { id: rec.id, name: rec.name, ...report };
+    if (wantJson(opts.format)) {
+      out(json(payload));
+      return;
+    }
+    out(`${rec.name} (${rec.id}) — provenance ${report.score}/100 [${report.trust_tier}]`);
+    out(`  signals: ${report.signals.join(", ") || "none"}`);
+    if (report.risks.length > 0) out(`  risks:   ${report.risks.join(", ")}`);
+  });
+
+program
+  .command("sync-deltas")
+  .description(
+    "Verify and install a zero-day advisory deltas.ndjson overlay into ~/.toolchain/deltas.ndjson",
+  )
+  .option("--file <path>", "Local deltas.ndjson path", "generated/deltas.ndjson")
+  .option("--sig <path>", "Optional Ed25519 base64 signature file")
+  .option("--pubkey <path>", "Optional Ed25519 public key PEM file")
+  .option(
+    "--dest <path>",
+    "Destination overlay path",
+    join(homedir(), ".toolchain", "deltas.ndjson"),
+  )
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action((opts: { file: string; sig?: string; pubkey?: string; dest: string; format: string }) => {
+    if (!existsSync(opts.file)) {
+      process.stderr.write(`error: delta file not found: ${opts.file}\n`);
+      process.exit(1);
+    }
+    const raw = readFileSync(opts.file, "utf8");
+    let verified = false;
+    let entries = parseDeltasNdjson(raw);
+    if (opts.sig && opts.pubkey) {
+      const res = verifySignedDeltas(
+        raw,
+        readFileSync(opts.sig, "utf8"),
+        readFileSync(opts.pubkey, "utf8"),
+      );
+      if (!res.ok) {
+        process.stderr.write("error: Ed25519 signature verification failed for deltas.ndjson\n");
+        process.exit(2);
+      }
+      verified = true;
+      entries = res.entries;
+    }
+    mkdirSync(dirname(opts.dest), { recursive: true });
+    writeFileSync(opts.dest, raw, "utf8");
+    const summary = {
+      ok: true,
+      source: opts.file,
+      dest: opts.dest,
+      entries: entries.length,
+      signature_verified: verified,
+    };
+    if (wantJson(opts.format)) {
+      out(json(summary));
+      return;
+    }
+    out(
+      `Synced ${entries.length} advisory delta(s) -> ${opts.dest}${verified ? " (Ed25519 verified)" : ""}`,
+    );
   });
 
 program.parseAsync(process.argv).catch((e) => {

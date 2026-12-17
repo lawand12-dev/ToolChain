@@ -13,6 +13,7 @@ import {
   MCP_PROMPT_NAMES,
   MCP_TOOL_NAMES,
   MCP_URI_TEMPLATES,
+  proposeUpgradePatch,
   vetSkillContent,
 } from "@toolchain-run/catalog-core";
 import { canonicalJson } from "@toolchain-run/catalog-schema/security";
@@ -119,6 +120,7 @@ export const ARCHITECT_TOOL_NAMES = [
   "get_ecosystem",
   "estimate_stack_cost",
   "plan_migration",
+  "propose_upgrade_patch",
   "generate_adr",
   "get_stack_recipe",
 ] as const;
@@ -669,7 +671,7 @@ export function registerTools(
         },
         args.state,
       );
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -782,7 +784,7 @@ export function registerTools(
         },
         { state: args.state, detail: args.detail, repoFiles: args.repo_files },
       );
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -841,7 +843,7 @@ export function registerTools(
       const out = getDocsHandoffTool(source, args.ids, {
         installed_versions: args.installed_versions,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -873,7 +875,7 @@ export function registerTools(
         licensePolicy: args.license_policy,
         maxCvssBlock: args.max_cvss_block,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -903,7 +905,7 @@ export function registerTools(
         desiredVersion: args.desired_version,
         rangeStyle: args.range_style,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -929,7 +931,7 @@ export function registerTools(
         query: args.query,
         limit: args.limit,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -980,7 +982,7 @@ export function registerTools(
         tokenBudget: args.token_budget,
         tokensUsed: args.tokens_used,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -1028,7 +1030,7 @@ export function registerTools(
         pinnedTools: args.pinned_tools,
         peerServers: args.peer_servers,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -1113,7 +1115,32 @@ export function registerTools(
         audit: args.audit,
         checks: args.checks,
       });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "propose_upgrade_patch",
+    {
+      description:
+        "Generate unified diff upgrading EOL/CVE packages or hardening .mcp.json secrets/npx pins.",
+      inputSchema: {
+        filename: z.string().max(200),
+        content: z.string().max(500_000),
+        targets: z.array(z.string().max(200)).max(50).optional(),
+        overrides: z.record(z.string(), z.string()).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = proposeUpgradePatch(source.records, {
+        filename: args.filename,
+        content: args.content,
+        targets: args.targets,
+        overrides: args.overrides,
+      });
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -1134,7 +1161,7 @@ export function registerTools(
     },
     async (args) => {
       const out = auditMcpConfigsTool(source, args.configs, { cwd: args.cwd });
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 
@@ -1224,7 +1251,7 @@ export function registerTools(
         };
         return { ...finish(paged, catalog, args.max_tokens) };
       }
-      return { ...finish(out, catalog, args.max_tokens) };
+      return { ...finish(out as unknown as Record<string, unknown>, catalog, args.max_tokens) };
     },
   );
 

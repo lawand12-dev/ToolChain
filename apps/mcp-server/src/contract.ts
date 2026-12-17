@@ -12,7 +12,7 @@ Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
 Profiles: both transports default to the 8-tool core profile (preflight/search/get/compare/select/audit/pin/never-use);
-use \`firewall\` (9), \`architect\` (12), or \`TOOLCHAIN_PROFILE=full\` (32) via env or \`/api/mcp/<profile>\`.
+use \`firewall\` (9), \`architect\` (13), or \`TOOLCHAIN_PROFILE=full\` (33) via env or \`/api/mcp/<profile>\`.
 
 ## Route first
 
@@ -46,6 +46,7 @@ use \`firewall\` (9), \`architect\` (12), or \`TOOLCHAIN_PROFILE=full\` (32) via
 | Ecosystem tool map | \`get_ecosystem\` (hard language boundaries) |
 | Forecast stack TCO | \`estimate_stack_cost\` (solo/seed/growth pricing cliffs) |
 | Plan cross-tool migration | \`plan_migration\` (lock-in, importers, dual-run traps) |
+| Safe auto-fix diff | \`propose_upgrade_patch\` (unified diff for EOL/CVE/MCP secrets) |
 | Generate decision ADR | \`generate_adr\` (evidence-cited Markdown ADR) |
 | Stage-aware stack recipes | \`get_stack_recipe\` (MVP, Seed, SOC2, Rust) |
 | Audit stack health | \`analyze_stack_health\` (EOL, CVEs, copyleft, MCP gaps) |
