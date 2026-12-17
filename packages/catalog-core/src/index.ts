@@ -1,3 +1,5 @@
+export type { AdoptionPack, BuildAdoptionPackOptions } from "./adopt.js";
+export { buildAdoptionPack, formatAdoptionPackHuman } from "./adopt.js";
 export type {
   AdvisoryFinding,
   AuditProjectManifestsOptions,
@@ -218,6 +220,13 @@ export {
   createMatchClassifier,
   rankResources,
 } from "./rank.js";
+export type {
+  RepoContext,
+  RepoContextFileInput,
+  RepoFitAssessment,
+  RepoFitVerdict,
+} from "./repo-context.js";
+export { detectRepoContext, evaluateRepoFit } from "./repo-context.js";
 export type {
   BuildSbomInput,
   BuildSpdxInput,

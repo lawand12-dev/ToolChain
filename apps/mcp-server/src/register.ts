@@ -642,6 +642,10 @@ export function registerTools(
         ids: z.array(z.string().max(200)).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
         format: z.enum(["json", "human"]).optional(),
+        repo_files: z
+          .array(z.object({ filename: z.string().max(200), content: z.string().max(200_000) }))
+          .max(10)
+          .optional(),
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -650,7 +654,12 @@ export function registerTools(
     },
     async (args) => {
       const out = withState(
-        { ...compareResourcesTool(source, args.ids, args.dimensions, { format: args.format }) },
+        {
+          ...compareResourcesTool(source, args.ids, args.dimensions, {
+            format: args.format,
+            repoFiles: args.repo_files,
+          }),
+        },
         args.state,
       );
       return { ...finish(out, catalog, args.max_tokens) };
@@ -741,6 +750,10 @@ export function registerTools(
         requirements: z.array(z.string()).optional(),
         constraints: z.array(z.string()).optional(),
         existing_stack: z.array(z.string()).optional(),
+        repo_files: z
+          .array(z.object({ filename: z.string().max(200), content: z.string().max(200_000) }))
+          .max(10)
+          .optional(),
         detail: z.enum(["brief", "full"]).optional(),
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
@@ -760,7 +773,7 @@ export function registerTools(
           constraints: args.constraints,
           existing_stack: args.existing_stack,
         },
-        { state: args.state, detail: args.detail },
+        { state: args.state, detail: args.detail, repoFiles: args.repo_files },
       );
       return { ...finish(out, catalog, args.max_tokens) };
     },

@@ -11,6 +11,7 @@ import type {
   NeverUseForOptions,
   PinForOptions,
   PreflightRequest,
+  RepoContextFileInput,
   ToolLike,
   ToolNameServer,
   VerifyCompletionInput,
@@ -27,8 +28,10 @@ import {
   compareResources,
   conflictsFor,
   contextPack,
+  detectRepoContext,
   estimateStackCost,
   evaluateDependencyProposals,
+  evaluateRepoFit,
   evaluateToolDecision,
   findDependencyPath,
   formatHumanComparisonBrief,
@@ -782,7 +785,7 @@ export function compareResourcesTool(
   source: CatalogSource,
   ids: string[],
   dimensions?: string[],
-  opts: { format?: "json" | "human" } = {},
+  opts: { format?: "json" | "human"; repoFiles?: RepoContextFileInput[] } = {},
 ) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
   const fetched = resolved.map((id) => recordById(source, id));
@@ -872,6 +875,15 @@ export function compareResourcesTool(
     })),
     revisit_triggers: revisitTriggersFor(result.records),
     ...(thin.length > 0 ? { thin_coverage: thin } : {}),
+    ...(opts.repoFiles && opts.repoFiles.length > 0
+      ? (() => {
+          const repoContext = detectRepoContext(source.records, opts.repoFiles);
+          return {
+            repo_context: repoContext,
+            repo_fit: evaluateRepoFit(source.records, result.ids, repoContext),
+          };
+        })()
+      : {}),
     ...(opts.format === "human"
       ? { human_brief: formatHumanComparisonBrief(source.records, result.ids) }
       : {}),
@@ -1327,9 +1339,25 @@ export function prepareProjectBlueprintTool(source: CatalogSource, request: Blue
 export function selectStackTool(
   source: CatalogSource,
   request: BlueprintRequest,
-  opts: { state?: string; detail?: "brief" | "full" } = {},
+  opts: { state?: string; detail?: "brief" | "full"; repoFiles?: RepoContextFileInput[] } = {},
 ) {
-  const out = selectStack(source.records, source.collections, request, { detail: opts.detail });
+  const repoContext =
+    opts.repoFiles && opts.repoFiles.length > 0
+      ? detectRepoContext(source.records, opts.repoFiles)
+      : null;
+  const effectiveRequest: BlueprintRequest = repoContext
+    ? {
+        ...request,
+        languages: [...new Set([...(request.languages ?? []), ...repoContext.languages])],
+        existing_stack: [
+          ...new Set([...(request.existing_stack ?? []), ...repoContext.existing_ids]),
+        ],
+        runtime_target: request.runtime_target ?? repoContext.runtime_targets[0],
+      }
+    : request;
+  const out = selectStack(source.records, source.collections, effectiveRequest, {
+    detail: opts.detail,
+  });
   const proposals: DependencyProposal[] = out.selected.map((item) => ({
     name: item.name,
     id: item.id,
@@ -1343,7 +1371,14 @@ export function selectStackTool(
       generatedAt: new Date().toISOString().slice(0, 10),
     },
   );
-  return withState({ ...out, preflight }, opts.state);
+  return withState(
+    {
+      ...out,
+      preflight,
+      ...(repoContext ? { repo_context: repoContext } : {}),
+    },
+    opts.state,
+  );
 }
 
 /**
