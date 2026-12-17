@@ -1,0 +1,19 @@
+{
+  "name": "toolchain",
+  "version": "2.1.0",
+  "description": "Stack & tool intelligence for AI coding agents. Research, compare, pin, and audit libraries, models, and MCP servers with primary-source evidence.",
+  "author": {
+    "name": "lawand12-dev",
+    "url": "https://github.com/lawand12-dev"
+  },
+  "homepage": "https://toolchain.run",
+  "repository": "https://github.com/lawand12-dev/ToolChain",
+  "license": "MIT",
+  "skills": ["./skills/toolchain", "./skills/catalog-research"],
+  "mcpServers": {
+    "toolchain": {
+      "type": "http",
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}

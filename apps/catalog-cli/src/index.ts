@@ -14,6 +14,7 @@ import type {
 import {
   analyzeChangeImpact,
   analyzeStackHealth,
+  auditMcpConfigs,
   auditProjectManifests,
   buildOnboardingStarterKit,
   buildPreflightReceipt,
@@ -59,6 +60,7 @@ import {
 } from "@toolchain-run/catalog-store-sqlite";
 import { Command } from "commander";
 import pkg from "../package.json";
+import { discoverMcpConfigFiles, formatAuditHuman } from "./audit-summary";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
 import {
@@ -595,7 +597,7 @@ program
     "Audit a project directory or manifest (package.json, pyproject.toml, Cargo.toml, go.mod)",
   )
   .argument("[target]", "Directory or manifest file to audit", ".")
-  .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
+  .option("--format <fmt>", "Output format: human | md | json | cyclonedx", "human")
   .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
   .option(
     "--policy <path>",
@@ -642,17 +644,38 @@ program
     }
     const repoPolicy: RepoPolicy | undefined = loadedPolicy;
     const c = db();
-    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs, {
+    const records = allRecords(c);
+    const report = auditProjectManifests(records, storeListPlaybooks(c), inputs, {
       ...(lockJson !== undefined ? { lockJson } : {}),
       ...(repoPolicy !== undefined ? { policy: repoPolicy } : {}),
     });
+    const mcpConfigs = st.isDirectory() ? discoverMcpConfigFiles(target) : [];
+    const mcpAudit =
+      mcpConfigs.length > 0
+        ? auditMcpConfigs(mcpConfigs, {
+            cwd: target,
+            vetServer: (name) => {
+              const lowered = name.toLowerCase();
+              const rec = records.find(
+                (record) =>
+                  record.kind === "mcp_server" &&
+                  (record.name.toLowerCase() === lowered ||
+                    record.id.toLowerCase().endsWith(`:${lowered}`) ||
+                    (record.aliases ?? []).some((alias) => alias.toLowerCase() === lowered)),
+              );
+              return rec ? { known: true, record_id: rec.id } : { known: false };
+            },
+          })
+        : null;
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));
     } else if (opts.format === "json") {
       out(json(report));
-    } else {
+    } else if (opts.format === "md") {
       out(formatAuditMarkdown(report));
+    } else {
+      out(formatAuditHuman(report, mcpAudit));
     }
   });
 
