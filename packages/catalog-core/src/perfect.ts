@@ -24,6 +24,7 @@ export interface RecordClassification {
   is_core: boolean;
   is_strict: boolean;
   is_elite: boolean;
+  is_elite_v20: boolean;
 }
 
 export interface PopularityCounts {
@@ -43,6 +44,142 @@ export interface PerfectTarget {
 
 const PAID_MODELS = ["paid", "freemium", "usage_based", "enterprise"];
 const TIER_ORDER: Record<PerfectTier, number> = { thin: 0, core: 1, strict: 2, elite: 3 };
+
+function hasOwn(obj: object | undefined, key: string): boolean {
+  return Boolean(obj && Object.hasOwn(obj, key));
+}
+
+function hasIdentityPrecision(record: CatalogRecord): boolean {
+  return Boolean(
+    record.aliases?.length &&
+      record.primary_category &&
+      record.subcategory &&
+      record.profile?.languages?.length &&
+      record.target_ecosystems?.length &&
+      record.runtime_targets?.length &&
+      record.manifest_file &&
+      record.external_ids &&
+      Object.keys(record.external_ids).length > 0,
+  );
+}
+
+function hasLifecyclePrecision(record: CatalogRecord): boolean {
+  const versions = record.versions;
+  if (!versions) return false;
+  const unversioned = versions.scheme === "unversioned";
+  const upgradePath =
+    unversioned || (Boolean(versions.recommended_version) && Boolean(versions.minimum_supported));
+  const ltsDeclared = unversioned || hasOwn(versions, "lts");
+  return Boolean(
+    upgradePath &&
+      ltsDeclared &&
+      record.software_status?.state &&
+      hasOwn(record.software_status, "replaced_by"),
+  );
+}
+
+function hasCostPrecision(record: CatalogRecord): boolean {
+  const pricing = record.pricing;
+  if (!pricing || !record.license?.spdx) return false;
+  const trapsDeclared = Array.isArray(pricing.pricing_traps);
+  const billingMetricKnown = Boolean(
+    pricing.billing_metric && pricing.billing_metric !== "unknown",
+  );
+  const historyDeclared = Array.isArray(record.license.license_history);
+  return (
+    trapsDeclared && billingMetricKnown && historyDeclared && hasOwn(pricing, "scale_cost_warning")
+  );
+}
+
+function hasAgentOperability(record: CatalogRecord): boolean {
+  const access = record.agent_access;
+  if (!access) return false;
+  const apiKnown = Boolean(access.api_style && access.api_style !== "unknown");
+  const authDeclared = Array.isArray(access.auth_methods) && access.auth_methods.length > 0;
+  const capabilities =
+    Array.isArray(access.agent_capabilities) && access.agent_capabilities.length > 0;
+  const officialMcpLinked = access.mcp_official !== true || Boolean(access.mcp_server_id);
+  const trainingDeclared = Boolean(
+    (record.operations?.ai_training_opt_out &&
+      record.operations.ai_training_opt_out !== "unknown") ||
+      (record.security?.ai_training_opt_out && record.security.ai_training_opt_out !== "unknown"),
+  );
+  return apiKnown && authDeclared && capabilities && officialMcpLinked && trainingDeclared;
+}
+
+function hasAiCodingFit(record: CatalogRecord): boolean {
+  const fit = record.ai_coding_fit;
+  if (!fit) return false;
+  return Boolean(
+    fit.api_stability &&
+      fit.api_stability !== "unknown" &&
+      fit.type_feedback_loop &&
+      fit.type_feedback_loop !== "unknown" &&
+      fit.docs_for_agents &&
+      fit.docs_for_agents !== "unknown" &&
+      Array.isArray(fit.llm_hallucination_traps),
+  );
+}
+
+function hasHumanFit(record: CatalogRecord): boolean {
+  const fit = record.human_fit;
+  if (!fit) return false;
+  return Boolean(
+    fit.team_sizes?.length &&
+      fit.target_roles?.length &&
+      fit.learning_curve &&
+      fit.learning_curve !== "unknown" &&
+      fit.admin_overhead &&
+      fit.admin_overhead !== "unknown" &&
+      fit.migration_effort &&
+      fit.migration_effort !== "unknown",
+  );
+}
+
+function hasSecurityAndLockIn(record: CatalogRecord): boolean {
+  const security = record.security;
+  const lockIn = record.lock_in;
+  const health = record.ecosystem_health;
+  if (!security || !lockIn || !health) return false;
+  const permissionsDeclared =
+    Array.isArray(security.permissions_required) && security.permissions_required.length > 0;
+  const complianceDeclared =
+    Array.isArray(security.compliance_certifications) ||
+    Array.isArray(record.operations?.compliance_certifications);
+  const lockDeclared = lockIn.level !== "unknown" && typeof lockIn.self_hostable === "boolean";
+  const healthDeclared = Boolean(
+    health.maintainer_bus_factor &&
+      health.maintainer_bus_factor !== "unknown" &&
+      health.governance_model &&
+      health.governance_model !== "unknown",
+  );
+  return Boolean(
+    security.execution_model &&
+      security.openssf_scorecard != null &&
+      Array.isArray(security.advisories) &&
+      permissionsDeclared &&
+      complianceDeclared &&
+      lockDeclared &&
+      healthDeclared,
+  );
+}
+
+function hasNineSections(record: CatalogRecord): boolean {
+  return (record._sections?.length ?? record._sections_count ?? 0) >= 9;
+}
+
+function appendV21Gaps(record: CatalogRecord, gaps: string[]): void {
+  if (record.schema_version !== "2.1.0") gaps.push("schema_not_v21");
+  if (!hasIdentityPrecision(record)) gaps.push("missing_identity_precision");
+  if (!hasLifecyclePrecision(record)) gaps.push("missing_lifecycle_precision");
+  if (!hasCostPrecision(record)) gaps.push("missing_cost_precision");
+  if (!hasAgentOperability(record)) gaps.push("missing_agent_access");
+  if (!hasAiCodingFit(record)) gaps.push("missing_ai_coding_fit");
+  if (!hasHumanFit(record)) gaps.push("missing_human_fit");
+  if (!hasSecurityAndLockIn(record)) gaps.push("missing_security_lockin");
+  if (!hasNineSections(record)) gaps.push("missing_markdown_sections");
+  if (!Array.isArray(record.unknowns)) gaps.push("missing_unknowns");
+}
 
 export function classifyRecord(record: CatalogRecord): RecordClassification {
   const gaps: string[] = [];
@@ -87,9 +224,19 @@ export function classifyRecord(record: CatalogRecord): RecordClassification {
     gaps.push("evidence_trust_errors");
   }
 
-  const isElite = isStrict && gaps.length === coreGaps;
+  const isEliteV20 = isStrict && gaps.length === coreGaps;
+  appendV21Gaps(record, gaps);
+  const isElite = isEliteV20 && gaps.length === coreGaps;
   const tier: PerfectTier = isElite ? "elite" : isStrict ? "strict" : isCore ? "core" : "thin";
-  return { id: record.id, tier, gaps, is_core: isCore, is_strict: isStrict, is_elite: isElite };
+  return {
+    id: record.id,
+    tier,
+    gaps,
+    is_core: isCore,
+    is_strict: isStrict,
+    is_elite: isElite,
+    is_elite_v20: isEliteV20,
+  };
 }
 
 export function buildPopularity(
