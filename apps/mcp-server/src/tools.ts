@@ -33,6 +33,8 @@ import {
   evaluateDependencyProposals,
   evaluateRepoFit,
   evaluateToolDecision,
+  extractDecisionSignals,
+  findConsolidationOpportunities,
   findDependencyPath,
   formatHumanComparisonBrief,
   generateDecisionAdr,
@@ -874,6 +876,10 @@ export function compareResourcesTool(
       last_verified_at: record.verification?.last_verified_at ?? null,
     })),
     revisit_triggers: revisitTriggersFor(result.records),
+    decision_signals: result.records.map((record) => ({
+      id: record.id,
+      ...extractDecisionSignals(record),
+    })),
     ...(thin.length > 0 ? { thin_coverage: thin } : {}),
     ...(opts.repoFiles && opts.repoFiles.length > 0
       ? (() => {
@@ -881,6 +887,11 @@ export function compareResourcesTool(
           return {
             repo_context: repoContext,
             repo_fit: evaluateRepoFit(source.records, result.ids, repoContext),
+            consolidation_opportunities: findConsolidationOpportunities(
+              source.records,
+              result.ids,
+              repoContext.existing_ids,
+            ),
           };
         })()
       : {}),
@@ -1371,11 +1382,19 @@ export function selectStackTool(
       generatedAt: new Date().toISOString().slice(0, 10),
     },
   );
+  const consolidation = repoContext
+    ? findConsolidationOpportunities(
+        source.records,
+        out.selected.map((s) => s.id),
+        repoContext.existing_ids,
+      )
+    : [];
   return withState(
     {
       ...out,
       preflight,
       ...(repoContext ? { repo_context: repoContext } : {}),
+      ...(consolidation.length > 0 ? { consolidation_opportunities: consolidation } : {}),
     },
     opts.state,
   );

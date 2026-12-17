@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:supabase
-record_revision: 5
+record_revision: 6
 kind: cloud_service
 name: Supabase
 aliases:
@@ -141,6 +141,31 @@ security:
     - api_keys
     - database_credentials
   trust_notes: Enable Row Level Security (RLS) on every exposed Postgres table; never expose service_role key to browsers.
+lock_in:
+  level: medium
+  database_portable: true
+  self_hostable: true
+  self_host_complexity: docker_compose
+  local_dev_parity: full
+ecosystem_health:
+  maintainer_bus_factor: foundation_or_org
+  governance_model: company_oss
+  release_cadence: weekly
+operations:
+  compliance_certifications:
+    - soc2_type2
+    - iso27001
+capabilities:
+  - slug: managed-postgres-platform
+    name: Managed PostgreSQL + Storage + Realtime
+    docs_url: https://supabase.com/docs/guides/database
+    summary: Standard PostgreSQL database bundled with REST API, realtime broadcasts, and object storage.
+    evidence_id: ev-001
+  - slug: gotrue-auth
+    name: GoTrue Authentication with Row-Level Security
+    docs_url: https://supabase.com/docs/guides/auth
+    summary: Built-in OAuth/JWT authentication integrated directly with Postgres RLS policies.
+    evidence_id: ev-002
 evidence:
   - id: ev-001
     claim: Supabase is built on PostgreSQL and exposes database, realtime, storage, and edge functions.

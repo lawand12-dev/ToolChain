@@ -238,6 +238,7 @@ export function normalizeV2Record(
     ...(rec.ai_coding_fit ? { ai_coding_fit: rec.ai_coding_fit } : {}),
     ...(rec.ecosystem_health ? { ecosystem_health: rec.ecosystem_health } : {}),
     ...(rec.operations ? { operations: rec.operations } : {}),
+    ...(rec.capabilities ? { capabilities: rec.capabilities } : {}),
     spec: rec.spec,
     profile: {
       languages: rec.languages ?? [],

@@ -1,5 +1,16 @@
-export type { AdoptionPack, BuildAdoptionPackOptions } from "./adopt.js";
-export { buildAdoptionPack, formatAdoptionPackHuman } from "./adopt.js";
+export type {
+  AdoptionPack,
+  BuildAdoptionPackOptions,
+  PrincipalDecisionSignals,
+  ReversibilityAssessment,
+  ReversibilityDoor,
+} from "./adopt.js";
+export {
+  buildAdoptionPack,
+  classifyReversibility,
+  extractDecisionSignals,
+  formatAdoptionPackHuman,
+} from "./adopt.js";
 export type {
   AdvisoryFinding,
   AuditProjectManifestsOptions,
@@ -221,12 +232,17 @@ export {
   rankResources,
 } from "./rank.js";
 export type {
+  ConsolidationOpportunity,
   RepoContext,
   RepoContextFileInput,
   RepoFitAssessment,
   RepoFitVerdict,
 } from "./repo-context.js";
-export { detectRepoContext, evaluateRepoFit } from "./repo-context.js";
+export {
+  detectRepoContext,
+  evaluateRepoFit,
+  findConsolidationOpportunities,
+} from "./repo-context.js";
 export type {
   BuildSbomInput,
   BuildSpdxInput,

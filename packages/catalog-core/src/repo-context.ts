@@ -29,6 +29,18 @@ export type RepoContext = {
 
 export type RepoFitVerdict = "fit" | "caution" | "conflict";
 
+export type ConsolidationOpportunity = {
+  existing_id: string;
+  existing_name: string;
+  capability_slug: string;
+  capability_name: string;
+  docs_url: string;
+  replaces_id: string;
+  launched_at: string | null;
+  summary: string | null;
+  note: string;
+};
+
 export type RepoFitAssessment = {
   id: string;
   name: string;
@@ -39,10 +51,52 @@ export type RepoFitAssessment = {
   compatible_with_existing: string[];
   incompatible_with_existing: { target_id: string; detail: string }[];
   required_companions_missing: string[];
+  consolidation_alternatives: ConsolidationOpportunity[];
   license_verdict: "pass" | "block" | "unknown";
   ai_traps: string[];
   reasons: string[];
 };
+
+/**
+ * Check whether any tool already installed in the repo provides a verified
+ * feature (`capabilities[].can_replace`) that covers a target candidate or
+ * overlaps another installed dependency ("boring default" / consolidation).
+ */
+export function findConsolidationOpportunities(
+  records: CatalogRecord[],
+  targetIds: string[],
+  existingIds: string[],
+): ConsolidationOpportunity[] {
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const targetSet = new Set(targetIds);
+  const out: ConsolidationOpportunity[] = [];
+  const seen = new Set<string>();
+
+  for (const existingId of existingIds) {
+    const rec = byId.get(existingId);
+    if (!rec?.capabilities?.length) continue;
+    for (const cap of rec.capabilities) {
+      for (const replacedId of cap.can_replace ?? []) {
+        if (replacedId === existingId || !targetSet.has(replacedId)) continue;
+        const key = `${existingId}|${cap.slug}|${replacedId}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({
+          existing_id: existingId,
+          existing_name: rec.name,
+          capability_slug: cap.slug,
+          capability_name: cap.name,
+          docs_url: cap.docs_url,
+          replaces_id: replacedId,
+          launched_at: cap.launched_at ?? null,
+          summary: cap.summary ?? null,
+          note: `Installed ${rec.name} already provides "${cap.name}" (${cap.docs_url}), which can replace ${replacedId} without adding another tool.`,
+        });
+      }
+    }
+  }
+  return out;
+}
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -272,11 +326,18 @@ export function evaluateRepoFit(
       reasons.push(`AI trap alert: ${aiTraps[0]}`);
     }
 
+    const consolidationAlts = findConsolidationOpportunities(records, [rec.id], repo.existing_ids);
+    for (const alt of consolidationAlts) {
+      reasons.push(alt.note);
+    }
+
     const hasConflict =
       rt.status === "incompatible" ||
       incompatibleWithExisting.length > 0 ||
       licenseVerdict === "block";
-    const hasCaution = !hasConflict && (aiTraps.length > 0 || licenseVerdict === "unknown");
+    const hasCaution =
+      !hasConflict &&
+      (aiTraps.length > 0 || licenseVerdict === "unknown" || consolidationAlts.length > 0);
     const verdict: RepoFitVerdict = hasConflict ? "conflict" : hasCaution ? "caution" : "fit";
 
     assessments.push({
@@ -289,6 +350,7 @@ export function evaluateRepoFit(
       compatible_with_existing: [...compatibleWithExisting].sort(),
       incompatible_with_existing: incompatibleWithExisting,
       required_companions_missing: [...requiredMissing].sort().slice(0, 6),
+      consolidation_alternatives: consolidationAlts,
       license_verdict: licenseVerdict,
       ai_traps: aiTraps,
       reasons,

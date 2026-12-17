@@ -47,14 +47,66 @@ describe("buildAdoptionPack", () => {
     expect(pack).not.toBeNull();
     expect(pack?.pin.pinned_version).toBe("0.44.0");
     expect(pack?.repo_fit?.verdict).toBe("caution");
+    expect(pack?.signals.reversibility.door).toBe("two_way");
     expect(pack?.ai_traps).toContain("Do not use deprecated drizzle-kit push:pg");
     expect(pack?.docs.context7_hint).toContain("Drizzle ORM");
     expect(pack?.adr?.markdown).toContain("Drizzle ORM");
 
     const rendered = formatAdoptionPackHuman(pack!);
     expect(rendered).toContain("ToolChain Adoption Pack: Drizzle ORM");
+    expect(rendered).toContain("TWO-WAY DOOR");
     expect(rendered).toContain("AI coding traps to watch:");
     expect(rendered).toContain("Context7:");
+  });
+
+  it("classifies databases as 1-way doors and surfaces boring-default consolidation alternatives", () => {
+    const postgres = makeTestRecord({
+      id: "tech:postgresql",
+      name: "PostgreSQL",
+      kind: "database_engine",
+      aliases: ["pg"],
+      capabilities: [
+        {
+          slug: "pgvector",
+          name: "pgvector Similarity Search",
+          docs_url: "https://github.com/pgvector/pgvector",
+          launched_at: "2024-05",
+          can_replace: ["tech:pinecone"],
+          evidence_id: "ev-001",
+        },
+      ],
+    });
+    const pinecone = makeTestRecord({
+      id: "tech:pinecone",
+      name: "Pinecone",
+      kind: "database_engine",
+      lock_in: { level: "high", self_hostable: false },
+      operations: {
+        compliance_certifications: ["soc2_type2"],
+        ai_training_opt_out: "default_off",
+      },
+      ecosystem_health: { maintainer_bus_factor: "foundation_or_org" },
+      license: { spdx: "MIT", status: "verified", evidence_ids: ["ev-example-001"] },
+    });
+    const repo = detectRepoContext(
+      [postgres, pinecone],
+      [{ filename: "package.json", content: JSON.stringify({ dependencies: { pg: "^8.13.0" } }) }],
+    );
+
+    const pack = buildAdoptionPack([postgres, pinecone], "tech:pinecone", { repoContext: repo });
+    expect(pack?.signals.reversibility.door).toBe("one_way");
+    expect(pack?.signals.reversibility.validation_spike.length).toBeGreaterThanOrEqual(3);
+    expect(pack?.boring_default_alternatives).toHaveLength(1);
+    expect(pack?.boring_default_alternatives[0]?.existing_id).toBe("tech:postgresql");
+    expect(pack?.boring_default_alternatives[0]?.docs_url).toBe(
+      "https://github.com/pgvector/pgvector",
+    );
+
+    const rendered = formatAdoptionPackHuman(pack!);
+    expect(rendered).toContain("ONE-WAY DOOR");
+    expect(rendered).toContain("Boring-default check");
+    expect(rendered).toContain("pgvector Similarity Search");
+    expect(rendered).toContain("Validation spike");
   });
 
   it("returns null for an unknown resource ID", () => {

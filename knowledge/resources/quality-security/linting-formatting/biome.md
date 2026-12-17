@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:biome"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Biome"
 aliases: ["@biomejs/biome"]
@@ -96,6 +96,30 @@ security:
   openssf_scorecard: null
   permissions_required: ["workspace_read_write"]
   trust_notes: "Single static Rust binary with zero arbitrary JS plugin execution during lint runs."
+lock_in:
+  level: "low"
+  self_hostable: true
+  self_host_complexity: "single_binary"
+  local_dev_parity: "full"
+ecosystem_health:
+  maintainer_bus_factor: "small_team"
+  governance_model: "community"
+  release_cadence: "monthly"
+capabilities:
+  - slug: "unified-linter"
+    name: "Rust JS/TS/JSX/CSS linter"
+    docs_url: "https://biomejs.dev/linter/"
+    can_replace:
+      - "tech:eslint"
+    summary: "Fast static linting for JS/TS without JS plugin chains."
+    evidence_id: "ev-004"
+  - slug: "unified-formatter"
+    name: "Rust JS/TS/JSON/CSS formatter"
+    docs_url: "https://biomejs.dev/formatter/"
+    can_replace:
+      - "tech:prettier"
+    summary: "Prettier-compatible formatting in the same binary as linting."
+    evidence_id: "ev-002"
 evidence:
   - id: "ev-001"
     claim: "GitHub release @biomejs/biome@2.6.9 published 2026-11-24 under MIT OR Apache-2.0."

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
+  ConsolidationOpportunity,
   McpConfigAuditResult,
   McpConfigEntry,
   ProjectAuditReport,
@@ -42,6 +43,7 @@ export function discoverMcpConfigFiles(targetDir: string): McpConfigEntry[] {
 export function formatAuditHuman(
   report: ProjectAuditReport,
   mcpAudit: Pick<McpConfigAuditResult, "findings"> | null = null,
+  consolidations: ConsolidationOpportunity[] = [],
 ): string {
   const actionableConflicts = report.stack_conflicts.filter(
     (c) => !INFORMATIONAL_CONFLICT_KINDS.has(c.kind),
@@ -127,6 +129,15 @@ export function formatAuditHuman(
     for (const f of mcpFindings.slice(0, 8)) {
       const target = f.server ? `${f.path} (${f.server})` : f.path;
       lines.push(`  [${f.severity.toUpperCase()}] ${f.code} in ${target}: ${f.detail}`);
+    }
+  }
+
+  if (consolidations.length > 0) {
+    lines.push("", "Stack consolidation opportunities (already owned capabilities):");
+    for (const c of consolidations.slice(0, 6)) {
+      lines.push(
+        `  [SIMPLIFY] ${c.existing_name} -> ${c.capability_name} can replace ${c.replaces_id} (${c.docs_url})`,
+      );
     }
   }
 

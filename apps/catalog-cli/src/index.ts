@@ -26,6 +26,7 @@ import {
   estimateStackCost,
   evaluateDependencyProposals,
   evaluateRepoFit,
+  findConsolidationOpportunities,
   findDependencyPath,
   fitModelsForTask,
   formatAdoptionPackHuman,
@@ -748,6 +749,8 @@ program
             },
           })
         : null;
+    const installedIds = [...new Set(report.resolved_dependencies.map((d) => d.resource_id))];
+    const consolidations = findConsolidationOpportunities(records, installedIds, installedIds);
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));
@@ -756,7 +759,7 @@ program
     } else if (opts.format === "md") {
       out(formatAuditMarkdown(report));
     } else {
-      out(formatAuditHuman(report, mcpAudit));
+      out(formatAuditHuman(report, mcpAudit, consolidations));
     }
   });
 

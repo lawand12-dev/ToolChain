@@ -346,6 +346,16 @@ export type EcosystemHealth = {
   adoption_signals?: string[];
 };
 
+export type CapabilityEntry = {
+  slug: string;
+  name: string;
+  docs_url: string;
+  launched_at?: string | null;
+  can_replace?: string[];
+  summary?: string | null;
+  evidence_id: string;
+};
+
 export type OperationsInfo = {
   uptime_sla_percent?: number | null;
   status_page_url?: string | null;
@@ -525,6 +535,7 @@ export type ResourceV2 = {
   ai_coding_fit?: AiCodingFit;
   ecosystem_health?: EcosystemHealth;
   operations?: OperationsInfo;
+  capabilities?: CapabilityEntry[];
   evidence: EvidenceV2[];
   unknowns: string[];
   spec?: Record<string, unknown>;
@@ -568,6 +579,7 @@ export type Resource = {
   ai_coding_fit?: AiCodingFit;
   ecosystem_health?: EcosystemHealth;
   operations?: OperationsInfo;
+  capabilities?: CapabilityEntry[];
   unknowns?: string[];
   spec?: Record<string, unknown>;
   profile: Profile;
