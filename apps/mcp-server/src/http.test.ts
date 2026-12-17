@@ -76,7 +76,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(33);
+    expect(body.tools).toBe(8);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -126,10 +126,9 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(33);
+    expect(JSON.parse(text).result.tools).toHaveLength(8);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // 33 tools in full profile (core = 8, firewall = 9, architect = 13).
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(35_500);
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(15_000);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -145,7 +144,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(33);
+    expect(tools).toHaveLength(8);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
@@ -155,27 +154,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       });
     }
     const withSchema = tools.filter((t) => t.outputSchema).map((t) => t.name);
-    expect(withSchema).toEqual([
-      "search_resources",
-      "get_resource",
-      "compare_resources",
-      "check_compatibility",
-      "resolve_entity",
-      "audit_project_manifest",
-    ]);
+    expect(withSchema).toEqual(["search_resources", "get_resource", "compare_resources"]);
     for (const tool of tools) {
       if (tool.outputSchema) expect(tool.outputSchema.type).toBe("object");
     }
-    const audit = tools.find((t) => t.name === "audit_project_manifest");
-    expect(audit?.inputSchema?.properties?.["ecosystem"]?.enum).toEqual([
-      "npm",
-      "pypi",
-      "cargo",
-      "golang",
-      "ruby",
-      "maven",
-      "unknown",
-    ]);
   });
 
   it("runs grouped multi-query search in one call", async () => {
@@ -239,24 +221,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(payload.meta?.hint).toBeTruthy();
   });
 
-  it("supports resolve_entity, audit_project_manifest, prompts/list, and Skills-over-MCP resource", async () => {
-    const ambig = (await callTool("resolve_entity", { query: "tanstack.com" })) as {
-      status?: string;
-      candidates?: unknown[];
-    };
-    expect(ambig.status).toBe("ambiguous");
-    expect((ambig.candidates ?? []).length).toBeGreaterThanOrEqual(2);
-
-    const audit = (await callTool("audit_project_manifest", {
-      filename: "package.json",
-      content: JSON.stringify({ dependencies: { "react-router": "^6.28.0", react: "^19.0.0" } }),
-    })) as { summary?: { resolved_count: number; eol_count: number } };
-    expect(audit.summary?.resolved_count).toBe(2);
-    expect(audit.summary?.eol_count).toBe(1);
-
+  it("supports prompts/list and Skills-over-MCP resource", async () => {
     const promptsRes = await POST(rpc("prompts/list", {}, 10));
     const promptsJson = (await promptsRes.json()) as { result?: { prompts?: { name: string }[] } };
-    expect((promptsJson.result?.prompts ?? []).map((p) => p.name)).toContain("audit-stack");
+    expect((promptsJson.result?.prompts ?? []).map((p) => p.name)).toContain("compare-candidates");
 
     const skillRes = await POST(
       rpc("resources/read", { uri: "toolchain://skill/catalog-research" }, 11),
@@ -394,12 +362,12 @@ describe("HTTP rate limiter", () => {
 });
 
 describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
-  it("switches MCP tool profile via query param, path suffix, and header", async () => {
+  it("resolves MCP tool profile via query param, path suffix, and header", async () => {
     expect(
-      resolveRequestProfile(new Request("https://toolchain.run/api/mcp?profile=firewall"), {}),
-    ).toBe("firewall");
-    expect(resolveRequestProfile(new Request("https://toolchain.run/api/mcp/architect"), {})).toBe(
-      "architect",
+      resolveRequestProfile(new Request("https://toolchain.run/api/mcp?profile=core"), {}),
+    ).toBe("core");
+    expect(resolveRequestProfile(new Request("https://toolchain.run/api/mcp/full"), {})).toBe(
+      "full",
     );
     expect(
       resolveRequestProfile(
@@ -409,25 +377,9 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
         {},
       ),
     ).toBe("full");
-
-    const fwReq = new Request("https://toolchain.run/api/mcp/firewall", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json, text/event-stream",
-      },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
-    });
-    const fwRes = await POST(fwReq);
-    const fwTools = ((await fwRes.json()) as { result: { tools: { name: string }[] } }).result
-      .tools;
-    expect(fwTools.map((t) => t.name)).toContain("check_dependencies");
-    expect(fwTools.map((t) => t.name)).toContain("vet_mcp");
-    expect(fwTools.map((t) => t.name)).toContain("vet_skill");
-    expect(fwTools).toHaveLength(9);
   });
 
-  it("serves REST v1 GET search, pin, compare, compat, ecosystem, mcp-health and POST preflight/check/cost/migrate/health", async () => {
+  it("serves REST v1 GET search, pin, compare, compat, never-use and POST select-stack", async () => {
     const searchRes = await REST_GET(
       new Request("https://toolchain.run/api/v1/search?q=postgres&limit=3"),
     );
@@ -445,23 +397,6 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
     expect(pinBody.id).toBe("tech:nextjs");
     expect(pinBody.pinned_version).toBeTruthy();
 
-    const ecoRes = await REST_GET(new Request("https://toolchain.run/api/v1/ecosystem/rust"));
-    expect(ecoRes.status).toBe(200);
-    const ecoBody = (await ecoRes.json()) as { ecosystem: string; total_native: number };
-    expect(ecoBody.ecosystem).toBe("rust");
-    expect(ecoBody.total_native).toBeGreaterThan(0);
-
-    const checkRes = await REST_POST(
-      new Request("https://toolchain.run/api/v1/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ proposals: [{ name: "zod" }] }),
-      }),
-    );
-    expect(checkRes.status).toBe(200);
-    const checkBody = (await checkRes.json()) as { checks: { verdict: string }[] };
-    expect(checkBody.checks).toHaveLength(1);
-
     const cmpRes = await REST_GET(
       new Request("https://toolchain.run/api/v1/compare?ids=tech:nextjs,tech:remix"),
     );
@@ -472,50 +407,21 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
     );
     expect(compatRes.status).toBe(200);
 
-    const mcpHealthRes = await REST_GET(new Request("https://toolchain.run/api/v1/mcp-health"));
-    expect(mcpHealthRes.status).toBe(200);
-    const mcpHealth = (await mcpHealthRes.json()) as { total: number };
-    expect(mcpHealth.total).toBeGreaterThan(0);
+    const neverUseRes = await REST_GET(
+      new Request("https://toolchain.run/api/v1/never-use?limit=5"),
+    );
+    expect(neverUseRes.status).toBe(200);
 
-    const preflightRes = await REST_POST(
-      new Request("https://toolchain.run/api/v1/preflight", {
+    const stackRes = await REST_POST(
+      new Request("https://toolchain.run/api/v1/select-stack", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          task: "TypeScript web app with Postgres ORM",
-          ecosystem: "javascript-typescript",
+          description: "TypeScript SaaS web app with Postgres",
+          languages: ["TypeScript"],
         }),
       }),
     );
-    expect(preflightRes.status).toBe(200);
-    const pf = (await preflightRes.json()) as { recommended_pins: unknown[] };
-    expect(Array.isArray(pf.recommended_pins)).toBe(true);
-
-    const costRes = await REST_POST(
-      new Request("https://toolchain.run/api/v1/cost", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids: ["tech:linear", "tech:notion"], seats: 10 }),
-      }),
-    );
-    expect(costRes.status).toBe(200);
-
-    const migRes = await REST_POST(
-      new Request("https://toolchain.run/api/v1/migrate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ from_id: "tech:jira", to_id: "tech:linear" }),
-      }),
-    );
-    expect(migRes.status).toBe(200);
-
-    const healthRes = await REST_POST(
-      new Request("https://toolchain.run/api/v1/health", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids: ["tech:nextjs", "tech:postgresql"] }),
-      }),
-    );
-    expect(healthRes.status).toBe(200);
+    expect(stackRes.status).toBe(200);
   });
 });

@@ -43,21 +43,16 @@ export type SearchParams = {
   detail?: "card" | "full";
 };
 
-export type PreflightParams = {
-  task: string;
+export type SelectStackParams = {
+  description: string;
+  languages?: string[];
   ecosystem?: string;
   runtime_target?: string;
-  license_policy?: "permissive-only" | "no-copyleft" | "any";
-  stack_ids?: string[];
-  manifest_filename?: string;
-  manifest_content?: string;
-  max_candidates?: number;
-};
-
-export type DependencyProposalInput = {
-  name: string;
-  version?: string | null;
-  id?: string | null;
+  deployment?: string;
+  requirements?: string[];
+  constraints?: string[];
+  existing_stack?: string[];
+  detail?: "brief" | "full";
 };
 
 export class ToolchainApiError extends Error {
@@ -146,7 +141,6 @@ export class ToolchainClient {
           await sleep(delayMs);
           continue;
         }
-        // Read response body once so non-JSON error pages never trigger "Body has already been used".
         const rawText = await res.text();
         let errBody: unknown = rawText;
         try {
@@ -205,54 +199,13 @@ export class ToolchainClient {
     return this.request<T>(`/compat/${encodeURIComponent(id)}`, { query: opts });
   }
 
-  ecosystem<T = Record<string, unknown>>(
-    slug: string,
-    opts: { include_polyglot?: boolean } = {},
+  neverUse<T = Record<string, unknown>>(
+    opts: { category?: string; subcategory?: string; q?: string; limit?: number } = {},
   ): Promise<T> {
-    return this.request<T>(`/ecosystem/${encodeURIComponent(slug)}`, { query: opts });
+    return this.request<T>("/never-use", { query: opts });
   }
 
-  recipes<T = Record<string, unknown>>(slug?: string): Promise<T> {
-    const path = slug ? `/recipes/${encodeURIComponent(slug)}` : "/recipes";
-    return this.request<T>(path);
-  }
-
-  mcpHealth<T = Record<string, unknown>>(): Promise<T> {
-    return this.request<T>("/mcp-health");
-  }
-
-  preflight<T = Record<string, unknown>>(params: PreflightParams): Promise<T> {
-    return this.request<T>("/preflight", { method: "POST", body: params });
-  }
-
-  check<T = Record<string, unknown>>(
-    proposals: DependencyProposalInput[],
-    opts: {
-      license_policy?: "permissive-only" | "no-copyleft" | "any";
-      max_cvss_block?: number;
-    } = {},
-  ): Promise<T> {
-    return this.request<T>("/check", { method: "POST", body: { proposals, ...opts } });
-  }
-
-  audit<T = Record<string, unknown>>(params: {
-    filename?: string;
-    content?: string;
-    dependencies?: Record<string, string>;
-    only?: "all" | "problems";
-  }): Promise<T> {
-    return this.request<T>("/audit", { method: "POST", body: params });
-  }
-
-  cost<T = Record<string, unknown>>(ids: string[], opts: { seats?: number } = {}): Promise<T> {
-    return this.request<T>("/cost", { method: "POST", body: { ids, ...opts } });
-  }
-
-  migrate<T = Record<string, unknown>>(from_id: string, to_id: string): Promise<T> {
-    return this.request<T>("/migrate", { method: "POST", body: { from_id, to_id } });
-  }
-
-  health<T = Record<string, unknown>>(ids: string[]): Promise<T> {
-    return this.request<T>("/health", { method: "POST", body: { ids } });
+  selectStack<T = Record<string, unknown>>(params: SelectStackParams): Promise<T> {
+    return this.request<T>("/select-stack", { method: "POST", body: params });
   }
 }

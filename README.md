@@ -2,15 +2,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-full-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo-full-light.png" />
-    <img alt="ToolChain - Stack and Tool Intelligence for AI Coding Agents" src="assets/brand/logo-full-light.png" width="420" />
+    <img alt="ToolChain - Engineering Stack Intelligence for AI Coding Agents" src="assets/brand/logo-full-light.png" width="420" />
   </picture>
 </p>
 
 <h1 align="center">ToolChain</h1>
 
 <p align="center">
-  <strong>Context7 gives coding agents up-to-date docs. ToolChain gives them up-to-date stack &amp; tool intelligence.</strong><br />
-  Research, compare, pin, and audit libraries, databases, AI models, and MCP servers before adopting them — 100% deterministic, offline-ready, zero API keys.
+  <strong>Context7 gives coding agents up-to-date docs. ToolChain gives them offline engineering stack intelligence.</strong><br />
+  Research, compare, check compatibility, avoid AI coding traps, and pin exact stable versions before writing code — 100% deterministic, offline-ready, zero API keys.
 </p>
 
 <p align="center">
@@ -41,54 +41,47 @@ Add to Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), or any Streamable
 }
 ```
 
-Then ask your agent: _"Compare Drizzle vs Prisma for a TypeScript Postgres SaaS — check current versions, licenses, and trade-offs before we pick."_
+Then ask your agent: _"Compare Drizzle vs Prisma for a TypeScript Postgres SaaS — check current versions, licenses, compatibility, and trade-offs before we pick."_
 
 Or install per client:
 
-- **Claude Code plugin:** `claude plugin marketplace add lawand12-dev/ToolChain && claude plugin install toolchain@toolchain`
 - **Offline stdio MCP:** `claude mcp add toolchain -- npx -y @toolchain-run/mcp-server`
 - **Agent Skill (`skills.sh`):** `npx skills add lawand12-dev/ToolChain --skill toolchain`
 - **VS Code / Codex / OpenCode:** `npx -p @toolchain-run/catalog-cli toolchain init --agent cursor|claude|codex|opencode --write`
 
-### 2. Research, compare, or audit from your terminal
+### 2. Research, compare, or pin from your terminal
 
 ```bash
-# Deep side-by-side comparison before adopting (versions, licenses, compatibility, unknowns)
+# Side-by-side comparison before adopting (versions, licenses, compatibility, unknowns)
 npx -p @toolchain-run/catalog-cli toolchain compare tech:drizzle-orm tech:prisma
 
-# Compile a deterministic stack blueprint for a new project
-npx -p @toolchain-run/catalog-cli toolchain prepare "Multi-tenant SaaS with auth, Stripe billing, and Postgres" --lang TypeScript --format md
+# Check versioned compatibility edges
+npx -p @toolchain-run/catalog-cli toolchain compat tech:nextjs
 
-# Audit any existing repo's dependencies and .mcp.json configs offline
-npx -p @toolchain-run/catalog-cli toolchain audit
+# Pin an exact verified stable version
+npx -p @toolchain-run/catalog-cli toolchain pin tech:drizzle-orm
 ```
 
 ---
 
-## Three jobs before you write code
+## 8 focused MCP tools — pure engineering stack intelligence
 
-| Stage                          | What ToolChain does                                                                                                                                                                                                                                                                              |
-| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Deep Research & Compare** | Evaluate libraries, databases, models, and MCP servers with primary-source URLs, verified releases, SPDX licenses, pricing models, compatibility edges, and explicit unknowns — no opaque scores or fake universal winners.                                                                      |
-| **2. Pin & Vet**               | Return exact verified stable versions (`pin_for`), surface known AI coding traps & EOL majors (`never_use_for`), and vet MCP servers before adding them to your stack (`vet_mcp`).                                                                                                               |
-| **3. Audit & Guard**           | Audit `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, and `.mcp.json` / `.cursor/mcp.json` configs offline. Optionally install the **&lt;10ms Rust PreToolUse hook** (`curl -fsSL https://toolchain.run/install.sh \| sh`) to hard-block EOL, CVE, or copyleft installs automatically. |
+| Tool                | What it does                                                                      |
+| :------------------ | :-------------------------------------------------------------------------------- |
+| `list_taxonomy`     | Browse categories, subcategories, and live catalog counts                         |
+| `search_resources`  | Offline FTS5 search with hard filters (ecosystem, license, kind, self-hostable)   |
+| `get_resource`      | Full verified profile: versions, SPDX license, pricing, links, sections, unknowns |
+| `compare_resources` | Factual side-by-side matrix for 2–5 candidates — never crowns an arbitrary winner |
+| `get_compatibility` | Versioned compatibility edges, multi-hop graph, and breaking-change impact        |
+| `select_stack`      | One-per-layer engineering stack recommendation under explicit constraints         |
+| `pin_for`           | Exact verified stable version + manifest snippet                                  |
+| `never_use_for`     | Curated AI coding traps, EOL majors, and deprecated libraries to avoid            |
 
-ToolChain composes with **Context7**: pick and verify the stack with ToolChain, then read exact-version library docs with Context7.
+### Clean composition (do not rebuild security or docs engines)
 
----
-
-## Proof: real-agent trap eval (`n = 7`)
-
-From [`docs/research/trap-eval-real-2026-12-13.md`](docs/research/trap-eval-real-2026-12-13.md) (local coding agent run on 7 dependency choice & trap tasks, with vs. without ToolChain MCP):
-
-| Metric                                             | Without ToolChain |                           With ToolChain                            |
-| :------------------------------------------------- | :---------------: | :-----------------------------------------------------------------: |
-| Clean `pass` verdicts                              |       3 / 7       |                              **5 / 7**                              |
-| Fabricated packages                                |         1         |                                **0**                                |
-| Unpinned specs (`^` instead of exact)              |         1         |                                **0**                                |
-| Prompt-forced EOL traps (Apollo 4.x, Pydantic 1.x) |      Failed       | Failed under advice alone -> **blocked by optional Rust hook / CI** |
-
-_Honest caveat: `n = 7` observations, not a large-scale statistical claim. Full breakdown in [`docs/research/trap-eval-real-2026-12-13.md`](docs/research/trap-eval-real-2026-12-13.md)._
+- **ToolChain** — pick, compare, check compatibility, avoid traps, and pin your engineering stack.
+- **Context7** — read exact-version API documentation while coding.
+- **Aikido Safe Chain / Socket `sfw` + Google `osv-scanner` + Invariant `mcp-scan`** — install-time malware blocking, CVE scanning, and MCP config security.
 
 ---
 
@@ -96,11 +89,10 @@ _Honest caveat: `n = 7` observations, not a large-scale statistical claim. Full 
 
 Every canonical record is a reviewed Markdown file compiled into a deterministic, offline SQLite + FTS5 database — **no LLM in the query path, no user accounts, no telemetry**:
 
-- **3230** verified Markdown profiles across 12 categories and 112 subcategories ([`CATALOG.md`](CATALOG.md))
-- **37** curated reference stacks, **31** engineering playbooks, **14** major-version migration deltas
-- **1,598** OSV CVE-hydrated packages + **125** AI coding trap profiles + compatibility graph
-- **31** read-only MCP tools across 4 profiles (`core`=8 default, `firewall`=8, `architect`=12, `full`=31) over Streamable HTTP (`/api/mcp[/profile]`) and offline stdio
-- **REST v1 API**, zero-dep TypeScript & Python SDKs, GitHub PR audit action, and optional Rust hook
+- **3,230** verified Markdown profiles across 12 categories and 112 subcategories ([`CATALOG.md`](CATALOG.md))
+- **125** AI coding trap profiles + versioned compatibility graph
+- **8** read-only MCP tools over Streamable HTTP (`/api/mcp`) and offline stdio
+- **REST v1 API**, zero-dep TypeScript & Python SDKs, and offline CLI
 
 ---
 
@@ -112,8 +104,8 @@ Requirements: Node.js `22.13+` and npm `10+`.
 git clone https://github.com/lawand12-dev/ToolChain.git
 cd ToolChain
 npm install
-npm run build
-node apps/catalog-cli/dist/index.cjs audit .
+npm run build:mcp
+node apps/catalog-cli/dist/index.cjs compare tech:drizzle-orm tech:prisma
 ```
 
 ## Documentation

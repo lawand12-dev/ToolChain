@@ -1,8 +1,8 @@
 name: Publish catalog release
 
 # Uploads downloadable catalog snapshots (catalog.sqlite, catalog.sqlite.gz,
-# firewall.sqlite, catalog.json, SHA256SUMS) + cross-platform toolchain-hook
-# binaries to GitHub Releases (free egress, keeping large downloads off Vercel).
+# catalog.json, SHA256SUMS) to GitHub Releases (free egress, keeping large
+# downloads off Vercel).
 # Runs on manual dispatch (rolling `catalog-latest`) or version tags (`v*`).
 
 on:
@@ -15,37 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  build-hooks:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            artifact: toolchain-hook-linux-x86_64
-            bin: toolchain-hook
-          - os: macos-14
-            artifact: toolchain-hook-darwin-arm64
-            bin: toolchain-hook
-          - os: windows-latest
-            artifact: toolchain-hook-windows-x86_64.exe
-            bin: toolchain-hook.exe
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4.2.2
-      - name: Build toolchain-hook release binary
-        run: cargo build --release --manifest-path apps/toolchain-hook/Cargo.toml
-      - name: Stage binary
-        shell: bash
-        run: |
-          mkdir -p hook-artifacts
-          cp "apps/toolchain-hook/target/release/${{ matrix.bin }}" "hook-artifacts/${{ matrix.artifact }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.artifact }}
-          path: hook-artifacts/${{ matrix.artifact }}
-
   publish:
-    needs: [build-hooks]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
@@ -54,19 +24,15 @@ jobs:
           node-version: "26"
           cache: "npm"
       - run: npm ci
-      - run: npm run build:packages && npm run build:catalog && npm run build:firewall-db
-      - uses: actions/download-artifact@v4
-        with:
-          path: hook-artifacts
-          merge-multiple: true
+      - run: npm run build:packages && npm run build:catalog
       - name: Publish rolling catalog-latest release
-        run: node scripts/publish-catalog-release.mjs --tag catalog-latest --hooks-dir hook-artifacts
+        run: node scripts/publish-catalog-release.mjs --tag catalog-latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TOOLCHAIN_SIGNING_PRIVATE_KEY: ${{ secrets.TOOLCHAIN_SIGNING_PRIVATE_KEY }}
       - name: Attach assets to version tag release
         if: startsWith(github.ref, 'refs/tags/v')
-        run: node scripts/publish-catalog-release.mjs --tag "${GITHUB_REF_NAME}" --hooks-dir hook-artifacts
+        run: node scripts/publish-catalog-release.mjs --tag "${GITHUB_REF_NAME}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TOOLCHAIN_SIGNING_PRIVATE_KEY: ${{ secrets.TOOLCHAIN_SIGNING_PRIVATE_KEY }}

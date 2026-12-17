@@ -1,29 +1,21 @@
 /**
  * Thin, deterministic REST JSON API (`/api/v1/*`) for non-MCP agents, curl,
- * ChatGPT Actions, LangGraph/AI SDK tools, and CI scripts.
- *
- * Backed by the exact same lazy SQLite `CatalogSource` and tool handlers as MCP.
+ * and scripts. Backed by the exact same lazy SQLite `CatalogSource` and
+ * engineering-stack tool handlers as MCP.
  */
 import { createHash } from "node:crypto";
-import type { DependencyProposal, LicensePolicy, ManifestInput } from "@toolchain-run/catalog-core";
+import type { LicensePolicy } from "@toolchain-run/catalog-core";
 import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import type { CatalogSource } from "./source";
 import {
-  analyzeStackHealthTool,
-  auditProjectManifestTool,
-  checkDependenciesTool,
   compareResourcesTool,
-  estimateStackCostTool,
   getCompatibilityTool,
-  getEcosystemTool,
   getResource,
-  getStackRecipeTool,
-  mcpHealthSummaryTool,
+  neverUseForTool,
   pinForTool,
-  planMigrationTool,
-  preflightTool,
   searchResources,
+  selectStackTool,
 } from "./tools";
 
 const JSON_HEADERS = {
@@ -66,54 +58,17 @@ function buildRestEtag(catalogVersion: string, requestUrl: string): string {
 }
 
 const LICENSE_POLICY_SCHEMA = z.enum(["permissive-only", "no-copyleft", "any"]);
-const MANIFEST_INPUT_SCHEMA = z.object({
-  filename: z.string().max(200).optional(),
-  content: z.string().max(1_000_000).optional(),
-  dependencies: z.record(z.string(), z.string()).optional(),
-});
-const PROPOSAL_SCHEMA = z.object({
-  name: z.string().min(1).max(200),
-  version: z.string().max(120).nullable().optional(),
-  id: z.string().max(160).nullable().optional(),
-  kind: z.string().max(60).nullable().optional(),
-  registry: z.string().max(120).nullable().optional(),
-  install_scripts: z.boolean().optional(),
-  age_days: z.number().finite().nonnegative().optional(),
-  published_at: z.string().max(40).nullable().optional(),
-});
-const PREFLIGHT_BODY_SCHEMA = z.object({
-  task: z.string().trim().min(1).max(500),
+
+const SELECT_STACK_BODY_SCHEMA = z.object({
+  description: z.string().trim().min(1).max(1000),
+  languages: z.array(z.string().max(60)).max(10).optional(),
   ecosystem: z.string().max(80).optional(),
   runtime_target: z.string().max(80).optional(),
-  license_policy: LICENSE_POLICY_SCHEMA.optional(),
-  stack_ids: z.array(z.string().min(1).max(160)).max(20).optional(),
-  manifests: z.array(MANIFEST_INPUT_SCHEMA).max(5).optional(),
-  manifest_filename: z.string().max(200).optional(),
-  manifest_content: z.string().max(200_000).optional(),
-  max_candidates: z.number().int().min(1).max(12).optional(),
-});
-const COST_BODY_SCHEMA = z.object({
-  ids: z.array(z.string().min(1).max(160)).min(1).max(20),
-  seats: z.number().int().min(1).max(100_000).optional(),
-});
-const MIGRATE_BODY_SCHEMA = z.object({
-  from_id: z.string().min(1).max(160),
-  to_id: z.string().min(1).max(160),
-});
-const HEALTH_BODY_SCHEMA = z.object({
-  ids: z.array(z.string().min(1).max(160)).min(1).max(40),
-});
-const CHECK_BODY_SCHEMA = z.object({
-  proposals: z.array(PROPOSAL_SCHEMA).min(1).max(20),
-  license_policy: LICENSE_POLICY_SCHEMA.optional(),
-  max_cvss_block: z.number().min(0).max(10).optional(),
-});
-const AUDIT_BODY_SCHEMA = z.object({
-  manifests: z.array(MANIFEST_INPUT_SCHEMA).max(10).optional(),
-  filename: z.string().max(200).optional(),
-  content: z.string().max(1_000_000).optional(),
-  dependencies: z.record(z.string(), z.string()).optional(),
-  only: z.enum(["all", "problems"]).optional(),
+  deployment: z.string().max(80).optional(),
+  requirements: z.array(z.string().max(200)).max(20).optional(),
+  constraints: z.array(z.string().max(200)).max(20).optional(),
+  existing_stack: z.array(z.string().max(160)).max(20).optional(),
+  detail: z.enum(["brief", "full"]).optional(),
 });
 
 function parseBool(v: string | null): boolean | undefined {
@@ -156,16 +111,8 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
             "GET /api/v1/pin/:id?license_policy=no-copyleft",
             "GET /api/v1/compare?ids=tech:a,tech:b",
             "GET /api/v1/compat/:id",
-            "GET /api/v1/ecosystem/:slug",
-            "GET /api/v1/recipes",
-            "GET /api/v1/recipes/:slug",
-            "GET /api/v1/mcp-health",
-            "POST /api/v1/preflight",
-            "POST /api/v1/check",
-            "POST /api/v1/audit",
-            "POST /api/v1/cost",
-            "POST /api/v1/migrate",
-            "POST /api/v1/health",
+            "GET /api/v1/never-use?category=...&q=...",
+            "POST /api/v1/select-stack",
           ],
           openapi: "https://toolchain.run/.well-known/openapi.json",
           mcp: "https://toolchain.run/api/mcp",
@@ -252,18 +199,6 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
     );
   }
 
-  if (head === "ecosystem" && tail) {
-    const out = getEcosystemTool(source, tail, {
-      includePolyglot: parseBool(url.searchParams.get("include_polyglot")),
-    });
-    const status = out.found === false ? 404 : 200;
-    return jsonResponse(
-      withCatalog(out as Record<string, unknown>, meta),
-      status,
-      status === 200 ? cache : undefined,
-    );
-  }
-
   if (head === "compare") {
     const rawIds = url.searchParams.get("ids") ?? "";
     const ids = rawIds
@@ -295,19 +230,16 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
     );
   }
 
-  if (head === "mcp-health") {
-    const out = mcpHealthSummaryTool(source);
+  if (head === "never-use") {
+    const limitRaw = Number(url.searchParams.get("limit") ?? "20");
+    const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(50, Math.trunc(limitRaw))) : 20;
+    const out = neverUseForTool(source, {
+      category: url.searchParams.get("category") ?? undefined,
+      subcategory: url.searchParams.get("subcategory") ?? undefined,
+      query: url.searchParams.get("q") ?? url.searchParams.get("query") ?? undefined,
+      limit,
+    });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200, cache);
-  }
-
-  if (head === "recipes") {
-    const out = getStackRecipeTool(source, tail || undefined);
-    const status = "found" in out && out.found === false ? 404 : 200;
-    return jsonResponse(
-      withCatalog(out as unknown as Record<string, unknown>, meta),
-      status,
-      status === 200 ? cache : undefined,
-    );
   }
 
   return jsonResponse(
@@ -343,125 +275,20 @@ export async function handleRestPost(request: Request, source: CatalogSource): P
     );
   }
 
-  if (head === "preflight") {
-    const parsed = PREFLIGHT_BODY_SCHEMA.safeParse(body);
+  if (head === "select-stack") {
+    const parsed = SELECT_STACK_BODY_SCHEMA.safeParse(body);
     if (!parsed.success) {
       return jsonResponse(
         {
           error: "invalid_input",
-          message: "Invalid preflight payload.",
+          message: "Provide a non-empty description.",
           issues: parsed.error.issues,
         },
         400,
       );
     }
-    const d = parsed.data;
-    const manifests: ManifestInput[] | undefined = d.manifests
-      ? d.manifests
-      : d.manifest_content !== undefined
-        ? [{ filename: d.manifest_filename, content: d.manifest_content }]
-        : undefined;
-    const out = preflightTool(source, {
-      task: d.task,
-      ecosystem: d.ecosystem,
-      runtime_target: d.runtime_target,
-      license_policy: d.license_policy ?? "no-copyleft",
-      stack_ids: d.stack_ids,
-      manifests,
-      max_candidates: d.max_candidates,
-    });
-    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
-  }
-
-  if (head === "cost") {
-    const parsed = COST_BODY_SCHEMA.safeParse(body);
-    if (!parsed.success) {
-      return jsonResponse(
-        {
-          error: "invalid_input",
-          message: "Provide non-empty ids[].",
-          issues: parsed.error.issues,
-        },
-        400,
-      );
-    }
-    const out = estimateStackCostTool(source, parsed.data.ids, { seats: parsed.data.seats });
-    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
-  }
-
-  if (head === "migrate") {
-    const parsed = MIGRATE_BODY_SCHEMA.safeParse(body);
-    if (!parsed.success) {
-      return jsonResponse(
-        {
-          error: "invalid_input",
-          message: "Provide from_id and to_id.",
-          issues: parsed.error.issues,
-        },
-        400,
-      );
-    }
-    const out = planMigrationTool(source, parsed.data.from_id, parsed.data.to_id);
-    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
-  }
-
-  if (head === "health") {
-    const parsed = HEALTH_BODY_SCHEMA.safeParse(body);
-    if (!parsed.success) {
-      return jsonResponse(
-        {
-          error: "invalid_input",
-          message: "Provide non-empty ids[].",
-          issues: parsed.error.issues,
-        },
-        400,
-      );
-    }
-    const out = analyzeStackHealthTool(source, parsed.data.ids);
-    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
-  }
-
-  if (head === "check") {
-    const parsed = CHECK_BODY_SCHEMA.safeParse(body);
-    if (!parsed.success) {
-      return jsonResponse(
-        {
-          error: "invalid_input",
-          message: "Provide non-empty proposals[].",
-          issues: parsed.error.issues,
-        },
-        400,
-      );
-    }
-    const out = checkDependenciesTool(source, parsed.data.proposals as DependencyProposal[], {
-      licensePolicy: parsed.data.license_policy ?? "no-copyleft",
-      maxCvssBlock: parsed.data.max_cvss_block,
-    });
-    return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
-  }
-
-  if (head === "audit") {
-    const parsed = AUDIT_BODY_SCHEMA.safeParse(body);
-    if (!parsed.success) {
-      return jsonResponse(
-        { error: "invalid_input", message: "Invalid audit payload.", issues: parsed.error.issues },
-        400,
-      );
-    }
-    const d = parsed.data;
-    const inputs: ManifestInput[] = [];
-    if (d.manifests && d.manifests.length > 0) {
-      inputs.push(...d.manifests);
-    } else if (d.content !== undefined || d.dependencies !== undefined) {
-      inputs.push({ filename: d.filename, content: d.content, dependencies: d.dependencies });
-    }
-    if (inputs.length === 0) {
-      return jsonResponse(
-        { error: "invalid_input", message: "Provide content, dependencies, or manifests[]." },
-        400,
-      );
-    }
-    const out = auditProjectManifestTool(source, inputs, { only: d.only ?? "all" });
+    const { detail, ...req } = parsed.data;
+    const out = selectStackTool(source, req, { detail });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 

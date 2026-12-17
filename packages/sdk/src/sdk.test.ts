@@ -33,16 +33,16 @@ describe("@toolchain-run/sdk", () => {
     await client.pin("tech:nextjs", { license_policy: "no-copyleft" });
     expect(calls[1]?.url).toContain("/api/v1/pin/tech%3Anextjs?license_policy=no-copyleft");
 
-    await client.preflight({ task: "Rust web API", ecosystem: "rust" });
+    await client.selectStack({ description: "Rust web API", ecosystem: "rust" });
     expect(calls[2]?.method).toBe("POST");
-    expect(calls[2]?.url).toBe(`${DEFAULT_API_BASE}/preflight`);
+    expect(calls[2]?.url).toBe(`${DEFAULT_API_BASE}/select-stack`);
 
     expect(toOpenAITools()).toHaveLength(TOOLCHAIN_TOOL_SPECS.length);
     expect(toAnthropicTools()).toHaveLength(TOOLCHAIN_TOOL_SPECS.length);
 
     const vercelTools = toVercelAITools(client);
-    await vercelTools.toolchain_check.execute({ proposals: [{ name: "zod" }] });
-    expect(calls[3]?.url).toBe(`${DEFAULT_API_BASE}/check`);
+    await vercelTools.toolchain_never_use.execute({ category: "databases" });
+    expect(calls[3]?.url).toContain("/api/v1/never-use?category=databases");
 
     await executeToolCall(client, "toolchain_compare", { ids: ["tech:nextjs", "tech:remix"] });
     expect(calls[4]?.url).toContain("/api/v1/compare?ids=tech%3Anextjs%2Ctech%3Aremix");

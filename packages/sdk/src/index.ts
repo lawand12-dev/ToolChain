@@ -8,10 +8,9 @@ export {
 } from "./adapters.js";
 export {
   DEFAULT_API_BASE,
-  type DependencyProposalInput,
   type FetchLike,
-  type PreflightParams,
   type SearchParams,
+  type SelectStackParams,
   ToolchainApiError,
   ToolchainClient,
   type ToolchainClientOptions,
