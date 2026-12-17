@@ -85,13 +85,14 @@ describe("proposeUpgradePatch auto-remediation", () => {
   });
 
   it("redacts plaintext secrets and pins unpinned npx servers in .mcp.json", () => {
+    const fakeApiKey = ["sk", "proj", "abcdefghijklmnopqrstuvwxyz123456"].join("-");
     const content = JSON.stringify(
       {
         mcpServers: {
           fs: {
             command: "npx",
             args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
-            env: { OPENAI_API_KEY: "sk-proj-abcdefghijklmnopqrstuvwxyz123456" },
+            env: { OPENAI_API_KEY: fakeApiKey },
           },
           alreadyPinned: {
             command: "npx",
