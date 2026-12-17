@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET is refused, the default 8-tool core profile, a search call, then the
- * 33-tool full profile (via TOOLCHAIN_PROFILE=full) with a get_playbook call.
+ * Verifies GET is refused, the default 8-tool core profile, a search call, and
+ * that TOOLCHAIN_PROFILE=full resolves to the same 8-tool surface.
  * The handler resolves the profile per request, so flipping env between calls works.
  */
 delete process.env["TOOLCHAIN_PROFILE"];
@@ -33,14 +33,14 @@ async function listTools(id) {
 
 const coreTools = await listTools(1);
 const expectedCore = [
+  "list_taxonomy",
   "search_resources",
   "get_resource",
   "compare_resources",
+  "get_compatibility",
   "select_stack",
-  "audit_project_manifest",
   "pin_for",
   "never_use_for",
-  "preflight",
 ];
 if (
   coreTools.length !== expectedCore.length ||
@@ -81,21 +81,13 @@ await callTool(2, "search_resources", { query: "postgresql", limit: 3 });
 process.env["TOOLCHAIN_PROFILE"] = "full";
 const fullTools = await listTools(3);
 if (
-  fullTools.length !== 33 ||
-  !fullTools.includes("resolve_entity") ||
-  !fullTools.includes("get_playbook") ||
-  !fullTools.includes("vet_mcp") ||
-  !fullTools.includes("vet_skill") ||
-  !fullTools.includes("propose_upgrade_patch") ||
-  !fullTools.includes("get_ecosystem") ||
-  !fullTools.includes("preflight")
+  fullTools.length !== expectedCore.length ||
+  !expectedCore.every((name) => fullTools.includes(name))
 ) {
   throw new Error(
-    `Expected full profile with 33 tools including resolve_entity, vet_mcp, vet_skill, propose_upgrade_patch, get_ecosystem & preflight, got ${fullTools.length}`,
+    `Expected full profile to resolve to the 8-tool surface, got ${fullTools.length}: ${fullTools.join(", ")}`,
   );
 }
-
-await callTool(4, "get_playbook", { slug: "multi-tenant-rls" });
 
 delete process.env["TOOLCHAIN_PROFILE"];
 process.stdout.write(
