@@ -25,6 +25,13 @@ clients) both register a local stdio server
   `verify_completion` before claiming done.
 - CLI equivalents: `node apps/catalog-cli/dist/index.cjs search|check|audit|verify-completion ...`
 
+## External catalog discovery & launch references
+
+- **`punkpeye/awesome-mcp-servers`** (`https://github.com/punkpeye/awesome-mcp-servers`)
+  - Do **not** clone locally. Fetch on demand via the GitHub MCP (`get_file_contents` on `owner: "punkpeye"`, `repo: "awesome-mcp-servers"`, `path: "README.md"`) or GitHub API using the configured GitHub token whenever the user asks.
+  - **Catalog data:** use as a discovery feed to find/update MCP server records in `data/` (still validate against `docs/system/operations/source-trust-and-data-rules.md`).
+  - **Launch target:** once `@toolchain-run/mcp-server` is approved for public release, submit a PR to list ToolChain here.
+
 ## Mandatory rule: propose a commit after every major change
 
 After every major change — a finished feature, bug fix, refactor, docs update, test addition, or any coherent set of edits — the AI assistant **must**:
