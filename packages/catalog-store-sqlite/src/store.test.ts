@@ -8,12 +8,15 @@ const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
 import { makeTestRecord, searchResourcesWithMeta } from "@toolchain-run/catalog-core";
 import {
   FTS_POPULATE_SQL,
+  insertRecord,
+  insertResourceFts,
   insertsForBrandAssets,
   insertsForCollections,
   insertsForPlaybooks,
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
+  prepareInsertStatements,
   SCHEMA_SQL,
 } from "./sql";
 import type { CatalogDb } from "./store";
@@ -26,6 +29,7 @@ import {
   getResource,
   getSections,
   getVersionSnapshot,
+  hybridSearchCatalog,
   listCollections,
   listPlaybooks,
   listTaxonomy,
@@ -33,6 +37,7 @@ import {
   searchCatalog,
   searchCatalogWithMeta,
   searchFts,
+  searchSemanticVectors,
   toFtsQuery,
 } from "./store";
 
@@ -623,5 +628,44 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
     const a = searchFts(handle, "alpha", 10);
     const b = searchFts(handle, "alpha", 10);
     expect(b).toBe(a);
+  });
+
+  it("runs offline 256-bit binary semantic search and RRF hybrid fusion", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`PRAGMA foreign_keys = ON;${SCHEMA_SQL}`);
+    const stmts = prepareInsertStatements(db);
+    const turso = makeTestRecord({
+      id: "tech:turso",
+      name: "Turso",
+      summary: "Serverless SQLite edge database with libSQL branching",
+      categories: ["databases"],
+      tags: ["sqlite", "edge", "libsql"],
+    });
+    const stripe = makeTestRecord({
+      id: "tech:stripe",
+      name: "Stripe",
+      summary: "Payments and subscription billing platform",
+      categories: ["payments"],
+      tags: ["billing", "checkout"],
+    });
+    insertRecord(stmts, turso);
+    insertResourceFts(stmts, 1, turso);
+    insertRecord(stmts, stripe);
+    insertResourceFts(stmts, 2, stripe);
+    const handle: CatalogDb = { db };
+
+    const sem = searchSemanticVectors(handle, "embedded edge sqlite branching database", 5);
+    expect(sem.length).toBeGreaterThanOrEqual(1);
+    expect(sem[0]?.id).toBe("tech:turso");
+
+    const hybrid = hybridSearchCatalog(handle, "serverless sqlite edge", 5);
+    expect(hybrid[0]?.id).toBe("tech:turso");
+    db.close();
+
+    // Legacy DB without vec_bin column degrades cleanly to []
+    const legacy = new DatabaseSync(":memory:");
+    legacy.exec("CREATE TABLE resources (id TEXT PRIMARY KEY, json TEXT NOT NULL);");
+    expect(searchSemanticVectors({ db: legacy }, "sqlite", 5)).toEqual([]);
+    legacy.close();
   });
 });
