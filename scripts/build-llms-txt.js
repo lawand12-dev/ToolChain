@@ -42,8 +42,8 @@ const lines = [
   "- JSON Schema v2.0.0 base contract: https://toolchain.run/schemas/v2.0.0/resource.base.schema.json",
   "",
   "## Local & repository surfaces",
-  "- Read-only MCP server (`apps/mcp-server` and `https://toolchain.run/api/mcp`): 24 tools (`list_taxonomy`, `search_resources`, `get_resource`, `get_resources`, `select_stack`, `upgrade_plan`, `compare_resources`, `get_compatibility`, `check_compatibility`, `get_version_delta`, `get_collection`, `prepare_project_blueprint`, `get_playbook`, `resolve_entity`, `audit_project_manifest`, `changes_since`, `get_docs_handoff`, `check_dependencies`, `pin_for`, `never_use_for`, `context_pack`, `vet_mcp`, `verify_completion`, `audit_mcp_configs`); both transports default to the 7-tool core profile, 3 prompts (`audit-stack`, `prepare-project`, `compare-candidates`), and 7 URI templates including Skills-over-MCP (`toolchain://skill/catalog-research`).",
-  "- Compiled local index: `generated/catalog.sqlite` (SQLite + FTS5 + normalized compatibility graph + brand assets + redirects + collections + taxonomy + version snapshots + playbooks).",
+  "- Read-only MCP server (`apps/mcp-server` and `https://toolchain.run/api/mcp`): 32 tools across 4 profiles (`core`=8 default, `firewall`=9, `architect`=12, `full`=32 via `TOOLCHAIN_PROFILE=full` or `/api/mcp/<profile>`), 3 prompts (`audit-stack`, `prepare-project`, `compare-candidates`), and 7 URI templates including Skills-over-MCP (`toolchain://skill/catalog-research`) and agent contract (`toolchain://contract`).",
+  "- Compiled local index: `generated/catalog.sqlite` (SQLite + FTS5 + indexed lookup keys + normalized compatibility graph + brand assets + redirects + collections + taxonomy + version snapshots + playbooks).",
   "- Human catalog index: `CATALOG.md` and `knowledge/resources/<category>/README.md`.",
   "",
   "## Engineering problem playbooks",
@@ -58,11 +58,10 @@ const lines = [
       `- [${c.title}](https://toolchain.run/collections#${c.slug}) (\`${c.slug}\`, ${c.collection_type}): ${c.summary}`,
   ),
   "",
-  "## Canonical resources",
-  ...records.map(
-    (r) =>
-      `- [${r.name}](https://toolchain.run/resources/${encodeURIComponent(r.id)}) (\`${r.id}\`, ${r.kind}, ${r.primary_category}/${r.subcategory}, latest ${r.versions?.latest_stable ?? "unknown"}, ${r.license?.spdx ?? "unknown"}): ${r.summary}`,
-  ),
+  "## Full catalog feeds",
+  `- Full expanded Markdown catalog (${records.length} records): https://toolchain.run/llms-full.txt`,
+  `- Compact JSON search index (${records.length} records): https://toolchain.run/indexes/catalog-index.json`,
+  `- Offline SQLite + FTS5 snapshot: https://github.com/lawand12-dev/ToolChain/releases/download/catalog-latest/catalog.sqlite`,
   "",
 ];
 

@@ -7,7 +7,15 @@
  * exact SHA-256 against `manifest.json` before atomically replacing the DB.
  */
 import { createHash } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
@@ -78,14 +86,15 @@ export async function updateSqliteArtifact(opts: {
   }
 
   if (!opts.force && existsSync(opts.targetPath)) {
-    const current = createHash("sha256").update(readFileSync(opts.targetPath)).digest("hex");
+    const existingBytes = readFileSync(opts.targetPath);
+    const current = createHash("sha256").update(existingBytes).digest("hex");
     if (current === expected) {
       return {
         file: opts.filename,
         target: opts.targetPath,
         version: manifest.version ?? "latest",
         updated: false,
-        bytes: readFileSync(opts.targetPath).length,
+        bytes: statSync(opts.targetPath).size,
         sha256: current,
         compressed: false,
       };
@@ -145,7 +154,9 @@ export function hookAssetName(
   arch: string = process.arch,
 ): string | null {
   if (platform === "linux" && arch === "x64") return "toolchain-hook-linux-x86_64";
+  if (platform === "linux" && arch === "arm64") return "toolchain-hook-linux-aarch64";
   if (platform === "darwin" && arch === "arm64") return "toolchain-hook-darwin-arm64";
+  if (platform === "darwin" && arch === "x64") return "toolchain-hook-darwin-x86_64";
   if (platform === "win32" && arch === "x64") return "toolchain-hook-windows-x86_64.exe";
   return null;
 }

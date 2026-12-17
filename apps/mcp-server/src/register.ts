@@ -8,7 +8,13 @@
 import { createHash } from "node:crypto";
 import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain-run/catalog-core";
+import {
+  auditSkills,
+  MCP_PROMPT_NAMES,
+  MCP_TOOL_NAMES,
+  MCP_URI_TEMPLATES,
+  vetSkillContent,
+} from "@toolchain-run/catalog-core";
 import { canonicalJson } from "@toolchain-run/catalog-schema/security";
 import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
@@ -96,6 +102,7 @@ export const FIREWALL_TOOL_NAMES = [
   "audit_project_manifest",
   "never_use_for",
   "vet_mcp",
+  "vet_skill",
   "audit_mcp_configs",
   "verify_completion",
 ] as const;
@@ -1026,6 +1033,49 @@ export function registerTools(
   );
 
   registerTool(
+    "vet_skill",
+    {
+      description:
+        "Static zero-execution security scan of SKILL.md or agent rule files for hidden Unicode, prompt injection, RCE, exfiltration, and secrets.",
+      inputSchema: {
+        path: z.string().max(300).optional(),
+        content: z.string().max(500_000).optional(),
+        files: z
+          .array(
+            z.object({
+              path: z.string().min(1).max(300),
+              content: z.string().max(500_000),
+            }),
+          )
+          .max(20)
+          .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      if (args.files && args.files.length > 0) {
+        return { ...finish(auditSkills(args.files), catalog, args.max_tokens) };
+      }
+      if (!args.content) {
+        return renderErrorPayload({
+          error_code: "MISSING_SKILL_CONTENT",
+          error:
+            "Pass 'content' (or 'files[]') — ToolChain MCP is stateless and cannot read local disk.",
+          catalog,
+        });
+      }
+      return {
+        ...finish(
+          vetSkillContent({ path: args.path ?? "SKILL.md", content: args.content }),
+          catalog,
+          args.max_tokens,
+        ),
+      };
+    },
+  );
+
+  registerTool(
     "verify_completion",
     {
       description:
@@ -1263,6 +1313,20 @@ export function registerTools(
               ecosystem: args.ecosystem,
             },
           ];
+      const hasPayload = inputs.some(
+        (m) =>
+          (typeof m.content === "string" && m.content.trim().length > 0) ||
+          (m.dependencies && Object.keys(m.dependencies).length > 0),
+      );
+      if (!hasPayload) {
+        return renderErrorPayload({
+          error_code: "MISSING_MANIFEST_CONTENT",
+          error:
+            "No manifest content or dependencies provided. ToolChain MCP is stateless and cannot read local files from disk.",
+          hint: "Pass file text in 'content' or a map in 'dependencies', or run CLI: `toolchain audit . --json`.",
+          catalog,
+        });
+      }
       const out = auditProjectManifestTool(source, inputs, { only: args.only });
       return {
         ...finish(out, catalog, args.max_tokens),

@@ -31,6 +31,7 @@ export const MCP_TOOL_NAMES = [
   "never_use_for",
   "context_pack",
   "vet_mcp",
+  "vet_skill",
   "verify_completion",
   "audit_mcp_configs",
   "get_ecosystem",

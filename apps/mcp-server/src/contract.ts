@@ -5,19 +5,20 @@
  * which tool answers which question, what each payload costs, and the safety
  * rules the caller must keep. Keep under roughly 700 tokens.
  */
-export const AGENT_CONTRACT = `# ToolChain agent contract (v2.3)
+export const AGENT_CONTRACT = `# ToolChain agent contract (v2.4)
 
 Deterministic, read-only engineering catalog. No LLM in the query path.
 Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
-Profiles: both transports default to the 7-tool core profile (search/get/compare/select/audit/pin/never-use);
-set TOOLCHAIN_PROFILE=full for all 25 tools.
+Profiles: both transports default to the 8-tool core profile (preflight/search/get/compare/select/audit/pin/never-use);
+use \`firewall\` (9), \`architect\` (12), or \`TOOLCHAIN_PROFILE=full\` (32) via env or \`/api/mcp/<profile>\`.
 
 ## Route first
 
 | Question | Call |
 | --- | --- |
+| One-call task preflight | \`preflight\` (audit + pin + traps + Context7 handoff) |
 | Which categories exist? | \`list_taxonomy\` |
 | Name/domain/repo -> ID | \`resolve_entity\` |
 | Find candidates | \`search_resources\` |
@@ -39,9 +40,15 @@ set TOOLCHAIN_PROFILE=full for all 25 tools.
 | Records to avoid | \`never_use_for\` |
 | Budgeted task brief | \`context_pack\` |
 | Vet one MCP server | \`vet_mcp\` (publisher/collisions/schema drift) |
+| Vet SKILL.md / agent rules | \`vet_skill\` (hidden Unicode, prompt injection, RCE, secrets) |
 | Check done-claims | \`verify_completion\` (evidence checklist) |
 | Audit MCP client configs | \`audit_mcp_configs\` (secrets masked) |
 | Ecosystem tool map | \`get_ecosystem\` (hard language boundaries) |
+| Forecast stack TCO | \`estimate_stack_cost\` (solo/seed/growth pricing cliffs) |
+| Plan cross-tool migration | \`plan_migration\` (lock-in, importers, dual-run traps) |
+| Generate decision ADR | \`generate_adr\` (evidence-cited Markdown ADR) |
+| Stage-aware stack recipes | \`get_stack_recipe\` (MVP, Seed, SOC2, Rust) |
+| Audit stack health | \`analyze_stack_health\` (EOL, CVEs, copyleft, MCP gaps) |
 
 ## Budget rules
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type {
@@ -16,9 +16,11 @@ import {
   analyzeStackHealth,
   auditMcpConfigs,
   auditProjectManifests,
+  auditSkills,
   buildAdoptionPack,
   buildOnboardingStarterKit,
   buildPreflightReceipt,
+  buildSarifLog,
   checkVersionStatus,
   compareResources,
   detectRepoContext,
@@ -54,6 +56,8 @@ import {
   allRecords,
   getCompatibilityEdges,
   openCatalog,
+  recordCount,
+  resolveRecordsByKeys,
   resolveRedirectId,
   searchCatalog,
   getResource as storeGet,
@@ -76,6 +80,7 @@ import {
 } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall, type InitProfile } from "./init";
+import { mergeJsonConfig } from "./json-merge";
 import {
   buildPerfectPayload,
   formatPerfectHuman,
@@ -225,6 +230,7 @@ const CLI_VERSION: string = pkg.version;
 
 const program = new Command();
 
+program.option("--json", "emit machine-readable JSON output");
 program.option("--compact", "emit single-line JSON instead of pretty JSON");
 program.option("--pretty", "force pretty-printed JSON even when stdout is piped");
 program.hook("preAction", () => {
@@ -234,6 +240,9 @@ program.hook("preAction", () => {
   else if (opts["compact"]) FORMAT.compact = true;
   else FORMAT.compact = !process.stdout.isTTY;
 });
+function wantJson(localFormat?: string): boolean {
+  return Boolean(program.opts()["json"]) || localFormat === "json";
+}
 program
   .name("catalog")
   .description(
@@ -679,7 +688,7 @@ program
     "Audit a project directory or manifest (package.json, pyproject.toml, Cargo.toml, go.mod)",
   )
   .argument("[target]", "Directory or manifest file to audit", ".")
-  .option("--format <fmt>", "Output format: human | md | json | cyclonedx", "human")
+  .option("--format <fmt>", "Output format: human | md | json | cyclonedx | sarif", "human")
   .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
   .option(
     "--policy <path>",
@@ -696,7 +705,19 @@ program
     if (st.isFile()) {
       inputs.push({ filename: basename(target), content: readFileSync(target, "utf8") });
     } else {
-      for (const name of ["package.json", "pyproject.toml", "Cargo.toml", "go.mod"]) {
+      for (const name of [
+        "package.json",
+        "pnpm-lock.yaml",
+        "bun.lock",
+        "deno.lock",
+        "pyproject.toml",
+        "uv.lock",
+        "Cargo.toml",
+        "go.mod",
+        "composer.json",
+        "build.gradle",
+        "build.gradle.kts",
+      ]) {
         const full = join(target, name);
         if (existsSync(full)) {
           inputs.push({ filename: name, content: readFileSync(full, "utf8") });
@@ -754,7 +775,17 @@ program
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));
-    } else if (opts.format === "json") {
+    } else if (opts.format === "sarif") {
+      out(
+        json(
+          buildSarifLog({
+            toolVersion: CLI_VERSION,
+            audit: report,
+            ...(mcpAudit ? { mcpAudit } : {}),
+          }),
+        ),
+      );
+    } else if (wantJson(opts.format)) {
       out(json(report));
     } else if (opts.format === "md") {
       out(formatAuditMarkdown(report));
@@ -895,14 +926,19 @@ program
         : { name: raw, version: undefined as string | undefined };
     });
     const c = db();
-    const checks = evaluateDependencyProposals(allRecords(c), parsed, {
+    const lookupKeys = parsed.flatMap((p) => {
+      const k = p.name.trim().toLowerCase();
+      return k.startsWith("/") ? [k, k.slice(1)] : [k];
+    });
+    const pool = resolveRecordsByKeys(c, lookupKeys) ?? allRecords(c);
+    const checks = evaluateDependencyProposals(pool, parsed, {
       ...(opts.policy ? { licensePolicy: opts.policy as LicensePolicy } : {}),
       ...(repoPolicy !== undefined ? { policy: repoPolicy } : {}),
     });
     const receipt = buildPreflightReceipt(checks);
     c.db.close();
     if (receipt.blocking.length > 0) process.exitCode = 1;
-    if (opts.format === "json") {
+    if (wantJson(opts.format)) {
       out(json({ checks, receipt }));
       return;
     }
@@ -1478,13 +1514,18 @@ program
               maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
             });
           })()
-        : pinFor(allRecords(c), {
-            name: target,
-            licensePolicy: opts.licensePolicy as LicensePolicy,
-            desiredVersion: opts.desired,
-            rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
-            maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
-          });
+        : (() => {
+            const k = target.trim().toLowerCase();
+            const keys = k.startsWith("/") ? [k, k.slice(1)] : [k];
+            const pool = resolveRecordsByKeys(c, keys) ?? allRecords(c);
+            return pinFor(pool, {
+              name: target,
+              licensePolicy: opts.licensePolicy as LicensePolicy,
+              desiredVersion: opts.desired,
+              rangeStyle: opts.rangeStyle === "catalog" ? "catalog" : "exact",
+              maxCvssBlock: Number.isFinite(maxCvss) ? maxCvss : 9.0,
+            });
+          })();
       out(json(res));
       if (res.status === "block") process.exitCode = 2;
       else if (res.status === "unknown") process.exitCode = 3;
@@ -1567,11 +1608,20 @@ program
         return;
       }
       const written: string[] = [];
+      const merged: string[] = [];
       const skipped: string[] = [];
       if (opts.write) {
         for (const file of files) {
           const target = join(opts.dir, file.path);
           if (existsSync(target)) {
+            if (file.path.endsWith(".json")) {
+              const mergedText = mergeJsonConfig(readFileSync(target, "utf8"), file.content);
+              if (mergedText !== null) {
+                writeFileSync(target, mergedText, "utf8");
+                merged.push(file.path);
+                continue;
+              }
+            }
             skipped.push(file.path);
             continue;
           }
@@ -1597,6 +1647,7 @@ program
           hooks: useHooks,
           wrote: Boolean(opts.write),
           written,
+          merged,
           skipped,
           ...(hookInstall ? { hook_install: hookInstall } : {}),
           notes,
@@ -2025,6 +2076,132 @@ program
       return;
     }
     out(result.message);
+  });
+
+program
+  .command("vet-skill")
+  .description(
+    "Static zero-execution security scan of SKILL.md and agent rule files (exit 0=pass/warn, 2=block)",
+  )
+  .argument("[target]", "Skill file or directory containing skills/rules", ".")
+  .option("--format <fmt>", "Output format: json | human | sarif", "json")
+  .action((target: string, opts: { format: string }) => {
+    if (!existsSync(target)) {
+      process.stderr.write(`Target not found: ${target}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const files: { path: string; content: string }[] = [];
+    const st = statSync(target);
+    if (st.isFile()) {
+      files.push({ path: target, content: readFileSync(target, "utf8") });
+    } else {
+      const scanDirs = [
+        target,
+        join(target, "skills"),
+        join(target, ".claude", "skills"),
+        join(target, ".agents", "skills"),
+        join(target, ".cursor", "rules"),
+        join(target, ".clinerules"),
+      ];
+      const visited = new Set<string>();
+      const walk = (dir: string, depth: number) => {
+        if (depth > 3 || !existsSync(dir)) return;
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          if (entry.name === "node_modules" || entry.name === ".git") continue;
+          const full = join(dir, entry.name);
+          if (entry.isDirectory()) {
+            walk(full, depth + 1);
+          } else if (
+            !visited.has(full) &&
+            (entry.name === "SKILL.md" ||
+              entry.name.endsWith(".mdc") ||
+              full.includes(".cursor/rules") ||
+              full.includes(".clinerules"))
+          ) {
+            visited.add(full);
+            files.push({ path: full, content: readFileSync(full, "utf8") });
+          }
+        }
+      };
+      for (const dir of scanDirs) walk(dir, 0);
+    }
+    const result = auditSkills(files);
+    if (result.verdict === "block") process.exitCode = 2;
+    if (opts.format === "sarif") {
+      out(json(buildSarifLog({ toolVersion: CLI_VERSION, skillAudit: result })));
+      return;
+    }
+    if (wantJson(opts.format)) {
+      out(json(result));
+      return;
+    }
+    out(result.note);
+    for (const f of result.findings) {
+      out(`  [${f.severity.toUpperCase()}] ${f.path}:${f.line} (${f.code}) ${f.detail}`);
+    }
+  });
+
+program
+  .command("doctor")
+  .description("Check local ToolChain environment: Node, SQLite DB, firewall hook, and MCP configs")
+  .option("--format <fmt>", "Output format: json | human", "human")
+  .action((opts: { format: string }) => {
+    const dbPath = resolveDbPath();
+    const dbExists = existsSync(dbPath);
+    let records = 0;
+    let dbMb = 0;
+    if (dbExists) {
+      dbMb = Number((statSync(dbPath).size / (1024 * 1024)).toFixed(2));
+      try {
+        const c = openCatalog(dbPath);
+        records = recordCount(c);
+        c.db.close();
+      } catch {
+        records = 0;
+      }
+    }
+    const fwPath = process.env["TOOLCHAIN_FIREWALL_DB"] ?? cacheFirewallDbPath();
+    const fwLocal = existsSync("generated/firewall.sqlite")
+      ? "generated/firewall.sqlite"
+      : existsSync(fwPath)
+        ? fwPath
+        : null;
+    let hookFound = false;
+    try {
+      execFileSync("which", ["toolchain-hook"], { stdio: "ignore" });
+      hookFound = true;
+    } catch {
+      hookFound = existsSync("apps/toolchain-hook/target/release/toolchain-hook");
+    }
+    const mcpConfigs = discoverMcpConfigFiles(".").map((c) => c.path);
+    const report = {
+      ok: dbExists && records > 0,
+      cli_version: CLI_VERSION,
+      node_version: process.version,
+      catalog_db: { path: dbPath, exists: dbExists, size_mb: dbMb, records },
+      firewall_db: { path: fwLocal, exists: Boolean(fwLocal) },
+      toolchain_hook: { available: hookFound },
+      repo_policy: existsSync(".toolchain.json") || existsSync(".toolchain/policy.json"),
+      lockfile: existsSync("toolchain.lock.json"),
+      mcp_configs: mcpConfigs,
+    };
+    if (!report.ok) process.exitCode = 1;
+    if (wantJson(opts.format)) {
+      out(json(report));
+      return;
+    }
+    out(`ToolChain Doctor v${CLI_VERSION} (Node ${process.version})`);
+    out(
+      `  catalog DB:    ${dbExists ? `OK (${records} records, ${dbMb} MB) @ ${dbPath}` : `MISSING (${dbPath})`}`,
+    );
+    out(
+      `  firewall DB:   ${fwLocal ? `OK @ ${fwLocal}` : "not installed (run toolchain update --firewall)"}`,
+    );
+    out(`  rust hook:     ${hookFound ? "OK" : "not found (run toolchain init --install-hook)"}`);
+    out(`  repo policy:   ${report.repo_policy ? "active" : "none"}`);
+    out(`  lockfile:      ${report.lockfile ? "toolchain.lock.json" : "none"}`);
+    out(`  MCP configs:   ${mcpConfigs.length > 0 ? mcpConfigs.join(", ") : "none"}`);
   });
 
 program.parseAsync(process.argv).catch((e) => {

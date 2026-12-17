@@ -10,7 +10,7 @@ description: Query the read-only ToolChain engineering catalog progressively wit
 
 # ToolChain Catalog Research Skill
 
-Remote-first (\`https://toolchain.run/api/mcp\`; stdio: \`npx @toolchain-run/mcp-server\`). Core tools by default (7); full profile 24 on request (\`TOOLCHAIN_PROFILE=full\`). Read \`structuredContent\` when present.
+Remote-first (\`https://toolchain.run/api/mcp\`; stdio: \`npx @toolchain-run/mcp-server\`). Core profile defaults to 8 tools (\`firewall\`=9, \`architect\`=12, \`full\`=32 via \`TOOLCHAIN_PROFILE=full\` or \`/api/mcp/<profile>\`). Read \`structuredContent\` when present.
 
 1. Call \`list_taxonomy\` (Layer 0) or \`resolve_entity\` when an identifier or domain is ambiguous.
 2. Call \`search_resources\` (Layer 1) with hard filters (\`category\`, \`subcategory\`, \`kind\`, \`tags\`, \`license_spdx\`); batch up to 5 questions via \`queries: [...]\`.
@@ -29,9 +29,11 @@ export function loadSkillMarkdown(): string {
   }
   roots.push("/var/task");
   for (const root of [...new Set(roots)]) {
-    const candidate = join(root, "skills/catalog-research/SKILL.md");
-    if (existsSync(candidate)) {
-      return readFileSync(candidate, "utf8");
+    for (const rel of ["skills/toolchain/SKILL.md", "skills/catalog-research/SKILL.md"]) {
+      const candidate = join(root, rel);
+      if (existsSync(candidate)) {
+        return readFileSync(candidate, "utf8");
+      }
     }
   }
   return FALLBACK_SKILL;

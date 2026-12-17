@@ -48,7 +48,8 @@
     "check:data": "npx tsx scripts/check-catalog-quality.ts",
     "check:trust": "npx tsx scripts/check-source-trust.ts",
     "eval:tasks": "npx tsx scripts/eval-tasks.ts",
-    "check:revisions": "npx tsx scripts/check-record-revisions.ts"
+    "check:revisions": "npx tsx scripts/check-record-revisions.ts",
+    "bench:ci": "npx tsx scripts/bench-ci.ts"
   },
   "lint-staged": {
     "*": "biome check --write ."

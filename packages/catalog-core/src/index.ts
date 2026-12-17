@@ -49,6 +49,15 @@ export {
   parseYarnBerryLockManifest,
   parseYarnLockManifest,
 } from "./audit.js";
+export {
+  parseBunLockManifest,
+  parseComposerManifest,
+  parseCsprojManifest,
+  parseDenoManifest,
+  parseGradleManifest,
+  parsePnpmLockManifest,
+  parseUvLockManifest,
+} from "./audit-parsers-extra.js";
 export type {
   BlueprintCandidate,
   BlueprintLayer,
@@ -243,6 +252,8 @@ export {
   evaluateRepoFit,
   findConsolidationOpportunities,
 } from "./repo-context.js";
+export type { SarifLog, SarifResult } from "./sarif.js";
+export { buildSarifLog } from "./sarif.js";
 export type {
   BuildSbomInput,
   BuildSpdxInput,
@@ -300,6 +311,8 @@ export type {
 export { diffDependencyIdentity, diffStackLockPin, hasTakeoverSignals } from "./takeover.js";
 export { containsQueryTerm, synonymsFor, tokenizeQuery } from "./tokenize.js";
 export * from "./types.js";
+export type { TyposquatMatch } from "./typosquat.js";
+export { damerauDistance, findTyposquatCandidates } from "./typosquat.js";
 export type {
   VerifyCompletionAdvisory,
   VerifyCompletionAdvisoryFinding,
@@ -361,3 +374,13 @@ export {
   toolNameCollisions,
   vetMcpServer,
 } from "./vet-mcp.js";
+export type {
+  AuditSkillsResult,
+  SkillFileInput,
+  SkillFinding,
+  SkillFindingCode,
+  SkillFindingSeverity,
+  VetSkillResult,
+  VetSkillVerdict,
+} from "./vet-skill.js";
+export { auditSkills, vetSkillContent } from "./vet-skill.js";

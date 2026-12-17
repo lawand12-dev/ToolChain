@@ -14,7 +14,7 @@ Context7 gives you up-to-date docs after you pick a tool. ToolChain gives you ve
 
 ## 1. Self-install (run once if ToolChain is not connected)
 
-Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp/full` for all 31 tools):
+Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp/firewall` for 9 guard tools, `/api/mcp/architect` for 12 architecture tools, or `/api/mcp/full` for all 32 tools):
 
 - **Claude Code / Cursor / Windsurf (`.mcp.json` or `.cursor/mcp.json`):**
   ```json
@@ -43,9 +43,9 @@ Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp
   url = "https://toolchain.run/api/mcp"
   ```
 - **Offline stdio MCP (no network required):**
-  `npx -y @toolchain-run/mcp-server`
+  `npx -y @toolchain-run/mcp-server@2.1.0`
 - **Optional hard-blocking Rust hook (blocks EOL/CVE/copyleft installs automatically):**
-  `curl -fsSL https://toolchain.run/install.sh | sh`
+  Install via `toolchain update-db --hook` (verified against published `SHA256SUMS`) or inspect `https://toolchain.run/install.sh` before running.
 
 ## 2. When to use ToolChain (3-step workflow)
 
@@ -57,8 +57,9 @@ Connect the zero-install remote MCP server (8-tool `core` profile; use `/api/mcp
 
 2. **Before installing a package or adding an MCP server:**
    - Call `pin_for` to get the exact verified stable version instead of guessing a range from training data.
-   - For MCP servers, vet permissions, publisher match, and schema pins (`vet_mcp` in `full` profile; `get_resource` in `core`).
+   - For MCP servers, vet permissions, publisher match, and schema pins (`vet_mcp` in `firewall`/`full` profiles; `get_resource` in `core`).
+   - For third-party `SKILL.md` / `.cursor/rules` files, run `vet_skill` (static zero-execution scan for hidden Unicode, prompt injection, RCE, exfiltration, and secrets) before installing.
    - Treat `unknown` as unverified — never assume an unknown package or MCP server is safe.
 
 3. **Before finishing work on an existing repo:**
-   - Call `audit_project_manifest` (or run `npx -p @toolchain-run/catalog-cli toolchain audit`) to check manifests and `.mcp.json` / `.cursor/mcp.json` configs for EOL majors, OSV CVEs, license conflicts, and leaked secrets.
+   - Call `audit_project_manifest` (or run `npx -p @toolchain-run/catalog-cli@2.1.0 toolchain audit`) to check manifests and `.mcp.json` / `.cursor/mcp.json` configs for EOL majors, OSV CVEs, license conflicts, and leaked secrets.

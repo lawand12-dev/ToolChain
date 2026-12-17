@@ -6,13 +6,13 @@
   "cleanUrls": true,
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
+      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/toolchain/SKILL.md,skills/catalog-research/SKILL.md}"
     },
     "api/status.mjs": {
-      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
+      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/toolchain/SKILL.md,skills/catalog-research/SKILL.md}"
     },
     "api/v1.mjs": {
-      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
+      "includeFiles": "{generated/catalog.sqlite,knowledge/redirects.json,skills/toolchain/SKILL.md,skills/catalog-research/SKILL.md}"
     }
   },
   "rewrites": [

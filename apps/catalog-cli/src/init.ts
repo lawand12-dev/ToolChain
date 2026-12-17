@@ -55,16 +55,15 @@ description: Query the read-only ToolChain engineering catalog over MCP with min
 
 # ToolChain Catalog Research
 
-Remote-first: \`https://toolchain.run/api/mcp\` (stdio: \`npx @toolchain-run/mcp-server\`).
+Remote-first: \`https://toolchain.run/api/mcp\` (stdio: \`npx @toolchain-run/mcp-server\`, \`TOOLCHAIN_PROFILE=core\` default).
 
-1. Read \`toolchain://contract\` once. 24 tools (7 core by default via \`TOOLCHAIN_PROFILE=core\`; \`TOOLCHAIN_PROFILE=full\` for all) — call no others under core.
-2. \`resolve_entity\` when a name, repo, or domain is ambiguous.
-3. \`search_resources\` with hard filters and \`limit: 5\`; batch up to 5 questions via \`queries: [...]\` (shared filters/limit).
-4. \`get_resources\` for up to 10 shortlisted IDs in one call.
-5. \`get_resource\` with \`detail: "summary"\`, then one \`section\` for the chosen tool.
-6. \`compare_resources\` (2-5) for trade-offs; \`check_compatibility\` for a yes/no/unknown verdict (\`null\` = no direct edge); \`get_compatibility\` for graph/path/impact; \`audit_project_manifest\` (package.json/pyproject/Cargo/go.mod/requirements.txt/Pipfile(.lock)/Gemfile/pom.xml + lockfiles); \`select_stack\` / \`upgrade_plan\` for decisions.
-7. Read \`structuredContent\` when present; pass \`max_tokens\`; check \`catalog.version\` before re-fetching.
-8. Cite links, keep \`unknowns\`, never auto-run install commands.
+1. Read \`toolchain://contract\` once. 32 tools across 4 profiles (\`core\`=8, \`firewall\`=9, \`architect\`=12, \`full\`=32 via \`TOOLCHAIN_PROFILE\` or \`/api/mcp/<profile>\`).
+2. Call \`preflight\` for a one-call brief, or \`resolve_entity\` for ambiguous names/repos.
+3. \`search_resources\` with hard filters and \`limit: 5\`; batch up to 5 via \`queries: [...]\`.
+4. \`get_resources\` for up to 10 IDs; \`get_resource\` with \`detail: "summary"\` then one \`section\`.
+5. \`compare_resources\` (2-5) and \`check_compatibility\` for trade-offs/fit; \`check_dependencies\` / \`pin_for\` before adding deps; \`vet_mcp\` + \`vet_skill\` + \`audit_mcp_configs\` before adopting MCPs or skills.
+6. \`audit_project_manifest\` (supports \`package.json\`, \`pnpm-lock.yaml\`, \`uv.lock\`, \`bun.lock\`, \`Pipfile(.lock)\`, \`Cargo.toml\`, \`go.mod\`, etc.) before claiming done.
+7. Read \`structuredContent\`; pass \`max_tokens\`; check \`catalog.version\` before re-fetching; cite links, keep \`unknowns\`, never auto-run installs.
 `;
 
 function mcpJson(url: string): string {
