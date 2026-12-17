@@ -4,7 +4,9 @@
  *
  * Backed by the exact same lazy SQLite `CatalogSource` and tool handlers as MCP.
  */
+import { createHash } from "node:crypto";
 import type { DependencyProposal, LicensePolicy, ManifestInput } from "@toolchain-run/catalog-core";
+import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import type { CatalogSource } from "./source";
 import {
@@ -31,23 +33,88 @@ const JSON_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type, Accept",
 } as const;
 
-function jsonResponse(body: unknown, status = 200, cacheControl?: string): Response {
+function jsonResponse(body: unknown, status = 200, cacheControl?: string, etag?: string): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       ...JSON_HEADERS,
       ...(cacheControl ? { "Cache-Control": cacheControl } : { "Cache-Control": "no-store" }),
+      ...(etag ? { ETag: etag } : {}),
     },
   });
 }
 
-function extractRestPath(request: Request): string[] {
+function extractRestPath(request: Request): string[] | null {
   const url = new URL(request.url);
   const queryPath = url.searchParams.get("path");
   let raw = queryPath ?? url.pathname.replace(/^\/api\/v1\/?/, "");
   raw = raw.replace(/^\/+|\/+$/g, "");
-  return raw ? raw.split("/").map((seg) => decodeURIComponent(seg)) : [];
+  if (!raw) return [];
+  try {
+    return raw.split("/").map((seg) => decodeURIComponent(seg));
+  } catch {
+    return null;
+  }
 }
+
+function buildRestEtag(catalogVersion: string, requestUrl: string): string {
+  const h = createHash("sha256")
+    .update(`${catalogVersion}:${requestUrl}`)
+    .digest("hex")
+    .slice(0, 16);
+  return `W/"${h}"`;
+}
+
+const LICENSE_POLICY_SCHEMA = z.enum(["permissive-only", "no-copyleft", "any"]);
+const MANIFEST_INPUT_SCHEMA = z.object({
+  filename: z.string().max(200).optional(),
+  content: z.string().max(1_000_000).optional(),
+  dependencies: z.record(z.string(), z.string()).optional(),
+});
+const PROPOSAL_SCHEMA = z.object({
+  name: z.string().min(1).max(200),
+  version: z.string().max(120).nullable().optional(),
+  id: z.string().max(160).nullable().optional(),
+  kind: z.string().max(60).nullable().optional(),
+  registry: z.string().max(120).nullable().optional(),
+  install_scripts: z.boolean().optional(),
+  age_days: z.number().finite().nonnegative().optional(),
+  published_at: z.string().max(40).nullable().optional(),
+});
+const PREFLIGHT_BODY_SCHEMA = z.object({
+  task: z.string().trim().min(1).max(500),
+  ecosystem: z.string().max(80).optional(),
+  runtime_target: z.string().max(80).optional(),
+  license_policy: LICENSE_POLICY_SCHEMA.optional(),
+  stack_ids: z.array(z.string().min(1).max(160)).max(20).optional(),
+  manifests: z.array(MANIFEST_INPUT_SCHEMA).max(5).optional(),
+  manifest_filename: z.string().max(200).optional(),
+  manifest_content: z.string().max(200_000).optional(),
+  max_candidates: z.number().int().min(1).max(12).optional(),
+});
+const COST_BODY_SCHEMA = z.object({
+  ids: z.array(z.string().min(1).max(160)).min(1).max(20),
+  seats: z.number().int().min(1).max(100_000).optional(),
+});
+const MIGRATE_BODY_SCHEMA = z.object({
+  from_id: z.string().min(1).max(160),
+  to_id: z.string().min(1).max(160),
+});
+const HEALTH_BODY_SCHEMA = z.object({
+  ids: z.array(z.string().min(1).max(160)).min(1).max(40),
+});
+const CHECK_BODY_SCHEMA = z.object({
+  proposals: z.array(PROPOSAL_SCHEMA).min(1).max(20),
+  license_policy: LICENSE_POLICY_SCHEMA.optional(),
+  max_cvss_block: z.number().min(0).max(10).optional(),
+});
+const AUDIT_BODY_SCHEMA = z.object({
+  manifests: z.array(MANIFEST_INPUT_SCHEMA).max(10).optional(),
+  filename: z.string().max(200).optional(),
+  content: z.string().max(1_000_000).optional(),
+  dependencies: z.record(z.string(), z.string()).optional(),
+  only: z.enum(["all", "problems"]).optional(),
+});
 
 function parseBool(v: string | null): boolean | undefined {
   if (v === "true" || v === "1") return true;
@@ -62,8 +129,21 @@ export async function handleRestOptions(): Promise<Response> {
 export async function handleRestGet(request: Request, source: CatalogSource): Promise<Response> {
   const url = new URL(request.url);
   const segments = extractRestPath(request);
+  if (segments === null) {
+    return jsonResponse(
+      { error: "invalid_encoding", message: "Malformed percent-encoding in URL path." },
+      400,
+    );
+  }
   const meta = catalogMeta(source);
   const cache = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+  const etag = buildRestEtag(meta.version, request.url);
+  if (request.headers.get("if-none-match") === etag) {
+    return new Response(null, {
+      status: 304,
+      headers: { ...JSON_HEADERS, ETag: etag, "Cache-Control": cache },
+    });
+  }
 
   if (segments.length === 0) {
     return jsonResponse(
@@ -144,7 +224,18 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
   }
 
   if (head === "pin" && tail) {
-    const policy = (url.searchParams.get("license_policy") ?? "no-copyleft") as LicensePolicy;
+    const rawPolicy = url.searchParams.get("license_policy") ?? "no-copyleft";
+    const parsedPolicy = LICENSE_POLICY_SCHEMA.safeParse(rawPolicy);
+    if (!parsedPolicy.success) {
+      return jsonResponse(
+        {
+          error: "invalid_input",
+          message: "license_policy must be permissive-only, no-copyleft, or any.",
+        },
+        400,
+      );
+    }
+    const policy: LicensePolicy = parsedPolicy.data;
     const isCanonical = tail.includes(":");
     const out = pinForTool(source, {
       ...(isCanonical ? { id: tail } : { name: tail }),
@@ -157,6 +248,7 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
       withCatalog(out as unknown as Record<string, unknown>, meta),
       status,
       status === 200 ? cache : undefined,
+      status === 200 ? etag : undefined,
     );
   }
 
@@ -226,119 +318,142 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
 
 export async function handleRestPost(request: Request, source: CatalogSource): Promise<Response> {
   const segments = extractRestPath(request);
+  if (segments === null) {
+    return jsonResponse(
+      { error: "invalid_encoding", message: "Malformed percent-encoding in URL path." },
+      400,
+    );
+  }
   const meta = catalogMeta(source);
   const [head] = segments;
 
-  let body: Record<string, unknown>;
+  let body: unknown;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await request.json();
   } catch {
     return jsonResponse(
       { error: "invalid_json", message: "Request body must be valid JSON." },
       400,
     );
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonResponse(
+      { error: "invalid_input", message: "Request body must be a JSON object." },
+      400,
+    );
+  }
 
   if (head === "preflight") {
-    const task = typeof body["task"] === "string" ? body["task"].trim() : "";
-    if (!task) {
+    const parsed = PREFLIGHT_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
       return jsonResponse(
-        { error: "invalid_input", message: "Provide a non-empty task string." },
+        {
+          error: "invalid_input",
+          message: "Invalid preflight payload.",
+          issues: parsed.error.issues,
+        },
         400,
       );
     }
-    const manifests: ManifestInput[] | undefined = Array.isArray(body["manifests"])
-      ? (body["manifests"].slice(0, 5) as ManifestInput[])
-      : typeof body["manifest_content"] === "string"
-        ? [
-            {
-              filename:
-                typeof body["manifest_filename"] === "string"
-                  ? body["manifest_filename"]
-                  : undefined,
-              content: body["manifest_content"],
-            },
-          ]
+    const d = parsed.data;
+    const manifests: ManifestInput[] | undefined = d.manifests
+      ? d.manifests
+      : d.manifest_content !== undefined
+        ? [{ filename: d.manifest_filename, content: d.manifest_content }]
         : undefined;
     const out = preflightTool(source, {
-      task,
-      ecosystem: typeof body["ecosystem"] === "string" ? body["ecosystem"] : undefined,
-      runtime_target:
-        typeof body["runtime_target"] === "string" ? body["runtime_target"] : undefined,
-      license_policy: (body["license_policy"] as LicensePolicy | undefined) ?? "no-copyleft",
-      stack_ids: Array.isArray(body["stack_ids"])
-        ? (body["stack_ids"].slice(0, 20) as string[])
-        : undefined,
+      task: d.task,
+      ecosystem: d.ecosystem,
+      runtime_target: d.runtime_target,
+      license_policy: d.license_policy ?? "no-copyleft",
+      stack_ids: d.stack_ids,
       manifests,
-      max_candidates:
-        typeof body["max_candidates"] === "number" ? body["max_candidates"] : undefined,
+      max_candidates: d.max_candidates,
     });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "cost") {
-    const ids = Array.isArray(body["ids"]) ? (body["ids"].slice(0, 20) as string[]) : [];
-    if (ids.length === 0) {
-      return jsonResponse({ error: "invalid_input", message: "Provide non-empty ids[]." }, 400);
+    const parsed = COST_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
+      return jsonResponse(
+        {
+          error: "invalid_input",
+          message: "Provide non-empty ids[].",
+          issues: parsed.error.issues,
+        },
+        400,
+      );
     }
-    const out = estimateStackCostTool(source, ids, {
-      seats: typeof body["seats"] === "number" ? body["seats"] : undefined,
-    });
+    const out = estimateStackCostTool(source, parsed.data.ids, { seats: parsed.data.seats });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "migrate") {
-    const fromId = typeof body["from_id"] === "string" ? body["from_id"] : "";
-    const toId = typeof body["to_id"] === "string" ? body["to_id"] : "";
-    if (!fromId || !toId) {
-      return jsonResponse({ error: "invalid_input", message: "Provide from_id and to_id." }, 400);
+    const parsed = MIGRATE_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
+      return jsonResponse(
+        {
+          error: "invalid_input",
+          message: "Provide from_id and to_id.",
+          issues: parsed.error.issues,
+        },
+        400,
+      );
     }
-    const out = planMigrationTool(source, fromId, toId);
+    const out = planMigrationTool(source, parsed.data.from_id, parsed.data.to_id);
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "health") {
-    const ids = Array.isArray(body["ids"]) ? (body["ids"].slice(0, 40) as string[]) : [];
-    if (ids.length === 0) {
-      return jsonResponse({ error: "invalid_input", message: "Provide non-empty ids[]." }, 400);
+    const parsed = HEALTH_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
+      return jsonResponse(
+        {
+          error: "invalid_input",
+          message: "Provide non-empty ids[].",
+          issues: parsed.error.issues,
+        },
+        400,
+      );
     }
-    const out = analyzeStackHealthTool(source, ids);
+    const out = analyzeStackHealthTool(source, parsed.data.ids);
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "check") {
-    const proposals = Array.isArray(body["proposals"])
-      ? (body["proposals"] as DependencyProposal[])
-      : [];
-    if (proposals.length === 0) {
+    const parsed = CHECK_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
       return jsonResponse(
-        { error: "invalid_input", message: "Provide non-empty proposals[]." },
+        {
+          error: "invalid_input",
+          message: "Provide non-empty proposals[].",
+          issues: parsed.error.issues,
+        },
         400,
       );
     }
-    const out = checkDependenciesTool(source, proposals.slice(0, 20), {
-      licensePolicy: (body["license_policy"] as LicensePolicy | undefined) ?? "no-copyleft",
-      maxCvssBlock: typeof body["max_cvss_block"] === "number" ? body["max_cvss_block"] : undefined,
+    const out = checkDependenciesTool(source, parsed.data.proposals as DependencyProposal[], {
+      licensePolicy: parsed.data.license_policy ?? "no-copyleft",
+      maxCvssBlock: parsed.data.max_cvss_block,
     });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 
   if (head === "audit") {
+    const parsed = AUDIT_BODY_SCHEMA.safeParse(body);
+    if (!parsed.success) {
+      return jsonResponse(
+        { error: "invalid_input", message: "Invalid audit payload.", issues: parsed.error.issues },
+        400,
+      );
+    }
+    const d = parsed.data;
     const inputs: ManifestInput[] = [];
-    if (Array.isArray(body["manifests"])) {
-      for (const m of body["manifests"].slice(0, 10) as ManifestInput[]) inputs.push(m);
-    } else if (
-      typeof body["content"] === "string" ||
-      (body["dependencies"] && typeof body["dependencies"] === "object")
-    ) {
-      inputs.push({
-        filename: typeof body["filename"] === "string" ? body["filename"] : undefined,
-        content: typeof body["content"] === "string" ? body["content"] : undefined,
-        dependencies:
-          body["dependencies"] && typeof body["dependencies"] === "object"
-            ? (body["dependencies"] as Record<string, string>)
-            : undefined,
-      });
+    if (d.manifests && d.manifests.length > 0) {
+      inputs.push(...d.manifests);
+    } else if (d.content !== undefined || d.dependencies !== undefined) {
+      inputs.push({ filename: d.filename, content: d.content, dependencies: d.dependencies });
     }
     if (inputs.length === 0) {
       return jsonResponse(
@@ -346,8 +461,7 @@ export async function handleRestPost(request: Request, source: CatalogSource): P
         400,
       );
     }
-    const only = body["only"] === "problems" ? "problems" : "all";
-    const out = auditProjectManifestTool(source, inputs, { only });
+    const out = auditProjectManifestTool(source, inputs, { only: d.only ?? "all" });
     return jsonResponse(withCatalog(out as unknown as Record<string, unknown>, meta), 200);
   }
 

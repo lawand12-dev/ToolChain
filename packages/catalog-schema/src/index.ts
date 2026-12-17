@@ -1,5 +1,6 @@
 export * from "./freshness.js";
 export * from "./kinds.js";
+export * from "./license.js";
 export * from "./links.js";
 export * from "./security.js";
 export * from "./semver.js";

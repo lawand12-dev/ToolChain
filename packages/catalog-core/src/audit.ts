@@ -10,7 +10,17 @@
  * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
  */
+import { isCopyleftSpdx, isPermissiveSpdx } from "@toolchain-run/catalog-schema/license";
 import type { CatalogRecord, PlaybookRecord } from "@toolchain-run/catalog-schema/types";
+import {
+  parseBunLockManifest,
+  parseComposerManifest,
+  parseCsprojManifest,
+  parseDenoManifest,
+  parseGradleManifest,
+  parsePnpmLockManifest,
+  parseUvLockManifest,
+} from "./audit-parsers-extra.js";
 import { maxAdvisorySeverity } from "./filter.js";
 import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";
@@ -44,6 +54,13 @@ export type ManifestKind =
   | "Cargo.lock"
   | "go.sum"
   | "poetry.lock"
+  | "pnpm-lock.yaml"
+  | "uv.lock"
+  | "bun.lock"
+  | "deno.lock"
+  | "build.gradle"
+  | "composer.lock"
+  | "csproj"
   | "manual";
 
 export type ParsedDependency = {
@@ -219,41 +236,28 @@ export type ProjectAuditReport = {
 const COPYLEFT_OR_SOURCE_AVAILABLE = ["AGPL", "GPL", "SSPL", "BSL", "FSL", "EUPL", "LGPL"];
 
 /** Mirrors the firewall permissive set (tokenized on non-[A-Z0-9.-]). */
-const PERMISSIVE_SPDX_TOKENS = new Set([
-  "MIT",
-  "MIT-0",
-  "BSD-1-CLAUSE",
-  "BSD-2-CLAUSE",
-  "BSD-3-CLAUSE",
-  "APACHE-2.0",
-  "ISC",
-  "0BSD",
-  "UNLICENSE",
-  "CC0-1.0",
-]);
-
 function isPermissiveSpdxAudit(spdx: string): boolean {
-  const tokens = spdx
-    .toUpperCase()
-    .split(/[^A-Z0-9.-]+/)
-    .filter((t) => t !== "" && t !== "OR" && t !== "AND" && t !== "WITH");
-  return tokens.length > 0 && tokens.every((t) => PERMISSIVE_SPDX_TOKENS.has(t));
+  return isPermissiveSpdx(spdx);
 }
 
 function isCopyleftSpdxAudit(spdx: string): boolean {
-  const up = spdx.toUpperCase();
-  return up.includes("AGPL") || up.includes("GPL") || up.includes("SSPL");
+  return isCopyleftSpdx(spdx);
 }
 
 /** Lockfiles carry exact resolved versions, which beat range specs with no extracted version. */
 const LOCKFILE_KINDS = new Set<ManifestKind>([
   "package-lock.json",
   "yarn.lock",
+  "pnpm-lock.yaml",
+  "bun.lock",
+  "deno.lock",
   "Cargo.lock",
   "go.sum",
   "poetry.lock",
+  "uv.lock",
   "Pipfile.lock",
   "Gemfile.lock",
+  "composer.lock",
 ]);
 
 /** Hard cap on manifest content accepted by the parsers; oversized input is rejected (parsers return []). */
@@ -1648,6 +1652,15 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (fname.endsWith("pipfile.lock")) return "Pipfile.lock";
   if (fname.endsWith("pipfile")) return "Pipfile";
   if (fname.endsWith("gemfile")) return "Gemfile";
+  if (fname.endsWith("pnpm-lock.yaml") || fname.endsWith("pnpm-lock.yml")) return "pnpm-lock.yaml";
+  if (fname.endsWith("uv.lock")) return "uv.lock";
+  if (fname.endsWith("bun.lock")) return "bun.lock";
+  if (fname.endsWith("deno.lock") || fname.endsWith("deno.json") || fname.endsWith("deno.jsonc")) {
+    return "deno.lock";
+  }
+  if (fname.endsWith("build.gradle") || fname.endsWith("build.gradle.kts")) return "build.gradle";
+  if (fname.endsWith("composer.lock") || fname.endsWith("composer.json")) return "composer.lock";
+  if (fname.endsWith(".csproj")) return "csproj";
   if (fname.endsWith("pom.xml")) return "pom.xml";
   const rawContent = input.content ?? "";
   const content = (
@@ -1835,6 +1848,20 @@ function parseManifestInput(input: ManifestInput): {
       return { kind, deps: parseGoSumManifest(content) };
     case "poetry.lock":
       return { kind, deps: parsePoetryLockManifest(content) };
+    case "pnpm-lock.yaml":
+      return { kind, deps: parsePnpmLockManifest(content) };
+    case "uv.lock":
+      return { kind, deps: parseUvLockManifest(content) };
+    case "bun.lock":
+      return { kind, deps: parseBunLockManifest(content) };
+    case "deno.lock":
+      return { kind, deps: parseDenoManifest(content) };
+    case "build.gradle":
+      return { kind, deps: parseGradleManifest(content) };
+    case "composer.lock":
+      return { kind, deps: parseComposerManifest(content) };
+    case "csproj":
+      return { kind, deps: parseCsprojManifest(content) };
     default:
       return { kind: "manual", deps: [] };
   }
@@ -1955,7 +1982,26 @@ function recordEcosystems(r: CatalogRecord): AuditEcosystem[] {
   return [...out];
 }
 
+const packageLookupCache = new WeakMap<
+  CatalogRecord[],
+  {
+    map: Map<string, CatalogRecord>;
+    len: number;
+    first: CatalogRecord | undefined;
+    last: CatalogRecord | undefined;
+  }
+>();
+
 function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord> {
+  const cached = packageLookupCache.get(records);
+  if (
+    cached &&
+    cached.len === records.length &&
+    cached.first === records[0] &&
+    cached.last === records[records.length - 1]
+  ) {
+    return cached.map;
+  }
   const map = new Map<string, CatalogRecord>();
   const byId = new Map(records.map((r) => [r.id, r]));
 
@@ -1993,6 +2039,12 @@ function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord
     const rec = byId.get(canonicalId);
     if (rec) put(rec, pkgName.toLowerCase(), true);
   }
+  packageLookupCache.set(records, {
+    map,
+    len: records.length,
+    first: records[0],
+    last: records[records.length - 1],
+  });
   return map;
 }
 

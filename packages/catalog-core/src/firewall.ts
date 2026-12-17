@@ -5,6 +5,7 @@
  * "unknown" means the catalog cannot vouch for the proposal; it is NOT safe.
  * A "pass" only means no catalog fact blocked it — review before installing.
  */
+import { isCopyleftSpdx, isPermissiveSpdx } from "@toolchain-run/catalog-schema/license";
 import { classifyMcpPrivilegeRing } from "./decision-intel.js";
 import { matchesEcosystem } from "./ecosystems.js";
 import { resolveMachinePin } from "./pin.js";
@@ -80,19 +81,6 @@ export type PreflightReceipt = {
   warnings: PreflightReceiptEntry[];
   note: string;
 };
-
-const PERMISSIVE_SPDX = new Set([
-  "MIT",
-  "MIT-0",
-  "BSD-1-CLAUSE",
-  "BSD-2-CLAUSE",
-  "BSD-3-CLAUSE",
-  "APACHE-2.0",
-  "ISC",
-  "0BSD",
-  "UNLICENSE",
-  "CC0-1.0",
-]);
 
 const BLOCK_LIFECYCLE = new Set(["deprecated", "unavailable", "disputed", "deleted"]);
 const BLOCK_SOFTWARE_STATUS = new Set(["deprecated", "archived", "discontinued"]);
@@ -223,8 +211,27 @@ type ProposalIndex = {
   byMatchKey: Map<string, Map<string, { record: CatalogRecord; position: number }>>;
 };
 
-/** Build proposal lookups once per evaluateDependencyProposals call. */
+const proposalIndexCache = new WeakMap<
+  CatalogRecord[],
+  {
+    index: ProposalIndex;
+    len: number;
+    first: CatalogRecord | undefined;
+    last: CatalogRecord | undefined;
+  }
+>();
+
+/** Build or reuse proposal lookups for a catalog record array. */
 function buildProposalIndex(records: CatalogRecord[]): ProposalIndex {
+  const cached = proposalIndexCache.get(records);
+  if (
+    cached &&
+    cached.len === records.length &&
+    cached.first === records[0] &&
+    cached.last === records[records.length - 1]
+  ) {
+    return cached.index;
+  }
   const byId = new Map<string, CatalogRecord>();
   const byMatchKey: ProposalIndex["byMatchKey"] = new Map();
   records.forEach((record, position) => {
@@ -238,7 +245,14 @@ function buildProposalIndex(records: CatalogRecord[]): ProposalIndex {
       if (!distinct.has(record.id)) distinct.set(record.id, { record, position });
     }
   });
-  return { byId, byMatchKey };
+  const index: ProposalIndex = { byId, byMatchKey };
+  proposalIndexCache.set(records, {
+    index,
+    len: records.length,
+    first: records[0],
+    last: records[records.length - 1],
+  });
+  return index;
 }
 
 function resolveProposal(index: ProposalIndex, proposal: DependencyProposal): Resolution {
@@ -262,23 +276,6 @@ function resolveProposal(index: ProposalIndex, proposal: DependencyProposal): Re
   if (distinct.size > 1) return { kind: "ambiguous" };
   const only = [...distinct.values()][0];
   return only ? { kind: "resolved", record: only.record } : { kind: "not-found" };
-}
-
-function spdxTokens(spdx: string): string[] {
-  return spdx
-    .toUpperCase()
-    .split(/[^A-Z0-9.-]+/)
-    .filter((t) => t !== "" && t !== "OR" && t !== "AND" && t !== "WITH");
-}
-
-function isPermissiveSpdx(spdx: string): boolean {
-  const tokens = spdxTokens(spdx);
-  return tokens.length > 0 && tokens.every((t) => PERMISSIVE_SPDX.has(t));
-}
-
-function isCopyleftSpdx(spdx: string): boolean {
-  const up = spdx.toUpperCase();
-  return up.includes("AGPL") || up.includes("GPL") || up.includes("SSPL");
 }
 
 function summarizeAdvisories(

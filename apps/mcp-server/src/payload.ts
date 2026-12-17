@@ -99,11 +99,11 @@ export function resolveCursor(
   return { offset: envelope.offset, stale: false };
 }
 
-/** Resolve an explicit offset or cursor into a non-negative integer offset. */
+/** Resolve an explicit offset or cursor (v1 or v2) into a non-negative integer offset. */
 export function resolveOffset(offset?: number, cursor?: string): number {
   if (cursor) {
-    const decoded = decodeCursor(cursor);
-    if (decoded !== null) return decoded;
+    const decoded = decodeCursorEnvelope(cursor);
+    if (decoded !== null) return decoded.offset;
   }
   return Math.max(0, Math.trunc(offset ?? 0));
 }

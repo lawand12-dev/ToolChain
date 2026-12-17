@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./kinds": "./src/kinds.ts",
+    "./license": "./src/license.ts",
     "./links": "./src/links.ts",
     "./security": "./src/security.ts",
     "./semver": "./src/semver.ts",

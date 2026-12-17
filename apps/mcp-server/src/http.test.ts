@@ -76,7 +76,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(31);
+    expect(body.tools).toBe(32);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -126,10 +126,10 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(31);
+    expect(JSON.parse(text).result.tools).toHaveLength(32);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // 31 tools in full profile (core = 8, firewall = 8, architect = 12).
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(33_500);
+    // 32 tools in full profile (core = 8, firewall = 9, architect = 12).
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(34_500);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -145,7 +145,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(31);
+    expect(tools).toHaveLength(32);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
@@ -423,7 +423,8 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
       .tools;
     expect(fwTools.map((t) => t.name)).toContain("check_dependencies");
     expect(fwTools.map((t) => t.name)).toContain("vet_mcp");
-    expect(fwTools).toHaveLength(8);
+    expect(fwTools.map((t) => t.name)).toContain("vet_skill");
+    expect(fwTools).toHaveLength(9);
   });
 
   it("serves REST v1 GET search, pin, compare, compat, ecosystem, mcp-health and POST preflight/check/cost/migrate/health", async () => {

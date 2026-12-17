@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import time
 from typing import Any, Callable
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 DEFAULT_API_BASE = "https://toolchain.run/api/v1"
+_RETRYABLE_STATUSES = {429, 502, 503, 504}
 
 
 class ToolchainApiError(RuntimeError):
@@ -46,10 +48,12 @@ class ToolchainClient:
         base_url: str = DEFAULT_API_BASE,
         timeout: float = 15.0,
         transport: TransportFn | None = None,
+        max_retries: int = 2,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self._transport = transport or _default_transport
+        self.max_retries = max(0, min(5, max_retries))
 
     def _request(
         self,
@@ -72,7 +76,14 @@ class ToolchainClient:
             headers["Content-Type"] = "application/json"
             payload = json.dumps(body or {}).encode("utf-8")
 
-        status, raw = self._transport(url, method, headers, payload, self.timeout)
+        attempt = 0
+        while True:
+            status, raw = self._transport(url, method, headers, payload, self.timeout)
+            if status in _RETRYABLE_STATUSES and attempt < self.max_retries:
+                time.sleep(min(0.2 * (2**attempt), 4.0))
+                attempt += 1
+                continue
+            break
         if status < 200 or status >= 300:
             try:
                 err_body: Any = json.loads(raw.decode("utf-8"))

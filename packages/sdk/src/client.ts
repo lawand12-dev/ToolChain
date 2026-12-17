@@ -7,10 +7,16 @@ export const DEFAULT_API_BASE = "https://toolchain.run/api/v1";
 
 export type FetchLike = (
   url: string,
-  init?: { method?: string; headers?: Record<string, string>; body?: string },
+  init?: {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: string;
+    signal?: AbortSignal;
+  },
 ) => Promise<{
   ok: boolean;
   status: number;
+  headers?: { get?(name: string): string | null };
   json(): Promise<unknown>;
   text(): Promise<string>;
 }>;
@@ -18,6 +24,9 @@ export type FetchLike = (
 export type ToolchainClientOptions = {
   baseUrl?: string;
   fetch?: FetchLike;
+  timeoutMs?: number;
+  maxRetries?: number;
+  userAgent?: string;
 };
 
 export type SearchParams = {
@@ -69,13 +78,33 @@ function stripTrailingSlashes(value: string): string {
   return value.slice(0, end);
 }
 
+const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function parseRetryAfterMs(header: string | null | undefined, attempt: number): number {
+  if (header) {
+    const secs = Number(header);
+    if (Number.isFinite(secs) && secs >= 0) return Math.min(secs * 1000, 10_000);
+  }
+  return Math.min(200 * 2 ** attempt, 4_000);
+}
+
 export class ToolchainClient {
   readonly baseUrl: string;
   private readonly fetchImpl: FetchLike;
+  private readonly timeoutMs: number;
+  private readonly maxRetries: number;
+  private readonly userAgent: string;
 
   constructor(options: ToolchainClientOptions = {}) {
     this.baseUrl = stripTrailingSlashes(options.baseUrl ?? DEFAULT_API_BASE);
     this.fetchImpl = options.fetch ?? (globalThis.fetch as unknown as FetchLike);
+    this.timeoutMs = options.timeoutMs ?? 15_000;
+    this.maxRetries = Math.max(0, Math.min(5, options.maxRetries ?? 2));
+    this.userAgent = options.userAgent ?? "@toolchain-run/sdk/2.1.0";
   }
 
   private async request<T>(
@@ -89,28 +118,51 @@ export class ToolchainClient {
     const suffix = qs.size > 0 ? `?${qs.toString()}` : "";
     const url = `${this.baseUrl}${path}${suffix}`;
     const method = opts.method ?? "GET";
-    const res = await this.fetchImpl(url, {
-      method,
-      headers:
-        method === "POST"
-          ? { "Content-Type": "application/json", Accept: "application/json" }
-          : { Accept: "application/json" },
-      ...(method === "POST" ? { body: JSON.stringify(opts.body ?? {}) } : {}),
-    });
-    if (!res.ok) {
-      let errBody: unknown;
-      try {
-        errBody = await res.json();
-      } catch {
-        errBody = await res.text();
+    const headers: Record<string, string> =
+      method === "POST"
+        ? {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "User-Agent": this.userAgent,
+          }
+        : { Accept: "application/json", "User-Agent": this.userAgent };
+
+    let attempt = 0;
+    while (true) {
+      const signal =
+        typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+          ? AbortSignal.timeout(this.timeoutMs)
+          : undefined;
+      const res = await this.fetchImpl(url, {
+        method,
+        headers,
+        ...(method === "POST" ? { body: JSON.stringify(opts.body ?? {}) } : {}),
+        ...(signal ? { signal } : {}),
+      });
+      if (!res.ok) {
+        if (RETRYABLE_STATUSES.has(res.status) && attempt < this.maxRetries) {
+          const delayMs = parseRetryAfterMs(res.headers?.get?.("retry-after"), attempt);
+          attempt += 1;
+          await sleep(delayMs);
+          continue;
+        }
+        // Read response body once so non-JSON error pages never trigger "Body has already been used".
+        const rawText = await res.text();
+        let errBody: unknown = rawText;
+        try {
+          errBody = JSON.parse(rawText);
+        } catch {
+          errBody = rawText;
+        }
+        throw new ToolchainApiError(
+          `ToolChain API ${method} ${path} failed (${res.status})`,
+          res.status,
+          errBody,
+        );
       }
-      throw new ToolchainApiError(
-        `ToolChain API ${method} ${path} failed (${res.status})`,
-        res.status,
-        errBody,
-      );
+      const rawText = await res.text();
+      return JSON.parse(rawText) as T;
     }
-    return (await res.json()) as T;
   }
 
   search<T = Record<string, unknown>>(params: SearchParams = {}): Promise<T> {

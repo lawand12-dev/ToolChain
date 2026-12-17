@@ -8,8 +8,15 @@ import { buildServer, openDefaultCatalog } from "./server";
 
 function resolveDbPath(): string {
   if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
+  const bundled = join(dirname(fileURLToPath(import.meta.url)), "catalog.sqlite");
+  // Never auto-load an arbitrary cwd `generated/catalog.sqlite` when a bundled DB exists
+  // unless explicitly opted in for local repo development (`TOOLCHAIN_DEV_DB=1`).
+  if (process.env["TOOLCHAIN_DEV_DB"] === "1" && existsSync("generated/catalog.sqlite")) {
+    return "generated/catalog.sqlite";
+  }
+  if (existsSync(bundled)) return bundled;
   if (existsSync("generated/catalog.sqlite")) return "generated/catalog.sqlite";
-  return join(dirname(fileURLToPath(import.meta.url)), "catalog.sqlite");
+  return bundled;
 }
 
 const DB = resolveDbPath();

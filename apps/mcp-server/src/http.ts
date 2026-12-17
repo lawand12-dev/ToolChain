@@ -40,6 +40,7 @@ import { sqliteSource } from "./source-sqlite";
 export interface RateLimiterOptions {
   limitPerMin?: number;
   windowMs?: number;
+  maxKeys?: number;
   now?: () => number;
 }
 
@@ -79,40 +80,60 @@ export function createRateLimiter(options: RateLimiterOptions = {}): RateLimiter
         ? Math.floor(options.limitPerMin)
         : DEFAULT_RATE_LIMIT_PER_MIN;
   const windowMs = options.windowMs ?? 60_000;
+  const maxKeys = Math.max(16, Math.floor(options.maxKeys ?? 10_000));
   const now = options.now ?? Date.now;
-  const hits = new Map<string, number[]>();
-  let lastSweep = 0;
+  // Bounded LRU map of fixed-capacity circular timestamp buffers (O(1) per call, bounded memory).
+  type Ring = { stamps: Float64Array; head: number; count: number; lastSeen: number };
+  const hits = new Map<string, Ring>();
 
   return {
     tryAcquire(key: string): RateLimitDecision {
       if (limitPerMin <= 0) return { allowed: true, retryAfterMs: 0 };
       const current = now();
-      if (current - lastSweep >= windowMs) {
-        lastSweep = current;
-        const sweepCutoff = current - windowMs;
-        for (const [k, stamps] of hits) {
-          const kept = stamps.filter((ts) => ts > sweepCutoff);
-          if (kept.length === 0) hits.delete(k);
-          else hits.set(k, kept);
-        }
-      }
       const cutoff = current - windowMs;
-      const stamps = (hits.get(key) ?? []).filter((ts) => ts > cutoff);
-      if (stamps.length >= limitPerMin) {
-        hits.set(key, stamps);
+      let ring = hits.get(key);
+      if (ring) {
+        // Refresh LRU order.
+        hits.delete(key);
+        hits.set(key, ring);
+        while (ring.count > 0 && (ring.stamps[ring.head] ?? 0) <= cutoff) {
+          ring.head = (ring.head + 1) % limitPerMin;
+          ring.count -= 1;
+        }
+      } else {
+        if (hits.size >= maxKeys) {
+          const oldest = hits.keys().next().value;
+          if (oldest !== undefined) hits.delete(oldest);
+        }
+        ring = { stamps: new Float64Array(limitPerMin), head: 0, count: 0, lastSeen: current };
+        hits.set(key, ring);
+      }
+      ring.lastSeen = current;
+      if (ring.count >= limitPerMin) {
+        const oldestTs = ring.stamps[ring.head] ?? current;
         return {
           allowed: false,
-          retryAfterMs: Math.max(1, (stamps[0] ?? current) + windowMs - current),
+          retryAfterMs: Math.max(1, oldestTs + windowMs - current),
         };
       }
-      stamps.push(current);
-      hits.set(key, stamps);
+      const tail = (ring.head + ring.count) % limitPerMin;
+      ring.stamps[tail] = current;
+      ring.count += 1;
       return { allowed: true, retryAfterMs: 0 };
     },
   };
 }
 
 export function getClientIp(request: Request): string {
+  // Prefer Vercel-asserted header when present (cannot be spoofed on Vercel).
+  const vercelIp = request.headers.get("x-vercel-forwarded-for");
+  if (vercelIp) {
+    const first = vercelIp
+      .split(",")
+      .map((part) => part.trim())
+      .find(Boolean);
+    if (first) return first;
+  }
   // First x-forwarded-for hop is the platform-asserted client on Vercel
   // (covered by http.test.ts). The self-hosted serve.ts adapter overwrites
   // this header with the socket address, so direct clients cannot mint
@@ -127,10 +148,6 @@ export function getClientIp(request: Request): string {
   }
   const cf = request.headers.get("cf-connecting-ip")?.trim();
   if (cf) return cf;
-  // No platform proxy headers: every such client shares one fail-closed
-  // bucket. Deployments must run behind a proxy that sets
-  // x-forwarded-for/cf-connecting-ip (Vercel does; the self-hosted serve.ts
-  // adapter overwrites x-forwarded-for with the socket address).
   return "unknown";
 }
 
@@ -400,6 +417,7 @@ export async function POST(
     const decision = activeLimiter.tryAcquire(getClientIp(request));
     if (!decision.allowed) return rateLimitedResponse(request, decision.retryAfterMs);
     const transport = new WebStandardStreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
       enableJsonResponse: true,
     });
     const server = buildHttpMcpServer(resolveRequestProfile(request));
@@ -434,40 +452,63 @@ export async function REST_GET(
   request: Request,
   limiter: RateLimiter = defaultRateLimiter,
 ): Promise<Response> {
-  const activeLimiter: RateLimiter =
-    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
-      ? limiter
-      : defaultRateLimiter;
-  const decision = activeLimiter.tryAcquire(getClientIp(request));
-  if (!decision.allowed) {
-    return new Response(JSON.stringify({ error: "rate_limited" }), {
-      status: 429,
-      headers: {
-        "Content-Type": "application/json",
-        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
-      },
+  try {
+    const activeLimiter: RateLimiter =
+      limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+        ? limiter
+        : defaultRateLimiter;
+    const decision = activeLimiter.tryAcquire(getClientIp(request));
+    if (!decision.allowed) {
+      return new Response(JSON.stringify({ error: "rate_limited" }), {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+        },
+      });
+    }
+    return await handleRestGet(request, loadHttpSource());
+  } catch (error) {
+    console.error("[rest] GET handler failed:", error);
+    return new Response(JSON.stringify({ error: "internal_error", message: "Internal error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
     });
   }
-  return handleRestGet(request, loadHttpSource());
 }
 
 export async function REST_POST(
   request: Request,
   limiter: RateLimiter = defaultRateLimiter,
 ): Promise<Response> {
-  const activeLimiter: RateLimiter =
-    limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
-      ? limiter
-      : defaultRateLimiter;
-  const decision = activeLimiter.tryAcquire(getClientIp(request));
-  if (!decision.allowed) {
-    return new Response(JSON.stringify({ error: "rate_limited" }), {
-      status: 429,
-      headers: {
-        "Content-Type": "application/json",
-        "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
-      },
+  try {
+    const activeLimiter: RateLimiter =
+      limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+        ? limiter
+        : defaultRateLimiter;
+    const decision = activeLimiter.tryAcquire(getClientIp(request));
+    if (!decision.allowed) {
+      return new Response(JSON.stringify({ error: "rate_limited" }), {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(Math.max(1, Math.ceil(decision.retryAfterMs / 1000))),
+        },
+      });
+    }
+    const contentLength = Number(request.headers.get("content-length") ?? "0");
+    if (Number.isFinite(contentLength) && contentLength > 1024 * 1024) {
+      return new Response(
+        JSON.stringify({ error: "payload_too_large", message: "Request body exceeds 1 MiB." }),
+        { status: 413, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    return await handleRestPost(request, loadHttpSource());
+  } catch (error) {
+    console.error("[rest] POST handler failed:", error);
+    return new Response(JSON.stringify({ error: "internal_error", message: "Internal error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
     });
   }
-  return handleRestPost(request, loadHttpSource());
 }

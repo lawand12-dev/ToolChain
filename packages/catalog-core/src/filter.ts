@@ -1,3 +1,4 @@
+import { isOpenSourceSpdx } from "@toolchain-run/catalog-schema/license";
 import { matchesEcosystem } from "./ecosystems.js";
 import type { CatalogRecord, SearchFilters } from "./types.js";
 
@@ -15,10 +16,20 @@ function edgeTargets(r: CatalogRecord): Set<string> {
   return new Set(edges.map((e) => e.target_id.toLowerCase()));
 }
 
+const FORBIDDEN_PATH_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+
 function readDotted(record: CatalogRecord, path: string): unknown {
   let current: unknown = record;
   for (const key of path.split(".")) {
-    if (!current || typeof current !== "object" || Array.isArray(current)) return undefined;
+    if (
+      FORBIDDEN_PATH_SEGMENTS.has(key) ||
+      !current ||
+      typeof current !== "object" ||
+      Array.isArray(current) ||
+      !Object.hasOwn(current, key)
+    ) {
+      return undefined;
+    }
     current = (current as Record<string, unknown>)[key];
   }
   return current;
@@ -66,74 +77,106 @@ function latestMajorStatus(
 
 /** Apply HARD filters before ranking. */
 export function filterResources(records: CatalogRecord[], filters: SearchFilters): CatalogRecord[] {
-  const needleRecord = filters.compatibleWith
-    ? records.find((r) => eqCI(r.id, filters.compatibleWith ?? ""))
-    : undefined;
+  const needleLower = filters.compatibleWith ? filters.compatibleWith.toLowerCase() : null;
+  const needleRecord = needleLower ? records.find((r) => eqCI(r.id, needleLower)) : undefined;
   const needleTargets = needleRecord ? edgeTargets(needleRecord) : new Set<string>();
-  const bannedRecord = filters.notCompatibleWith
-    ? records.find((r) => eqCI(r.id, filters.notCompatibleWith ?? ""))
-    : undefined;
+  const bannedLower = filters.notCompatibleWith ? filters.notCompatibleWith.toLowerCase() : null;
+  const bannedRecord = bannedLower ? records.find((r) => eqCI(r.id, bannedLower)) : undefined;
   const bannedTargets = bannedRecord ? edgeTargets(bannedRecord) : new Set<string>();
 
+  // Hoist filter lookup sets and thresholds once outside the per-record loop.
+  const kindSet = filters.kind && filters.kind.length > 0 ? new Set(filters.kind) : null;
+  const excludeKindSet =
+    filters.excludeKinds && filters.excludeKinds.length > 0 ? new Set(filters.excludeKinds) : null;
+  const excludeIdSet =
+    filters.excludeIds && filters.excludeIds.length > 0
+      ? new Set(filters.excludeIds.map((id) => id.toLowerCase()))
+      : null;
+  const categoryLower = filters.category ? filters.category.toLowerCase() : null;
+  const subcategoryLower = filters.subcategory ? filters.subcategory.toLowerCase() : null;
+  const categoriesLower =
+    filters.categories && filters.categories.length > 0
+      ? filters.categories.map((c) => c.toLowerCase())
+      : null;
+  const tagsLower =
+    filters.tags && filters.tags.length > 0 ? filters.tags.map((t) => t.toLowerCase()) : null;
+  const excludeTagsLower =
+    filters.excludeTags && filters.excludeTags.length > 0
+      ? filters.excludeTags.map((t) => t.toLowerCase())
+      : null;
+  const specEntries = filters.specEquals ? Object.entries(filters.specEquals) : null;
+  const advisoryThreshold =
+    filters.excludeAdvisorySeverity && filters.excludeAdvisorySeverity.length > 0
+      ? Math.min(...filters.excludeAdvisorySeverity.map((s) => SEVERITY_RANK[s] ?? 99))
+      : null;
+  const versionStatusSet =
+    filters.versionStatusIn && filters.versionStatusIn.length > 0
+      ? new Set(filters.versionStatusIn)
+      : null;
+  const licenseSpdxLower = filters.licenseSpdx ? filters.licenseSpdx.toLowerCase() : null;
+  const excludeLicenseSet =
+    filters.excludeLicenseSpdx && filters.excludeLicenseSpdx.length > 0
+      ? new Set(filters.excludeLicenseSpdx.map((s) => s.toLowerCase()))
+      : null;
+  const pricingModelLower = filters.pricingModel ? filters.pricingModel.toLowerCase() : null;
+  const excludePricingSet =
+    filters.excludePricingModels && filters.excludePricingModels.length > 0
+      ? new Set(filters.excludePricingModels.map((m) => m.toLowerCase()))
+      : null;
+  const lifecycleSet =
+    filters.lifecycle && filters.lifecycle.length > 0 ? new Set(filters.lifecycle) : null;
+
   return records.filter((r) => {
-    if (filters.kind && filters.kind.length > 0 && !filters.kind.includes(r.kind)) return false;
-    if (filters.excludeKinds?.includes(r.kind)) return false;
-    if (filters.excludeIds?.some((id) => eqCI(id, r.id))) return false;
+    if (kindSet && !kindSet.has(r.kind)) return false;
+    if (excludeKindSet?.has(r.kind)) return false;
+    if (excludeIdSet?.has(r.id.toLowerCase())) return false;
 
-    if (filters.category && (!r.primary_category || !eqCI(r.primary_category, filters.category))) {
+    if (
+      categoryLower &&
+      (!r.primary_category || r.primary_category.toLowerCase() !== categoryLower)
+    ) {
       return false;
     }
 
-    if (filters.subcategory && (!r.subcategory || !eqCI(r.subcategory, filters.subcategory))) {
+    if (subcategoryLower && (!r.subcategory || r.subcategory.toLowerCase() !== subcategoryLower)) {
       return false;
     }
 
-    if (filters.categories && filters.categories.length > 0) {
+    if (categoriesLower) {
       const cats = new Set(r.categories.map((c) => c.toLowerCase()));
-      const ok = filters.categories.some((c) => cats.has(c.toLowerCase()));
-      if (!ok) return false;
+      if (!categoriesLower.some((c) => cats.has(c))) return false;
     }
 
-    if (filters.tags && filters.tags.length > 0) {
+    if (tagsLower || excludeTagsLower) {
       const tagSet = new Set([...(r.tags ?? []), ...r.categories].map((t) => t.toLowerCase()));
-      const ok = filters.tags.every((t) => tagSet.has(t.toLowerCase()));
-      if (!ok) return false;
+      if (tagsLower && !tagsLower.every((t) => tagSet.has(t))) return false;
+      if (excludeTagsLower?.some((t) => tagSet.has(t))) return false;
     }
 
-    if (filters.excludeTags && filters.excludeTags.length > 0) {
-      const tagSet = new Set([...(r.tags ?? []), ...r.categories].map((t) => t.toLowerCase()));
-      if (filters.excludeTags.some((t) => tagSet.has(t.toLowerCase()))) return false;
-    }
-
-    if (filters.compatibleWith) {
-      const needle = filters.compatibleWith.toLowerCase();
+    if (needleLower) {
       // Bidirectional within the candidate set: r→needle or needle→r.
-      const ok = edgeTargets(r).has(needle) || needleTargets.has(r.id.toLowerCase());
+      const ok = edgeTargets(r).has(needleLower) || needleTargets.has(r.id.toLowerCase());
       if (!ok) return false;
     }
 
-    if (filters.notCompatibleWith) {
-      const banned = filters.notCompatibleWith.toLowerCase();
-      if (edgeTargets(r).has(banned) || bannedTargets.has(r.id.toLowerCase())) return false;
+    if (bannedLower) {
+      if (edgeTargets(r).has(bannedLower) || bannedTargets.has(r.id.toLowerCase())) return false;
     }
 
-    if (filters.specEquals) {
-      for (const [path, expected] of Object.entries(filters.specEquals)) {
+    if (specEntries) {
+      for (const [path, expected] of specEntries) {
         if (!specEquals(readDotted(r, path), expected)) return false;
       }
     }
 
-    if (filters.excludeAdvisorySeverity && filters.excludeAdvisorySeverity.length > 0) {
+    if (advisoryThreshold !== null) {
       const max = maxAdvisorySeverity(r);
-      const threshold = Math.min(
-        ...filters.excludeAdvisorySeverity.map((s) => SEVERITY_RANK[s] ?? 99),
-      );
-      if (max && (SEVERITY_RANK[max] ?? 0) >= threshold) return false;
+      if (max && (SEVERITY_RANK[max] ?? 0) >= advisoryThreshold) return false;
     }
 
-    if (filters.versionStatusIn && filters.versionStatusIn.length > 0) {
+    if (versionStatusSet) {
       const status = latestMajorStatus(r);
-      if (!status || !filters.versionStatusIn.includes(status)) return false;
+      if (!status || !versionStatusSet.has(status)) return false;
     }
 
     if (filters.language) {
@@ -164,32 +207,32 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
       if (!caps.includes("write")) return false;
     }
 
-    if (filters.licenseSpdx) {
+    if (licenseSpdxLower) {
       const spdx = r.license?.spdx ?? null;
-      if (!spdx || !eqCI(spdx, filters.licenseSpdx)) return false;
+      if (!spdx || spdx.toLowerCase() !== licenseSpdxLower) return false;
     }
 
-    if (filters.excludeLicenseSpdx?.length) {
+    if (excludeLicenseSet) {
       const spdx = r.license?.spdx ?? null;
-      if (spdx && filters.excludeLicenseSpdx.some((s) => eqCI(s, spdx))) return false;
+      if (spdx && excludeLicenseSet.has(spdx.toLowerCase())) return false;
     }
 
-    if (filters.pricingModel) {
+    if (pricingModelLower) {
       const model = r.pricing?.model ?? null;
-      if (!model || !eqCI(model, filters.pricingModel)) return false;
+      if (!model || model.toLowerCase() !== pricingModelLower) return false;
     }
 
-    if (filters.excludePricingModels?.length) {
+    if (excludePricingSet) {
       const model = r.pricing?.model ?? null;
-      if (model && filters.excludePricingModels.some((m) => eqCI(m, model))) return false;
+      if (model && excludePricingSet.has(model.toLowerCase())) return false;
     }
 
     if (filters.openSource === true) {
-      const spdx = (r.license?.spdx ?? "").toLowerCase();
+      const spdx = r.license?.spdx ?? "";
       const open =
         r.categories.includes("open-source") ||
         (r.tags ?? []).includes("open-source") ||
-        (spdx !== "" && !spdx.includes("proprietary"));
+        (spdx.trim() !== "" && isOpenSourceSpdx(spdx));
       if (!open || r.license?.status !== "verified") return false;
     }
 
@@ -203,9 +246,7 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
       if (!selfHosted) return false;
     }
 
-    if (filters.lifecycle && filters.lifecycle.length > 0) {
-      if (!filters.lifecycle.includes(r.lifecycle.status)) return false;
-    }
+    if (lifecycleSet && !lifecycleSet.has(r.lifecycle.status)) return false;
 
     return true;
   });
