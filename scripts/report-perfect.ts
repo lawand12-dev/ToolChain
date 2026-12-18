@@ -80,6 +80,7 @@ function main(): void {
       core_or_above: counts.core + counts.strict + counts.elite,
       strict_or_above: counts.strict + counts.elite,
       elite: counts.elite,
+      elite_v20: classifications.filter((classification) => classification.is_elite_v20).length,
       strict_plus_tracked: classifications.filter(
         (c) => c.is_strict && !c.gaps.includes("missing_tracked_majors"),
       ).length,
@@ -90,7 +91,7 @@ function main(): void {
   if (jsonPath) writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
   process.stdout.write(`records ${report.records} as of ${asOf}\n`);
   process.stdout.write(
-    `tiers thin ${counts.thin} core+ ${report.tiers.core_or_above} strict+ ${report.tiers.strict_or_above} elite ${counts.elite}\n`,
+    `tiers thin ${counts.thin} core+ ${report.tiers.core_or_above} strict+ ${report.tiers.strict_or_above} elite ${counts.elite} elite_v20 ${report.tiers.elite_v20}\n`,
   );
   for (const [gap, count] of Object.entries(report.gap_counts).slice(0, 12)) {
     process.stdout.write(`gap ${gap.padEnd(28)} ${count}\n`);

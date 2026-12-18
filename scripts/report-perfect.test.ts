@@ -32,29 +32,93 @@ const rel = (target: string): Compatibility => ({
 
 const fitStatement = { statement: "Use it.", evidence_ids: [] as string[] };
 
-/** A record meeting every elite criterion; tests poke one hole at a time. */
+/** A record meeting every v2.1 elite criterion; tests poke one hole at a time. */
 function eliteRecord(overrides: Partial<CatalogRecord> = {}): CatalogRecord {
   return makeTestRecord({
     id: "lib:elite",
+    schema_version: "2.1.0",
+    aliases: ["elite"],
+    primary_category: "testing-quality",
+    subcategory: "test",
+    profile: { languages: ["TypeScript"] },
+    external_ids: { npm_package: "example" },
     spec: { purpose: "testing" },
     maintainer: { name: "Example Org", type: "company" },
-    license: { spdx: "MIT", status: "verified", evidence_ids: [] },
+    license: { spdx: "MIT", status: "verified", evidence_ids: [], license_history: [] },
     versions: {
       scheme: "semver",
       latest_stable: "1.2.3",
+      recommended_version: "1.2.3",
+      minimum_supported: "1.0.0",
+      lts: null,
       tracked_majors: [{ major: "1", status: "current" }],
     },
-    pricing: { model: "free", summary: "Free.", status: "verified" },
+    software_status: { state: "active", replaced_by: null },
+    pricing: {
+      model: "free",
+      summary: "Free.",
+      status: "verified",
+      billing_metric: "free",
+      pricing_traps: [],
+      scale_cost_warning: null,
+    },
     links: {
       documentation: "https://example.com/docs",
       repository: "https://github.com/example/tool",
     },
+    target_ecosystems: ["javascript-typescript"],
+    runtime_targets: ["node"],
+    manifest_file: "package.json",
     fit: {
       use_when: [fitStatement],
       avoid_when: [fitStatement],
       tradeoffs: [fitStatement],
     },
     relationships: [rel("lib:a"), rel("lib:b"), rel("lib:c")],
+    agent_access: {
+      api_style: "rest",
+      auth_methods: ["api_key"],
+      agent_capabilities: ["read"],
+      mcp_official: false,
+      mcp_server_id: null,
+    },
+    ai_coding_fit: {
+      api_stability: "high",
+      type_feedback_loop: "compile_time",
+      docs_for_agents: "llmstxt_only",
+      llm_hallucination_traps: [],
+    },
+    human_fit: {
+      team_sizes: ["startup_2_20"],
+      target_roles: ["engineers"],
+      learning_curve: "low",
+      setup_time: "minutes",
+      workflow_style: "balanced",
+      admin_overhead: "none",
+      migration_effort: "trivial",
+    },
+    security: {
+      execution_model: "local_code",
+      openssf_scorecard: 8.5,
+      permissions_required: ["filesystem"],
+      advisories: [],
+      compliance_certifications: [],
+      ai_training_opt_out: "opt_out_available",
+    },
+    operations: { ai_training_opt_out: "opt_out_available" },
+    lock_in: { level: "low", self_hostable: true, export_formats: ["json"] },
+    ecosystem_health: {
+      maintainer_bus_factor: "small_team",
+      governance_model: "community",
+      release_cadence: "monthly",
+      ownership_transfer_flag: false,
+    },
+    _sections: Array.from({ length: 9 }, (_, index) => ({
+      name: `Section ${index + 1}`,
+      file: "test.md",
+      body: "Body.",
+    })),
+    unknowns: [],
     evidence: [tier1(1), tier1(2), tier1(3)],
     ...overrides,
   });
@@ -68,6 +132,7 @@ describe("classifyRecord", () => {
     expect(result.is_core).toBe(true);
     expect(result.is_strict).toBe(true);
     expect(result.is_elite).toBe(true);
+    expect(result.is_elite_v20).toBe(true);
   });
 
   it("classifies a bare record as thin and lists core gaps", () => {
@@ -86,7 +151,7 @@ describe("classifyRecord", () => {
       eliteRecord({ versions: { scheme: "semver", latest_stable: "1.2.3" } }),
     );
     expect(result.tier).toBe("strict");
-    expect(result.gaps).toEqual(["missing_tracked_majors"]);
+    expect(result.gaps).toEqual(["missing_tracked_majors", "missing_lifecycle_precision"]);
   });
 
   it("stops at strict when relationships drop below three", () => {
@@ -158,6 +223,9 @@ describe("classifyRecord", () => {
           summary: "Paid.",
           status: "verified",
           tiers: [{ name: "Pro", summary: "Pro plan." }],
+          billing_metric: "per_seat",
+          pricing_traps: [],
+          scale_cost_warning: null,
         },
       }),
     );
