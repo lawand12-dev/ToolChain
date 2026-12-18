@@ -12,6 +12,7 @@
  * 100% deterministic from catalog facts. Unknowns stay explicit; never invents prices or scores.
  */
 import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
+import { classifyReversibility } from "./adopt.js";
 import { recordEdges } from "./edges.js";
 import { detectStackConflicts, type StackConflict } from "./impact.js";
 import type { PolicyDecision, RepoPolicy } from "./policy.js";
@@ -351,6 +352,23 @@ export function generateDecisionAdr(
   const avoidWhen = (chosen.fit?.avoid_when ?? chosen.profile?.avoid_when ?? []).map(
     (f) => `- ${f.statement}`,
   );
+  const reversibility = classifyReversibility(chosen);
+  const checkpoints = chosen.pricing?.cost_checkpoints;
+  const costEst = estimateStackCost(records, [chosen.id]);
+  const unknowns = chosen.unknowns ?? chosen.profile?.unknowns ?? [];
+  const decisionEvents = chosen.decision_events ?? [];
+
+  const costLines = checkpoints
+    ? [
+        `- **MVP / Solo:** ${checkpoints.mvp_usd_month != null ? `$${checkpoints.mvp_usd_month}/mo` : "unknown"}`,
+        `- **Startup (50K MAU / ~10 seats):** ${checkpoints.startup_usd_month != null ? `$${checkpoints.startup_usd_month}/mo` : "unknown"}`,
+        `- **Enterprise / Scale:** ${checkpoints.enterprise_usd_month != null ? `$${checkpoints.enterprise_usd_month}/mo` : "unknown"}`,
+        ...(checkpoints.notes ? [`- **Cost Notes:** ${checkpoints.notes}`] : []),
+      ]
+    : costEst.stages.map(
+        (stage) =>
+          `- **${stage.label}:** ${stage.per_tool[0]?.monthly_min_usd != null ? `~$${stage.per_tool[0].monthly_min_usd}/mo minimum` : "unknown"}`,
+      );
 
   const lines = [
     `# ADR: Choose ${chosen.name} over ${rejected.map((r) => r.name).join(", ") || "Alternatives"}`,
@@ -360,6 +378,7 @@ export function generateDecisionAdr(
     `- **Layer:** \`${layer}\``,
     `- **Chosen:** \`${chosen.id}\` (${chosen.versions?.latest_stable ?? "rolling"}, ${chosen.license?.spdx ?? "unknown license"})`,
     `- **Rejected:** ${rejected.length > 0 ? rejected.map((r) => `\`${r.id}\` (${r.name})`).join(", ") : "None specified"}`,
+    `- **Reversibility:** \`${reversibility.door}\` — ${reversibility.rationale}`,
     "",
     "## Context",
     "",
@@ -370,19 +389,39 @@ export function generateDecisionAdr(
     "",
     ...(useWhen.length > 0 ? useWhen : ["- Verified catalog fit and team constraints."]),
     "",
-    "## Trade-offs & Pricing / Lock-in Posture",
+    "## Trade-offs, Cost Checkpoints & Lock-in Posture",
     "",
     `- **Pricing:** ${chosen.pricing?.summary ?? chosen.pricing?.model ?? "unknown"}`,
     `- **Pricing Traps:** ${(chosen.pricing?.pricing_traps ?? []).join(", ") || "none recorded"}`,
+    ...costLines,
     `- **Lock-in Level:** ${chosen.lock_in?.level ?? "unknown"} (exports: ${(chosen.lock_in?.export_formats ?? []).join(", ") || "unknown"})`,
     `- **Official MCP:** ${chosen.agent_access?.mcp_official === true ? `yes (${chosen.agent_access.mcp_server_id ?? "official"})` : chosen.agent_access?.mcp_official === false ? "no" : "unknown"}`,
     ...tradeoffs,
     "",
+    "## Validation Spike & Escape Hatch",
+    "",
+    ...reversibility.validation_spike.map((s) => `- ${s}`),
+    `- **Escape Hatch:** ${reversibility.escape_hatch}`,
+    "",
+    ...(decisionEvents.length > 0
+      ? [
+          "## Recent Decision Events",
+          "",
+          ...decisionEvents.map(
+            (ev) => `- [${ev.date}] (${ev.kind}) ${ev.summary} [${ev.evidence_id}]`,
+          ),
+          "",
+        ]
+      : []),
     "## Revisit / Exit Triggers",
     "",
     ...(avoidWhen.length > 0
       ? avoidWhen
       : ["- Revisit if team scale, compliance needs, or vendor pricing tier cliffs change."]),
+    "",
+    "## Explicit Unknowns",
+    "",
+    ...(unknowns.length > 0 ? unknowns.map((u) => `- ${u}`) : ["- None recorded."]),
     "",
     "## Evidence Citations",
     "",

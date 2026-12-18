@@ -4,7 +4,7 @@
  * engineering-stack tool handlers as MCP.
  */
 import { createHash } from "node:crypto";
-import type { LicensePolicy } from "@toolchain-run/catalog-core";
+import { isPersonaView, type LicensePolicy, type PersonaView } from "@toolchain-run/catalog-core";
 import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import type { CatalogSource } from "./source";
@@ -157,8 +157,11 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
       | "spec"
       | "decision"
       | "full";
+    const rawView = url.searchParams.get("view");
+    const view: PersonaView | undefined = isPersonaView(rawView) ? rawView : undefined;
     const out = getResource(source, tail, {
       detail,
+      view,
       section: url.searchParams.get("section") ?? undefined,
       installedVersion: url.searchParams.get("installed_version") ?? undefined,
     });
@@ -213,7 +216,9 @@ export async function handleRestGet(request: Request, source: CatalogSource): Pr
       );
     }
     const fmt = url.searchParams.get("format") === "human" ? "human" : "json";
-    const out = compareResourcesTool(source, ids, undefined, { format: fmt });
+    const rawView = url.searchParams.get("view");
+    const view: PersonaView | undefined = isPersonaView(rawView) ? rawView : undefined;
+    const out = compareResourcesTool(source, ids, undefined, { format: fmt, view });
     return jsonResponse(withCatalog(out as Record<string, unknown>, meta), 200, cache);
   }
 

@@ -130,10 +130,21 @@ const SEARCH_OUT = z.looseObject({
     .optional(),
 });
 
+const PERSONA_VIEW_ENUM = z.enum([
+  "compact",
+  "founder",
+  "principal_engineer",
+  "coding_agent",
+  "security_dd",
+  "full",
+]);
+
 const GET_RESOURCE_OUT = z.looseObject({
   ...OUTPUT_COMMON,
   found: z.boolean().optional(),
   id: z.string().optional(),
+  view: PERSONA_VIEW_ENUM.optional(),
+  data: z.unknown().optional(),
   record_revision: z.number().optional(),
   name: z.string().optional(),
   kind: z.string().optional(),
@@ -163,6 +174,7 @@ const GET_RESOURCE_OUT = z.looseObject({
 const COMPARE_OUT = z.looseObject({
   ...OUTPUT_COMMON,
   ids: z.array(z.string()).optional(),
+  view: PERSONA_VIEW_ENUM.optional(),
   identity: z
     .array(
       z.looseObject({
@@ -386,12 +398,13 @@ export function registerTools(
     "get_resource",
     {
       description:
-        "One resource by id. detail: summary (default), sections, section, spec, delta, decision, full.",
+        "One resource by id. detail: summary (default), sections, section, spec, delta, decision, full; optional persona view slice.",
       inputSchema: {
         id: z.string().max(200),
         detail: z
           .enum(["summary", "sections", "section", "spec", "delta", "decision", "full"])
           .optional(),
+        view: PERSONA_VIEW_ENUM.optional(),
         section: z.string().optional(),
         known_section_hashes: z.record(z.string(), z.string()).optional(),
         software_version: z.string().optional(),
@@ -407,6 +420,7 @@ export function registerTools(
     async (args) => {
       const out = getResource(source, args.id, {
         detail: args.section ? "section" : (args.detail ?? "summary"),
+        view: args.view,
         section: args.section,
         knownSectionHashes: args.known_section_hashes,
         softwareVersion: args.software_version,
@@ -435,10 +449,12 @@ export function registerTools(
   registerTool(
     "compare_resources",
     {
-      description: "Dimension matrix for 2-5 resources. Never crowns a winner.",
+      description:
+        "Dimension matrix for 2-5 resources (supports persona view slices). Never crowns a winner.",
       inputSchema: {
         ids: z.array(z.string().max(200)).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
+        view: PERSONA_VIEW_ENUM.optional(),
         format: z.enum(["json", "human"]).optional(),
         repo_files: z
           .array(z.object({ filename: z.string().max(200), content: z.string().max(200_000) }))
@@ -455,6 +471,7 @@ export function registerTools(
         {
           ...compareResourcesTool(source, args.ids, args.dimensions, {
             format: args.format,
+            view: args.view,
             repoFiles: args.repo_files,
           }),
         },

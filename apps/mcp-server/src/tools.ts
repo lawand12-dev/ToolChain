@@ -9,6 +9,7 @@ import type {
   ManifestInput,
   McpConfigEntry,
   NeverUseForOptions,
+  PersonaView,
   PinForOptions,
   PreflightRequest,
   RepoContextFileInput,
@@ -45,6 +46,7 @@ import {
   listStackRecipes,
   maintenanceRiskFor,
   neverUseFor,
+  personaCompareDimensions,
   pinFor,
   planMigration,
   preflightTask,
@@ -54,6 +56,7 @@ import {
   resolveEntity,
   revisitTriggersFor,
   selectStack,
+  sliceResourceView,
   traverseCompatibilityGraph,
   verifyCompletion,
   vetMcpServer,
@@ -102,6 +105,7 @@ export type SearchArgs = {
 
 export type GetResourceOpts = {
   detail?: "summary" | "sections" | "section" | "spec" | "delta" | "decision" | "full";
+  view?: PersonaView;
   knownSectionHashes?: Record<string, string>;
   section?: string;
   softwareVersion?: string;
@@ -732,6 +736,15 @@ export function getResource(
     };
   }
 
+  if (opts.view) {
+    return {
+      ...baseMeta,
+      view: opts.view,
+      data: sliceResourceView(rec, opts.view),
+      available_sections: availableSections,
+    };
+  }
+
   if (opts.detail === "decision") {
     const dossier = evaluateToolDecision(source.records, rec.id);
     return {
@@ -816,14 +829,16 @@ export function compareResourcesTool(
   source: CatalogSource,
   ids: string[],
   dimensions?: string[],
-  opts: { format?: "json" | "human"; repoFiles?: RepoContextFileInput[] } = {},
+  opts: { format?: "json" | "human"; view?: PersonaView; repoFiles?: RepoContextFileInput[] } = {},
 ) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
   const fetched = resolved.map((id) => recordById(source, id));
   const known = resolved.filter((_, idx) => fetched[idx] !== undefined);
   const missing = ids.filter((_, idx) => fetched[idx] === undefined);
   const subset = fetched.filter((r): r is CatalogRecord => r !== undefined);
-  const result = compareResources(subset, known.slice(0, 5), dimensions);
+  const effectiveDimensions =
+    dimensions ?? (opts.view ? personaCompareDimensions(opts.view) : undefined);
+  const result = compareResources(subset, known.slice(0, 5), effectiveDimensions);
   if (dimensions && !(dimensions.length === 1 && dimensions[0] === "auto")) {
     const allowed = new Set<string>([
       ...COMPARE_DIMENSION_CATALOG.defaults,
@@ -882,6 +897,7 @@ export function compareResourcesTool(
   }, 0);
   return {
     ids: result.ids,
+    ...(opts.view ? { view: opts.view } : {}),
     identity: result.records.map((record) => ({
       id: record.id,
       name: record.name,
@@ -1417,13 +1433,15 @@ export function selectStackTool(
       generatedAt: new Date().toISOString().slice(0, 10),
     },
   );
-  const consolidation = repoContext
-    ? findConsolidationOpportunities(
-        source.records,
-        out.selected.map((s) => s.id),
-        repoContext.existing_ids,
-      )
-    : [];
+  const existingIdsForConsolidation = effectiveRequest.existing_stack ?? [];
+  const consolidation =
+    existingIdsForConsolidation.length > 0
+      ? findConsolidationOpportunities(
+          source.records,
+          out.selected.map((s) => s.id),
+          existingIdsForConsolidation,
+        )
+      : [];
   return withState(
     {
       ...out,

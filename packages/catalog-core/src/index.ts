@@ -432,3 +432,10 @@ export type {
   VetSkillVerdict,
 } from "./vet-skill.js";
 export { auditSkills, vetSkillContent } from "./vet-skill.js";
+export type { PersonaView } from "./views.js";
+export {
+  isPersonaView,
+  PERSONA_VIEWS,
+  personaCompareDimensions,
+  sliceResourceView,
+} from "./views.js";

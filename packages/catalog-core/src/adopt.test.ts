@@ -96,6 +96,9 @@ describe("buildAdoptionPack", () => {
     const pack = buildAdoptionPack([postgres, pinecone], "tech:pinecone", { repoContext: repo });
     expect(pack?.signals.reversibility.door).toBe("one_way");
     expect(pack?.signals.reversibility.validation_spike.length).toBeGreaterThanOrEqual(3);
+    expect(pack?.signals.reversibility.escape_hatch).toContain("repository/ORM");
+    expect(pack?.adr?.markdown).toContain("## Validation Spike & Escape Hatch");
+    expect(pack?.adr?.markdown).toContain("## Explicit Unknowns");
     expect(pack?.boring_default_alternatives).toHaveLength(1);
     expect(pack?.boring_default_alternatives[0]?.existing_id).toBe("tech:postgresql");
     expect(pack?.boring_default_alternatives[0]?.docs_url).toBe(
@@ -107,6 +110,7 @@ describe("buildAdoptionPack", () => {
     expect(rendered).toContain("Boring-default check");
     expect(rendered).toContain("pgvector Similarity Search");
     expect(rendered).toContain("Validation spike");
+    expect(rendered).toContain("Escape hatch:");
   });
 
   it("returns null for an unknown resource ID", () => {

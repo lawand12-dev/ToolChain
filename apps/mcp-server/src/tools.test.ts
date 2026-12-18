@@ -892,3 +892,58 @@ describe("mcp tools v2", () => {
     if (noId?.found) expect(noId.context7_id_kind).toBe("unknown");
   });
 });
+
+describe("MCP persona view slices (RFC 0004)", () => {
+  it("supports view slices on get_resource and compare_resources", () => {
+    const a = makeTestRecord({
+      id: "tech:alpha",
+      name: "Alpha DB",
+      kind: "database_engine",
+      pricing: {
+        model: "freemium",
+        status: "verified",
+        summary: "Free + paid.",
+        pricing_traps: ["sso_tax"],
+      },
+      lock_in: { level: "medium", self_hostable: true },
+    });
+    const b = makeTestRecord({
+      id: "tech:beta",
+      name: "Beta Cloud",
+      kind: "cloud_service",
+      license: { spdx: "Proprietary", status: "verified", evidence_ids: [] },
+      pricing: {
+        model: "paid",
+        status: "verified",
+        summary: "Paid tiers.",
+        pricing_traps: ["egress_fees"],
+      },
+      lock_in: { level: "high", self_hostable: false },
+    });
+    const src = jsonSource({
+      records: [a, b],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+
+    const founder = getResource(src, "tech:beta", { view: "founder" });
+    expect(founder.found).toBe(true);
+    if (founder.found && "view" in founder) {
+      expect(founder.view).toBe("founder");
+      expect((founder.data as Record<string, unknown>)["delivery_model"]).toBe(
+        "closed_source_saas",
+      );
+    }
+
+    const cmp = compareResourcesTool(src, ["tech:alpha", "tech:beta"], undefined, {
+      view: "founder",
+    });
+    expect("view" in cmp && cmp.view).toBe("founder");
+    expect(cmp.dimensions).toContain("pricing.pricing_traps");
+    expect(cmp.dimensions).toContain("lock_in.level");
+  });
+});

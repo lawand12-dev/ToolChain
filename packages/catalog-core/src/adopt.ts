@@ -23,6 +23,7 @@ export type ReversibilityAssessment = {
   door: ReversibilityDoor;
   rationale: string;
   validation_spike: string[];
+  escape_hatch: string;
 };
 
 export type PrincipalDecisionSignals = {
@@ -92,6 +93,29 @@ const STICKY_SUBCATEGORIES = new Set([
   "event-streaming",
 ]);
 
+function escapeHatchFor(rec: CatalogRecord, isOneWay: boolean): string {
+  if (!isOneWay) {
+    return "Isolate behind a thin internal wrapper module so swapping implementations stays a single-PR change.";
+  }
+  const sub = rec.subcategory ?? "";
+  const exports = rec.lock_in?.export_formats ?? [];
+  const exportHint =
+    exports.length > 0 ? ` using verified export formats (${exports.join(", ")})` : "";
+  if (rec.kind === "database_engine" || sub.includes("database")) {
+    return `Keep queries behind a repository/ORM boundary and schedule automated logical backups${exportHint} to verify clean restore onto an alternative engine.`;
+  }
+  if (sub.includes("auth") || sub.includes("identity")) {
+    return "Keep your own internal user_id foreign keys, wrap session/token verification in an auth adapter, and verify password-hash or OIDC user export before launch.";
+  }
+  if (sub.includes("payment") || sub.includes("billing")) {
+    return "Abstract checkout, subscription state, and webhook handlers behind an internal BillingService interface and store canonical entitlement state in your own database.";
+  }
+  if (rec.kind === "framework") {
+    return "Keep core business logic, domain types, and data access in framework-agnostic modules so routes/UI handlers remain thin shells.";
+  }
+  return `Wrap vendor SDK/API calls behind an internal domain interface and verify periodic bulk export${exportHint} so production state stays portable.`;
+}
+
 /** Classify whether adopting a resource is a sticky 1-way door or a reversible 2-way door. */
 export function classifyReversibility(rec: CatalogRecord): ReversibilityAssessment {
   const lockIn = rec.lock_in?.level ?? "unknown";
@@ -118,6 +142,7 @@ export function classifyReversibility(rec: CatalogRecord): ReversibilityAssessme
         "Verify data export, backup/restore, or exit path before committing production state.",
         "Confirm pricing and quota behavior at 10x expected load.",
       ],
+      escape_hatch: escapeHatchFor(rec, true),
     };
   }
 
@@ -125,6 +150,7 @@ export function classifyReversibility(rec: CatalogRecord): ReversibilityAssessme
     door: "two_way",
     rationale: `Low-friction reversible choice (${rec.kind}, lock-in: ${lockIn}); can be swapped behind a thin wrapper.`,
     validation_spike: ["Verify pinned install and basic smoke test in CI before merging."],
+    escape_hatch: escapeHatchFor(rec, false),
   };
 }
 
@@ -296,6 +322,7 @@ export function formatAdoptionPackHuman(pack: AdoptionPack): string {
     for (const step of pack.signals.reversibility.validation_spike) {
       lines.push(`  - ${step}`);
     }
+    lines.push(`  Escape hatch: ${pack.signals.reversibility.escape_hatch}`);
   }
 
   if (pack.ai_traps.length > 0) {
