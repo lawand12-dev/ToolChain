@@ -72,10 +72,14 @@ for (const record of records) {
   const referenced = [
     ...(record.license?.evidence_ids ?? []),
     ...(record.pricing?.evidence_ids ?? []),
+    ...(record.pricing?.cost_checkpoints?.evidence_ids ?? []),
     ...(record.fit?.use_when ?? []),
     ...(record.fit?.avoid_when ?? []),
     ...(record.fit?.tradeoffs ?? []),
     ...(record.profile?.capabilities ?? []),
+    ...(record.capabilities ?? []).map((c) => c.evidence_id),
+    ...(record.decision_events ?? []).map((e) => e.evidence_id),
+    ...(record.fit?.runtime_constraints ?? []).map((c) => c.evidence_id),
   ].flatMap((item) => (typeof item === "string" ? [item] : (item.evidence_ids ?? [])));
   for (const edge of record.relationships ?? []) {
     referenced.push(...(edge.evidence_ids ?? []));

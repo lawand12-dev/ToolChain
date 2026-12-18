@@ -334,3 +334,131 @@ describe("v2.1.0 schema extensions", () => {
     expect(norm.operations?.uptime_sla_percent).toBe(99.9);
   });
 });
+
+describe("v2.2.0 schema extensions (RFC 0004)", () => {
+  it("validates and normalizes closed-source v2.2.0 fields without breaking v2.0/v2.1 records", () => {
+    const v22: ResourceV2 = {
+      ...validV2Mcp,
+      schema_version: "2.2.0",
+      delivery_model: "closed_source_saas",
+      links: {
+        official_site: "https://example.org",
+        documentation: "https://docs.example.org",
+        pricing: "https://example.org/pricing",
+        status_page: "https://status.example.org",
+        trust_center: "https://trust.example.org",
+        terms_of_service: "https://example.org/terms",
+      },
+      license: { spdx: "Proprietary", status: "verified", evidence_ids: ["ev-001"] },
+      pricing: {
+        model: "freemium",
+        status: "verified",
+        summary: "Free tier + usage and enterprise tiers.",
+        billing_metric: "per_seat",
+        pricing_traps: ["sso_tax", "ai_addon_upsell", "per_seat_viewer_tax"],
+        cost_checkpoints: {
+          mvp_usd_month: 0,
+          startup_usd_month: 240,
+          enterprise_usd_month: 2500,
+          notes: "SAML SSO unlocks at Enterprise tier.",
+          evidence_ids: ["ev-001"],
+        },
+      },
+      fit: {
+        ...validV2Mcp.fit,
+        runtime_constraints: [
+          {
+            runtime: "cloudflare-workers",
+            status: "requires_adapter",
+            note: "Requires HTTP fetch adapter instead of native TCP driver.",
+            evidence_id: "ev-001",
+          },
+        ],
+      },
+      agent_access: {
+        api_style: "rest",
+        auth_methods: ["oauth2_pkce", "api_key"],
+        agent_capabilities: ["read", "write"],
+        sdk_languages: ["TypeScript", "Python", "Go"],
+      },
+      human_fit: {
+        team_sizes: ["startup_2_20", "growth_20_200"],
+        target_roles: ["engineers"],
+        talent_pool_liquidity: "mainstream",
+        geo_availability: "regional",
+        restricted_regions: ["Sanctioned jurisdictions"],
+      },
+      operations: {
+        uptime_sla_percent: 99.95,
+        status_page_url: "https://status.example.org",
+        trust_center_url: "https://trust.example.org",
+        compliance_certifications: ["soc2_type2", "iso27001", "csa_star"],
+        soc2_scope: "Core API and dashboard",
+        soc2_period_end: "2026-09-30",
+        subprocessors_url: "https://example.org/subprocessors",
+        dpa_url: "https://example.org/dpa",
+        zero_data_retention: true,
+        ai_training_opt_out: "default_off",
+      },
+      security: {
+        execution_model: "remote_api",
+        permissions_required: ["api_key"],
+        advisories: [],
+        compliance_certifications: ["soc2_type2", "csa_caiq"],
+        mcp_blast_radius: {
+          access_level: "write",
+          local_fs_access: false,
+          local_shell_access: false,
+          auth_model: "oauth",
+        },
+      },
+      decision_events: [
+        {
+          date: "2026-06-01",
+          kind: "pricing_change",
+          summary: "Introduced per-seat AI add-on on Business tier.",
+          evidence_id: "ev-001",
+        },
+      ],
+      known_regrets: [
+        {
+          summary: "Webhook retry bursts require explicit idempotency keys under load.",
+          version_scope: "v2",
+          source_url: "https://github.com/example/sdk/issues/42",
+          observed_at: "2026-11-15",
+          resolved_at: null,
+          resolution_url: null,
+        },
+      ],
+      evidence: [
+        {
+          id: "ev-001",
+          claim: "Official docs confirm API and SOC 2 Type II coverage.",
+          source_url: "https://docs.example.org/security",
+          source_tier: "tier1_official_primary",
+          authority_type: "audited",
+          version_scope: "2026",
+          observed_at: "2026-12-01",
+        },
+      ],
+    };
+
+    const res = validateResource(v22);
+    expect(res.valid).toBe(true);
+    expect(res.errors).toEqual([]);
+
+    const norm = normalizeV2Record(v22, {
+      body: "## Overview\nClosed-source SaaS example.",
+      sections: [{ name: "overview", file: "example.md", body: "Example." }],
+      path: "knowledge/resources/commerce-finance-compliance/payments/example.md",
+      slug: "example",
+    });
+    expect(norm.schema_version).toBe("2.2.0");
+    expect(norm.delivery_model).toBe("closed_source_saas");
+    expect(norm.decision_events).toHaveLength(1);
+    expect(norm.known_regrets).toHaveLength(1);
+    expect(norm.evidence[0]?.authority_type).toBe("audited");
+    expect(norm.pricing?.cost_checkpoints?.startup_usd_month).toBe(240);
+    expect(norm.security?.mcp_blast_radius?.access_level).toBe("write");
+  });
+});

@@ -209,10 +209,20 @@ export function extractBaseDomain(raw?: string | null): string | null {
   return lastTwo;
 }
 
-/** Collect all registrable base domains declared in a record's `links`. */
-export function collectRecordDomains(record: Pick<CatalogRecord, "links">): Set<string> {
+/** Collect all registrable base domains declared in a record's `links` and `operations`. */
+export function collectRecordDomains(
+  record: Pick<CatalogRecord, "links" | "operations">,
+): Set<string> {
   const domains = new Set<string>();
-  for (const value of Object.values(record.links ?? {})) {
+  const urls = [
+    ...Object.values(record.links ?? {}),
+    record.operations?.trust_center_url,
+    record.operations?.status_page_url,
+    record.operations?.iso27001_soa_url,
+    record.operations?.subprocessors_url,
+    record.operations?.dpa_url,
+  ];
+  for (const value of urls) {
     if (typeof value !== "string") continue;
     const base = extractBaseDomain(value);
     if (base) domains.add(base);
@@ -446,6 +456,51 @@ export function auditEvidenceTrust(
         rule: "ST-07:future_observed_at",
         source_url: rawUrl,
         detail: `Evidence ${ev.id} observed_at "${ev.observed_at}" is in the future (today: ${todayIso})`,
+      });
+    }
+  }
+
+  for (const [idx, regret] of (record.known_regrets ?? []).entries()) {
+    const rawUrl = regret.source_url ?? "";
+    const host = extractHostDomain(rawUrl);
+    const base = extractBaseDomain(rawUrl);
+    if (!rawUrl.startsWith("https://") || !host || !base) {
+      issues.push({
+        resource_id: record.id,
+        evidence_id: `known_regrets[${idx}]`,
+        severity: "error",
+        rule: "ST-02:non_https_source",
+        source_url: rawUrl,
+        detail: `known_regrets[${idx}] must use a valid https:// URL`,
+      });
+    } else if (URL_SHORTENER_DOMAINS.has(host) || URL_SHORTENER_DOMAINS.has(base)) {
+      issues.push({
+        resource_id: record.id,
+        evidence_id: `known_regrets[${idx}]`,
+        severity: "error",
+        rule: "ST-02:url_shortener",
+        source_url: rawUrl,
+        detail: `known_regrets[${idx}] uses URL shortener "${base}"`,
+      });
+    }
+    if (isFutureDate(regret.observed_at, todayIso)) {
+      issues.push({
+        resource_id: record.id,
+        evidence_id: `known_regrets[${idx}]`,
+        severity: "error",
+        rule: "ST-07:future_observed_at",
+        source_url: rawUrl,
+        detail: `known_regrets[${idx}].observed_at "${regret.observed_at}" is in the future`,
+      });
+    }
+    if (isFutureDate(regret.resolved_at ?? undefined, todayIso)) {
+      issues.push({
+        resource_id: record.id,
+        evidence_id: `known_regrets[${idx}]`,
+        severity: "error",
+        rule: "ST-07:future_observed_at",
+        source_url: regret.resolution_url ?? rawUrl,
+        detail: `known_regrets[${idx}].resolved_at "${regret.resolved_at}" is in the future`,
       });
     }
   }

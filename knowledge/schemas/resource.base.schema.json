@@ -24,7 +24,7 @@
     "unknowns"
   ],
   "properties": {
-    "schema_version": { "enum": ["2.0.0", "2.1.0"] },
+    "schema_version": { "enum": ["2.0.0", "2.1.0", "2.2.0"] },
     "id": {
       "type": "string",
       "pattern": "^(tech|mcp|skill|plugin|resource):[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -82,6 +82,15 @@
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
     },
+    "delivery_model": {
+      "enum": [
+        "open_source",
+        "source_available",
+        "closed_source_saas",
+        "managed_api",
+        "proprietary_binary"
+      ]
+    },
     "maintainer": {
       "type": "object",
       "additionalProperties": false,
@@ -116,7 +125,10 @@
         "repository": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
         "changelog": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
         "pricing": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
-        "security_advisories": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] }
+        "security_advisories": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "status_page": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "trust_center": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "terms_of_service": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] }
       }
     },
     "license": {
@@ -197,11 +209,26 @@
               "seat_tier_cliff",
               "usage_spike_risk",
               "egress_fees",
-              "api_gated_by_tier"
+              "api_gated_by_tier",
+              "ai_addon_upsell",
+              "per_seat_viewer_tax",
+              "auto_renewal_trap",
+              "bandwidth_egress_cliff"
             ]
           }
         },
-        "scale_cost_warning": { "type": ["string", "null"], "maxLength": 260 }
+        "scale_cost_warning": { "type": ["string", "null"], "maxLength": 260 },
+        "cost_checkpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mvp_usd_month": { "type": ["number", "null"], "minimum": 0 },
+            "startup_usd_month": { "type": ["number", "null"], "minimum": 0 },
+            "enterprise_usd_month": { "type": ["number", "null"], "minimum": 0 },
+            "notes": { "type": ["string", "null"], "maxLength": 300 },
+            "evidence_ids": { "$ref": "#/$defs/evidenceIdList" }
+          }
+        }
       }
     },
     "platforms": {
@@ -358,7 +385,26 @@
           "maxItems": 8,
           "items": { "$ref": "#/$defs/sourcedClaim" }
         },
-        "tradeoffs": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/sourcedClaim" } }
+        "tradeoffs": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/sourcedClaim" }
+        },
+        "runtime_constraints": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["runtime", "status", "note", "evidence_id"],
+            "properties": {
+              "runtime": { "type": "string", "minLength": 1, "maxLength": 60 },
+              "status": { "enum": ["supported", "requires_adapter", "unsupported"] },
+              "note": { "type": "string", "minLength": 5, "maxLength": 240 },
+              "evidence_id": { "type": "string", "pattern": "^ev-[0-9]{3}$" }
+            }
+          }
+        }
       }
     },
     "relationships": {
@@ -436,7 +482,15 @@
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "enum": ["soc2_type2", "iso27001", "hipaa_baa", "pci_dss", "gdpr_dpa"]
+            "enum": [
+              "soc2_type2",
+              "iso27001",
+              "hipaa_baa",
+              "pci_dss",
+              "gdpr_dpa",
+              "csa_star",
+              "csa_caiq"
+            ]
           }
         },
         "ai_training_opt_out": {
@@ -453,7 +507,18 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1, "maxLength": 40 }
         },
-        "byok_supported": { "type": ["boolean", "null"] }
+        "byok_supported": { "type": ["boolean", "null"] },
+        "mcp_blast_radius": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["access_level", "local_fs_access", "local_shell_access", "auth_model"],
+          "properties": {
+            "access_level": { "enum": ["read_only", "write", "destructive"] },
+            "local_fs_access": { "type": "boolean" },
+            "local_shell_access": { "type": "boolean" },
+            "auth_model": { "enum": ["oauth", "api_key", "none", "unknown"] }
+          }
+        }
       }
     },
     "lock_in": {
@@ -539,6 +604,11 @@
         "human_only_gaps": {
           "type": "array",
           "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "sdk_languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
         }
       }
     },
@@ -568,7 +638,18 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1, "maxLength": 80 }
         },
-        "migration_notes": { "type": ["string", "null"], "maxLength": 300 }
+        "migration_notes": { "type": ["string", "null"], "maxLength": 300 },
+        "talent_pool_liquidity": {
+          "enum": ["mainstream", "growing", "niche", "scarce", "unknown"]
+        },
+        "geo_availability": {
+          "enum": ["global", "us_eu_only", "regional", "restricted", "unknown"]
+        },
+        "restricted_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        }
       }
     },
     "ai_coding_fit": {
@@ -623,7 +704,15 @@
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "enum": ["soc2_type2", "iso27001", "hipaa_baa", "pci_dss", "gdpr_dpa"]
+            "enum": [
+              "soc2_type2",
+              "iso27001",
+              "hipaa_baa",
+              "pci_dss",
+              "gdpr_dpa",
+              "csa_star",
+              "csa_caiq"
+            ]
           }
         },
         "ai_training_opt_out": {
@@ -640,7 +729,16 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1, "maxLength": 40 }
         },
-        "byok_supported": { "type": ["boolean", "null"] }
+        "byok_supported": { "type": ["boolean", "null"] },
+        "soc2_scope": { "type": ["string", "null"], "maxLength": 200 },
+        "soc2_period_end": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "iso27001_soa_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "subprocessors_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "dpa_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
+        "zero_data_retention": { "type": ["boolean", "null"] }
       }
     },
     "capabilities": {
@@ -691,7 +789,54 @@
             ]
           },
           "version_scope": { "type": ["string", "null"] },
-          "observed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          "observed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "authority_type": {
+            "enum": ["observed", "vendor_asserted", "audited", "contractual"]
+          }
+        }
+      }
+    },
+    "decision_events": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "kind", "summary", "evidence_id"],
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "kind": {
+            "enum": [
+              "pricing_change",
+              "license_change",
+              "acquisition",
+              "major_feature",
+              "deprecation",
+              "security_breach"
+            ]
+          },
+          "summary": { "type": "string", "minLength": 10, "maxLength": 260 },
+          "evidence_id": { "type": "string", "pattern": "^ev-[0-9]{3}$" }
+        }
+      }
+    },
+    "known_regrets": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["summary", "source_url", "observed_at"],
+        "properties": {
+          "summary": { "type": "string", "minLength": 10, "maxLength": 260 },
+          "version_scope": { "type": ["string", "null"], "maxLength": 60 },
+          "source_url": { "$ref": "#/$defs/httpsUrl" },
+          "observed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "resolved_at": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "resolution_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] }
         }
       }
     },

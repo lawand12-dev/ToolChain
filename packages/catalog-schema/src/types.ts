@@ -28,6 +28,15 @@ export type SourceTier =
   | "tier3_independent_audit"
   | "tier4_community_unverified";
 
+export type AuthorityType = "observed" | "vendor_asserted" | "audited" | "contractual";
+
+export type DeliveryModel =
+  | "open_source"
+  | "source_available"
+  | "closed_source_saas"
+  | "managed_api"
+  | "proprietary_binary";
+
 export type EvidenceScope = {
   versions?: string[];
   platforms?: string[];
@@ -45,6 +54,7 @@ export type Evidence = {
   confidence: Confidence;
   source_tier?: SourceTier;
   version_scope?: string | null;
+  authority_type?: AuthorityType;
 };
 
 export type EvidenceV2 = {
@@ -54,6 +64,7 @@ export type EvidenceV2 = {
   source_tier: SourceTier;
   version_scope?: string | null;
   observed_at: string;
+  authority_type?: AuthorityType;
 };
 
 export type Links = {
@@ -68,6 +79,9 @@ export type Links = {
   advisories?: string | null;
   security_advisories?: string | null;
   changelog?: string | null;
+  status_page?: string | null;
+  trust_center?: string | null;
+  terms_of_service?: string | null;
 };
 
 export type FactState = "verified" | "unknown" | "stale" | "disputed";
@@ -92,7 +106,19 @@ export type PricingTrap =
   | "seat_tier_cliff"
   | "usage_spike_risk"
   | "egress_fees"
-  | "api_gated_by_tier";
+  | "api_gated_by_tier"
+  | "ai_addon_upsell"
+  | "per_seat_viewer_tax"
+  | "auto_renewal_trap"
+  | "bandwidth_egress_cliff";
+
+export type CostCheckpoints = {
+  mvp_usd_month?: number | null;
+  startup_usd_month?: number | null;
+  enterprise_usd_month?: number | null;
+  notes?: string | null;
+  evidence_ids?: string[];
+};
 
 export type BillingMetric =
   | "per_seat"
@@ -125,6 +151,7 @@ export type Pricing = {
   billing_metric?: BillingMetric;
   pricing_traps?: PricingTrap[];
   scale_cost_warning?: string | null;
+  cost_checkpoints?: CostCheckpoints;
   status: FactState;
 };
 
@@ -192,6 +219,48 @@ export type VersionInfo = {
 export type FitStatement = {
   statement: string;
   evidence_ids: string[];
+};
+
+export type RuntimeConstraint = {
+  runtime: string;
+  status: "supported" | "requires_adapter" | "unsupported";
+  note: string;
+  evidence_id: string;
+};
+
+export type DecisionEventKind =
+  | "pricing_change"
+  | "license_change"
+  | "acquisition"
+  | "major_feature"
+  | "deprecation"
+  | "security_breach";
+
+export type DecisionEvent = {
+  date: string;
+  kind: DecisionEventKind;
+  summary: string;
+  evidence_id: string;
+};
+
+export type KnownRegret = {
+  summary: string;
+  version_scope?: string | null;
+  source_url: string;
+  observed_at: string;
+  resolved_at?: string | null;
+  resolution_url?: string | null;
+};
+
+export type TalentPoolLiquidity = "mainstream" | "growing" | "niche" | "scarce" | "unknown";
+
+export type GeoAvailability = "global" | "us_eu_only" | "regional" | "restricted" | "unknown";
+
+export type McpBlastRadius = {
+  access_level: "read_only" | "write" | "destructive";
+  local_fs_access: boolean;
+  local_shell_access: boolean;
+  auth_model: "oauth" | "api_key" | "none" | "unknown";
 };
 
 export type Relation =
@@ -277,7 +346,9 @@ export type ComplianceCertification =
   | "iso27001"
   | "hipaa_baa"
   | "pci_dss"
-  | "gdpr_dpa";
+  | "gdpr_dpa"
+  | "csa_star"
+  | "csa_caiq";
 
 export type AiTrainingOptOut =
   | "default_off"
@@ -308,6 +379,7 @@ export type AgentAccess = {
   agent_card_url?: string | null;
   skill_ids?: string[];
   human_only_gaps?: string[];
+  sdk_languages?: string[];
 };
 
 export type HumanFit = {
@@ -322,6 +394,9 @@ export type HumanFit = {
   migration_effort?: "trivial" | "moderate" | "high" | "unknown";
   official_importers?: string[];
   migration_notes?: string | null;
+  talent_pool_liquidity?: TalentPoolLiquidity;
+  geo_availability?: GeoAvailability;
+  restricted_regions?: string[];
 };
 
 export type AiCodingFit = {
@@ -367,6 +442,12 @@ export type OperationsInfo = {
   ai_training_opt_out?: AiTrainingOptOut;
   data_residency_regions?: string[];
   byok_supported?: boolean | null;
+  soc2_scope?: string | null;
+  soc2_period_end?: string | null;
+  iso27001_soa_url?: string | null;
+  subprocessors_url?: string | null;
+  dpa_url?: string | null;
+  zero_data_retention?: boolean | null;
 };
 
 export type LockIn = {
@@ -410,6 +491,7 @@ export type SecurityInfo = {
   ai_training_opt_out?: AiTrainingOptOut;
   data_residency_regions?: string[];
   byok_supported?: boolean | null;
+  mcp_blast_radius?: McpBlastRadius;
 };
 
 export type ExternalIds = {
@@ -497,9 +579,9 @@ export type Api = {
   };
 };
 
-/** Canonical v2.0.0 / v2.1.0 YAML frontmatter shape. */
+/** Canonical v2.0.0 / v2.1.0 / v2.2.0 YAML frontmatter shape. */
 export type ResourceV2 = {
-  schema_version: "2.0.0" | "2.1.0";
+  schema_version: "2.0.0" | "2.1.0" | "2.2.0";
   id: string;
   record_revision: number;
   kind: KindV2;
@@ -509,6 +591,7 @@ export type ResourceV2 = {
   primary_category: string;
   subcategory: string;
   tags: string[];
+  delivery_model?: DeliveryModel;
   maintainer?: MaintainerInfo;
   external_ids?: ExternalIds;
   links: Links;
@@ -526,6 +609,7 @@ export type ResourceV2 = {
     use_when: FitStatement[];
     avoid_when: FitStatement[];
     tradeoffs?: FitStatement[];
+    runtime_constraints?: RuntimeConstraint[];
   };
   relationships?: Compatibility[];
   security?: SecurityInfo;
@@ -536,13 +620,15 @@ export type ResourceV2 = {
   ecosystem_health?: EcosystemHealth;
   operations?: OperationsInfo;
   capabilities?: CapabilityEntry[];
+  decision_events?: DecisionEvent[];
+  known_regrets?: KnownRegret[];
   evidence: EvidenceV2[];
   unknowns: string[];
   spec?: Record<string, unknown>;
 };
 
 export type Resource = {
-  schema_version: "1.0.0" | "2.0.0" | "2.1.0";
+  schema_version: "1.0.0" | "2.0.0" | "2.1.0" | "2.2.0";
   id: string;
   record_revision?: number;
   kind: Kind;
@@ -553,6 +639,7 @@ export type Resource = {
   primary_category?: string;
   subcategory?: string;
   tags?: string[];
+  delivery_model?: DeliveryModel;
   maintainer?: MaintainerInfo;
   external_ids?: ExternalIds;
   links: Links;
@@ -567,6 +654,7 @@ export type Resource = {
     use_when: FitStatement[];
     avoid_when: FitStatement[];
     tradeoffs?: FitStatement[];
+    runtime_constraints?: RuntimeConstraint[];
   };
   relationships?: Compatibility[];
   security?: SecurityInfo;
@@ -580,6 +668,8 @@ export type Resource = {
   ecosystem_health?: EcosystemHealth;
   operations?: OperationsInfo;
   capabilities?: CapabilityEntry[];
+  decision_events?: DecisionEvent[];
+  known_regrets?: KnownRegret[];
   unknowns?: string[];
   spec?: Record<string, unknown>;
   profile: Profile;

@@ -106,7 +106,7 @@ export function validateResourceV2(obj: unknown): ValidationResult {
 export function validateResource(obj: unknown): ValidationResult {
   if (obj && typeof obj === "object") {
     const ver = (obj as Record<string, unknown>)["schema_version"];
-    if (ver === "2.0.0" || ver === "2.1.0") {
+    if (ver === "2.0.0" || ver === "2.1.0" || ver === "2.2.0") {
       return validateResourceV2(obj);
     }
   }
@@ -184,6 +184,7 @@ export function normalizeV2Record(
     confidence: e.source_tier === "tier1_official_primary" ? "high" : "medium",
     source_tier: e.source_tier,
     version_scope: e.version_scope ?? null,
+    ...(e.authority_type ? { authority_type: e.authority_type } : {}),
   }));
 
   const lifecycleStatus: LifecycleStatus =
@@ -230,6 +231,7 @@ export function normalizeV2Record(
     security: rec.security,
     unknowns: rec.unknowns,
     lock_in: rec.lock_in,
+    ...(rec.delivery_model ? { delivery_model: rec.delivery_model } : {}),
     ...(rec.target_ecosystems ? { target_ecosystems: rec.target_ecosystems } : {}),
     ...(rec.runtime_targets ? { runtime_targets: rec.runtime_targets } : {}),
     ...(rec.manifest_file ? { manifest_file: rec.manifest_file } : {}),
@@ -239,6 +241,8 @@ export function normalizeV2Record(
     ...(rec.ecosystem_health ? { ecosystem_health: rec.ecosystem_health } : {}),
     ...(rec.operations ? { operations: rec.operations } : {}),
     ...(rec.capabilities ? { capabilities: rec.capabilities } : {}),
+    ...(rec.decision_events ? { decision_events: rec.decision_events } : {}),
+    ...(rec.known_regrets ? { known_regrets: rec.known_regrets } : {}),
     spec: rec.spec,
     profile: {
       languages: rec.languages ?? [],

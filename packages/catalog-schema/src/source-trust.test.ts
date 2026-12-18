@@ -252,4 +252,37 @@ describe("source-trust rules (ST-01 through ST-07)", () => {
     expect(rules).toContain("ST-06:duplicate_evidence_entry");
     expect(rules).toContain("ST-07:future_observed_at");
   });
+
+  it("allows trust_center_url domains in Tier 1 and validates known_regrets URLs and dates", () => {
+    const rec = makeRecord({
+      operations: {
+        trust_center_url: "https://security.vendor-trust.io/acme",
+      },
+      evidence: [
+        {
+          id: "ev-001",
+          claim: "Trust center publishes SOC 2 Type II report scope.",
+          source_url: "https://security.vendor-trust.io/acme",
+          source_type: "official_documentation",
+          source_tier: "tier1_official_primary",
+          scope: {},
+          observed_at: "2026-12-15",
+          verification: "verified_from_official_source",
+          confidence: "high",
+        },
+      ],
+      known_regrets: [
+        {
+          summary: "Shortener link should fail ST-02.",
+          source_url: "https://bit.ly/fake-issue",
+          observed_at: "2027-02-01",
+        },
+      ],
+    });
+    const issues = auditEvidenceTrust(rec, { today: "2026-12-16" });
+    const rules = issues.map((i) => i.rule);
+    expect(rules).not.toContain("ST-04:third_party_mislabeled_tier1");
+    expect(rules).toContain("ST-02:url_shortener");
+    expect(rules).toContain("ST-07:future_observed_at");
+  });
 });
