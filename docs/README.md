@@ -51,4 +51,9 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Research
 
-- [`research/`](research/): market, competitor, schema, freshness, and governance research notes (including [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md)).
+- [`research/`](research/): market, competitor, schema, freshness, and governance research notes:
+  - [`research/elite-8-layer-model-2026-12-18.md`](research/elite-8-layer-model-2026-12-18.md): 8-layer, 32-dimension Elite source-of-truth blueprint with OSS and closed-source/SaaS parity signals.
+  - [`research/elite-architecture-validation-2026-12-18.md`](research/elite-architecture-validation-2026-12-18.md): stress-test of the 8-layer/32-dimension model against Backstage, Cortex, OpsLevel, `deps.dev`, `endoflife.date`, and MCP progressive disclosure (4 anti-patterns, 6 guardrails, volatility refresh matrix).
+  - [`research/data-layer-frameworks-2026-12-17.md`](research/data-layer-frameworks-2026-12-17.md): 30+ dimension framework survey (ISO 25010/25012, OpenSSF, NIST SSDF, OWASP ASVS, SLSA, CycloneDX, SPDX, CHAOSS).
+  - [`research/competitor-context-dev-2026-12-17.md`](research/competitor-context-dev-2026-12-17.md): Context.dev capabilities and ecosystem comparison.
+  - [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md): engineering intelligence research baseline.
