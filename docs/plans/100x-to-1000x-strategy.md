@@ -136,3 +136,14 @@ To become the default developer infrastructure (like `mise`, `uv`, or `1Password
 | **Phase 2 — 100X Depth & Live Layer** | Become irreplaceable in daily coding + earn from Day 1 | Repo-aware `compare` & `select_stack`, top-100 breaking-change version deltas, daily Top-500 freshness, Decision -> Adoption Pack, opt-in Context.dev OAuth live layer (`--live` breaking news/docs + referral revenue share) |
 | **Phase 3 — 1000X OS Plane**          | Become default local dev infrastructure                | `toolchaind` Rust daemon, `PATH` package-manager shims (`npm`/`pip`/`uv`/`cargo`), local MCP rug-pull proxy                                                                                                                   |
 | **Phase 4 — Paid Tier (Teams)**       | Sustainable B2B SaaS on open-source base               | Org-wide policy sync into every engineer's `toolchaind`, private internal package/MCP catalog, fleet agent audit dashboard                                                                                                    |
+
+---
+
+## 6. Product & Moat Multipliers (Added 2026-12-18)
+
+Four product-first multipliers to pair with the 8-layer Elite architecture ([RFC 0004](../rfcs/0004-elite-source-of-truth-architecture.md)). Public benchmark/eval publishing is intentionally deferred until the core product is built.
+
+1. **Instant Founder Stack Audit (`toolchain audit --founder`):** Inspects repo manifests (`package.json`, `docker-compose.yml`, `.env.example`, `.mcp.json`) or a SaaS stack list and outputs a 1-page CTO/founder diagnostic in <3s: 3-stage TCO curve (MVP -> 50K -> 500K MAU), SSO/egress cliffs, 1-way doors lacking escape hatches, tools removable via already-owned capabilities, and license/EOL/bus-factor risks.
+2. **Executable Org Policy (`toolchain.policy.yaml`) + CI PR Gate:** Moves company stack rules (banned licenses, required SOC 2 Type II, EU residency, max lock-in, approved MCP servers) out of ignored wikis into a committed policy file enforced by both MCP tools at agent decision time and GitHub Actions on every PR.
+3. **Verified Escape & Migration Playbooks:** Pairs `migrates_from` graph edges with step-by-step escape playbooks (e.g., Auth0 -> Better Auth/Clerk, Pinecone -> `pgvector`, Prisma -> Drizzle, Heroku -> Fly/Railway) covering data-export traps, dual-write cutover steps, effort estimates, and rollback plans.
+4. **1-Command Evidence Challenge (`toolchain dispute`):** Lets any founder, engineer, or vendor run `toolchain dispute <id> <field> --source <url>` to open an evidence-backed PR when pricing changes, traps are fixed, or licenses shift, auto-verified by CI (`check:trust` + HTTP 200) to build a self-healing data moat.
