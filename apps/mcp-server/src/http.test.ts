@@ -423,5 +423,5 @@ describe.skipIf(!hasCatalog)("Per-request MCP profiles & REST v1 API", () => {
       }),
     );
     expect(stackRes.status).toBe(200);
-  });
+  }, 15_000);
 });

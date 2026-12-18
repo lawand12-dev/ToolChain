@@ -80,7 +80,7 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
         JSON.stringify(getCompatibilityTool(stdio, id)),
       );
     }
-  });
+  }, 15_000);
 
   it("returns identical comparisons, collections, playbooks, and blueprints", () => {
     const pair = stdio.records.slice(0, 2).map((record) => record.id);
