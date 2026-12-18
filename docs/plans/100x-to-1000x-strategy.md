@@ -11,7 +11,7 @@ Live research conducted 2026-12-17 confirms the exact structural pain ToolChain 
 - **MCP supply-chain crisis (O'Reilly, June 2026):** Analysis of 2,614 MCP servers by Endor Labs found **82% prone to path traversal** and **67% prone to code injection**; security and governance are cited as the primary prototype-to-production gap.
 - **Slopsquatting at scale (USENIX Security / Endor Labs, 2026):** Across 576,000 AI-generated code samples, **19.7% of recommended packages did not exist** (205,474 unique fake names), and **43%–58% recurred predictably** across runs.
 - **Active AI-targeted bait packages (InfoWorld, May 2026):** Threat actors (including state-sponsored APTs) publish npm/PyPI packages with persuasive descriptions crafted specifically to lure autonomous coding agents.
-- **Enterprise budget validated (Endor Labs, Nov 2026):** Endor Labs won market leadership by combining deep application context + native coding-agent hooks + install-time package firewalls — as a **closed, paid enterprise platform**. No dominant **open-source, local-first, developer-owned** equivalent exists.
+- **Enterprise budget validated (Endor Labs, Nov 2026):** Enterprise buyers pay for deep application context + coding-agent governance as closed enterprise platforms. No dominant **open-source, local-first, developer-owned** decision source of truth exists (note: ToolChain dropped its install-time firewall surface to stay focused on decision intelligence, org policy, and evidence).
 - **Cheap live-signal ingestion (Monid marketplace, 2026):** Live npm, GitHub trending, and Hacker News signals are available via metered APIs (~`$0.00015/call`) for offline catalog build pipelines without adding latency or cost to the offline runtime.
 
 ---
@@ -76,7 +76,7 @@ To become the default developer infrastructure (like `mise`, `uv`, or `1Password
 ### Layer 1: `toolchaind` — Local Rust Daemon (<1ms IPC)
 
 - Runs quietly in user space (`systemd --user` on Linux, `launchd` on macOS), listening on a Unix domain socket (`~/.local/run/toolchaind.sock`).
-- Keeps `catalog.sqlite` + `firewall.sqlite` memory-mapped in RAM -> **sub-millisecond** queries across every CLI call, hook, and MCP request (eliminates cold-start overhead).
+- Keeps `catalog.sqlite` memory-mapped in RAM -> **sub-millisecond** queries across every CLI call, hook, and MCP request (eliminates cold-start overhead).
 - Watches active workspaces (`notify` / `inotify` / `FSEvents`) to keep an always-warm, repo-aware dependency & compatibility index in memory.
 - Pulls Ed25519-verified daily delta updates in the background; hot path stays 100% offline.
 
@@ -132,7 +132,7 @@ To become the default developer infrastructure (like `mise`, `uv`, or `1Password
 
 | Phase                                 | Goal                                                   | Deliverable                                                                                                                                                                                                                   |
 | :------------------------------------ | :----------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Phase 1 — Ship & Distribute**       | Win first real users & agent adoption                  | Merge `feat/firewall-front-door`, tag `v2.1.0`, publish to Official MCP Registry + `skills.sh` + Glama + `mcp.so`, record 20s before/after clip                                                                               |
+| **Phase 1 — Ship & Distribute**       | Win first real users & agent adoption                  | Land [RFC 0004](../rfcs/0004-elite-source-of-truth-architecture.md) Phase 1 (closed-source Elite parity + MCP persona views), tag `v2.1.0` when approved, publish to Official MCP Registry + `skills.sh` + Glama + `mcp.so`   |
 | **Phase 2 — 100X Depth & Live Layer** | Become irreplaceable in daily coding + earn from Day 1 | Repo-aware `compare` & `select_stack`, top-100 breaking-change version deltas, daily Top-500 freshness, Decision -> Adoption Pack, opt-in Context.dev OAuth live layer (`--live` breaking news/docs + referral revenue share) |
 | **Phase 3 — 1000X OS Plane**          | Become default local dev infrastructure                | `toolchaind` Rust daemon, `PATH` package-manager shims (`npm`/`pip`/`uv`/`cargo`), local MCP rug-pull proxy                                                                                                                   |
 | **Phase 4 — Paid Tier (Teams)**       | Sustainable B2B SaaS on open-source base               | Org-wide policy sync into every engineer's `toolchaind`, private internal package/MCP catalog, fleet agent audit dashboard                                                                                                    |

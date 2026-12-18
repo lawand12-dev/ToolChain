@@ -10,7 +10,7 @@ Nothing in this file runs automatically (respects `AGENTS.md` release gates).
 ```bash
 git tag -a v2.1.0 -m "v2.1.0: Stack & tool intelligence for AI coding agents"
 git push origin v2.1.0
-gh release create v2.1.0 --title "v2.1.0 — Stack & Tool Intelligence for AI Coding Agents" --notes "Deterministic, offline-ready stack & tool intelligence for coding agents: 3,230 verified records, side-by-side comparisons, exact pins, MCP vetting, 1,598 OSV CVE snapshots, and an optional <10ms Rust firewall hook."
+gh release create v2.1.0 --title "v2.1.0 — Stack & Tool Intelligence for AI Coding Agents" --notes "Deterministic, offline-ready stack & tool intelligence for coding agents: 3,226+ verified records, side-by-side comparisons, exact pins, MCP vetting, and OSV CVE snapshots."
 ```
 
 ## 2. Official MCP Registry (`server.json`)

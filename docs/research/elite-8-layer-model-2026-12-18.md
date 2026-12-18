@@ -3,7 +3,7 @@
 Date: 2026-12-18
 Scope: Research note only. No schema, classifier, or catalog data changed.
 Method: Context.dev `web-answers` (`mode: "ultra"`, request ID `b856e83e-7ac6-4b65-87e3-7ceb7d7f43fd`) plus compact `web-search` calls (`540d7b20-7f96-45b4-a4dd-bcbfcbe8cc4b`, `6dfb3a74-cf23-4361-a54e-8d84b4626ce4`).
-Extends: `docs/research/data-layer-frameworks-2026-12-17.md` (30 dimensions / 6 groups) and `docs/plans/principal-decision-intelligence.md`.
+Extends: `docs/research/data-layer-frameworks-2026-12-17.md` (30 dimensions / 6 groups) and `docs/plans/archive/principal-decision-intelligence.md`.
 
 ## Verdict
 
