@@ -102,6 +102,15 @@ Existing industry frameworks each cover only part of the decision surface:
 
 ---
 
+## Six Critical Blind Spots Incorporated
+
+1. **Runtime & Stack Conflict Constraints (Layer 3):** Track runtime compatibility constraints (e.g., edge-worker/serverless limits) alongside pairwise `incompatible_with` edges so tools do not conflict in combination.
+2. **Geo & Regional Availability (Layer 7):** Record verified `geo_availability` and `restricted_regions[]` for non-US/EU founders.
+3. **Talent-Pool Liquidity (Layer 7):** Record `talent_pool_liquidity` (`mainstream` | `growing` | `niche` | `scarce`) to surface hiring/onboarding risk.
+4. **MCP Security Blast-Radius Profile (Layer 4):** Explicitly capture read vs write access, local filesystem/shell permissions, and auth model for MCP servers.
+5. **Zero-Regression Migration Contract:** Keep all new v2.2 fields additive and preserve legacy `elite_v20`/`elite_v21` counters during migration.
+6. **Neutrality & Correction Governance:** Require verifiable evidence for all negative claims (`pricing_traps[]`, `avoid_when[]`, `known_regrets[]`), support evidence-backed `resolved_at` updates, and prohibit paid suppression.
+
 ## Current Closed-Source Elite Blockers in `packages/catalog-core/src/perfect.ts`
 
 Six open-source-only checks currently prevent closed-source/SaaS tools from reaching `elite`:

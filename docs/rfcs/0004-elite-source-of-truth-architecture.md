@@ -88,6 +88,17 @@ Introduce explicit `delivery_model` classification (`open_source` | `source_avai
    - Wire repo-aware **"You Already Own This"** consolidation checks into `select_stack`, `compare_resources`, and `audit`.
 4. **Neutrality & Correction Governance:** Every negative claim (`pricing_traps[]`, `avoid_when[]`, `known_regrets[]`) requires a verifiable source or reproducible issue with date/version scope. Vendors may submit evidence-backed updates to mark resolved traps (`resolved_at` + proof), but ToolChain never accepts paid placement to suppress verified traps.
 
+### 5. Six Critical Blind Spots Addressed
+
+Before implementation, six high-impact failure modes were audited and built directly into this architecture:
+
+1. **Runtime & Stack Conflict Constraints (Layer 3):** Tools rarely fail in isolation — they fail in combination (e.g., ORMs on edge workers, serverless Postgres connection pooling under Lambda cold spikes). Track explicit runtime compatibility constraints alongside pairwise `incompatible_with` edges.
+2. **Geo & Regional Availability (Layer 7):** Non-US/EU founders frequently hit country blocks on payments, banking, SMS, and regional AI APIs (e.g., Stripe, Mercury, Twilio). Capture verified `geo_availability` and `restricted_regions[]` to prevent wasted integrations.
+3. **Talent-Pool Liquidity (Layer 7):** Choosing a niche language or framework creates hiring and onboarding risk, not just technical risk. Record `talent_pool_liquidity` (`mainstream` | `growing` | `niche` | `scarce`) backed by ecosystem/market evidence (or `unknown`).
+4. **MCP Security Blast-Radius Profile (Layer 4):** For `agent-ecosystem` and MCP server records, explicitly declare read-only vs destructive write capabilities, local filesystem/shell access, and auth model (`OAuth` vs raw API key) to protect agent safety boundaries.
+5. **Zero-Regression Migration Contract:** All v2.2 fields are strictly additive so existing 3,226 v2.0/v2.1 records remain valid. Preserve `elite_v20` and `elite_v21` counters in `report:perfect` throughout rollout.
+6. **Neutrality & Correction Governance:** Every negative claim (`pricing_traps[]`, `avoid_when[]`, `known_regrets[]`) must cite verifiable primary evidence or a reproducible issue with version/date scope. Vendors can submit evidence-backed PRs to record `resolved_at` when a trap is fixed, and ToolChain never accepts paid placement to suppress verified traps.
+
 ## Alternatives considered
 
 | Alternative                                    | Pros                  | Cons                                                           | Why not                                                                |
