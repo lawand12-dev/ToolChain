@@ -42,11 +42,20 @@ Package registries (`registry.npmjs.org`, `npmjs.com`, `api.npmjs.org`, `pypi.or
 
 A `tier1_official_primary` URL must belong to one of:
 
-1. The record's own `links.official_site`, `links.documentation`, `links.pricing`, `links.changelog`, or `links.repository` (including `raw.githubusercontent.com/<owner>/<repo>` and `api.github.com/repos/<owner>/<repo>` for that repository).
+1. The record's own `links.official_site`, `links.documentation`, `links.pricing`, `links.changelog`, `links.repository`, `links.status_page`, `links.trust_center`, `links.terms_of_service`, or `operations.trust_center_url` / `status_page_url` / `iso27001_soa_url` / `subprocessors_url` / `dpa_url` (including `raw.githubusercontent.com/<owner>/<repo>` and `api.github.com/repos/<owner>/<repo>` for that repository).
 2. A canonical standards/foundation host (`ietf.org`, `rfc-editor.org`, `w3.org`, `ecma-international.org`, `iso.org`, `openid.net`, `spdx.org`, `cncf.io`, `apache.org`, `linuxfoundation.org`).
 3. When the evidence item is exclusively referenced by `relationships[]`, the target resource's official domain or repository (for example, citing a partner's official integration page).
 
 Unrelated third-party product domains (such as citing `zod.dev` on `tech:ajv-formats` outside a relationship claim, or `docs.grok.com` on `resource:cursor-rules`) fail Tier 1 domain ownership.
+
+### Rule ST-04b — Claim Authority Typing & Quarantined `known_regrets[]` (Schema v2.2)
+
+- Every `evidence[]` entry may carry an explicit `authority_type`:
+  - `observed` — directly verified by ToolChain or reproducible primary docs/code/API response.
+  - `vendor_asserted` — vendor-published claim not independently audited (e.g., marketing SLA claim without public status history).
+  - `audited` — backed by an independent third-party audit/certificate (SOC 2 Type II report with scope + period end, ISO 27001 SoA, CSA STAR, Cure53/Trail of Bits report).
+  - `contractual` — legally binding terms (DPA, SLA credit schedule, Terms of Service, SPDX `LICENSE`).
+- Community postmortems, reproducible GitHub issues, and real-world failure notes belong **exclusively** in top-level `known_regrets[]` (never mixed into Tier 1 factual `evidence[]`). Every entry requires an HTTPS `source_url` (no shorteners) and non-future `observed_at` date; when a vendor resolves a trap or regret with primary proof, record `resolved_at` and `resolution_url` rather than silently deleting history. ToolChain never accepts paid placement to suppress verified traps.
 
 ### Rule ST-05 — Verified records require genuine Tier 1 evidence
 
@@ -93,22 +102,49 @@ ToolChain grades every record deterministically in `packages/catalog-core/src/pe
 | **Strict**              | All Core requirements **plus**: `fit.use_when`, `fit.avoid_when`, and `fit.tradeoffs` populated with `evidence_ids`, `links.documentation` present, `links.repository` present (unless closed-source SaaS with explicit `unknowns[]` note), and at least 3 `evidence[]` items.                                                                                                                             |
 | **Elite (v2.0 legacy)** | All Strict requirements **plus**: `versions.tracked_majors` populated (with `snapshot_path` for non-current majors), at least 3 `relationships[]` edges, and every `evidence[]` entry verified as `tier1_official_primary` (or legitimate `tier2_registry_advisory` for registry/CVE claims once v2.1 trust rules land) with zero `check:trust` errors. Reported separately as `elite_v20` for continuity. |
 
-### Elite Standard (Schema v2.1 — 10-Pillar Complete Record Blueprint)
+### Elite Standard (Schema v2.1 / v2.2 — 8-Layer, 32-Dimension Blueprint with OSS & Closed-Source Parity)
 
-The `elite` tier is gated by this standard in `classifyRecord`; `report:perfect` emits the legacy v2.0 count as `elite_v20` alongside the current `elite` count.
+The `elite` tier is gated deterministically in `packages/catalog-core/src/perfect.ts` (RFC 0004). `report:perfect` emits legacy `elite_v20`, current `elite_v21`, and per-track counts (`oss` vs `closed_source`) for zero-regression continuity.
 
-To earn **Elite v2.1** (answering every engineering, startup, enterprise, and coding-agent question without guesswork), a record must satisfy all 10 pillars:
+#### Dual Delivery Tracks (`delivery_model`)
 
-1. **Identity & Ecosystem Precision** — canonical `id`, `aliases`, `kind`, `primary_category`, `subcategory`, `languages[]` (written in) separated from `target_ecosystems[]` (used by: `rust`, `javascript-typescript`, `python`, `polyglot`, etc.), `runtime_targets[]` (`node`, `edge-workers`, `browser`, `native`, `saas`), `manifest_file`, and `external_ids` (`purl`, `npm`/`pypi`/`crates`/`mcp_registry_name`).
-2. **Versions, Lifecycle & Upgrade Path** — `latest_stable`, `recommended_version`, `minimum_supported`, `lts`, `software_status`, `replaced_by`, `tracked_majors[]` with `released_at`, `eol_at`, `migration_url`, and breaking-change `version_delta` snapshots.
-3. **True Cost, Pricing Traps & Licensing** — `license.spdx`, `commercial_ok`, `copyleft`, `rug_pull_risk` (relicense history), `self_hostable`, `pricing.model`, concrete `pricing.tiers[]` with free-tier caps, and `pricing_traps[]` (`sso_tax`, `seat_tier_cliff`, `bandwidth_egress_cliff`, `ai_addon_upsell`, `per_seat_viewer_tax`).
-4. **Agent & AI Operability (`agent_access` + `ai_coding_fit`)** — verified `official_mcp` + `mcp_server_id`, `community_mcp_ids[]`, `api_type`, `api_capabilities` (`read`/`write`/`webhooks`/`batch`), `openapi_url`, `llms_txt_url`, `cli_friendly`, `sdk_languages[]`, `auth_method`, `rate_limit_summary`, `ai_training_default`, plus `ai_coding_fit` (API stability, type/compiler guardrails, and known `llm_hallucination_traps[]`).
-5. **Engineering Fit & Gotchas (`fit` + `spec`)** — evidence-backed `use_when[]`, `avoid_when[]`, `tradeoffs[]`, `scale_ceiling` (where it breaks or gets expensive), concrete technical `spec`, and non-obvious production traps.
-6. **Human & Team Decision Fit (`human_fit`)** — verified `ideal_team_size` (`solo`, `startup_2_20`, `growth_20_200`, `enterprise_200_plus`), `buyer_persona`, `learning_curve`, `ops_burden`, `migration_difficulty`, and concrete `not_for` dealbreakers (e.g. Linear vs Jira, Postgres vs SQLite).
-7. **Rich Symmetric Relationship Graph (`relationships[]`, >= 3 edges)** — version-scoped `requires` and `incompatible_with`, `works_with` / `integrates_with`, `migrates_from` (official importers), `controlled_by_mcp` / `automated_by_cli` / `documented_by_skill`, `belongs_to_ecosystem`, and symmetric `alternative_to` with bidirectional _"Choose A over B when… / Choose B over A when…"_ switch conditions.
-8. **Security, Compliance, Maintainer & Lock-in** — `execution_model`, live OSV/GHSA `advisories[]` + `max_cvss`, `openssf_scorecard`, `permissions_required[]`, `compliance[]` (`soc2_type2`, `hipaa`, `gdpr`, `iso27001`, `eu_data_residency`), `ecosystem_health` (`bus_factor_risk`, backing/governance, release cadence), and `lock_in` (`level`, `database_portable`, `auth_portable`, `storage_portable`, `export_formats[]`).
-9. **9 Concise Original Markdown Sections** — Overview, When to Use, When to Avoid, Installation & Setup, Configuration & Usage, Limitations & Trade-offs, Security & Trust, Version Notes, and Sources & Unknowns (zero copied vendor prose).
-10. **Source Trust & Honest Unknowns (Zero `check:trust` Errors)** — >= 3 distinct `evidence[]` entries passing rules ST-01 through ST-07, live HTTP 200 URLs, fresh `observed_at` within `review_interval_days`, and explicit `unknowns[]` for every unverified fact.
+Every record resolves to a canonical `delivery_model` (`open_source` | `source_available` | `closed_source_saas` | `managed_api` | `proprietary_binary`), either explicitly declared in frontmatter or derived deterministically by `inferDeliveryModel`:
+
+- **OSS / Source-Available Track (`open_source`, `source_available`):** requires `links.repository`, `security.openssf_scorecard != null`, `manifest_file`, `profile.languages[]`, `external_ids`, and `versions.tracked_majors[]` (for versioned software).
+- **Closed-Source / SaaS Track (`closed_source_saas`, `managed_api`, `proprietary_binary`):** OSS-only fields are explicitly `not_applicable`; strict parity equivalents apply:
+
+| OSS Gate                             | Closed-Source / SaaS Elite Equivalent                                                                                                                                    |
+| :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `links.repository`                   | `links.official_site`, `links.documentation`, `links.pricing`, plus (`links.status_page` or `links.trust_center` or `operations.*_url` or explicit `unknowns[]` note)    |
+| `security.openssf_scorecard != null` | Trust/security link (`links.trust_center` / `operations.trust_center_url` / `links.security_advisories`) plus compliance/assurance posture or explicit `unknowns[]` note |
+| `manifest_file`                      | `manifest_file: "none"` or known `agent_access.api_style` + (`external_ids` or `sdk_languages[]`)                                                                        |
+| `profile.languages[]`                | `target_ecosystems[]` plus `agent_access.sdk_languages[]` (or `profile.languages[]` when public)                                                                         |
+| `versions.tracked_majors[]`          | When `versions.scheme === "unversioned"`, require `links.changelog` or `links.documentation` instead of synthetic majors                                                 |
+| `license.spdx` (OSI)                 | Allow `"Proprietary"` paired with official `links.terms_of_service` (or `links.pricing` / `links.official_site`)                                                         |
+
+#### 8 Canonical Layers (32 Structured Dimensions — Schema v2.2)
+
+Schema `2.2.0` adds strictly optional fields (100% backward-compatible with `2.0.0` and `2.1.0`) covering all 8 decision layers for startup founders, principal engineers, enterprise due diligence, and coding agents:
+
+1. **Layer 1 — Identity & Scope (4 dims):** `id`, `aliases[]`, `delivery_model`, `primary_category`/`subcategory`, `target_ecosystems[]`, `runtime_targets[]`, OSS coords (`repository`, `manifest_file`, `languages[]`, `external_ids`) OR SaaS coords (`sdk_languages[]`, `official_site`, `documentation`, `pricing`, `changelog`, `status_page`, `trust_center`, `terms_of_service`).
+2. **Layer 2 — Economics & Access Gates (4 dims):** `pricing.model`, `billing_metric`, `tiers[]`, `pricing_traps[]` (`sso_tax`, `seat_tier_cliff`, `usage_spike_risk`, `egress_fees`, `api_gated_by_tier`, `ai_addon_upsell`, `per_seat_viewer_tax`, `auto_renewal_trap`, `bandwidth_egress_cliff`), `scale_cost_warning`, **3-stage `pricing.cost_checkpoints`** (`mvp_usd_month`, `startup_usd_month`, `enterprise_usd_month`), and `license.spdx` + `license_history[]`.
+3. **Layer 3 — Technical Fit, Capabilities & Portability (5 dims):** `capabilities[]` (with official `docs_url` and `can_replace[]` consolidation hints), `relationships[]` (>=3 edges), APIs/versioning (`versions.*`), `fit` (`use_when`, `avoid_when`, `tradeoffs`, **`runtime_constraints[]`**), and `lock_in` (portability, export formats, 1-way vs 2-way door reversibility with `validation_spike` and `escape_hatch`).
+4. **Layer 4 — Security, Privacy & Compliance (5 dims):** `security.execution_model`, `permissions_required[]`, **`security.mcp_blast_radius`** (for MCP servers), `advisories[]`, assurance (`openssf_scorecard` for OSS; `trust_center`, `compliance_certifications[]` incl. `csa_star`/`csa_caiq`, `soc2_scope`, `soc2_period_end`, `iso27001_soa_url`), privacy (`dpa_url`, `subprocessors_url`, `data_residency_regions[]`, `zero_data_retention`, `ai_training_opt_out`, `byok_supported`), and `evidence[].authority_type`.
+5. **Layer 5 — Reliability & Day-2 Operations (4 dims):** `lock_in.self_host_complexity`, `local_dev_parity`, `min_ops_dependencies[]`, `operations.uptime_sla_percent`, `status_page_url`, `breach_notification_sla`, and lifecycle/EOL tracking.
+6. **Layer 6 — Vendor, Governance & Continuity (3 dims):** `maintainer`, `ecosystem_health` (`maintainer_bus_factor`, `governance_model`, `release_cadence`, `ownership_transfer_flag`), and structured **`decision_events[]`** (`pricing_change`, `license_change`, `acquisition`, `major_feature`, `deprecation`, `security_breach`).
+7. **Layer 7 — Stage Fit & Complexity (3 dims):** `human_fit` (`team_sizes[]`, `target_roles[]`, `learning_curve`, `admin_overhead`, `migration_effort`, `official_importers[]`, **`talent_pool_liquidity`**, **`geo_availability`**, **`restricted_regions[]`**).
+8. **Layer 8 — AI-Agent Operability, Evidence & Decision Record (4 dims):** `agent_access` (official MCP, CLI, OpenAPI, `llms_txt_url`, auth, scopes, `sdk_languages[]`), `ai_coding_fit` (`api_stability`, `type_feedback_loop`, `docs_for_agents`, `llm_hallucination_traps[]`), >=3 verified `evidence[]` entries with zero `check:trust` errors, explicit `unknowns[]`, 9 original Markdown sections, and quarantined Tier 3/4 **`known_regrets[]`**.
+
+#### Taxonomy & Relationship Graph Governance
+
+- Keep top-level categories locked at **12** (`knowledge/taxonomy/categories.yaml`, depth 2).
+- Keep subcategories in the **5–12 per category** target and require a **>=10 tools** governance floor before introducing a new subcategory.
+- Never duplicate multi-purpose platforms across categories; declare secondary capabilities via `capabilities[]`.
+- Store directed edges once and persist curated `alternative_to` edges only for high-value head-to-head comparisons with bidirectional switch conditions.
+
+#### Tiered Completeness Policy
+
+Full 8-layer / 32-dimension Elite completeness is targeted at high-impact tools ranked by `priority_score` (`report:perfect`), not blindly forced across all 3,230+ records. Leave unverified facts as `unknown` / `null` with an entry in `unknowns[]` rather than guessing.
 
 ---
 

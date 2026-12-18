@@ -1,7 +1,7 @@
 # RFC 0004: Elite 8-Layer Source-of-Truth Architecture (OSS & Closed-Source Parity)
 
 Date: 2026-12-18
-Status: draft
+Status: accepted
 Authors: @lawand12-dev
 Reviewers: @lawand12-dev
 
@@ -135,7 +135,8 @@ Before implementation, six high-impact failure modes were audited and built dire
 
 ## Decision / outcome
 
-- ADR: TBD (upon acceptance)
-- Plan: TBD (upon acceptance)
-- PR: TBD
-- Release: TBD
+- Status: **Accepted & Implemented (Core Engine, Schema v2.2, MCP Views, CLI Multipliers & Rules)** — data-layer Elite backfill in `knowledge/resources/` is intentionally deferred until explicitly scheduled.
+- Schema & trust rules: `knowledge/schemas/resource.base.schema.json`, `packages/catalog-schema/src/types.ts`, `validate.ts`, `source-trust.ts`, `docs/system/operations/source-trust-and-data-rules.md`.
+- Classifier parity: `packages/catalog-core/src/perfect.ts`, `scripts/report-perfect.ts`.
+- MCP persona views & ADR receipt: `packages/catalog-core/src/views.ts`, `adopt.ts`, `decision-intel.ts`, `apps/mcp-server/src/{tools,register,rest}.ts`.
+- Product multipliers: `packages/catalog-core/src/{policy,founder-audit,dispute}.ts`, `apps/catalog-cli/src/{policy-loader,founder-commands}.ts`.

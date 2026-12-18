@@ -19,11 +19,19 @@ clients) both register a local stdio server
 (`node apps/mcp-server/dist/index.js`, `TOOLCHAIN_PROFILE=full`).
 
 - Build once per checkout (dist is gitignored): `npm run build --workspace=@toolchain-run/mcp-server && npm run build --workspace=@toolchain-run/catalog-cli`
-- Prefer MCP tools over guessing: `search_resources`, `check_dependencies`
-  before adding any dependency, `pin_for` for exact versions,
-  `never_use_for` before adopting, `context_pack` to brief a task,
-  `verify_completion` before claiming done.
-- CLI equivalents: `node apps/catalog-cli/dist/index.cjs search|check|audit|verify-completion ...`
+- Prefer MCP tools over guessing: `search_resources`, `get_resource` (supports persona `view: compact | founder | principal_engineer | coding_agent | security_dd | full`), `compare_resources` (supports `view` + `repo_files`), `pin_for` for exact versions, `never_use_for` before adopting, `select_stack` for one-per-layer stacks.
+- CLI equivalents: `node apps/catalog-cli/dist/index.cjs search|get|compare|pin|audit --founder|policy check|migrate|adr|dispute ...`
+
+## Catalog v2.2 & 8-Layer Elite Data Rules (RFC 0004)
+
+Every agent authoring, reviewing, or auditing records in `knowledge/resources/` must follow [`docs/system/operations/source-trust-and-data-rules.md`](docs/system/operations/source-trust-and-data-rules.md) and [`docs/rfcs/0004-elite-source-of-truth-architecture.md`](docs/rfcs/0004-elite-source-of-truth-architecture.md):
+
+- **Schema v2.2 is strictly additive:** valid `schema_version` values are `2.0.0`, `2.1.0`, and `2.2.0`. Never break v2.0/v2.1 records or remove `elite_v20` / `elite_v21` counters in `report:perfect`.
+- **OSS vs Closed-Source/SaaS Elite parity:** `packages/catalog-core/src/perfect.ts` grades records on two equal-rigor tracks (`delivery_model`: `open_source | source_available` vs `closed_source_saas | managed_api | proprietary_binary`). Never fabricate `links.repository`, `openssf_scorecard`, `manifest_file`, or synthetic `tracked_majors` for closed-source/unversioned SaaS; use the SaaS parity fields (`links.pricing`, `links.status_page`, `links.trust_center`, `links.terms_of_service`, `operations.compliance_certifications`, `agent_access.sdk_languages`, `links.changelog`).
+- **8 layers / 32 dimensions for Top-N Elite records:** include `pricing.cost_checkpoints` (MVP / Startup / Enterprise), `fit.runtime_constraints[]`, `capabilities[].can_replace[]`, `security.mcp_blast_radius` (on MCP servers), `decision_events[]`, `human_fit.talent_pool_liquidity`, `human_fit.geo_availability` / `restricted_regions[]`, and `evidence[].authority_type`. Leave unverified facts explicit in `unknowns[]` — never guess.
+- **Quarantined Tier 3/4 field notes:** put reproducible community issues/postmortems only in `known_regrets[]` (HTTPS URL, no shorteners, non-future dates; use `resolved_at` + `resolution_url` when fixed), never mixed into Tier 1 `evidence[]`.
+- **Taxonomy governance:** keep 12 top-level categories (`knowledge/taxonomy/categories.yaml`, depth 2), target 5–12 subcategories per category, and enforce a >=10-tool floor before adding a new subcategory. Never duplicate multi-purpose platforms across categories.
+- **No firewall surface / evals deferred:** the install-time firewall was removed; do not re-introduce firewall references. Defer public benchmark/eval runs unless explicitly requested.
 
 ## External catalog discovery & launch references
 
