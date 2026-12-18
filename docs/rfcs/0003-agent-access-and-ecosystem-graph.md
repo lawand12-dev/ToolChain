@@ -127,5 +127,5 @@ agents and human decision-makers repeatedly hit five structural gaps:
 
 ## Decision / outcome
 
-- Plan: [`../plans/agent-readiness-and-relationship-graph.md`](../plans/agent-readiness-and-relationship-graph.md)
+- Plan: [`../plans/archive/agent-readiness-and-relationship-graph.md`](../plans/archive/agent-readiness-and-relationship-graph.md)
 - Status: Accepted and implemented across Phases 1–5.

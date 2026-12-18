@@ -23,7 +23,7 @@ Grounded in saved research:
 - [`docs/research/elite-architecture-validation-2026-12-18.md`](../research/elite-architecture-validation-2026-12-18.md)
 - [`docs/research/taxonomy-and-relationship-graph-2026-12-18.md`](../research/taxonomy-and-relationship-graph-2026-12-18.md)
 - [`docs/research/data-layer-frameworks-2026-12-17.md`](../research/data-layer-frameworks-2026-12-17.md)
-- [`docs/plans/principal-decision-intelligence.md`](../plans/principal-decision-intelligence.md)
+- [`docs/plans/archive/principal-decision-intelligence.md`](../plans/archive/principal-decision-intelligence.md)
 
 ## Goals
 

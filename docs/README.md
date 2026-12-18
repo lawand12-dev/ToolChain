@@ -30,16 +30,16 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Plans and roadmap
 
-- [`plans/README.md`](plans/README.md): plan conventions, active plan index, and template.
-- [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.1.0 roadmap, competitor gap analysis, and serving strategy.
-- [`plans/TEMPLATE.md`](plans/TEMPLATE.md): template for new execution plans.
-- [`plans/perfect-record-factory.md`](plans/perfect-record-factory.md): perfect-record factory plan — tier baseline (core 1340, elite 149 of 3226) and staging-draft waves A–E.
-- [`plans/archive/`](plans/archive/): historical/superseded plans.
+- [`plans/README.md`](plans/README.md): active vs archived plan index, conventions, and template.
+- [`plans/ROADMAP.md`](plans/ROADMAP.md): active product roadmap and serving strategy.
+- [`plans/100x-to-1000x-strategy.md`](plans/100x-to-1000x-strategy.md): 100X depth, Context.dev live layer, OS daemon, and 4 product-first moat multipliers.
+- [`plans/distribution-launch-kit.md`](plans/distribution-launch-kit.md): prepared release & registry launch kit (gated on publish approval).
+- [`plans/archive/`](plans/archive/): completed and superseded plans (`perfect-record-factory.md`, `agent-readiness-and-relationship-graph.md`, `competitor-analysis-agent-gate.md`, `principal-decision-intelligence.md`, v1 blueprints).
 
 ## Releases, proposals, and decisions
 
 - [`releases/`](releases/): per-version release records (save every version) alongside root [`../CHANGELOG.md`](../CHANGELOG.md).
-- [`rfcs/`](rfcs/): proposals/design RFCs before decisions are accepted.
+- [`rfcs/`](rfcs/): proposals/design RFCs before decisions are accepted — active draft: [`rfcs/0004-elite-source-of-truth-architecture.md`](rfcs/0004-elite-source-of-truth-architecture.md).
 - [`adr/`](adr/): architecture decision records (ADRs) for accepted system boundary changes.
 
 ## Operations, metrics, and evaluations
