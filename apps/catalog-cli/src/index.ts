@@ -32,6 +32,7 @@ import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
 import { collectRepeatable, parseSpecEquals } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
+import { registerFounderCommands } from "./founder-commands";
 import { type AgentTarget, agentInstall, type InitProfile } from "./init";
 import { mergeJsonConfig } from "./json-merge";
 import { readRepoContextFiles } from "./repo-files";
@@ -824,6 +825,8 @@ program
     }
     out(result.message);
   });
+
+registerFounderCommands(program, { openDb: db, json, out });
 
 program.parseAsync(process.argv).catch((e) => {
   process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);

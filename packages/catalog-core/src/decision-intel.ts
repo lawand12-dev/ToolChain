@@ -202,6 +202,10 @@ export type MigrationPlan = {
   };
   target_importers: string[];
   has_direct_importer: boolean;
+  escape_hatch: string;
+  export_traps: string[];
+  dual_write_steps: string[];
+  rollback_plan: string[];
   steps: string[];
   risks: string[];
   unknowns: string[];
@@ -284,6 +288,37 @@ export function planMigration(
       `No explicit migrates_from/alternative_to edge links ${fromRec.id} and ${toRec.id}.`,
     );
 
+  const exportTraps: string[] = [];
+  if (fromRec.lock_in?.self_service_export_without_support === false) {
+    exportTraps.push(`${fromRec.name} requires vendor support intervention for bulk data export.`);
+  }
+  if (fromRec.lock_in?.bulk_export_api === false) {
+    exportTraps.push(`${fromRec.name} lacks a bulk export API; plan paginated or manual exports.`);
+  }
+  if ((fromRec.pricing?.pricing_traps ?? []).includes("egress_fees")) {
+    exportTraps.push(`${fromRec.name} charges egress fees on large data exports.`);
+  }
+  if ((fromRec.pricing?.pricing_traps ?? []).includes("auto_renewal_trap")) {
+    exportTraps.push(
+      `${fromRec.name} contract has auto-renewal notice windows; schedule cancellation ahead of cutover.`,
+    );
+  }
+
+  const dualWriteSteps: string[] = [
+    `1. Introduce a thin adapter interface covering both ${fromRec.name} and ${toRec.name}.`,
+    `2. Enable shadow/dual writes to ${toRec.name} while keeping ${fromRec.name} as system of record.`,
+    `3. Backfill historical records from ${fromRec.name} into ${toRec.name} and run automated parity diffs.`,
+    `4. Flip read traffic incrementally (1% -> 25% -> 100%) to ${toRec.name}, then stop writes to ${fromRec.name}.`,
+  ];
+
+  const rollbackPlan: string[] = [
+    `Keep ${fromRec.name} warm in read-only or reverse-sync mode for at least one full billing/release cycle.`,
+    `Define explicit rollback triggers (error-rate spike, latency regression, or parity drift > 0.1%).`,
+    `Switch feature flag back to ${fromRec.name} adapter and replay any delta events captured during cutover.`,
+  ];
+
+  const escapeHatch = classifyReversibility(fromRec).escape_hatch;
+
   return {
     from_id: fromRec.id,
     from_name: fromRec.name,
@@ -302,10 +337,51 @@ export function planMigration(
     },
     target_importers: importers,
     has_direct_importer: hasDirectImporter,
+    escape_hatch: escapeHatch,
+    export_traps: exportTraps,
+    dual_write_steps: dualWriteSteps,
+    rollback_plan: rollbackPlan,
     steps,
     risks,
     unknowns,
   };
+}
+
+/** Render a step-by-step escape & migration playbook in Markdown. */
+export function formatMigrationPlaybookMarkdown(plan: MigrationPlan): string {
+  const lines = [
+    `# Migration Playbook: ${plan.from_name} -> ${plan.to_name}`,
+    "",
+    `- **From:** \`${plan.from_id}\` (lock-in: ${plan.source_lock_in.level})`,
+    `- **To:** \`${plan.to_id}\` (direct importer: ${plan.has_direct_importer ? "yes" : "no"})`,
+    `- **Estimated effort:** ${plan.effort}`,
+    `- **Graph edge:** ${plan.relationship_found ?? "none recorded"}${plan.relationship_conditions ? ` — ${plan.relationship_conditions}` : ""}`,
+    "",
+    "## Escape Hatch Pattern",
+    "",
+    `- ${plan.escape_hatch}`,
+    "",
+    "## Cutover Steps",
+    "",
+    ...plan.steps.map((s) => `- ${s}`),
+    "",
+    "## Dual-Write Cutover Checklist",
+    "",
+    ...plan.dual_write_steps.map((s) => `- ${s}`),
+    "",
+    ...(plan.export_traps.length > 0
+      ? ["## Data Export & Contract Traps", "", ...plan.export_traps.map((t) => `- ${t}`), ""]
+      : []),
+    ...(plan.risks.length > 0 ? ["## Risks", "", ...plan.risks.map((r) => `- ${r}`), ""] : []),
+    "## Rollback Plan",
+    "",
+    ...plan.rollback_plan.map((s) => `- ${s}`),
+    "",
+    ...(plan.unknowns.length > 0
+      ? ["## Explicit Unknowns", "", ...plan.unknowns.map((u) => `- ${u}`), ""]
+      : []),
+  ];
+  return `${lines.join("\n")}\n`;
 }
 
 export type GeneratedAdr = {

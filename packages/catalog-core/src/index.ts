@@ -101,6 +101,7 @@ export {
   classifyMcpPrivilegeRing,
   diffStackWatchlist,
   estimateStackCost,
+  formatMigrationPlaybookMarkdown,
   formatStackMarkdown,
   generateDecisionAdr,
   getStackRecipe,
@@ -122,6 +123,8 @@ export {
   parsePnpmLockGraph,
   parseTomlLockGraph,
 } from "./dep-graph.js";
+export type { DisputeInput, DisputeResult } from "./dispute.js";
+export { buildEvidenceDispute } from "./dispute.js";
 export type { EcosystemSummary, EcosystemToolCard } from "./ecosystems.js";
 export {
   getEcosystemView,
@@ -164,6 +167,13 @@ export {
   evaluateDependencyProposals,
   maintenanceRiskFor,
 } from "./firewall.js";
+export type {
+  FounderAuditOptions,
+  FounderStackAudit,
+  GeoOrTalentRisk,
+  OneWayDoorFinding,
+} from "./founder-audit.js";
+export { buildFounderStackAudit, formatFounderAuditMarkdown } from "./founder-audit.js";
 export type { Freshness } from "./freshness.js";
 export { recordFreshness } from "./freshness.js";
 export type { GraphConflict, GraphEdge, GraphHealth } from "./graph-health.js";
@@ -252,8 +262,20 @@ export type {
   PinResult,
 } from "./pin.js";
 export { isProseVersionString, neverUseFor, pinFor, resolveMachinePin } from "./pin.js";
-export type { PolicyDecision, RepoPolicy, RepoPolicyParseResult } from "./policy.js";
-export { parseRepoPolicy, validatePolicy } from "./policy.js";
+export type {
+  MaxLockInLevel,
+  PolicyComplianceReport,
+  PolicyDecision,
+  PolicyViolation,
+  RepoPolicy,
+  RepoPolicyParseResult,
+} from "./policy.js";
+export {
+  evaluatePolicyCompliance,
+  parseRepoPolicy,
+  parseRepoPolicyObject,
+  validatePolicy,
+} from "./policy.js";
 export type {
   PreflightPinCard,
   PreflightRequest,

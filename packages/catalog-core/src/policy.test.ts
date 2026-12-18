@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseRepoPolicy, validatePolicy } from "./policy";
+import { makeTestRecord } from "./make-test-record";
+import { evaluatePolicyCompliance, parseRepoPolicy, validatePolicy } from "./policy";
 
 describe("parseRepoPolicy", () => {
   it("parses a full valid policy", () => {
@@ -202,5 +203,55 @@ describe("validatePolicy", () => {
     expect(policy.blocklist).toEqual(["tech:legacy-orm"]);
     expect(policy.decisions?.[0]?.rejected_ids).toEqual(["tech:jira"]);
     expect(validatePolicy(policy)).toEqual([]);
+  });
+
+  it("evaluates stack compliance against org policy rules (CI PR gate)", () => {
+    const mcpBad = makeTestRecord({
+      id: "mcp:unapproved",
+      name: "Unapproved MCP",
+      kind: "mcp_server",
+      license: { spdx: "GPL-3.0-only", status: "verified", evidence_ids: [] },
+      lock_in: { level: "high" },
+      operations: { ai_training_opt_out: "trains_by_default" },
+    });
+    const mcpGood = makeTestRecord({
+      id: "mcp:approved",
+      name: "Approved MCP",
+      kind: "mcp_server",
+      license: { spdx: "MIT", status: "verified", evidence_ids: [] },
+      lock_in: { level: "low" },
+      operations: {
+        compliance_certifications: ["soc2_type2"],
+        data_residency_regions: ["EU"],
+        ai_training_opt_out: "default_off",
+      },
+    });
+    const report = evaluatePolicyCompliance([mcpBad, mcpGood], ["mcp:unapproved", "mcp:approved"], {
+      license_policy: "no-copyleft",
+      approved_mcp_servers: ["mcp:approved"],
+      block_ai_training_default: true,
+      max_lock_in: "medium",
+      required_compliance: ["soc2_type2"],
+      required_data_residency: ["EU"],
+    });
+    expect(report.passed).toBe(false);
+    expect(report.violations.map((v) => v.rule)).toEqual(
+      expect.arrayContaining([
+        "license_policy",
+        "approved_mcp_servers",
+        "block_ai_training_default",
+        "max_lock_in",
+      ]),
+    );
+    const passReport = evaluatePolicyCompliance([mcpGood], ["mcp:approved"], {
+      license_policy: "permissive-only",
+      approved_mcp_servers: ["mcp:approved"],
+      block_ai_training_default: true,
+      max_lock_in: "medium",
+      required_compliance: ["soc2_type2"],
+      required_data_residency: ["EU"],
+    });
+    expect(passReport.passed).toBe(true);
+    expect(passReport.violations).toEqual([]);
   });
 });

@@ -4,6 +4,7 @@ import {
   classifyMcpPrivilegeRing,
   diffStackWatchlist,
   estimateStackCost,
+  formatMigrationPlaybookMarkdown,
   formatStackMarkdown,
   generateDecisionAdr,
   getStackRecipe,
@@ -310,6 +311,12 @@ describe("Phase 5 decision intelligence", () => {
     expect(plan?.steps[2]).toContain("REST API");
     expect(plan?.risks.some((r) => r.includes("vendor support"))).toBe(true);
     expect(plan?.unknowns.some((u) => u.includes("Human migration/importer"))).toBe(true);
+    expect(plan?.dual_write_steps).toHaveLength(4);
+    expect(plan?.rollback_plan).toHaveLength(3);
+    expect(plan?.export_traps.length).toBeGreaterThanOrEqual(1);
+    const playbookMd = formatMigrationPlaybookMarkdown(plan!);
+    expect(playbookMd).toContain("## Dual-Write Cutover Checklist");
+    expect(playbookMd).toContain("## Rollback Plan");
 
     const noLockIn = makeTestRecord({ id: "tech:nolock", name: "NoLock" });
     delete noLockIn.lock_in;
