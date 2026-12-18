@@ -7,9 +7,11 @@
  * so the maintainer report and the `catalog perfect` CLI share one source.
  */
 import { auditEvidenceTrust } from "@toolchain-run/catalog-schema/source-trust";
+import type { DeliveryModel } from "@toolchain-run/catalog-schema/types";
 import type { CatalogRecord } from "./types.js";
 
 export type PerfectTier = "thin" | "core" | "strict" | "elite";
+export type EliteTrack = "oss" | "closed_source";
 
 export const PERFECT_TIERS: readonly PerfectTier[] = ["thin", "core", "strict", "elite"];
 
@@ -17,14 +19,59 @@ export function isPerfectTier(value: unknown): value is PerfectTier {
   return typeof value === "string" && (PERFECT_TIERS as readonly string[]).includes(value);
 }
 
+const CLOSED_SOURCE_MODELS = new Set<DeliveryModel>([
+  "closed_source_saas",
+  "managed_api",
+  "proprietary_binary",
+]);
+
+const SOURCE_AVAILABLE_RE = /^(bsl|busl|sspl|elastic-2\.0|fsl|cockroach|mariadb-bsl)/i;
+
+/** Deterministically classify OSS vs Closed-Source/SaaS delivery track. */
+export function inferDeliveryModel(record: CatalogRecord): DeliveryModel {
+  if (record.delivery_model) return record.delivery_model;
+  const spdx = (record.license?.spdx ?? "").trim().toLowerCase();
+  const gov = record.ecosystem_health?.governance_model;
+  const hasRepo = Boolean(record.links?.repository);
+  const selfHostable = record.lock_in?.self_hostable;
+  const execModel = record.security?.execution_model;
+  const isCloudSaas =
+    (record.runtime_targets ?? []).includes("cloud-saas") || record.kind === "cloud_service";
+  const isProprietary =
+    spdx === "proprietary" || spdx === "commercial" || spdx.startsWith("licenseref-proprietary");
+
+  if (isProprietary || gov === "commercial_saas") {
+    if (execModel === "remote_api" && record.kind === "ai_model") return "managed_api";
+    if (
+      isCloudSaas ||
+      execModel === "remote_api" ||
+      execModel === "network_service" ||
+      (selfHostable === false && !hasRepo)
+    ) {
+      return "closed_source_saas";
+    }
+    return "proprietary_binary";
+  }
+  if (!hasRepo && selfHostable === false && isCloudSaas) return "closed_source_saas";
+  if (SOURCE_AVAILABLE_RE.test(spdx)) return "source_available";
+  return "open_source";
+}
+
+export function isClosedSourceDelivery(model: DeliveryModel): boolean {
+  return CLOSED_SOURCE_MODELS.has(model);
+}
+
 export interface RecordClassification {
   id: string;
   tier: PerfectTier;
+  delivery_model: DeliveryModel;
+  track: EliteTrack;
   gaps: string[];
   is_core: boolean;
   is_strict: boolean;
   is_elite: boolean;
   is_elite_v20: boolean;
+  is_elite_v21: boolean;
 }
 
 export interface PopularityCounts {
@@ -49,14 +96,41 @@ function hasOwn(obj: object | undefined, key: string): boolean {
   return Boolean(obj && Object.hasOwn(obj, key));
 }
 
-function hasIdentityPrecision(record: CatalogRecord): boolean {
+function hasUnknownMatching(record: CatalogRecord, pattern: RegExp): boolean {
+  const list = record.unknowns ?? record.profile?.unknowns ?? [];
+  return list.some((entry) => pattern.test(entry));
+}
+
+function hasSdkOrLanguages(record: CatalogRecord): boolean {
   return Boolean(
+    record.profile?.languages?.length ||
+      record.agent_access?.sdk_languages?.length ||
+      record.api?.sdk_languages?.length,
+  );
+}
+
+function hasIdentityPrecision(record: CatalogRecord, closedSource: boolean): boolean {
+  const base = Boolean(
     record.aliases?.length &&
       record.primary_category &&
       record.subcategory &&
-      record.profile?.languages?.length &&
       record.target_ecosystems?.length &&
-      record.runtime_targets?.length &&
+      record.runtime_targets?.length,
+  );
+  if (!base) return false;
+  if (closedSource) {
+    const apiKnown = Boolean(
+      record.agent_access?.api_style && record.agent_access.api_style !== "unknown",
+    );
+    const hasCoords = Boolean(
+      record.manifest_file ||
+        apiKnown ||
+        (record.external_ids && Object.keys(record.external_ids).length > 0),
+    );
+    return hasSdkOrLanguages(record) && hasCoords;
+  }
+  return Boolean(
+    record.profile?.languages?.length &&
       record.manifest_file &&
       record.external_ids &&
       Object.keys(record.external_ids).length > 0,
@@ -78,7 +152,7 @@ function hasLifecyclePrecision(record: CatalogRecord): boolean {
   );
 }
 
-function hasCostPrecision(record: CatalogRecord): boolean {
+function hasCostPrecision(record: CatalogRecord, closedSource: boolean): boolean {
   const pricing = record.pricing;
   if (!pricing || !record.license?.spdx) return false;
   const trapsDeclared = Array.isArray(pricing.pricing_traps);
@@ -86,8 +160,22 @@ function hasCostPrecision(record: CatalogRecord): boolean {
     pricing.billing_metric && pricing.billing_metric !== "unknown",
   );
   const historyDeclared = Array.isArray(record.license.license_history);
+  const isProprietary = record.license.spdx.trim().toLowerCase() === "proprietary";
+  const termsOk =
+    !closedSource ||
+    !isProprietary ||
+    Boolean(
+      record.links?.terms_of_service ||
+        record.links?.license ||
+        record.links?.pricing ||
+        record.links?.official_site,
+    );
   return (
-    trapsDeclared && billingMetricKnown && historyDeclared && hasOwn(pricing, "scale_cost_warning")
+    trapsDeclared &&
+    billingMetricKnown &&
+    historyDeclared &&
+    termsOk &&
+    hasOwn(pricing, "scale_cost_warning")
   );
 }
 
@@ -136,7 +224,25 @@ function hasHumanFit(record: CatalogRecord): boolean {
   );
 }
 
-function hasSecurityAndLockIn(record: CatalogRecord): boolean {
+function hasSecurityAssurance(record: CatalogRecord, closedSource: boolean): boolean {
+  if (!closedSource) return record.security?.openssf_scorecard != null;
+  const hasTrustLink = Boolean(
+    record.links?.trust_center ||
+      record.operations?.trust_center_url ||
+      record.links?.security_advisories ||
+      record.links?.advisories,
+  );
+  const certsCount =
+    (record.security?.compliance_certifications?.length ?? 0) +
+    (record.operations?.compliance_certifications?.length ?? 0);
+  const hasPosture =
+    certsCount > 0 ||
+    record.operations?.pen_test_public != null ||
+    hasUnknownMatching(record, /soc\s*2|iso\s*27001|compliance|trust|security|audit/i);
+  return hasTrustLink && hasPosture;
+}
+
+function hasSecurityAndLockIn(record: CatalogRecord, closedSource: boolean): boolean {
   const security = record.security;
   const lockIn = record.lock_in;
   const health = record.ecosystem_health;
@@ -155,7 +261,7 @@ function hasSecurityAndLockIn(record: CatalogRecord): boolean {
   );
   return Boolean(
     security.execution_model &&
-      security.openssf_scorecard != null &&
+      hasSecurityAssurance(record, closedSource) &&
       Array.isArray(security.advisories) &&
       permissionsDeclared &&
       complianceDeclared &&
@@ -168,26 +274,45 @@ function hasNineSections(record: CatalogRecord): boolean {
   return (record._sections?.length ?? record._sections_count ?? 0) >= 9;
 }
 
-function appendV21Gaps(record: CatalogRecord, gaps: string[]): void {
-  if (record.schema_version !== "2.1.0") gaps.push("schema_not_v21");
-  if (!hasIdentityPrecision(record)) gaps.push("missing_identity_precision");
+function appendV21Gaps(record: CatalogRecord, closedSource: boolean, gaps: string[]): void {
+  if (record.schema_version !== "2.1.0" && record.schema_version !== "2.2.0") {
+    gaps.push("schema_not_v21");
+  }
+  if (!hasIdentityPrecision(record, closedSource)) gaps.push("missing_identity_precision");
   if (!hasLifecyclePrecision(record)) gaps.push("missing_lifecycle_precision");
-  if (!hasCostPrecision(record)) gaps.push("missing_cost_precision");
+  if (!hasCostPrecision(record, closedSource)) gaps.push("missing_cost_precision");
   if (!hasAgentOperability(record)) gaps.push("missing_agent_access");
   if (!hasAiCodingFit(record)) gaps.push("missing_ai_coding_fit");
   if (!hasHumanFit(record)) gaps.push("missing_human_fit");
-  if (!hasSecurityAndLockIn(record)) gaps.push("missing_security_lockin");
+  if (!hasSecurityAndLockIn(record, closedSource)) gaps.push("missing_security_lockin");
   if (!hasNineSections(record)) gaps.push("missing_markdown_sections");
   if (!Array.isArray(record.unknowns)) gaps.push("missing_unknowns");
 }
 
+function hasClosedSourcePrimaryLinks(record: CatalogRecord): boolean {
+  const hasCoreLinks = Boolean(
+    record.links?.official_site && record.links?.documentation && record.links?.pricing,
+  );
+  const hasTrustOrStatus = Boolean(
+    record.links?.status_page ||
+      record.links?.trust_center ||
+      record.operations?.status_page_url ||
+      record.operations?.trust_center_url ||
+      hasUnknownMatching(record, /status|trust\s*center|sla/i),
+  );
+  return hasCoreLinks && hasTrustOrStatus;
+}
+
 export function classifyRecord(record: CatalogRecord): RecordClassification {
+  const deliveryModel = inferDeliveryModel(record);
+  const closedSource = isClosedSourceDelivery(deliveryModel);
+  const track: EliteTrack = closedSource ? "closed_source" : "oss";
   const gaps: string[] = [];
   if (!record.spec) gaps.push("missing_spec");
   if (!record.maintainer) gaps.push("missing_maintainer");
   if (!record.license?.spdx) gaps.push("missing_license_spdx");
-  const pinned =
-    (record.versions?.scheme ?? "") === "unversioned" || Boolean(record.versions?.latest_stable);
+  const unversioned = (record.versions?.scheme ?? "") === "unversioned";
+  const pinned = unversioned || Boolean(record.versions?.latest_stable);
   if (!pinned) gaps.push("version_unpinned");
   const pricingModel = record.pricing?.model ?? "";
   if (!pricingModel || pricingModel === "unknown") {
@@ -205,13 +330,20 @@ export function classifyRecord(record: CatalogRecord): RecordClassification {
   if (!(record.fit?.avoid_when ?? []).length) gaps.push("missing_fit_avoid_when");
   if (!(record.fit?.tradeoffs ?? []).length) gaps.push("missing_fit_tradeoffs");
   if (!record.links?.documentation) gaps.push("missing_docs_link");
-  if (!record.links?.repository) gaps.push("missing_repo_link");
+  if (closedSource) {
+    if (!hasClosedSourcePrimaryLinks(record)) gaps.push("missing_saas_primary_links");
+  } else if (!record.links?.repository) {
+    gaps.push("missing_repo_link");
+  }
   const evidence = record.evidence ?? [];
   if (evidence.length < 3) gaps.push("evidence_lt_3");
 
   const isStrict = isCore && gaps.length === coreGaps;
 
-  if (!(record.versions?.tracked_majors ?? []).length) gaps.push("missing_tracked_majors");
+  const hasVersionTracking = unversioned
+    ? Boolean(record.links?.changelog || record.links?.documentation)
+    : Boolean((record.versions?.tracked_majors ?? []).length);
+  if (!hasVersionTracking) gaps.push("missing_tracked_majors");
   if (relCount < 3) gaps.push("relationships_lt_3");
   if (
     evidence.length > 0 &&
@@ -225,17 +357,20 @@ export function classifyRecord(record: CatalogRecord): RecordClassification {
   }
 
   const isEliteV20 = isStrict && gaps.length === coreGaps;
-  appendV21Gaps(record, gaps);
+  appendV21Gaps(record, closedSource, gaps);
   const isElite = isEliteV20 && gaps.length === coreGaps;
   const tier: PerfectTier = isElite ? "elite" : isStrict ? "strict" : isCore ? "core" : "thin";
   return {
     id: record.id,
     tier,
+    delivery_model: deliveryModel,
+    track,
     gaps,
     is_core: isCore,
     is_strict: isStrict,
     is_elite: isElite,
     is_elite_v20: isEliteV20,
+    is_elite_v21: isElite,
   };
 }
 

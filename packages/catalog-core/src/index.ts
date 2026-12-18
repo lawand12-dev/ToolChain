@@ -225,6 +225,7 @@ export {
 export type { CatalogOverlay, OverlayRecordOverride } from "./overlay.js";
 export { applyCatalogOverlay, parseCatalogOverlay } from "./overlay.js";
 export type {
+  EliteTrack,
   PerfectTarget,
   PerfectTier,
   PopularityCounts,
@@ -235,6 +236,8 @@ export {
   classifyRecord,
   countPerfectGaps,
   countPerfectTiers,
+  inferDeliveryModel,
+  isClosedSourceDelivery,
   isPerfectTier,
   PERFECT_TIERS,
   parseCliArgs,

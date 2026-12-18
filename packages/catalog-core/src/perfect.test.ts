@@ -7,6 +7,8 @@ import {
   classifyRecord,
   countPerfectGaps,
   countPerfectTiers,
+  inferDeliveryModel,
+  isClosedSourceDelivery,
   isPerfectTier,
   PERFECT_TIERS,
   parseCliArgs,
@@ -300,6 +302,151 @@ describe("classifyRecord", () => {
   it("is deterministic: same record gives the same classification", () => {
     const record = eliteRecord({ id: "lib:det" });
     expect(classifyRecord(record)).toEqual(classifyRecord(eliteRecord({ id: "lib:det" })));
+  });
+
+  it("classifies a complete closed-source SaaS v2.2.0 record as elite without OSS-only fields", () => {
+    const saas = eliteRecord({
+      id: "tech:stripe-example",
+      schema_version: "2.2.0",
+      delivery_model: "closed_source_saas",
+      kind: "cloud_service",
+      profile: { languages: [] },
+      manifest_file: undefined,
+      external_ids: undefined,
+      links: {
+        official_site: "https://example.com",
+        documentation: "https://example.com/docs",
+        pricing: "https://example.com/pricing",
+        changelog: "https://example.com/changelog",
+        status_page: "https://status.example.com",
+        trust_center: "https://trust.example.com",
+        terms_of_service: "https://example.com/terms",
+      },
+      license: {
+        spdx: "Proprietary",
+        status: "verified",
+        evidence_ids: [],
+        license_history: [],
+      },
+      versions: {
+        scheme: "unversioned",
+        latest_stable: null,
+        tracked_majors: [],
+      },
+      pricing: {
+        model: "usage_based",
+        summary: "2.9% + $0.30 per card charge.",
+        status: "verified",
+        tiers: [{ name: "Standard", price_usd_month: 0, summary: "Pay-as-you-go." }],
+        billing_metric: "per_api_call",
+        pricing_traps: ["sso_tax"],
+        scale_cost_warning: "Enterprise volume discounts require annual contract.",
+      },
+      runtime_targets: ["cloud-saas"],
+      target_ecosystems: ["polyglot"],
+      agent_access: {
+        api_style: "rest",
+        auth_methods: ["api_key"],
+        agent_capabilities: ["read", "write"],
+        mcp_official: false,
+        mcp_server_id: null,
+        sdk_languages: ["TypeScript", "Python", "Go"],
+      },
+      security: {
+        execution_model: "remote_api",
+        openssf_scorecard: null,
+        permissions_required: ["api_key"],
+        advisories: [],
+        compliance_certifications: ["soc2_type2", "pci_dss"],
+        ai_training_opt_out: "default_off",
+      },
+      operations: {
+        uptime_sla_percent: 99.99,
+        status_page_url: "https://status.example.com",
+        trust_center_url: "https://trust.example.com",
+        compliance_certifications: ["soc2_type2", "pci_dss"],
+        ai_training_opt_out: "default_off",
+      },
+      lock_in: { level: "high", self_hostable: false, export_formats: ["csv", "json"] },
+      ecosystem_health: {
+        maintainer_bus_factor: "foundation_or_org",
+        governance_model: "commercial_saas",
+        release_cadence: "weekly",
+        ownership_transfer_flag: false,
+      },
+    });
+
+    const result = classifyRecord(saas);
+    expect(result.delivery_model).toBe("closed_source_saas");
+    expect(result.track).toBe("closed_source");
+    expect(result.tier).toBe("elite");
+    expect(result.gaps).toEqual([]);
+    expect(result.is_elite).toBe(true);
+    expect(result.is_elite_v21).toBe(true);
+  });
+
+  it("enforces SaaS primary links and trust/compliance posture on closed-source track", () => {
+    const missingTrust = eliteRecord({
+      schema_version: "2.2.0",
+      delivery_model: "closed_source_saas",
+      links: {
+        official_site: "https://example.com",
+        documentation: "https://example.com/docs",
+      },
+      license: { spdx: "Proprietary", status: "verified", evidence_ids: [], license_history: [] },
+      security: {
+        execution_model: "remote_api",
+        openssf_scorecard: null,
+        permissions_required: ["api_key"],
+        advisories: [],
+        compliance_certifications: [],
+        ai_training_opt_out: "default_off",
+      },
+      operations: { ai_training_opt_out: "default_off" },
+      ecosystem_health: {
+        maintainer_bus_factor: "foundation_or_org",
+        governance_model: "commercial_saas",
+      },
+    });
+    const result = classifyRecord(missingTrust);
+    expect(result.track).toBe("closed_source");
+    expect(result.gaps).toContain("missing_saas_primary_links");
+    expect(result.gaps).toContain("missing_security_lockin");
+    expect(result.gaps).not.toContain("missing_repo_link");
+  });
+
+  it("infers delivery_model deterministically when field is omitted", () => {
+    expect(inferDeliveryModel(eliteRecord())).toBe("open_source");
+    expect(
+      inferDeliveryModel(
+        eliteRecord({
+          license: { spdx: "BSL-1.1", status: "verified", evidence_ids: [] },
+        }),
+      ),
+    ).toBe("source_available");
+    expect(
+      inferDeliveryModel(
+        eliteRecord({
+          kind: "ai_model",
+          license: { spdx: "Proprietary", status: "verified", evidence_ids: [] },
+          security: { execution_model: "remote_api" },
+        }),
+      ),
+    ).toBe("managed_api");
+    expect(
+      inferDeliveryModel(
+        eliteRecord({
+          license: { spdx: "Proprietary", status: "verified", evidence_ids: [] },
+          links: { official_site: "https://example.com" },
+          runtime_targets: ["native-binary"],
+          security: { execution_model: "local_code" },
+          lock_in: { level: "medium", self_hostable: true },
+        }),
+      ),
+    ).toBe("proprietary_binary");
+    expect(isClosedSourceDelivery("closed_source_saas")).toBe(true);
+    expect(isClosedSourceDelivery("open_source")).toBe(false);
+    expect(isClosedSourceDelivery("source_available")).toBe(false);
   });
 });
 
